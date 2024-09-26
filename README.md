@@ -3,7 +3,10 @@
 
 
 # ProjeX
-> Project Vision
+> For project managers and teams who need an intuitive, flexible way to manage tasks and collaborate,
+ProjeX is a project management tool that smooths task management, communication, and team coordination. Unlike traditional project management tools, our product focuses on the user experience, offering customizable layouts and features adapted to each user's workflow that improve both individual and team efficiency.
+
+
 
 ## Project Components
 
