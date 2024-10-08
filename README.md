@@ -19,7 +19,7 @@ ProjeX is a project management tool that smooths task management, communication,
 ## Team
 - Adriana Almeida, up202109752@g.uporto.pt 
 - Bruno Aguiar, up202205619@g.uporto.pt
-- Marta Duarte, up20228258@g.uporto.pt
+- Marta Duarte, up202208258@g.uporto.pt
 - Pedro Oliveira, up202208345@g.uporto.pt
 ##
 
