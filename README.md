@@ -11,6 +11,7 @@ ProjeX is a project management tool that smooths task management, communication,
 ## Project Components
 
 - [ER: Requirements Specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/wikis/ER)
+- [EBD: Database Specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/wikis/ebd)
 
 ## Artefacts Checklist
 
