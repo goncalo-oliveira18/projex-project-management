@@ -1,0 +1,22 @@
+openapi: '3.0.0'
+
+info:
+ version: '1.0'
+ title: 'LBAW ProjeX Web API'
+ description: 'Web Resources Specification (A7) for ProjeX'
+
+servers:
+- url: http://localhost:8000
+  description: Production server
+
+externalDocs:
+  description: Find more info here.
+  url: https://git.fe.up.pt/lbaw/lbaw2425/lbaw2444/-/wikis/home/EAP.md
+
+tags:
+  - name: 'M01: Main page and Navigation'
+  - name: 'M02: Authentication and Individual Profile Management'
+  - name: 'M03: Project Management'
+  - name: 'M04: Task Management'
+  - name: 'M05: Project Member Management'
+  - name: 'M06: User Administration'
