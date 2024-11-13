@@ -9,4 +9,24 @@ class CoordinatorNotification extends Model
 {
     use HasFactory;
     public $timestamps = false;
+
+    protected $table = 'coordinator_notification';
+    protected $primaryKey = 'id';
+
+    public $incrementing = false;
+
+    protected $fillable = [
+        'id',
+        'notifies',
+    ];
+
+    public function notification()
+    {
+        return $this->belongsTo(Notification::class, 'id');
+    }
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class, 'notifies');
+    }
 }
