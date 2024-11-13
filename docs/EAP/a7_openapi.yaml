@@ -1,17 +1,21 @@
 openapi: '3.0.0'
 
+
 info:
  version: '1.0'
  title: 'LBAW ProjeX Web API'
  description: 'Web Resources Specification (A7) for ProjeX'
 
+
 servers:
 - url: http://localhost:8000
   description: Production server
 
+
 externalDocs:
   description: Find more info here.
   url: https://git.fe.up.pt/lbaw/lbaw2425/lbaw2444/-/wikis/home/EAP.md
+
 
 tags:
   - name: 'M01: Main page and Navigation'
@@ -20,3 +24,264 @@ tags:
   - name: 'M04: Task Management'
   - name: 'M05: Project Member Management'
   - name: 'M06: User Administration'
+
+
+paths:
+ /mainPage:
+   get:
+     operationId: R101
+     summary: 'R01: GO to Main Page'
+     description: 'Main Page contains gerenarl information about the application'
+     tags:
+     - 'M01: Main page and Navigation'
+     responses:
+       '200':
+         description: 'Returns Main Page'
+ /aboutUs:
+   get:
+     operationId: R102
+     summary: 'R102: View About Us Page'
+     description: 'Returns page with the about us information'
+     tags:
+     - 'M01: Main page and Navigation'
+     responses:
+       '200':
+         description: 'Return About Us Page '
+
+
+ /login:
+   get:
+     operationId: R201
+     summary: 'R201: Login Form'
+     description: 'Provide login form. Access: PUB'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+     responses:
+       '200':
+         description: 'Ok. Show Log-in UI'
+   post:
+     operationId: R202
+     summary: 'R202: Login Action'
+     description: 'Processes the login form submission. Access: PUB'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+
+
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+               email:          # <!--- form field name
+                 type: string
+               password:    # <!--- form field name
+                 type: string
+             required:
+                  - email
+                  - password
+
+
+     responses:
+       '302':
+         description: 'Redirect after processing the login credentials.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful authentication. Redirect to user profile.'
+                 value: '/accounts/{id}'
+               302Error:
+                 description: 'Failed authentication. Redirect to login form.'
+                 value: '/login'
+
+
+ /logout:
+
+
+   post:
+     operationId: R203
+     summary: 'R203: Logout Action'
+     description: 'Logout the current authenticated user. Access: USR, ADM'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+     responses:
+       '302':
+         description: 'Redirect after processing logout.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful logout. Redirect to login form.'
+                 value: '/login'
+
+
+ /register:
+   get:
+     operationId: R204
+     summary: 'R204: Register Form'
+     description: 'Provide new user registration form. Access: PUB'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+     responses:
+       '200':
+         description: 'Ok. Show Sign-Up UI'
+
+
+   post:
+     operationId: R205
+     summary: 'R205: Register Action'
+     description: 'Processes the new user registration form submission. Access: PUB'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+
+
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+               name:
+                 type: string
+               username:
+                 type: string
+               description:
+                 type: string
+               email:
+                 type: string
+               city:
+                 type: int
+               country:
+                 type: int
+               workfield:
+                 type: string
+               picture:
+                 type: string
+                 format: binary
+             required:
+                 - name
+                 - username
+                 - email
+                 - password
+
+
+     responses:
+       '302':
+         description: 'Redirect after processing the new user information.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful authentication. Redirect to user profile.'
+                 value: '/accounts/{id}'
+               302Failure:
+                 description: 'Failed authentication. Redirect to login form.'
+                 value: '/login'
+
+
+/accounts/{id}:
+   get:
+     operationId: R206
+     summary: 'R206: View user profile'
+     description: 'Show the individual user profile. Access: USR'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+
+
+     parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+
+
+     responses:
+       '200':
+         description: 'Ok. Show User Profile UI'
+
+
+/accounts/{id}/edit:
+   get:
+     operationId: R207
+     summary: 'R207: Edit Profile Form'
+     description: 'Provide edit profile form. Access: USR, ADM'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+
+
+     parameters:
+       - in: path
+         name: id
+         schema:
+           type: integer
+         required: true
+
+
+     responses:
+       '200':
+         description: 'Ok. Show Edit UI'
+
+
+   post:
+     operationId: R208
+     summary: 'R208: Edit Profile Action'
+     description: 'Processes the edit profile form submission. Access: USR, ADM'
+     tags:
+       - 'M02: Authentication and Individual Profile Management'
+
+
+     requestBody:
+       required: true
+       content:
+         application/x-www-form-urlencoded:
+           schema:
+             type: object
+             properties:
+               name:
+                 type: string
+               username:
+                 type: string
+               description:
+                 type: string
+               email:
+                 type: string
+               city:
+                 type: int
+               country:
+                 type: int
+               workfield:
+                 type: string
+               picture:
+                 type: string
+                 format: binary
+             required:
+                 - name
+                 - username
+                 - email
+                 - password
+
+
+     responses:
+       '302':
+         description: 'Redirect after processing the new user information.'
+         headers:
+           Location:
+             schema:
+               type: string
+             examples:
+               302Success:
+                 description: 'Successful edit. Redirect to user profile.'
+                 value: '/accounts/{id}'
+               302Failure:
+                 description: 'Failed edit. Redirect to user profile.'
+                 value: '/accounts/{id}'
