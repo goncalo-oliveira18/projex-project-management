@@ -101,7 +101,7 @@ class Account extends Authenticatable
 
     public function notifications()
     {
-        return $this->hasMany(Notification::class, 'emmited_to')
+        return $this->hasMany(Notification::class, 'emmited_to');
     }
 
     public function forumMessages()
