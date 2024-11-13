@@ -86,6 +86,11 @@ class Account extends Authenticatable
                     ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component');
     }
 
+    public function accountTasks()
+    {
+        return $this->hasMany(AccountTask::class, 'task');
+    }
+
     /**
      * Get all invitations for the account.
      */
@@ -93,4 +98,25 @@ class Account extends Authenticatable
     {
         return $this->hasMany(Invitation::class, 'account');
     }
+
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class, 'emmited_to')
+    }
+
+    public function forumMessages()
+    {
+        return $this->hasMany(ForumMessage::class, 'account');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'account');
+    }
+
+    public function projectEvents()
+    {
+        return $this->hasMany(ProjectEvent::class, 'account');
+    }
+
 }

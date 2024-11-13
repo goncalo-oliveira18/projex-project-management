@@ -53,5 +53,41 @@ class Project extends Model
     {
         return $this->hasMany(TaskTable::class, 'project_id');
     }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'project'); 
+    }
+
+    public function forumMessages()
+    {
+        return $this->hasMany(ForumMessage::class, 'project'); 
+    }
+
+    //duvida
+
+    public function acceptedInviteNotifications()
+    {
+        return $this->hasManyThrough(
+            Notification::class,               
+            AcceptedInviteNotification::class, 
+            'notifies',                         // Chave estrangeira na tabela intermediária
+            'id',                               // Chave primária na tabela final
+            'id',                               // Chave primária do projeto
+            'notification_id'                   // Chave estrangeira na tabela intermediária
+        );
+    }
+
+    public function coordinatorNotifications()
+    {
+        return $this->hasManyThrough(
+            Notification::class,         
+            CoordinatorNotification::class, 
+            'notifies',                  
+            'id',                       
+            'id',                        
+            'notification_id'           
+        );
+    }
 }
 
