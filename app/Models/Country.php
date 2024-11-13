@@ -10,4 +10,9 @@ class Country extends Model
     use HasFactory;
     public $timestamps = false;
 
+    protected $table = 'country';
+
+    public function cities(){
+        return $this->hasOne(City::class, 'country');
+    }
 }

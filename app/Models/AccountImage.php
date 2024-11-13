@@ -9,4 +9,10 @@ class AccountImage extends Model
 {
     use HasFactory;
     public $timestamps = false;
+
+    protected $table = 'account_image';
+
+    public function account(){
+        return $this->hasOne(Account::class, 'account_image_id');
+    }
 }
