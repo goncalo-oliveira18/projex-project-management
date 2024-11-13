@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 
 use Illuminate\View\View;
 
-use App\Models\User;
+use App\Models\Account;
 
 class RegisterController extends Controller
 {
@@ -28,15 +28,21 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
+            'username' => 'required|string|max:250|unique:account,username',
             'name' => 'required|string|max:250',
-            'email' => 'required|email|max:250|unique:users',
-            'password' => 'required|min:8|confirmed'
+            'email' => 'required|email|max:250|unique:account,email',
+            'password' => 'required|string|min:8|confirmed',
+            'workfield' => 'nullable|string|max:250',
+            'city' => 'nullable|integer|exists:city,id', // Ensure 'city' exists in the 'city' table
         ]);
 
-        User::create([
+        Account::create([
+            'username' => $request->username,
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($request->password),
+            'workfield' => $request->workfield,
+            'city' => $request->city,
         ]);
 
         $credentials = $request->only('email', 'password');
