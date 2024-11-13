@@ -93,4 +93,12 @@ class Account extends Authenticatable
     {
         return $this->hasMany(Invitation::class, 'account');
     }
+
+    /**
+     * Get all notifications for the account.
+     */
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class, 'emmited_to');
+    }
 }

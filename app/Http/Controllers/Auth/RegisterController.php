@@ -33,7 +33,7 @@ class RegisterController extends Controller
             'email' => 'required|email|max:250|unique:account,email',
             'password' => 'required|string|min:8|confirmed',
             'workfield' => 'nullable|string|max:250',
-            'city' => 'nullable|integer|exists:city,id', // Ensure 'city' exists in the 'city' table
+            'city' => 'nullable|integer|exists:city,id',
         ]);
 
         Account::create([
@@ -43,6 +43,7 @@ class RegisterController extends Controller
             'password' => Hash::make($request->password),
             'workfield' => $request->workfield,
             'city' => $request->city,
+            'admin' => false,
         ]);
 
         $credentials = $request->only('email', 'password');
