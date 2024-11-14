@@ -13,9 +13,9 @@ class City extends Model
     protected $table = 'city';
 
     public function country(){
-        return $this->belongsTo(Country::country, 'country');
+        return $this->belongsTo(Country::class, 'country');
     }
     public function account(){
-        return $this->hasOne(City::city, 'city');
+        return $this->hasOne(City::class, 'city');
     }
 }

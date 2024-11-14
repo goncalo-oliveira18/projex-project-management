@@ -52,4 +52,5 @@ Route::controller(LoginController::class)->group(function () {
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
+    Route::get('/get-cities/{country}', 'getCitiesByCountry')->name('getCities'); 
 });

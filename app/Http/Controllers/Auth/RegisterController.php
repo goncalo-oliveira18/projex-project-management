@@ -11,17 +11,37 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 use App\Models\Account;
-
+use App\Models\Country;
+use App\Models\City;
 
 class RegisterController extends Controller
 {
     /**
-     * Display a login form.
+     * Display a register form.
      */
     public function showRegistrationForm(): View
-    {
+    {   
+        $countries = Country::all();
+        return view('auth.register', compact('countries'));
+    }
 
-        return view('auth.register');
+    /**
+     * AJAX request for cities.
+     */
+    public function getCitiesByCountry($countryId)
+    {
+        try {
+            /*\DB::enableQueryLog();
+            $cities = City::where('country', $countryId)->get();
+            \Log::info(\DB::getQueryLog());
+            \Log::info('Cities: ' . $cities->toJson());
+            */
+            $cities = City::where('country', $countryId)->get();
+            return response()->json($cities);
+        } catch (\Exception $e) {
+            \Log::error('Error fetching cities: ' . $e->getMessage());
+            return response()->json(['error' => 'Unable to fetch cities'], 500);
+        }
     }
 
     /**
