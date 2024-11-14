@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ProjectController;
+
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -26,6 +28,12 @@ Route::redirect('/', '/login');
 Route::controller(CardController::class)->group(function () {
     Route::get('/cards', 'list')->name('cards');
     Route::get('/cards/{id}', 'show');
+});
+
+//Projects
+Route::controller(ProjectController::class)->group(function () {
+    Route::get('/projects', 'list')->name('projects');
+    //Route::get('/cards/{id}', 'show');
 });
 
 
@@ -53,3 +61,6 @@ Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
 });
+
+//Project
+//Route::get('/projects', [ProjectController::class, 'list'])->name('projects.list');
