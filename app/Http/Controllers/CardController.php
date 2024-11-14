@@ -16,16 +16,7 @@ class CardController extends Controller
      */
     public function show(string $id): View
     {
-        // Get the card.
-        $card = Card::findOrFail($id);
-
-        // Check if the current user can see (show) the card.
-        $this->authorize('show', $card);  
-
-        // Use the pages.card template to display the card.
-        return view('pages.card', [
-            'card' => $card
-        ]);
+        return view('pages.card');
     }
 
     /**
@@ -39,6 +30,7 @@ class CardController extends Controller
             return redirect('/login');
 
         } else {
+            /*
             // The user is logged in.
 
             // Get cards for user ordered by id.
@@ -53,6 +45,8 @@ class CardController extends Controller
             return view('pages.cards', [
                 'cards' => $cards
             ]);
+            */
+            return view('pages.cards');
         }
     }
 
