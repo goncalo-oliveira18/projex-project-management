@@ -41,6 +41,12 @@ class Task extends Model
         return $this->belongsTo(TaskTable::class, 'task_table');
     }
 
+    //duvida
+    public function accounts()
+    {
+        return $this->belongsToMany(Account::class, 'account_task', 'task', 'account')
+    }
+
     public function accountTasks()
     {
         return $this->hasMany(AccountTask::class, 'task');
@@ -49,5 +55,10 @@ class Task extends Model
     public function projectEvents()
     {
         return $this->hasMany(ProjectEvent::class, 'task');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'project'); 
     }
 }

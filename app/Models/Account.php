@@ -86,6 +86,12 @@ class Account extends Authenticatable
                     ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component');
     }
 
+    //duvida:
+    public function tasks()
+    {
+        return $this->belongsToMany(Task::class, 'account_task', 'account', 'task')
+    }
+
     public function tasks()
     {
         return $this->hasMany(AccountTask::class, 'task');
