@@ -17,3 +17,5 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/account', function (Request $request) {
     return $request->account();
 });
+
+Route::middleware('auth')->get('/project/{id}', [ProjectController::class, 'show'])->name('projects.show');

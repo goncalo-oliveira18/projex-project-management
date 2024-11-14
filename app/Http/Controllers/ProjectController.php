@@ -45,15 +45,15 @@ class ProjectController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Project $project)
+    public function show($id)
     {
         if(!Auth::check()) return redirect('/login');
 
         $user = Auth::user();
         $projects = Auth::user()->projects()->orderBy('id')->get();
-        $project = Project::find($id);
+        $project = Project::with('members')->find($id);
 
-        $this->authorize('memberAccess', $project);
+       // $this->authorize('memberAccess', $project); // nao a funcionar 
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects]);
     }
 

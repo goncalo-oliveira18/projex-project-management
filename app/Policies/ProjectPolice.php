@@ -8,9 +8,11 @@ use Illuminate\Auth\Access\Response;
 
 class ProjectPolicy
 {
-    public function memberAcess(Account $account, Project $project){
+    
+    public function memberAccess(Account $account, Project $project){
         if ($project->archived) return FALSE;
-        if ($project->members->contains('id', $user->id)) {
+        dd($account->id, $project->members->pluck('id'));
+        if ($project->members->contains('id', $account->id)) {
             return true;
         }
         return false;

@@ -33,7 +33,7 @@ Route::controller(CardController::class)->group(function () {
 //Projects
 Route::controller(ProjectController::class)->group(function () {
     Route::get('/projects', 'list')->name('projects');
-    //Route::get('/cards/{id}', 'show');
+    Route::get('/project/{id}', 'show')->name('projects.show');
 });
 
 
