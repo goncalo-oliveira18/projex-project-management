@@ -12,6 +12,7 @@ use Illuminate\View\View;
 
 use App\Models\Account;
 
+
 class RegisterController extends Controller
 {
     /**
@@ -19,6 +20,7 @@ class RegisterController extends Controller
      */
     public function showRegistrationForm(): View
     {
+
         return view('auth.register');
     }
 

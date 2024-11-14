@@ -63,7 +63,8 @@ CREATE TABLE account (
     city INT REFERENCES city(id) ON DELETE SET NULL,
     blocked BOOLEAN NOT NULL DEFAULT FALSE,
     admin BOOLEAN NOT NULL DEFAULT FALSE,
-    account_image_id INT UNIQUE REFERENCES account_image(id) ON DELETE SET NULL
+    account_image_id INT UNIQUE REFERENCES account_image(id) ON DELETE SET NULL,
+    remember_token VARCHAR
 );
 
 
