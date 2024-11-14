@@ -89,12 +89,7 @@ class Account extends Authenticatable
     //duvida:
     public function tasks()
     {
-        return $this->belongsToMany(Task::class, 'account_task', 'account', 'task')
-    }
-
-    public function tasks()
-    {
-        return $this->hasMany(AccountTask::class, 'task');
+        return $this->belongsToMany(Task::class, 'account_task', 'account', 'task');
     }
 
     /**

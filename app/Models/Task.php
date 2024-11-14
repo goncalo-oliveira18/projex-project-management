@@ -44,12 +44,7 @@ class Task extends Model
     //duvida
     public function accounts()
     {
-        return $this->belongsToMany(Account::class, 'account_task', 'task', 'account')
-    }
-
-    public function accountTasks()
-    {
-        return $this->hasMany(AccountTask::class, 'task');
+        return $this->belongsToMany(Account::class, 'account_task', 'task', 'account');
     }
 
     public function projectEvents()
