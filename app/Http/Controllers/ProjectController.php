@@ -21,8 +21,9 @@ class ProjectController extends Controller
         } 
         
         else{
+            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->get();
             $projects = Auth::user()->projects()->orderBy('id')->get();
-            return view('pages.projects', ['projects' => $projects]);
+            return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,]);
         }
     }
 
@@ -31,7 +32,11 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        //
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+    
+        return view('pages.createProject');
     }
 
     /**
@@ -39,7 +44,25 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'isPublic' => 'required|boolean',
+            'finishDate' => 'nullable|date|after_or_equal:today',
+        ]);
+
+        $project = new Project();
+        //$project->id = 18; 
+        $project->name = $request->name;
+        $project->description = $request->description;
+        $project->project_coordinator_id = Auth::user()->id;
+        $project->save();
+
+        $user = Auth::user();
+        $user->projects()->attach($project->id, ['is_favourite' => false]);
+        $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
+
+        return redirect()->route('projects.list')->with('success', 'Projeto criado com sucesso!');
     }
 
     /**
@@ -53,7 +76,7 @@ class ProjectController extends Controller
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with('members')->find($id);
 
-       // $this->authorize('memberAccess', $project); // nao a funcionar 
+        $this->authorize('memberAccess', $project); // nao a funcionar 
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects]);
     }
 

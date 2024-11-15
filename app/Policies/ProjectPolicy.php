@@ -11,7 +11,7 @@ class ProjectPolicy
     
     public function memberAccess(Account $account, Project $project){
         if ($project->archived) return FALSE;
-        dd($account->id, $project->members->pluck('id'));
+        //dd($account->id, $project->members->pluck('id'));
         if ($project->members->contains('id', $account->id)) {
             return true;
         }

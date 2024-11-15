@@ -728,6 +728,8 @@ VALUES
 (9, 'Australia'),
 (10, 'Mexico');
 
+SELECT SETVAL('country_id_seq', (SELECT MAX(id) FROM country) + 1);
+
 INSERT INTO city (id, name, country) 
 VALUES 
 (1, 'New York', 1),
@@ -757,6 +759,8 @@ VALUES
 (25, 'Melbourne', 9),
 (26, 'Mexico City', 10),
 (27, 'Guadalajara', 10);
+
+SELECT SETVAL('city_id_seq', (SELECT MAX(id) FROM city) + 1);
 
 INSERT INTO account (id,username, password, name, email, workfield, city, blocked, admin, account_image_id)
 VALUES
@@ -788,6 +792,7 @@ VALUES
     (25, 'amelia_moore', '$2y$10$wB71t7995BoT5/tXRbNTN.afipvvZ2.TSzME87k3cwLHq1fpgQPBu', 'Amelia Moore', 'amelia.moore@example.com', 'QA Engineer', NULL, false, false, NULL), -- Password: hashed_password_23
     (26, 'nathan_taylor', '$2y$10$MTWVEIgdUyLyRFA4SSZ.PO9DUacHaxRScmMkbqgsWCoISFZZTU/nq', 'Nathan Taylor', 'nathan.taylor@example.com', 'System Administrator', NULL, false, false, NULL); -- Password: hashed_password_24
 
+SELECT SETVAL('account_id_seq', (SELECT MAX(id) FROM account) + 1);
 
 INSERT INTO project (id,name, description, isPublic, archived, createDate, finishDate, project_coordinator_id)
 VALUES
@@ -796,6 +801,7 @@ VALUES
     (2,'Software Development Project', 'A project to design, develop, and deploy a software application', false, false, CURRENT_DATE, NULL, 10),
     (3,'System Architecture Design Project', 'A project to design the architecture and models for a new system', false, false, CURRENT_DATE, NULL, 15);
 
+SELECT SETVAL('project_id_seq', (SELECT MAX(id) FROM project) + 1);
 
 INSERT INTO project_member (account, project, is_favourite, forum_component, analytics_component, members_component, productivity_component)
 VALUES
@@ -819,6 +825,7 @@ VALUES
     (19, 3, false, 'None', 'None', 'None', 'None'), -- Mia Robinson
     (20, 3, false, 'None', 'None', 'None', 'None'); -- Samuel Harris
 
+SELECT SETVAL('project_member_id_seq', (SELECT MAX(id) FROM project_member) + 1);
 
 INSERT INTO invitation (id,project, account, accepted)
 VALUES
@@ -831,6 +838,7 @@ VALUES
     (6, 2, 25, false), -- Invitation for Amelia Moore to Project 2
     (7, 3, 26, false); -- Invitation for Nathan Taylor to Project 3
 
+SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 INSERT INTO task_table (id, name, project, position)
 VALUES
@@ -863,6 +871,7 @@ VALUES
     (26,'Pending Approval', 3, 5),
     (27,'Completed', 3, 6); 
 
+SELECT SETVAL('task_table_id_seq', (SELECT MAX(id) FROM task_table) + 1);
 
 INSERT INTO task (id, task_table, name, description, start_date, finish_date, priority, position)
 VALUES
@@ -901,6 +910,7 @@ VALUES
     (28, 25, 'Review Task Completion', 'Ensure tasks meet quality standards.', CURRENT_DATE, NULL, 'High', 0),
     (29, 26, 'Approval Meeting', 'Hold a meeting to approve project milestones.', CURRENT_DATE, NULL, 'High', 0);
 
+SELECT SETVAL('task_id_seq', (SELECT MAX(id) FROM task) + 1);
 
 INSERT INTO account_task (account, task) 
 VALUES 
@@ -935,6 +945,7 @@ VALUES
     (19, 28),  -- Mia Robinson assigned to "Review Task Completion"
     (20, 29);  -- Samuel Harris assigned to "Approval Meeting"
 
+SELECT SETVAL('account_task_id_seq', (SELECT MAX(id) FROM account_task) + 1);
 
 INSERT INTO comment (id, account, project, content, create_date, task)
 VALUES 
@@ -946,6 +957,8 @@ VALUES
     (5, 11, 2, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
     (6, 16, 3, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
 
+SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
+
 INSERT INTO forum_message (id, account, project, content, create_date)
 VALUES 
     (0, 1, 0, 'Welcome to the Project Management System! Let’s get started!', CURRENT_TIMESTAMP), -- Alice Smith in Project 0
@@ -955,7 +968,7 @@ VALUES
     (4, 11, 2, 'Please review the wireframes I uploaded.', CURRENT_TIMESTAMP),                     -- Charlie Brown in Project 2
     (5, 16, 3, 'Architecture design phase is almost complete.', CURRENT_TIMESTAMP);                -- Eve White in Project 3
 
-
+SELECT SETVAL('forun_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
 
 -----------------------------------------
 -- end

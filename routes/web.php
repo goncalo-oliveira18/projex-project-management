@@ -34,7 +34,11 @@ Route::controller(CardController::class)->group(function () {
 Route::controller(ProjectController::class)->group(function () {
     Route::get('/projects', 'list')->name('projects');
     Route::get('/project/{id}', 'show')->name('projects.show');
+    Route::get('/projects/createProject', 'create')->name('projects.create');
+    Route::post('/projects', 'store')->name('projects.store');
 });
+
+
 
 
 // API
