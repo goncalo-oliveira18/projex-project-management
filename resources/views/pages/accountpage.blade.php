@@ -25,7 +25,7 @@
                         <li>Location: {{ $city ? $city->name : 'No city' }}, {{ $country ? $country->name : 'No country' }}</li>
                         <li>Work field: {{ $account->workfield }}</li>
                     </ul>
-                    <a href="/edit-profile" class="edit-button">Edit</a>
+                    <a href="/edit-account" class="edit-button">Edit</a>
                 </div>
             </div>
         </div>

@@ -10,7 +10,9 @@ use App\Models\Country;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Validation\Rule;
 
 class AccountController extends Controller
 {
@@ -32,28 +34,49 @@ class AccountController extends Controller
     // Show the edit account page
     public function showEditAccountPage()
     {
-        if(Auth::check()){
+        if (Auth::check()) {
+            $countries = Country::all();
             $account = Auth::user(); 
-            return view('account.edit', compact('account'));
+
+            return view('pages.accountedit', compact('account', 'countries'));
         }
+
         return view('pages.homepage');
     }
 
+
     // Update the account information
-    public function updateAccount(Request $request)
+    public function update(Request $request)
     {
-        if(Auth::check()){
+        if (Auth::check()) {
+            $account = Auth::user();
+    
             $request->validate([
-                'username' => 'required|string|max:250|unique:account,username',
+                'username' => [
+                    'required',
+                    'string',
+                    'max:250',
+                    Rule::unique('account', 'username')->ignore($account->id),
+                ],
                 'name' => 'required|string|max:250',
-                'email' => 'required|email|max:250|unique:account,email',
-                'password' => 'required|string|min:8|confirmed',
+                'email' => [
+                    'required',
+                    'email',
+                    'max:250',
+                    Rule::unique('account', 'email')->ignore($account->id),
+                ],
+
+                'current_password' => $request->password ? 'required|string' : 'nullable',
+                'password' => 'nullable|string|min:8|confirmed', 
                 'workfield' => 'nullable|string|max:250',
                 'city' => 'nullable|integer|exists:city,id',
+                'description' => 'nullable|string|max:255',
             ]);
-
-            $account = Auth::user();
-
+    
+            if ($request->password && !Hash::check($request->current_password, $account->password)) {
+                return back()->withErrors(['current_password' => 'The current password is incorrect.']);
+            }
+    
             $account->update([
                 'username' => $request->username,
                 'name' => $request->name,
@@ -61,11 +84,15 @@ class AccountController extends Controller
                 'password' => $request->password ? bcrypt($request->password) : $account->password,
                 'workfield' => $request->workfield,
                 'city' => $request->city,
+                'description' => $request->description,
             ]);
-
-            return view('pages.accountPage');
+    
+            return redirect()->route('account.show')->with('success', 'Account updated successfully!');
         }
+    
         return view('pages.homepage');
     }
+    
+    
 
 }

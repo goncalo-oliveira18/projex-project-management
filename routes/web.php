@@ -59,4 +59,7 @@ Route::controller(RegisterController::class)->group(function () {
 
 Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
+    Route::get('edit-account', 'showEditAccountPage');
+    Route::put('/account/update', [AccountController::class, 'update'])->name('account.update');
+
 });
