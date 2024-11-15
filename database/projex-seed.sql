@@ -955,6 +955,17 @@ VALUES
     (5, 16, 3, 'Architecture design phase is almost complete.', CURRENT_TIMESTAMP);                -- Eve White in Project 3
 
 
+-- Update SERIAL counters
+SELECT setval('country_id_seq', (SELECT MAX(id) FROM country));
+SELECT setval('city_id_seq', (SELECT MAX(id) FROM city));
+-- SELECT setval('account_image_id_seq', (SELECT MAX(id) FROM account_image));
+SELECT setval('account_id_seq', (SELECT MAX(id) FROM account));
+SELECT setval('project_id_seq', (SELECT MAX(id) FROM project));
+SELECT setval('invitation_id_seq', (SELECT MAX(id) FROM invitation));
+SELECT setval('task_table_id_seq', (SELECT MAX(id) FROM task_table));
+SELECT setval('task_id_seq', (SELECT MAX(id) FROM task));
+SELECT setval('comment_id_seq', (SELECT MAX(id) FROM comment));
+SELECT setval('forum_message_id_seq', (SELECT MAX(id) FROM forum_message));
 
 -----------------------------------------
 -- end
