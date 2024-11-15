@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Account;
 use App\Models\Invitation;
 use App\Models\Project;
+use App\Models\City;
+use App\Models\Country;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
@@ -18,13 +21,14 @@ class AccountController extends Controller
             $account = Auth::user(); 
             $notifications = $account->notifications;
             $invites = Invitation::where('account', $account->id)->get();
+            $city = $account->city ? City::find($account->city) : null;
+            $country = $city ? Country::find($city->country) : null;
             //ToDO create $defaultImage
-            $accountImage = $account->accountImage ?? $defaultImage;
-            return view('pages.accountpage', compact('account', 'notifications', 'invites', 'accountImage'));
+            $accountImage = $account->accountImage ?? null;
+            return view('pages.accountpage', compact('account', 'notifications', 'invites', 'accountImage', 'city', 'country'));
         }
         return view('pages.homepage');
     }
-
     // Show the edit account page
     public function showEditAccountPage()
     {

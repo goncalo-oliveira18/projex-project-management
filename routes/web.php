@@ -4,9 +4,11 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\AccountController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -53,4 +55,8 @@ Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
     Route::get('/get-cities/{country}', 'getCitiesByCountry')->name('getCities'); 
+});
+
+Route::controller(AccountController::class)->group(function () {
+    Route::get('/account', 'showAccountPage')->name('account.show');
 });
