@@ -12,36 +12,12 @@ use App\Models\Account;
 
 class TaskTableController extends Controller{
 
-    public function projectTaskTables($projectId)
+    public function show(Project $project)
     {
-        if(Auth::check()){
-            $account = Auth::user();
+        //$this->authorize('view', $project); aaa morre
+        $taskTables = $project->taskTables()->with('tasks')->orderBy('position')->get();
 
-            if ($account->projects()->where('project_id', $projectId)->first()){
-                $taskTables = TaskTable::where('project_id', $projectId)->get();
-                return view('pages.cards', compact('taskTables', 'projectId'));
-            }
-
-        }
+        return view('pages.taskTables', ['taskTables' => $taskTables]);
     }
-    public function addTaskTable(Request $request, $projectId){
-        if(Auth::check()){
-            $account = Auth::user();
 
-            if ($account->projects()->where('project_id', $projectId)->first()){
-
-                $request->validate([
-                    'name' => 'required|string|max:255',
-                    'position' => 'required|intger|min:0',
-                ]);
-
-                $taskTable = new TaskTable();
-                $taskTable-> name = request('name');
-                $taskTable-> project_id = $projectId;
-                //$taskTable-> project_id = 1;
-                $taskTable-> position = request('position');
-                $taskTable-> save();
-            }
-        }
-    }
 }
