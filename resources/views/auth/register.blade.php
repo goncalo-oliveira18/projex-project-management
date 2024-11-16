@@ -1,8 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
+<script src={{ asset('js/register.js') }} defer></script>
 <form method="POST" action="{{ route('register') }}">
     {{ csrf_field() }}
+
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username" value="{{ old('name') }}" required autofocus>
+    @if ($errors->has('username'))
+      <span class="error">
+          {{ $errors->first('username') }}
+      </span>
+    @endif
 
     <label for="name">Name</label>
     <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
@@ -31,6 +40,31 @@
     <label for="password-confirm">Confirm Password</label>
     <input id="password-confirm" type="password" name="password_confirmation" required>
 
+    <label for="country">Country (Optional)</label>
+    <select id="country" name="country">
+        <option value="">Select a country</option>
+        @foreach ($countries as $country)
+            <option value="{{ $country->id }}" {{ old('country') == $country->id ? 'selected' : '' }}>
+                {{ $country->name }}
+            </option>
+        @endforeach
+    </select>
+    @if ($errors->has('country'))
+      <span class="error">
+          {{ $errors->first('country') }}
+      </span>
+    @endif
+     <!-- City Dropdown (Initially Empty) -->
+     <label for="city">City</label>
+    <select id="city" name="city" disabled>
+        <option value="">Select a city</option>
+    </select>
+    @if ($errors->has('city'))
+      <span class="error">
+          {{ $errors->first('city') }}
+      </span>
+    @endif
+
     <label for="workfield">Workfield</label>
     <input id="workfield" type="text" name="workfield" value="{{ old('workfield') }}">
     @if ($errors->has('workfield'))
@@ -44,4 +78,5 @@
     </button>
     <a class="button button-outline" href="{{ route('login') }}">Login</a>
 </form>
+
 @endsection

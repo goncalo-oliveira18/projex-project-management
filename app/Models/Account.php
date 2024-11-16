@@ -70,7 +70,7 @@ class Account extends Authenticatable
     /**
      * Define relationship with the AccountImage model.
      */
-    public function accountImage(): BelongsTo
+    public function accountImage()
     {
         return $this->belongsTo(AccountImage::class, 'account_image_id');
     }

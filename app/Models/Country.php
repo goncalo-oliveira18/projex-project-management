@@ -13,6 +13,6 @@ class Country extends Model
     protected $table = 'country';
 
     public function cities(){
-        return $this->hasOne(City::class, 'country');
+        return $this->hasMany(City::class, 'country');
     }
 }

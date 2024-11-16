@@ -13,6 +13,8 @@
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="{{ url('css/account.css') }}" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -21,16 +23,40 @@
         </script>
     </head>
     <body>
-        <main>
-            <header>
-                <h1><a href="{{ url('/cards') }}">Thingy!</a></h1>
+    <main>
+        <header>
+            <div class="header">
+                <div class="logo">
+                    <a href="{{ url('/') }}">
+                        <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                    </a>
+                </div>
                 @if (Auth::check())
-                    <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
+                    <div class="header-icons">
+                        <a href="/invitations"><i class="fas fa-envelope"></i></a>
+                        <a href="/notifications"><i class="fas fa-bell"></i></a>
+                        <div class="profile-menu">
+                                <nav class="profile-dropdown">
+                                    
+                                            @if(empty(Auth::user()->account_image))
+                                            <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
+                                            @else
+                                                <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
+                                            @endif
+                                     
+                                    <ul class ="dropdown-content">
+                                        <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
                 @endif
-            </header>
-            <section id="content">
-                @yield('content')
-            </section>
-        </main>
+            </div>
+        </header>
+        <section id="content">
+            @yield('content')
+        </section>
+    </main>
     </body>
 </html>
