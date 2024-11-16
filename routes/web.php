@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ProjectController;
+//use App\Http\Controllers\AdminController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -71,5 +73,10 @@ Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
     Route::put('/account/update', [AccountController::class, 'update'])->name('account.update');
+    //Route::get('/admin', 'listUsers')->name('admin.show');
 
+});
+
+Route::middleware(['auth', 'is_admin'])->group(function () {
+    Route::get('/admin', [AccountController::class, 'listUsers'])->name('admin.users');
 });

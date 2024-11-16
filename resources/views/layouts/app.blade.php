@@ -46,7 +46,13 @@
                                      
                                     <ul class ="dropdown-content">
                                         <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                        @if (Auth::user()->admin)
+                                            <li>
+                                                <a href="{{ url('/admin') }}" >Manage Users</a>
+                                            </li>
+                                        @endif
                                     </ul>
+
                                 </nav>
                             </div>
                         </div>
