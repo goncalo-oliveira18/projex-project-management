@@ -74,7 +74,7 @@ class ProjectController extends Controller
 
         $user = Auth::user();
         $projects = Auth::user()->projects()->orderBy('id')->get();
-        $project = Project::with(['members', 'coordinator'])->find($id);
+        $project = Project::with(['members', 'coordinator', 'taskTables.tasks'])->find($id);
 
         $this->authorize('memberAccess', $project); // nao a funcionar 
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects]);
