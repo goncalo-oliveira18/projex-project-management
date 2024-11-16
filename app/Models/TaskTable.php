@@ -38,4 +38,8 @@ class TaskTable extends Model
     {
         return $this->hasMany(Task::class, 'task_table');
     }
+
+    public function tasksByPosition(){
+        return $this->hasMany(Task::class, 'task_table')->orderBy('position');
+    }
 }

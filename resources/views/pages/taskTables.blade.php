@@ -16,7 +16,7 @@
             </tr>
             </thead>
             <tbody>
-            @forelse ($taskTable->tasks as $task)
+            @forelse ($taskTable->tasksByPosition as $task)
                 <tr>
                     <td>{{ $task->name }}</td>
                     <td>{{ $task->description }}</td>
