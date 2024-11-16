@@ -62,7 +62,7 @@ class ProjectController extends Controller
         $user->projects()->attach($project->id, ['is_favourite' => false]);
         $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
 
-        return redirect()->route('projects.list')->with('success', 'Projeto criado com sucesso!');
+        return redirect()->route('projects')->with('success', 'Projeto criado com sucesso!');
     }
 
     /**
@@ -74,7 +74,7 @@ class ProjectController extends Controller
 
         $user = Auth::user();
         $projects = Auth::user()->projects()->orderBy('id')->get();
-        $project = Project::with('members')->find($id);
+        $project = Project::with(['members', 'coordinator'])->find($id);
 
         $this->authorize('memberAccess', $project); // nao a funcionar 
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects]);
