@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-enum EventType: string {
+enum Priority: string {
     case High = 'High';
     case Medium = 'Medium';
     case Low = 'Low';

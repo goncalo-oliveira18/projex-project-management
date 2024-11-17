@@ -24,6 +24,11 @@ class Project extends Model
         'project_coordinator_id',
     ];
 
+    protected $casts = [
+        'createDate' => 'date',
+        'finishDate' => 'date',
+    ];
+
     public function coordinator(){
         return $this->belongsTo(Account::class, 'project_coordinator_id');
     }
@@ -67,27 +72,12 @@ class Project extends Model
 
     //duvida
 
-    public function acceptedInviteNotifications()
+    public function notifications()
     {
-        return $this->hasManyThrough(
-            Notification::class,               
-            AcceptedInviteNotification::class, 
-            'notifies',                         // Chave estrangeira na tabela intermediária
-            'id',                               // Chave primária na tabela final
-            'id',                               // Chave primária do projeto
-            'notification_id'                   // Chave estrangeira na tabela intermediária
-        );
-    }
-
-    public function coordinatorNotifications()
-    {
-        return $this->hasManyThrough(
-            Notification::class,         
-            CoordinatorNotification::class, 
-            'notifies',                  
-            'id',                       
-            'id',                        
-            'notification_id'           
+        return $this->hasMany(
+            Notification::class,
+            'project',
+            'id',
         );
     }
 }
