@@ -3,29 +3,31 @@
 @section('content')
 
 <h1>Users Management</h1>
-<div class="d-flex justify-content-between align-items-center mb-4">
-        <form method="GET" action="{{ route('admin.users') }}" class="d-flex">
-            <div class="input-group">
-                <input 
-                    type="text" 
-                    name="search" 
-                    class="form-control" 
-                    placeholder="Search users..." 
-                    value="{{ $search }}" 
-                >
+<div class="d-flex">
+    
+    <form method="GET" action="{{ route('admin.users') }}" class="input-group">
+        <input 
+            type="text" 
+            name="search" 
+            class="form-control" 
+            placeholder="Search users..." 
+            value="{{ $search }}"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
 
-                <button type="submit" class="btn btn-primary">Search</button>
-
-                @if(request()->has('search') && request('search') !== '')
-                    <button type="submit" class="btn btn-secondary" name="search" value="">Show All</button>
-                @endif
-            </div>
+    <div class="buttons-row">
+    @if(request()->has('search') && request('search') !== '')
+        <form method="GET" action="{{ route('admin.users') }}">
+            <button type="submit" class="btn btn-secondary">Show All</button>
         </form>
+    @endif
 
-        <form method="GET" action="{{ route('register') }}">
-            <button type="submit" class="btn btn-success">Add User</button>
-        </form>
+    <form method="GET" action="{{ route('register') }}">
+        <button type="submit" class="btn btn-success">Add User</button>
+    </form>
     </div>
+</div>
 
 <table>
     <thead>

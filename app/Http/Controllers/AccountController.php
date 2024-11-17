@@ -34,22 +34,33 @@ class AccountController extends Controller
     // Show the edit account page
     public function showEditAccountPage()
     {
-        if (Auth::check()) {
-            $countries = Country::all();
+        if(Auth::check()){
             $account = Auth::user(); 
-
-            return view('pages.accountedit', compact('account', 'countries'));
+            return view('account.edit', compact('account'));
         }
-
         return view('pages.homepage');
     }
+
 
     public function manageAccount($id)
     {
         $account = Account::findOrFail($id);
         $countries = Country::all();
 
-        return view('pages.accountedit', compact('account', 'countries'));
+        $projects = collect();
+        if (Auth::user()->admin) {
+            $projects = Project::whereHas('taskTables.tasks.accounts', function ($query) use ($id) {
+                $query->where('account.id', $id);
+            })
+            ->with(['taskTables.tasks' => function ($query) use ($id) {
+                $query->whereHas('accounts', function ($q) use ($id) {
+                    $q->where('account.id', $id);
+                });
+            }])
+            ->get();
+        }
+
+        return view('pages.accountedit', compact('account', 'projects', 'countries'));
     }
 
 

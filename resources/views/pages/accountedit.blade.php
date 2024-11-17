@@ -94,4 +94,33 @@
 
     </div>
 </section>
+@if (Auth::user()->admin)
+    <section id="user-projects">
+        <h2>Projects</h2>
+        @forelse ($projects as $project)
+            <div class="project">
+                <h3>{{ $project->name }}</h3>
+                <p>{{ $project->description }}</p>
+                <ul>
+                    @forelse ($project->taskTables as $taskTable)
+                        <strong>{{ $taskTable->name }}</strong>
+                        @forelse ($taskTable->tasks as $task)
+                            <li>
+                                <strong>{{ $task->name }}</strong>
+                                - {{ $task->description ?? 'No description' }}
+                            </li>
+                        @empty
+                            <li>No tasks assigned in this task table.</li>
+                        @endforelse
+                    @empty
+                        <li>No task tables available in this project.</li>
+                    @endforelse
+                </ul>
+            </div>
+        @empty
+            <p>This user is not part of any projects.</p>
+        @endforelse
+    </section>
+@endif
+
 @endsection

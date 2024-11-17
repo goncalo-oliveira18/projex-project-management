@@ -77,6 +77,7 @@ Route::controller(AccountController::class)->group(function () {
 });
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
+    Route::post('/admin', [RegisterController::class, 'register']);
     Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
     //Route::get('/account/manage/{id}', [AccountController::class, 'manage'])->name('account.manage');
     Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->name('admin.delete');
