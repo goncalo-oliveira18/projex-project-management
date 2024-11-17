@@ -6,7 +6,7 @@ use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
-//use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TaskTableController;
 
 use App\Http\Controllers\Auth\LoginController;
@@ -40,8 +40,6 @@ Route::controller(ProjectController::class)->group(function () {
     Route::get('/projects/createProject', 'create')->name('projects.create');
     Route::post('/projects', 'store')->name('projects.store');
 });
-
-
 
 
 // API
@@ -79,7 +77,10 @@ Route::controller(AccountController::class)->group(function () {
 });
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
-    Route::get('/admin', [AccountController::class, 'listUsers'])->name('admin.users');
+    Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
+    Route::get('/account/manage/{id}', [AccountController::class, 'manage'])->name('account.manage');
+    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->name('admin.delete');
+    Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->name('admin.block');
 });
 
 // TaskTAbles

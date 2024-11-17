@@ -93,11 +93,11 @@ class AccountController extends Controller
         return view('pages.homepage');
     }
     
-    //para admin
-    public function listUsers()
+    public function manage($id)
     {
-        $users = Account::all(); 
-        return view('pages.users', compact('users'));
+        $user = Account::findOrFail($id);
+        return view('pages.manageAccount', compact('user')); // Certifique-se de criar a view
     }
+
 
 }
