@@ -825,8 +825,6 @@ VALUES
     (19, 3, false, 'None', 'None', 'None', 'None'), -- Mia Robinson
     (20, 3, false, 'None', 'None', 'None', 'None'); -- Samuel Harris
 
-SELECT SETVAL('project_member_id_seq', (SELECT MAX(id) FROM project_member) + 1);
-
 INSERT INTO invitation (id,project, account, accepted)
 VALUES
     (0,2, 15, false), -- Invitation for Ava Scott to Project 2
@@ -945,8 +943,6 @@ VALUES
     (19, 28),  -- Mia Robinson assigned to "Review Task Completion"
     (20, 29);  -- Samuel Harris assigned to "Approval Meeting"
 
-SELECT SETVAL('account_task_id_seq', (SELECT MAX(id) FROM account_task) + 1);
-
 INSERT INTO comment (id, account, project, content, create_date, task)
 VALUES 
     (0, 1, 0, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
@@ -968,7 +964,7 @@ VALUES
     (4, 11, 2, 'Please review the wireframes I uploaded.', CURRENT_TIMESTAMP),                     -- Charlie Brown in Project 2
     (5, 16, 3, 'Architecture design phase is almost complete.', CURRENT_TIMESTAMP);                -- Eve White in Project 3
 
-SELECT SETVAL('forun_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
+SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
 
 -----------------------------------------
 -- end
