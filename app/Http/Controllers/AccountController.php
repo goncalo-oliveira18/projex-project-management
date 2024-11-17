@@ -49,8 +49,8 @@ class AccountController extends Controller
 
         $projects = collect();
         if (Auth::user()->admin) {
-            $projects = Project::whereHas('taskTables.tasks.accounts', function ($query) use ($id) {
-                $query->where('account.id', $id);
+            $projects = Project::whereHas('members', function ($query) use ($id) {
+                $query->where('account', $id);
             })
             ->with(['taskTables.tasks' => function ($query) use ($id) {
                 $query->whereHas('accounts', function ($q) use ($id) {
@@ -59,6 +59,8 @@ class AccountController extends Controller
             }])
             ->get();
         }
+
+        
 
         return view('pages.accountedit', compact('account', 'projects', 'countries'));
     }
