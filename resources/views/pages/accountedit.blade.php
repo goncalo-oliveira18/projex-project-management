@@ -9,7 +9,7 @@
     @if (Auth::check() && Auth::user()->admin)
         <a href="{{ route('admin.users') }}" class="btn btn-secondary go-back-button">Go Back</a>
     @endif
-    <form method="POST" action="{{ route('account.update') }}">
+    <form method="POST" action="{{ route('account.update', ['id' => $account->id]) }}">
         {{ csrf_field() }}
         {{ method_field('PUT') }}
 
