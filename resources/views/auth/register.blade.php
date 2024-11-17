@@ -2,7 +2,8 @@
 
 @section('content')
 <script src={{ asset('js/register.js') }} defer></script>
-<form method="POST" action="{{ route('register') }}">
+
+<form method="POST" action="{{ Auth::check() && Auth::user()->admin ? route('admin.users') : route('register') }}">
     {{ csrf_field() }}
 
     <label for="username">Username</label>
@@ -74,9 +75,14 @@
     @endif
 
     <button type="submit">
-      Register
+        {{ Auth::check() && Auth::user()->admin ? 'Add Account' : 'Register' }}
     </button>
-    <a class="button button-outline" href="{{ route('login') }}">Login</a>
+    @if (!Auth::check())
+        <a class="button button-outline" href="{{ route('login') }}">Login</a>
+    @endif
+    @if (Auth::user()->admin)
+        <a class="button button-outline" href="{{ route('admin.users') }}">Go back</a>
+    @endif
 </form>
 
 @endsection

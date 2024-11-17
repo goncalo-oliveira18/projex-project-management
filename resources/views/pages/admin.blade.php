@@ -2,7 +2,31 @@
 @section('title', 'Users Management')
 @section('content')
 
-<h1>All Users</h1>
+<h1>Users Management</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+        <form method="GET" action="{{ route('admin.users') }}" class="d-flex">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    name="search" 
+                    class="form-control" 
+                    placeholder="Search users..." 
+                    value="{{ $search }}" 
+                >
+
+                <button type="submit" class="btn btn-primary">Search</button>
+
+                @if(request()->has('search') && request('search') !== '')
+                    <button type="submit" class="btn btn-secondary" name="search" value="">Show All</button>
+                @endif
+            </div>
+        </form>
+
+        <form method="GET" action="{{ route('register') }}">
+            <button type="submit" class="btn btn-success">Add User</button>
+        </form>
+    </div>
+
 <table>
     <thead>
         <tr>
@@ -33,11 +57,11 @@
                     </form>
 
                     <!-- Botão para Deletar Usuário -->
-                    <form action="{{ url('/admin/delete', $user->id) }}" method="POST" style="display:inline;">
+                  <!--  <form action="{{ url('/admin/delete', $user->id) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
-                    </form>
+                    </form> -->
                 </td>
             </tr>
         @endforeach

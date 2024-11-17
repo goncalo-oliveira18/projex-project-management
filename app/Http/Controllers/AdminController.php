@@ -8,10 +8,20 @@ use Illuminate\Http\Request;
 class AdminController extends Controller
 {
     //para admin
-    public function listUsers()
+    public function listUsers(Request $request, $search = '')
     {
-        $users = Account::orderBy('id', 'asc')->paginate(10);
-        return view('pages.admin', compact('users'));
+        $search = $request->input('search', '');
+        if ($search) {
+            $users =  Account::where('name', 'ILIKE', '%' . $search . '%')
+                            //->orWhere('email', 'like', "%{$search}%")
+                            //->orWhere('username', 'like', "%{$search}%")
+                            //->orderBy('id', 'asc')
+                            ->paginate(10);
+        } else {
+            $users = Account::orderBy('id', 'asc')->paginate(10);
+        }
+    
+        return view('pages.admin', compact('users', 'search'));
     }
 
     public function delete($id)
