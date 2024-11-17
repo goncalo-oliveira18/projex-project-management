@@ -78,9 +78,10 @@ Route::controller(AccountController::class)->group(function () {
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
-    Route::get('/account/manage/{id}', [AccountController::class, 'manage'])->name('account.manage');
+    //Route::get('/account/manage/{id}', [AccountController::class, 'manage'])->name('account.manage');
     Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->name('admin.delete');
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->name('admin.block');
+    Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->name('manageAccount.show');
 });
 
 // TaskTAbles

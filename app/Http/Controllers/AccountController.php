@@ -44,6 +44,14 @@ class AccountController extends Controller
         return view('pages.homepage');
     }
 
+    public function manageAccount($id)
+    {
+        $account = Account::findOrFail($id);
+        $countries = Country::all();
+
+        return view('pages.accountedit', compact('account', 'countries'));
+    }
+
 
     // Update the account information
     public function update(Request $request)
@@ -96,7 +104,7 @@ class AccountController extends Controller
     public function manage($id)
     {
         $user = Account::findOrFail($id);
-        return view('pages.manageAccount', compact('user')); // Certifique-se de criar a view
+        return view('pages.manageAccount', compact('user'));
     }
 
 

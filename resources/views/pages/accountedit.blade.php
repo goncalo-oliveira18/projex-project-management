@@ -6,6 +6,9 @@
 <script src={{ asset('js/register.js') }} defer></script>
 <section id="edit-profile" class="profile-page">
     <div class="profile-content">
+    @if (Auth::check() && Auth::user()->admin)
+        <a href="{{ route('admin.users') }}" class="btn btn-secondary go-back-button">Go Back</a>
+    @endif
     <form method="POST" action="{{ route('account.update') }}">
         {{ csrf_field() }}
         {{ method_field('PUT') }}
