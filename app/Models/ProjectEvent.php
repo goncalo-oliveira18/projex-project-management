@@ -44,27 +44,12 @@ class ProjectEvent extends Model
     }
 
     //duvida
-    public function taskCompletedNotifications()
+    public function notifications()
     {
-        return $this->hasManyThrough(
-            Notification::class,         
-            TaskCompletedNotification::class, 
-            'notifies',                  
-            'id',                       
-            'id',                        
-            'notification_id'           
-        );
-    }
-
-    public function assginedCompletedNotifications()
-    {
-        return $this->hasManyThrough(
-            Notification::class,         
-            AssignedCompletedNotification::class, 
-            'notifies',                  
-            'id',                       
-            'id',                        
-            'notification_id'           
+        return $this->hasMany(
+            Notification::class,
+            'project_event',
+            'id',
         );
     }
 }

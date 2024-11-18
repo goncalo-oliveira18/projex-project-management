@@ -6,19 +6,19 @@
 <script src={{ asset('js/register.js') }} defer></script>
 <section id="edit-profile" class="profile-page">
     <div class="profile-content">
-    <form method="POST" action="{{ route('account.update') }}">
+    <form method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
         {{ csrf_field() }}
         {{ method_field('PUT') }}
 
         <div class="profile-photo">
             <div class="image-container">
-                @if(empty(Auth::user()->account_image))
-                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
+                @if(Auth::user()->accountImage)
+                    <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
                 @else
-                    <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
+                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
                 @endif
             </div>
-            <input type="file" name="account_image" accept="image/*">
+            <input id="account_image" type="file" name="account_image" accept="image/png">
         </div>
 
         <label for="name">Name</label>

@@ -22,6 +22,8 @@ CREATE TYPE Priority AS ENUM('High', 'Medium', 'Low');
 CREATE TYPE EventType AS ENUM('Task_Created', 'Task_Completed', 'Task_Priority_Changed', 'Task_Deactivated', 'Task_Assigned', 'Task_Unassigned');
 
 
+-- NotificationType domain definition
+CREATE TYPE NotificationType AS ENUM('Coordinator_Change', 'Accepted_Invite', 'Task_Completed', 'Assigned_Task');
 
 -----------------------------------------
 -- Tables
@@ -46,7 +48,7 @@ CREATE TABLE city (
 -- R03: account_image
 CREATE TABLE account_image (
     id serial PRIMARY KEY,
-    image BYTEA NOT NULL
+    image VARCHAR(255) NOT NULL
 );
 
 
@@ -172,41 +174,12 @@ CREATE TABLE forum_message (
 -- R14: notification
 CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
+    type NotificationType NOT NULL,
     create_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (create_date <= CURRENT_TIMESTAMP),
     viewed BOOLEAN NOT NULL DEFAULT FALSE,
-    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE
-);
-
-
--- R15: coordinator_notification
-CREATE TABLE coordinator_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project(id),
-    PRIMARY KEY (id)
-);
-
-
--- R16: accepted_invite_notification
-CREATE TABLE accepted_invite_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project(id),
-    PRIMARY KEY (id)
-);
-
-
--- R17: task_completed_notification
-CREATE TABLE task_completed_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project_event(id),
-    PRIMARY KEY (id)
-);
-
-
--- R18: assigned_task_notification
-CREATE TABLE assigned_task_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project_event(id),
-    PRIMARY KEY (id)
+    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+    project INT REFERENCES project(id) CHECK ((type IN('Coordinator_Change', 'Accepted_Invite') AND project != NULL) OR project IS NULL),
+    project_event INT REFERENCES project_event(id) CHECK ((type IN('Task_Completed', 'Assigned_Task') AND project_event != NULL) OR project_event IS NULL)
 );
 
 
@@ -245,7 +218,7 @@ DROP FUNCTION IF EXISTS project_search_update_tsvector();
 CREATE FUNCTION project_search_update_tsvector() RETURNS TRIGGER AS $$
 BEGIN
    IF TG_OP = 'INSERT' THEN
-      NEW.tsvectors := 
+      NEW.tsvectors :=
          setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
          setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
       RETURN NEW;
@@ -254,7 +227,7 @@ BEGIN
 
    IF TG_OP = 'UPDATE' THEN
       IF NEW.name <> OLD.name OR NEW.description <> OLD.description THEN
-         NEW.tsvectors := 
+         NEW.tsvectors :=
             setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
             setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
       END IF;
@@ -274,7 +247,7 @@ CREATE TRIGGER project_search_update
    EXECUTE PROCEDURE project_search_update_tsvector();
 
 
--- Create a GiST index on the tsvectors column 
+-- Create a GiST index on the tsvectors column
 CREATE INDEX project_search_idx ON project USING GiST(tsvectors);
 
 
@@ -290,8 +263,8 @@ DROP FUNCTION IF EXISTS task_search_update_tsvector();
 CREATE FUNCTION task_search_update_tsvector() RETURNS TRIGGER AS $$
 BEGIN
    IF TG_OP = 'INSERT' THEN
-      NEW.tsvectors := 
-         setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') || 
+      NEW.tsvectors :=
+         setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') ||
          setweight(to_tsvector('english', coalesce(NEW.description, '')), 'B');
       RETURN NEW;
    END IF;
@@ -299,8 +272,8 @@ BEGIN
 
    IF TG_OP = 'UPDATE' THEN
       IF NEW.name <> OLD.name OR NEW.description <> OLD.description THEN
-         NEW.tsvectors := 
-            setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') || 
+         NEW.tsvectors :=
+            setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') ||
             setweight(to_tsvector('english', coalesce(NEW.description, '')), 'B');
       	END IF;
 	RETURN NEW;
@@ -352,11 +325,11 @@ CREATE TRIGGER check_account_ban
 
 
 --TRIGGER02: A user can only send messages in forums related to projects they are members of -> BR04
-  CREATE OR REPLACE FUNCTION check_account_in_project_for_forum_message() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION check_account_in_project_for_forum_message() RETURNS TRIGGER AS $$
 BEGIN
    IF NOT EXISTS (
-      SELECT 1 
-      FROM project_member 
+      SELECT 1
+      FROM project_member
       WHERE account = NEW.account AND project = NEW.project
    ) THEN
       RAISE EXCEPTION 'User can only send messages in forums related to projects they are members of';
@@ -393,7 +366,7 @@ BEGIN
     END LOOP;
 
     RETURN OLD;
-END 
+END
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER delete_project_member
@@ -407,11 +380,11 @@ EXECUTE FUNCTION delete_user_tasks();
 CREATE OR REPLACE FUNCTION check_account_membership_in_project() RETURNS TRIGGER AS $$
 BEGIN
    IF NOT EXISTS (
-     SELECT 1 
+     SELECT 1
      FROM project_member pm
      JOIN task t ON t.id = NEW.task
      JOIN task_table tt ON t.task_table = tt.id
-     WHERE pm.account = NEW.account 
+     WHERE pm.account = NEW.account
        AND pm.project = tt.project
    ) THEN
       RAISE EXCEPTION 'User is not a member of the project related to this task';
@@ -431,33 +404,33 @@ CREATE TRIGGER check_account_membership_in_project
 --TRIGGER05: A user cannot have more than one component in the same position within the same project -> BR11
 CREATE OR REPLACE FUNCTION check_unique_component_layout() RETURNS TRIGGER AS $$
 BEGIN
-   IF NEW.forum_component != 'None' AND 
-      (NEW.forum_component = NEW.analytics_component 
-       OR NEW.forum_component = NEW.members_component 
+   IF NEW.forum_component != 'None' AND
+      (NEW.forum_component = NEW.analytics_component
+       OR NEW.forum_component = NEW.members_component
        OR NEW.forum_component = NEW.productivity_component) THEN
       RAISE EXCEPTION 'Forum component layout is already in use by another component in this project';
    END IF;
 
 
-   IF NEW.analytics_component != 'None' AND 
-      (NEW.analytics_component = NEW.forum_component 
-       OR NEW.analytics_component = NEW.members_component 
+   IF NEW.analytics_component != 'None' AND
+      (NEW.analytics_component = NEW.forum_component
+       OR NEW.analytics_component = NEW.members_component
        OR NEW.analytics_component = NEW.productivity_component) THEN
       RAISE EXCEPTION 'Analytics component layout is already in use by another component in this project';
    END IF;
 
 
-   IF NEW.members_component != 'None' AND 
-      (NEW.members_component = NEW.forum_component 
-       OR NEW.members_component = NEW.analytics_component 
+   IF NEW.members_component != 'None' AND
+      (NEW.members_component = NEW.forum_component
+       OR NEW.members_component = NEW.analytics_component
        OR NEW.members_component = NEW.productivity_component) THEN
       RAISE EXCEPTION 'Members component layout is already in use by another component in this project';
    END IF;
 
 
-   IF NEW.productivity_component != 'None' AND 
-      (NEW.productivity_component = NEW.forum_component 
-       OR NEW.productivity_component = NEW.analytics_component 
+   IF NEW.productivity_component != 'None' AND
+      (NEW.productivity_component = NEW.forum_component
+       OR NEW.productivity_component = NEW.analytics_component
        OR NEW.productivity_component = NEW.members_component) THEN
       RAISE EXCEPTION 'Productivity component layout is already in use by another component in this project';
    END IF;
@@ -475,32 +448,31 @@ CREATE TRIGGER check_unique_component_layout
 --TRIGGER06: When a project coordinator exits the project, a new coordinator is assigned if there are other project members. If no members remain, the project is automatically archived -> BR12
 CREATE OR REPLACE FUNCTION handle_coordinator_exit() RETURNS TRIGGER AS $$
 DECLARE
- remaining_member INT;
+    remaining_member INT;
 BEGIN
- IF OLD.account IN (SELECT project_coordinator_id
+    IF OLD.account IN (SELECT project_coordinator_id
                    FROM project
                    WHERE id = OLD.project) THEN
-    SELECT account INTO remaining_member
-    FROM project_member
-    WHERE project = OLD.project AND account != OLD.account 
-    LIMIT 1;
+        SELECT account INTO remaining_member
+        FROM project_member
+        WHERE project = OLD.project AND account != OLD.account
+        LIMIT 1;
 
 
-   IF remaining_member IS NOT NULL THEN
-       UPDATE project
-       SET project_coordinator_id = remaining_member
-       WHERE id = OLD.project;
-   ELSE
-       UPDATE project
-       SET archived = TRUE
-       WHERE id = OLD.project;
-   END IF;
+       IF remaining_member IS NOT NULL THEN
+           UPDATE project
+           SET project_coordinator_id = remaining_member
+           WHERE id = OLD.project;
+       ELSE
+           UPDATE project
+           SET archived = TRUE
+           WHERE id = OLD.project;
+       END IF;
+
+    END IF;
 
 
- END IF;
-
-
- RETURN OLD;
+RETURN OLD;
 END;
 $$ LANGUAGE plpgsql;
 
@@ -516,8 +488,8 @@ EXECUTE FUNCTION handle_coordinator_exit();
 CREATE OR REPLACE FUNCTION check_account_assigned_once() RETURNS TRIGGER AS $$
 BEGIN
    IF EXISTS (
-      SELECT 1 
-      FROM account_task 
+      SELECT 1
+      FROM account_task
       WHERE account = NEW.account AND task = NEW.task
    ) THEN
       RAISE EXCEPTION 'User is already assigned to this task';
@@ -543,35 +515,29 @@ DECLARE
    rec INT;
    event INT;
 BEGIN
-   IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
-	FOR rec IN
-		SELECT account_task.account 
-		FROM account_task
-		WHERE task = NEW.id
-	LOOP
-		INSERT INTO notification (create_date, viewed, emmited_to)
-      	VALUES (CURRENT_DATE, FALSE, rec)
-      	RETURNING id INTO notification_id;
-		
-		INSERT INTO project_event(account, task, eventType)
-		VALUES (rec, NEW.id, 'Task_Completed')
-		RETURNING id INTO event;
-		
+    IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
+    FOR rec IN
+    SELECT account_task.account
+    FROM account_task
+    WHERE task = NEW.id
+        LOOP
+            INSERT INTO project_event(account, task, eventType)
+            VALUES (rec, NEW.id, 'Task_Completed')
+                RETURNING id INTO event;
 
+            INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+            VALUES ('Task_Completed', CURRENT_DATE, FALSE, rec, event);
 
-		INSERT INTO task_completed_notification (id, notifies)
-         	VALUES (notification_id, event);
-      END LOOP;
-   END IF;
-   RETURN NEW;
+        END LOOP;
+    END IF;
+RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
 
-
 CREATE TRIGGER notify_task_update
-   AFTER UPDATE ON task
-   FOR EACH ROW
-   EXECUTE PROCEDURE notify_task_update();
+    AFTER UPDATE ON task
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_task_update();
 
 
 
@@ -580,7 +546,7 @@ CREATE OR REPLACE FUNCTION check_proj_member() RETURNS TRIGGER AS $BODY$
 BEGIN
    IF EXISTS (SELECT 1 FROM project_member WHERE NEW.account = project_member.account AND NEW.project = project_member.project) THEN
        RAISE EXCEPTION 'User is already a project member';
-   END IF;
+END IF;
 RETURN NEW;
 END
 $BODY$ LANGUAGE plpgsql;
@@ -593,117 +559,99 @@ CREATE TRIGGER check_proj_member
 
 
 
---TRIGGER10: Notifications must be sent to all assigned members and a project event with eventType = ‘Task_Completed’ must be created when a task is completed. -> BR21
+--TRIGGER10: Notifications must be sent to all project members when the project coordinator changes. -> BR20
 CREATE OR REPLACE FUNCTION notify_project_coordinator_change() RETURNS TRIGGER AS $$
 DECLARE
-   notification_id INT;
+notification_id INT;
    rec INT;
 
 
 BEGIN
-   IF EXISTS (
-	SELECT 1 
-	FROM project_member
-	WHERE account = NEW.project_coordinator_id
-	AND project = NEW.id
-) THEN
-   IF OLD.project_coordinator_id IS DISTINCT FROM NEW.project_coordinator_id THEN
-     FOR rec IN
-        SELECT project_member.account FROM project_member WHERE project = NEW.id
-     LOOP
-      INSERT INTO notification (create_date, viewed, emmited_to)
-      VALUES (CURRENT_DATE, FALSE, rec)
-      RETURNING id INTO notification_id;
-     
-      INSERT INTO coordinator_notification (id, notifies)
-      VALUES (notification_id, NEW.id);
-      END LOOP;
-   END IF;
-   RETURN NEW;
-   END IF;
-   RAISE EXCEPTION 'Project coordinator is not member of project';
+    IF EXISTS (
+    SELECT 1
+    FROM project_member
+    WHERE account = NEW.project_coordinator_id
+    AND project = NEW.id
+    ) THEN
+    IF OLD.project_coordinator_id IS DISTINCT FROM NEW.project_coordinator_id THEN
+    FOR rec IN
+    SELECT project_member.account FROM project_member WHERE project = NEW.id
+        LOOP
+            INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+            VALUES ('Coordinator_Change', CURRENT_DATE, FALSE, rec, NEW.id);
+
+        END LOOP;
+    END IF;
+RETURN NEW;
+END IF;
+  RAISE EXCEPTION 'Project coordinator is not member of project';
 END
 $$ LANGUAGE plpgsql;
 
 
 CREATE TRIGGER notify_project_coordinator_change
-   BEFORE UPDATE OF project_coordinator_id ON project
-   FOR EACH ROW
-   EXECUTE PROCEDURE notify_project_coordinator_change();
+    BEFORE UPDATE OF project_coordinator_id ON project
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_project_coordinator_change();
 
 
---TRIGGER11: Notifications must be sent when a task is completed, and a project event with eventType = 'Task_Assigned' must be created when a task is assigned to a project member.-> BR22
+
+--TRIGGER11: Notifications must be sent and a project event with eventType = 'Task_Assigned' must be created when a task is assigned to a project member. -> BR22
 CREATE OR REPLACE FUNCTION notify_task_assigned() RETURNS TRIGGER AS $$
 DECLARE
-   notification_id INT;
-   event INT;
+notification_id INT;
+    event INT;
 BEGIN
-	IF NOT EXISTS(
-	SELECT 1 
-	FROM account_task
-	WHERE account = NEW.account
-	AND task = NEW.task
-	) THEN
-     
-      INSERT INTO notification (create_date, viewed, emmited_to)
-      VALUES (CURRENT_DATE, FALSE, NEW.account)
-     	RETURNING id INTO notification_id;
-		
-	INSERT INTO project_event(account, task, eventType)
-	VALUES (NEW.account, NEW.task, 'Task_Assigned')
-	RETURNING id INTO event;
-		
+    IF NOT EXISTS(
+    SELECT 1
+    FROM account_task
+    WHERE account = NEW.account
+    AND task = NEW.task
+    ) THEN
 
+    INSERT INTO project_event(account, task, eventType)
+    VALUES (NEW.account, NEW.task, 'Task_Assigned')
+    RETURNING id INTO event;
 
-	INSERT INTO assigned_task_notification (id, notifies)
-     	VALUES (notification_id, event);
+INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+VALUES ('Assigned_Task', CURRENT_DATE, FALSE, NEW.account, event);
 
-
-   END IF;
-   RETURN NEW;
+END IF;
+RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
 
 
 CREATE TRIGGER notify_task_assigned
-   BEFORE INSERT ON account_task
-   FOR EACH ROW
-   EXECUTE PROCEDURE notify_task_assigned();
-
+    BEFORE INSERT ON account_task
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_task_assigned();
 
 
 
 --TRIGGER12: When an invitation is accepted, a notification must be sent to all current project members to inform them of the new member’s addition to the project. -> BR23
-
 CREATE OR REPLACE FUNCTION notify_accepted_invitation() RETURNS TRIGGER AS $$
 DECLARE
-  notification_id INT;
-  rec INT;
-
+notification_id INT;
+    rec INT;
 BEGIN
-
-   INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
-  
-   FOR rec IN
-       SELECT project_member.account FROM project_member WHERE project = NEW.project
-   LOOP
-       INSERT INTO notification (emmited_to) VALUES (rec)
-       RETURNING id INTO notification_id;
-   INSERT INTO accepted_invite_notification (id, notifies) VALUES (notification_id, NEW.project);
-   END LOOP;
-   RETURN NEW;
-
-
+INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
+FOR rec IN
+SELECT project_member.account FROM project_member WHERE project = NEW.project
+    LOOP
+INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, NEW.account, NEW.project);
+END LOOP;
+RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
 
 
---
 CREATE TRIGGER notify_accepted_invitation
-  AFTER UPDATE OF accepted
-  ON "invitation"
-  FOR EACH ROW
-  EXECUTE PROCEDURE notify_accepted_invitation();
+    AFTER UPDATE OF accepted
+    ON "invitation"
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_accepted_invitation();
 
 -----------------------------------------
 -- end

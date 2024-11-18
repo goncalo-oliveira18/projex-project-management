@@ -10,11 +10,11 @@
             <div class="profile-details">
                 <div class="profile-photo">
                     <div class="image-container">
-                        @if(empty(Auth::user()->account_image))
-                            <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
-                        @else
-                            <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
-                        @endif
+                    @if(Auth::user()->accountImage)
+                        <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
+                    @else
+                        <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
+                    @endif
                     </div>
                 </div>
                 <div class="user-info">

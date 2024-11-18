@@ -25,7 +25,7 @@
     <input id="email" type="email" name="email" value="{{ old('email') }}" required>
     @if ($errors->has('email'))
       <span class="error">
-          {{ $errors->first('email') }}
+          {{ $errors->first('email') }}hashed_password_2
       </span>
     @endif
 

@@ -8,7 +8,7 @@
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
@@ -38,15 +38,21 @@
                         <div class="profile-menu">
                                 <nav class="profile-dropdown">
                                     
-                                            @if(empty(Auth::user()->account_image))
-                                            <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
-                                            @else
-                                                <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
-                                            @endif
+                                @if(Auth::user()->accountImage)
+                                    <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
+                                @else
+                                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
+                                @endif
                                      
                                     <ul class ="dropdown-content">
                                         <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                        @if (Auth::user()->admin)
+                                            <li>
+                                                <a href="{{ url('/admin') }}" >Manage Users</a>
+                                            </li>
+                                        @endif
                                     </ul>
+
                                 </nav>
                             </div>
                         </div>

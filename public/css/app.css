@@ -1,6 +1,12 @@
+html {
+  height: 100%;
+}
+
 body {
     background-color: #ffffff;
     color: #0191DA;
+  margin: 0;
+  height: 100%;
   }
 
 
@@ -172,4 +178,157 @@ header .round-photo{
   input[type=password]:focus {
     border-color: #9b4dca;
   }
-  
+
+/* FROM HERE DOWN STARTS OUR CODE */
+
+main {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#content {
+  flex-grow: 1;
+  align-content: center;
+}
+
+#all-projects {
+  display: grid;
+  grid-template-areas: 'My content'
+                        'Fav content'
+                        'Pub content'
+                        'nothing content';
+  grid-template-columns: 20rem 1fr;
+  grid-template-rows: auto auto auto 1fr;
+  width: 80%;
+  height: 80%;
+  margin: 0 auto;
+}
+
+#tabMy, #tabMy + label {
+  grid-area: My;
+}
+#tabFav, #tabFav + label {
+  grid-area: Fav;
+}
+#tabPub, #tabPub + label {
+  grid-area: Pub;
+}
+
+input[type="radio"].tab {
+  display: none;
+}
+
+.tab + label {
+  display: block;
+  padding: 12px 24px;
+  cursor: pointer;
+  background: #EEEEEE;
+  color: black;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  border-radius: 1.5rem;
+  width: 90%;
+  margin-bottom: 1rem;
+}
+
+.tab + label:hover {
+  background: #e3e3e3;
+}
+
+input[type="radio"]:checked.tab + label {
+  cursor: default;
+  margin-right: 0;
+  border-radius: 1.5rem 0 0 1.5rem;
+  background: #DBDBDB;
+  width: 110%;
+}
+
+#all-projects ul {
+  grid-area: content;
+  flex: 1;
+  list-style: none;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  margin: 0;
+  background: #DBDBDB;
+}
+
+.tab-content {
+  display: none;
+}
+
+#tabMy:checked ~ ul .My,
+#tabFav:checked ~ ul .Fav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+}
+
+.btn-project {
+  text-decoration: none;
+  color: black;
+  display: block;
+  background-color: #ADADAD;
+  border-radius: 2rem;
+  margin: 1.5rem;
+  box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.btn-project:hover {
+  box-shadow: 1rem 1rem 1.5rem rgba(0, 0, 0, 0.1);
+}
+
+.project-icon {
+  height: 16rem;
+}
+
+.project-info {
+  padding: 1.5rem;
+  border-radius: 2rem;
+  background-color: white;
+  position: absolute;
+  bottom: 0;
+}
+
+.project-name {
+  font-weight: bold;
+  font-size: small;
+  margin: 0;
+}
+
+.project-description {
+  font-size: x-small;
+  margin: 0;
+}
+
+.create-project p {
+  text-align: center;
+  align-content: end;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 2rem;
+}
+
+.create-project::before {
+  position: absolute;
+  align-content: center;
+  left: calc(50% - 1rem);
+  content: '+';
+  font-size: xxx-large;
+  display: block;
+  width: 0;
+  height: 100%;
+  color: black;
+}
+
+.project-icon:not(.create-project)::after {
+  content: '★';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #d1d5db;
+  font-size: 18px;
+}

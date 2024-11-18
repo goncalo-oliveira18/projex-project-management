@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ProjectController;
+//use App\Http\Controllers\AdminController;
+use App\Http\Controllers\TaskTableController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -29,6 +32,16 @@ Route::controller(CardController::class)->group(function () {
     Route::get('/cards', 'list')->name('cards');
     Route::get('/cards/{id}', 'show');
 });
+
+//Projects
+Route::controller(ProjectController::class)->group(function () {
+    Route::get('/projects', 'list')->name('projects');
+    Route::get('/project/{id}', 'show')->name('projects.show');
+    Route::get('/projects/createProject', 'create')->name('projects.create');
+    Route::post('/projects', 'store')->name('projects.store');
+});
+
+
 
 
 // API
@@ -61,5 +74,13 @@ Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
     Route::put('/account/update', [AccountController::class, 'update'])->name('account.update');
+    //Route::get('/admin', 'listUsers')->name('admin.show');
 
 });
+
+Route::middleware(['auth', 'is_admin'])->group(function () {
+    Route::get('/admin', [AccountController::class, 'listUsers'])->name('admin.users');
+});
+
+// TaskTAbles
+Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show'])->name('taskTables.show');
