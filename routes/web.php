@@ -8,6 +8,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TaskTableController;
+use App\Http\Controllers\TaskController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -39,6 +40,7 @@ Route::controller(ProjectController::class)->group(function () {
     Route::get('/project/{id}', 'show')->name('projects.show');
     Route::get('/projects/createProject', 'create')->name('projects.create');
     Route::post('/projects', 'store')->name('projects.store');
+    Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->name('projects.removeUser');
 });
 
 
@@ -87,3 +89,5 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
 
 // TaskTAbles
 Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show'])->name('taskTables.show');
+
+Route::delete('/tasks/{task}/remove-user/{user}', [TaskController::class, 'removeUser'])->name('tasks.removeUser');

@@ -99,8 +99,19 @@
         <h2>Projects</h2>
         @forelse ($projects as $project)
             <div class="project">
-                <h3>{{ $project->name }}</h3>
+                <h3>{{ $project->name }}</h3> 
+                
+                <form method="POST" action="{{ route('projects.removeUser', ['project' => $project->id, 'user' => $account->id]) }}" style="display:inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to remove this user from the project?')">
+                        Remove User from Project
+                    </button>
+                </form>
+
                 <p>{{ $project->description }}</p>
+
+                
                 <ul>
                     @forelse ($project->taskTables as $taskTable)
                         <strong>{{ $taskTable->name }}</strong>
@@ -108,6 +119,13 @@
                             <li>
                                 <strong>{{ $task->name }}</strong>
                                 - {{ $task->description ?? 'No description' }}
+                                <form action="{{ route('tasks.removeUser', ['task' => $task->id, 'user' => $account->id]) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to remove this user from the task?')">
+                                        Remove User from Task
+                                    </button>
+                                </form>
                             </li>
                         @empty
                             <li>No tasks assigned in this task table.</li>
@@ -122,5 +140,6 @@
         @endforelse
     </section>
 @endif
+
 
 @endsection

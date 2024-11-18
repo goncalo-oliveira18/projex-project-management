@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\City;
 use App\Models\Country;
 
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -59,8 +60,6 @@ class AccountController extends Controller
             }])
             ->get();
         }
-
-        
 
         return view('pages.accountedit', compact('account', 'projects', 'countries'));
     }
