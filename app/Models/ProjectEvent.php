@@ -25,12 +25,12 @@ class ProjectEvent extends Model
         'account',
         'task',
         'date',
-        'eventType'
+        'event_type',
     ];
 
     protected $casts = [
         'date' => 'date',
-        'eventType' => EventType::class,
+        'event_type' => EventType::class,
     ];
 
     public function account()

@@ -47,7 +47,7 @@ class TaskController extends Controller
 
         $task->update($validatedData);
 
-        return redirect()->route('pages.task', $task->id)->with('success', 'Task updated successfully.');
+        return redirect()->route('task', $task->id)->with('success', 'Task updated successfully.');
     }
 
     /**
@@ -57,9 +57,8 @@ class TaskController extends Controller
     {
         DB::transaction(function () use ($id) {
             $task = Task::findOrFail($id);
-
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
-                ->where('name', 'Deleted Tasks')
+                ->where('name', 'Deleted tasks')
                 ->firstOrFail();
             $task->update(['task_table' => $deletedTasksTable->id]);
 
@@ -70,8 +69,8 @@ class TaskController extends Controller
                 'event_type' => 'Task_Deactivated',
             ]);
         });
-
-        return redirect()->route('pages.task', $id)->with('success', 'Task deactivated successfully.');
+        $task = Task::findOrFail($id);
+        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -82,6 +81,17 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->update(['finish_date' => now()]);
 
-        return redirect()->route('pages.task', $task->id)->with('success', 'Task marked as completed.');
+        return redirect()->route('task', $task->id)->with('success', 'Task marked as completed.');
+    }
+
+    /**
+     * Mark a task as icompleted.
+     */
+    public function incomplete($id)
+    {
+        $task = Task::findOrFail($id);
+        $task->update(['finish_date' => null]);
+
+        return redirect()->route('task', $task->id)->with('success', 'Task marked as incompleted.');
     }
 }

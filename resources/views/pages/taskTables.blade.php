@@ -19,7 +19,7 @@
             @forelse ($taskTable->tasksByPosition as $task)
                 <tr>
                     <td>
-                        <a href="{{ route('task.show', $task->id) }}">{{ $task->name }}</a>
+                    <a href="{{ route('task', $task->id) }}" target="_top">{{ $task->name }}</a>
                     </td>
                     <td>{{ $task->description }}</td>
 

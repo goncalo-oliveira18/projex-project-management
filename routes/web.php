@@ -88,9 +88,10 @@ Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show
 
 //Tasks
 Route::controller(TaskController::class)->group(function () {
-    Route::get('/task/{id}', 'show')->name('task.show');
+    Route::get('/task/{id}', 'show')->name('task');
     Route::get('/task/{id}/edit', 'edit')->name('task.edit');
     Route::put('/task/{id}', 'update')->name('task.update');
-    Route::delete('/task/{id}', 'delete')->name('task.delete');
+    Route::post('/task/{id}/delete', 'delete')->name('task.delete');
     Route::post('/task/{id}/complete', 'complete')->name('task.complete');
+    Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
 });
