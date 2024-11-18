@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Project Details')
 @section('content')
-
+<script src="{{ asset('js/task.js') }}" defer></script>
 <div class="project-details">
     <h1>{{ $project->name }}</h1>
     <p><strong>Description:</strong> {{ $project->description }}</p>
@@ -15,7 +15,6 @@
         @foreach ($project->members as $member)
             <li>
                 <strong>{{ $member->name }}</strong>
-
                 @if ($member->id == $user->id)
                     <ul>
                         <li><strong>Forum Component:</strong> {{ $member->pivot->forum_component }}</li>
@@ -28,11 +27,7 @@
         @endforeach
     </ul>
 
-
-
-    <iframe src="{{ route('taskTables.show', ['project' => $project->id]) }}" style="width:100%; border:none; height:400px;"></iframe>
-
-
+    @include('pages.taskTables', ['taskTables' => $taskTables]) 
 
     <a href="{{ route('projects') }}">Back to Projects</a>
 </div>

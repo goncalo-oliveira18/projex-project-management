@@ -16,8 +16,9 @@ class TaskController extends Controller
     public function show($id)
     {
         $task = Task::findOrFail($id);
-        return view('pages.task', compact('task'));
+        return response()->json($task);
     }
+    
 
     /**
      * Show the form to edit the task.
