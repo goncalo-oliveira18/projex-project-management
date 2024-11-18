@@ -1,12 +1,10 @@
 document.getElementById('country').addEventListener('change', function() {
     const countryId = this.value;
     const citySelect = document.getElementById('city');
+    citySelect.innerHTML = '<option value="">Select a city</option>';
+    citySelect.disabled = true;
 
-    if (!countryId) {
-        citySelect.innerHTML = '<option value="">Select a city</option>';
-        citySelect.disabled = true;
-        return;
-    }
+    if (!countryId) return;
 
     // Fetch cities for the selected country
     fetch(`/get-cities/${countryId}`)
