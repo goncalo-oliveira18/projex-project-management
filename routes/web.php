@@ -8,7 +8,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
 //use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TaskTableController;
-
+use App\Http\Controllers\TaskController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 

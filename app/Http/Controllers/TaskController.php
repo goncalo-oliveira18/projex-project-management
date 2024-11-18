@@ -16,7 +16,7 @@ class TaskController extends Controller
     public function show($id)
     {
         $task = Task::findOrFail($id);
-        return view('task.show', compact('task'));
+        return view('pages.task', compact('task'));
     }
 
     /**
@@ -25,7 +25,7 @@ class TaskController extends Controller
     public function edit($id)
     {
         $task = Task::findOrFail($id);
-        return view('task.edit', compact('task'));
+        return view('pages.taskEdit', compact('task'));
     }
 
     /**
@@ -47,7 +47,7 @@ class TaskController extends Controller
 
         $task->update($validatedData);
 
-        return redirect()->route('task.show', $task->id)->with('success', 'Task updated successfully.');
+        return redirect()->route('pages.task', $task->id)->with('success', 'Task updated successfully.');
     }
 
     /**
@@ -71,7 +71,7 @@ class TaskController extends Controller
             ]);
         });
 
-        return redirect()->route('task.show', $id)->with('success', 'Task deactivated successfully.');
+        return redirect()->route('pages.task', $id)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -82,6 +82,6 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->update(['finish_date' => now()]);
 
-        return redirect()->route('task.show', $task->id)->with('success', 'Task marked as completed.');
+        return redirect()->route('pages.task', $task->id)->with('success', 'Task marked as completed.');
     }
 }
