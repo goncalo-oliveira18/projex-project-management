@@ -18,7 +18,7 @@
                     <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
                 @endif
             </div>
-            <input type="file" name="account_image" accept="image/*">
+            <input id="account_image" type="file" name="account_image" accept="image/png">
         </div>
 
         <label for="name">Name</label>

@@ -71,6 +71,7 @@ class AccountController extends Controller
                 'workfield' => 'nullable|string|max:250',
                 'city' => 'nullable|integer|exists:city,id',
                 'description' => 'nullable|string|max:255',
+                'account_image' => 'nullable|mimes:png'
             ]);
     
             if ($request->password && !Hash::check($request->current_password, $account->password)) {
