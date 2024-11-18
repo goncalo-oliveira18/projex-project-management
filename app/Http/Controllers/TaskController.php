@@ -21,21 +21,11 @@ class TaskController extends Controller
     
 
     /**
-     * Show the form to edit the task.
-     */
-    public function edit($id)
-    {
-        $task = Task::findOrFail($id);
-        return view('pages.taskEdit', compact('task'));
-    }
-
-    /**
      * Update the task in the database.
      */
     public function update(Request $request, $id)
     {
         $task = Task::findOrFail($id);
-
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -43,12 +33,9 @@ class TaskController extends Controller
             'delivery_date' => 'nullable|date|after_or_equal:start_date',
             'finish_date' => 'nullable|date|after_or_equal:start_date',
             'priority' => 'required|in:High,Medium,Low',
-            'position' => 'required|integer',
         ]);
-
         $task->update($validatedData);
-
-        return redirect()->route('task', $task->id)->with('success', 'Task updated successfully.');
+        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -82,7 +69,7 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->update(['finish_date' => now()]);
 
-        return redirect()->route('task', $task->id)->with('success', 'Task marked as completed.');
+        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -93,6 +80,6 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->update(['finish_date' => null]);
 
-        return redirect()->route('task', $task->id)->with('success', 'Task marked as incompleted.');
+        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 }

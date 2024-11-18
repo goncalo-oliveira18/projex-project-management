@@ -73,7 +73,7 @@ Route::controller(RegisterController::class)->group(function () {
 Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
-    Route::put('/account/update', [AccountController::class, 'update'])->name('account.update');
+    Route::put('/account/update', 'update')->name('account.update');
     //Route::get('/admin', 'listUsers')->name('admin.show');
 
 });
@@ -89,7 +89,6 @@ Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show
 //Tasks
 Route::controller(TaskController::class)->group(function () {
     Route::get('/task/{id}', 'show')->name('task');
-    Route::get('/task/{id}/edit', 'edit')->name('task.edit');
     Route::put('/task/{id}', 'update')->name('task.update');
     Route::post('/task/{id}/delete', 'delete')->name('task.delete');
     Route::post('/task/{id}/complete', 'complete')->name('task.complete');

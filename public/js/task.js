@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Get all task links
-    const taskLinks = document.querySelectorAll('.task-link');
-
-    // Modal elements
     const modal = document.getElementById('taskDetailsModal');
+    const editModal = document.getElementById('editTaskModal');
+    const closeModal = document.getElementById('closeModal');
+    const closeEditModal = document.getElementById('closeEditModal');
+    const taskLinks = document.querySelectorAll('.task-link');
     const taskTitle = document.getElementById('taskTitle');
     const taskDescription = document.getElementById('taskDescription');
     const taskStartDate = document.getElementById('taskStartDate');
@@ -11,27 +11,37 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskFinishDate = document.getElementById('taskFinishDate');
     const taskPriority = document.getElementById('taskPriority');
     const taskPosition = document.getElementById('taskPosition');
-    const editTaskLink = document.getElementById('editTaskLink');
-    const deleteTaskForm = document.getElementById('deleteTaskForm');
-    const markCompletedForm = document.getElementById('markCompletedForm');
-    const closeModal = document.getElementById('closeModal');
 
-    // Close modal
+    const markCompletedForm = document.getElementById('markCompletedForm');
+    const markIncompletedForm = document.getElementById('markIncompletedForm');
+    const deleteTaskForm = document.getElementById('deleteTaskForm');
+    const editTaskLink = document.getElementById('editTaskLink');
+    const editTaskForm = document.getElementById('editTaskForm');
+    const editName = document.getElementById('editName');
+    const editDescription = document.getElementById('editDescription');
+    const editStartDate = document.getElementById('editStartDate');
+    const editDeliveryDate = document.getElementById('editDeliveryDate');
+    const editFinishDate = document.getElementById('editFinishDate');
+    const editPriority = document.getElementById('editPriority');
+
     closeModal.addEventListener('click', () => {
         modal.style.display = 'none';
     });
 
-    // Task link click handler
+    closeEditModal.addEventListener('click', () => {
+        editModal.style.display = 'none';
+    });
+
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskId = this.dataset.id;
 
-            // Fetch task details (replace with your actual endpoint)
             fetch(`/task/${taskId}`)
-                .then(response => response.json())
+                .then(response => response.json()) 
                 .then(task => {
-                    // Populate modal fields
+                    console.log('Task details:', task);
+
                     taskTitle.textContent = task.name;
                     taskDescription.textContent = task.description;
                     taskStartDate.textContent = task.start_date;
@@ -40,15 +50,35 @@ document.addEventListener('DOMContentLoaded', function () {
                     taskPriority.textContent = task.priority;
                     taskPosition.textContent = task.position;
 
-                    // Update links and forms
-                    editTaskLink.href = `/task/${task.id}/edit`;
-                    deleteTaskForm.action = `/task/${task.id}`;
-                    markCompletedForm.action = `/task/${task.id}/complete`;
+                    if (task.finish_date) {
+                        markCompletedForm.style.display = 'none';
+                        markIncompletedForm.style.display = 'block';
+                    } else {
+                        markIncompletedForm.style.display = 'none';
+                        markCompletedForm.style.display = 'block'; 
+                    }
+                    markCompletedForm.action = `/task/${taskId}/complete`;
+                    markIncompletedForm.action = `/task/${taskId}/incomplete`;
+                    deleteTaskForm.action = `/task/${taskId}/delete`;
+                    editName.value = task.name;
+                    editDescription.value = task.description;
+                    editStartDate.value = task.start_date;
+                    editDeliveryDate.value = task.delivery_date;
+                    editFinishDate.value = task.finish_date;
+                    editPriority.value = task.priority;
 
-                    // Show the modal
+                    editTaskForm.action = `/task/${taskId}`;
+
                     modal.style.display = 'block';
+
+                    editTaskLink.addEventListener('click', function () {
+                        modal.style.display = 'none';
+                        editModal.style.display = 'block';
+                    });
                 })
-                .then(console.log(task));
+                .catch(err => {
+                    console.error('Error fetching task details:', err);
+                });
         });
     });
 });

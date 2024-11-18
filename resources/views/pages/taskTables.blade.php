@@ -46,7 +46,7 @@
                 <a href="#" id="editTaskLink" class="icon-button">
                     <i class="fa fa-pencil"></i>
                 </a>
-                <form id="deleteTaskForm" method="POST" style="display:inline;">
+                <form id="deleteTaskForm" action='' method="POST" style="display:inline;">
                     @csrf
                     <button type="submit" class="icon-button">
                         <i class="fa fa-trash"></i>
@@ -65,9 +65,68 @@
             <p><strong>Priority:</strong> <span id="taskPriority"></span></p>
             <p><strong>Position:</strong> <span id="taskPosition"></span></p>
 
-            <form id="markCompletedForm" method="POST" style="display:inline;">
+            <form id="markCompletedForm" action="" method="POST" style="display:inline;">
                 @csrf
                 <button type="submit" class="btn btn-success">Mark as Completed</button>
+            </form>
+            <form id="markIncompletedForm" action="" method="POST" style="display:inline;">
+                @csrf
+                <button type="submit" class="btn btn-success">Mark as Incompleted</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Edit Task Modal -->
+<div id="editTaskModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit Task</h2>
+            <button class="icon-button close-modal" id="closeEditModal">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="editTaskForm" action="" method="POST">
+                @csrf
+                @method('PUT')
+
+                <div class="task-attribute">
+                    <label for="editName" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="editName" name="name" required>
+                </div>
+
+                <div class="task-attribute">
+                    <label for="editDescription" class="form-label">Description</label>
+                    <textarea class="form-control" id="editDescription" name="description"></textarea>
+                </div>
+
+                <div class="task-attribute">
+                    <label for="editStartDate" class="form-label">Start Date</label>
+                    <input type="date" class="form-control" id="editStartDate" name="start_date" value="{{ old('start_date', $task->start_date?->format('Y-m-d')) }}"required>
+                </div>
+
+                <div class="task-attribute">
+                    <label for="editDeliveryDate" class="form-label">Delivery Date</label>
+                    <input type="date" class="form-control" id="editDeliveryDate" name="delivery_date">
+                </div>
+
+                <div class="task-attribute">
+                    <label for="editFinishDate" class="form-label">Finish Date</label>
+                    <input type="date" class="form-control" id="editFinishDate" name="finish_date">
+                </div>
+
+                <div class="task-attribute">
+                    <label for="editPriority" class="form-label">Priority</label>
+                    <select class="form-select" id="editPriority" name="priority" required>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Task</button>
             </form>
         </div>
     </div>

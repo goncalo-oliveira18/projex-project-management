@@ -30,9 +30,9 @@ class Task extends Model
     ];
 
     protected $casts = [
-        'start_date' => 'date',
-        'finish_date' => 'date',
-        'delivery_date' => 'date',
+        'start_date' => 'date:Y-m-d',
+        'finish_date' => 'date:Y-m-d',
+        'delivery_date' => 'date:Y-m-d',
         'priority' => Priority::class
     ];
 
