@@ -253,14 +253,31 @@ input[type="radio"]:checked.tab + label {
   padding: 1.5rem;
   margin: 0;
   background: #DBDBDB;
+  position: relative;
 }
 
 .tab-content {
   display: none;
 }
 
+.tab-content h2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: x-large;
+  text-align: center;
+  align-content: center;
+  color: black;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+}
+
 #tabMy:checked ~ ul .My,
-#tabFav:checked ~ ul .Fav {
+#tabFav:checked ~ ul .Fav,
+#tabPub:checked ~ ul .Pub {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
 }
@@ -291,6 +308,7 @@ input[type="radio"]:checked.tab + label {
   background-color: white;
   position: absolute;
   bottom: 0;
+  width: 100%;
 }
 
 .project-name {
