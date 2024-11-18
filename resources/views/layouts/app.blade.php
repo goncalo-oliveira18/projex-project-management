@@ -38,11 +38,11 @@
                         <div class="profile-menu">
                                 <nav class="profile-dropdown">
                                     
-                                            @if(empty(Auth::user()->account_image))
-                                            <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
-                                            @else
-                                                <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
-                                            @endif
+                                @if(Auth::user()->accountImage)
+                                    <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
+                                @else
+                                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
+                                @endif
                                      
                                     <ul class ="dropdown-content">
                                         <li><a href="{{ url('/logout') }}">Logout</a></li>

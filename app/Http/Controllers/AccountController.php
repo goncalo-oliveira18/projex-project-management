@@ -7,6 +7,7 @@ use App\Models\Invitation;
 use App\Models\Project;
 use App\Models\City;
 use App\Models\Country;
+use App\Models\AccountImage;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -50,7 +51,6 @@ class AccountController extends Controller
     {
         if (Auth::check()) {
             $account = Auth::user();
-    
             $request->validate([
                 'username' => [
                     'required',
@@ -77,6 +77,29 @@ class AccountController extends Controller
             if ($request->password && !Hash::check($request->current_password, $account->password)) {
                 return back()->withErrors(['current_password' => 'The current password is incorrect.']);
             }
+
+
+        if ($request->hasFile('account_image')) {
+            if ($account->accountImage) {
+                $oldImagePath = $account->accountImage->image;
+                if (file_exists($oldImagePath)) {
+                    unlink($oldImagePath); 
+                }
+                else{
+                }
+                $accountImage = $account->accountImage; 
+            } else {
+                $accountImage = new AccountImage();
+            }
+            $image = $request->file('account_image');
+            $imageName = uniqid() . '.png'; 
+            $image->move(public_path('assets/account'), $imageName);
+            $accountImage->image = 'assets/account/' . $imageName;
+            $accountImage->save(); 
+
+            $account->account_image_id = $accountImage->id;
+        }
+
     
             $account->update([
                 'username' => $request->username,

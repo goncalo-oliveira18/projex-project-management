@@ -48,7 +48,7 @@ CREATE TABLE city (
 -- R03: account_image
 CREATE TABLE account_image (
     id serial PRIMARY KEY,
-    image BYTEA NOT NULL
+    image VARCHAR(255) NOT NULL
 );
 
 
