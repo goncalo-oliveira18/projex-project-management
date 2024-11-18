@@ -84,3 +84,6 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
 
 // TaskTAbles
 Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show'])->name('taskTables.show');
+Route::get('/project/{project}/task-tables', [TaskTableController::class, 'create'])->name('taskTable.create');
+Route::post('/project/{project}/task-tables', [TaskTableController::class, 'store'])->name('taskTable.store');
+

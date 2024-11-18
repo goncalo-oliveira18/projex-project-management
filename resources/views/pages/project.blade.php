@@ -30,6 +30,7 @@
 
 
 
+    <a href="{{ route('taskTables.show', ['project' => $project->id]) }}">Full Page</a>
     <iframe src="{{ route('taskTables.show', ['project' => $project->id]) }}" style="width:100%; border:none; height:400px;"></iframe>
 
 

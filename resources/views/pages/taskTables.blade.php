@@ -1,5 +1,10 @@
 <h3>Task Tables:</h3>
 
+@if($user->id === $project->project_coordinator_id)
+    <a href="{{ route('taskTable.create', ['project' => $project->id]) }}">New Task Table</a>
+@endif
+
+
 @forelse ($taskTables as $taskTable)
     <div class="taskTable">
         <h4>{{ $taskTable->name }}</h4>
