@@ -1,44 +1,63 @@
-<h3>Task Tables:</h3>
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-@if($user->id === $project->project_coordinator_id)
-    <a href="{{ route('taskTable.create', ['project' => $project->id]) }}">New Task Table</a>
-@endif
+        <!-- CSRF Token -->
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
+
+        <!-- Styles -->
+        <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
+        <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="{{ url('css/account.css') }}" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+        <script type="text/javascript">
+            // Fix for Firefox autofocus CSS bug
+            // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
+        </script>
+        <script type="text/javascript" src={{ url('js/app.js') }} defer>
+        </script>
+    </head>
+    <body>
+        <section id="taskTables">
+            @if($user->id === $project->project_coordinator_id)
+                <a href="{{ route('taskTable.create', ['project' => $project->id]) }}">New Task Table</a>
+            @endif
 
 
-@forelse ($taskTables as $taskTable)
-    <div class="taskTable">
-        <h4>{{ $taskTable->name }}</h4>
+            @forelse ($taskTables as $taskTable)
+                <div class="taskTable">
+                    <h4>{{ $taskTable->name }}</h4>
 
-        <table>
-            <thead>
-            <tr>
-                <th>Task Name</th>
-                <th>Description</th>
+                    <ol class="taskList">
+                        @forelse ($taskTable->tasksByPosition as $task)
+                            <li class="task">
+                                <section class="taskHead">
+                                    <p>{{ $task->name }}</p>
+                                    <p>{{ $task->priority }}</p>
+                                </section>
+                                <p>{{ $task->description }}</p>
 
-                <th>Start Date</th>
-                <th>Finish Date</th>
-                <th>Position</th>
-            </tr>
-            </thead>
-            <tbody>
-            @forelse ($taskTable->tasksByPosition as $task)
-                <tr>
-                    <td>{{ $task->name }}</td>
-                    <td>{{ $task->description }}</td>
+                                <p>{{ $task->start_date}}</p>
+                                <p>{{ $task->delivery_date}}</p>
+                                <p>{{ $task->finish_date}}</p>
+                                <p>{{ $task->position}}</p>
 
-                    <td>{{ $task->start_date}}</td>
-                    <td>{{ $task->finish_date}}</td>
-                    <td>{{ $task->position}}</td>
-
-                </tr>
+                            </li>
+                        @empty
+                            <li>
+                                <p>No tasks available in this table.</p>
+                            </li>
+                        @endforelse
+                    </ol>
+                </div>
             @empty
-                <tr>
-                    <td colspan="4">No tasks available in this table.</td>
-                </tr>
+                <p>No task tables available for this project.</p>
             @endforelse
-            </tbody>
-        </table>
-    </div>
-@empty
-    <p>No task tables available for this project.</p>
-@endforelse
+        </section>
+    </body>
+</html>

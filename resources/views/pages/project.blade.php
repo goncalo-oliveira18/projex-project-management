@@ -3,10 +3,9 @@
 @section('content')
 
 <div class="project-details">
-    <h1>{{ $project->name }}</h1>
     <p><strong>Description:</strong> {{ $project->description }}</p>
 
-    @if ($project->coordinator)
+    {{--@if ($project->coordinator)
         <p><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>
     @endif
 
@@ -26,7 +25,7 @@
                 @endif
             </li>
         @endforeach
-    </ul>
+    </ul>--}}
 
 
 

@@ -34,29 +34,30 @@
                     </a>
                 </div>
                 @if (Auth::check())
+                    @if (Request::is('project/*'))
+                        <h1 id="projectName">{{ $project->name }}</h1>
+                    @endif
                     <div class="header-icons">
                         <a href="/invitations"><i class="fas fa-envelope"></i></a>
                         <a href="/notifications"><i class="fas fa-bell"></i></a>
                         <div class="profile-menu">
-                                <nav class="profile-dropdown">
-                                    
-                                            @if(empty(Auth::user()->account_image))
-                                            <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
-                                            @else
-                                                <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
-                                            @endif
-                                     
-                                    <ul class ="dropdown-content">
-                                        <li><a href="{{ url('/logout') }}">Logout</a></li>
-                                        @if (Auth::user()->admin)
-                                            <li>
-                                                <a href="{{ url('/admin') }}" >Admin</a>
-                                            </li>
-                                        @endif
-                                    </ul>
+                            <nav class="profile-dropdown">
 
-                                </nav>
-                            </div>
+                                @if(empty(Auth::user()->account_image))
+                                <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
+                                @else
+                                    <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
+                                @endif
+
+                                <ul class ="dropdown-content">
+                                    <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                    @if (Auth::user()->admin)
+                                        <li>
+                                            <a href="{{ url('/admin') }}" >Admin</a>
+                                        </li>
+                                    @endif
+                                </ul>
+                            </nav>
                         </div>
                     </div>
                 @endif
