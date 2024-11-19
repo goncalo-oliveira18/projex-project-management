@@ -13,10 +13,14 @@
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
-        
-        <link href="{{ url('css/account.css') }}" rel="stylesheet">
+
+        @if (Request::is('account'))
+            <link href="{{ url('css/account.css') }}" rel="stylesheet">
+        @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-        <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+        @if (Request::is('admin'))
+            <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+        @endif
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951

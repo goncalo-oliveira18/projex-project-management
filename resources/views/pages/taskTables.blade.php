@@ -37,16 +37,17 @@
                         @forelse ($taskTable->tasksByPosition as $task)
                             <li class="task">
                                 <section class="taskHead">
-                                    <p>{{ $task->name }}</p>
-                                    <p>{{ $task->priority }}</p>
+                                    <p id="taskName">{{ $task->name }}</p>
+                                    <p id="taskPriority">{{ $task->priority }}</p>
                                 </section>
-                                <p>{{ $task->description }}</p>
+                                <section class="taskBody">
+                                    <p>{{ $task->description }}</p>
 
-                                <p>{{ $task->start_date}}</p>
-                                <p>{{ $task->delivery_date}}</p>
-                                <p>{{ $task->finish_date}}</p>
-                                <p>{{ $task->position}}</p>
-
+                                    <p>{{ $task->start_date}}</p>
+                                    <p>{{ $task->delivery_date}}</p>
+                                    <p>{{ $task->finish_date}}</p>
+                                    <p>{{ $task->position}}</p>
+                                </section>
                             </li>
                         @empty
                             <li>

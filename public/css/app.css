@@ -10,6 +10,7 @@
   --tertiary: #EEEEEE;
   --accent-primary: #ADADAD;
   --accent-secondary: #C2C2C2;
+  --scroll-background-secondary: #19191933;
 }
 
 html {
@@ -429,12 +430,28 @@ input[type="radio"]:checked.tab + label {
 
 .taskList {
   overflow-y: auto;
+  overflow-x: clip;
   height: calc(100% - 7rem);
   margin: 1rem 0 0 0;
   background-color: var(--accent-secondary);
   padding: 1rem;
   border-radius: 0 0 2rem 2rem;
   list-style: none;
+}
+
+.taskList::-webkit-scrollbar {
+  width: 20px;
+}
+
+.taskList::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.taskList::-webkit-scrollbar-thumb {
+  background: var(--scroll-background-secondary);
+  border-radius: 20px;
+  border: 6px solid transparent;
+  background-clip: content-box;
 }
 
 #taskTables > .taskTable:not(:last-child) > h4::after {
@@ -460,16 +477,21 @@ input[type="radio"]:checked.tab + label {
 .task {
   background-color: var(--tertiary);
   border-radius: 2rem;
-  overflow: clip;
+  margin-bottom: 1rem;
+}
+
+.task:last-child {
+  margin-bottom: 0;
 }
 
 .taskHead {
+  position: relative;
   background-color: var(--secondary);
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-gap: 1rem;
   justify-content: space-between;
   padding: 1rem;
+  border-radius: 2rem 2rem 0 0;
   p {
     color: black;
     margin: 0;
@@ -477,4 +499,28 @@ input[type="radio"]:checked.tab + label {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+}
+
+#taskName:hover {
+  overflow: visible;
+  white-space: normal;
+  width: auto;
+  position: absolute;
+  background-color: var(--tertiary);
+  border-radius: 1rem;
+  border: 2px solid var(--accent-primary);
+  padding: 0.5rem 1rem;
+}
+
+#taskPriority {
+  margin-left: 1rem;
+  text-align: right;
+  flex-grow: 1;
+}
+
+.taskBody > p {
+  color: black;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: small;
 }
