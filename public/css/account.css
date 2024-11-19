@@ -4,6 +4,15 @@
     min-height: 100vh;
     font-family: Arial, sans-serif;
     background-color: #f0f0f0;
+    margin-bottom: 10px;
+}
+
+.projects-page {
+    padding: 20px;
+    padding-top: 5px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
 }
 
 
@@ -13,6 +22,8 @@
     display: flex;
     flex-direction: column;
     padding: 20px;
+    padding-bottom: 0px;
+    border-bottom: #000000  ;
 }
 
 .profile-details {
@@ -102,7 +113,7 @@ h2 {
 
 .project h3 {
     font-size: 20px;
-    color: #007bff;
+    color: #000000;
     margin-bottom: 10px;
 }
 
@@ -113,12 +124,17 @@ h2 {
 }
 .project h5 {
     font-size: 15px;
-    color: #007bff;
+    color: #000000;
     margin-bottom: 15px;
 }
 
 .task_table_column ul{
-    font-size: 12px;
+    font-size: 12px; 
+    list-style: disc;
+}
+
+div.task-name{
+    padding-right: 0;
 }
 
 .project li p {
@@ -145,12 +161,11 @@ h2 {
 
 
 .project form button {
-    width: 100px;
-    height: 30px;
-    background-color: #dc3545;
+    height: 25px;
     color: white;
     border: none;
-    padding-bottom: 0px;
+    margin-bottom: 0px;
+    margin-top: 5px;
     font-size: 8px;
     border-radius: 5px;
     cursor: pointer;
@@ -163,8 +178,6 @@ h2 {
 
 .project-name {
     display: flex; 
-    align-items: center; 
-    gap: 20px   ; 
     justify-content: space-between;
 }
 
@@ -185,7 +198,7 @@ h2 {
 }
 
 .project form button:hover {
-    background-color: #c82333;
+    background-color: #6a6363;
 }
 
 .project .task-table {
@@ -202,7 +215,6 @@ h2 {
 
 .project .task-table strong {
     font-size: 18px;
-    color: #007bff;
     margin-bottom: 10px;
     display: block;
 }
@@ -215,7 +227,6 @@ h2 {
 }
 
 .project .task-table li form button {
-    background-color: #dc3545;
     color: white;
     border: none;
     padding: 10px;
@@ -230,7 +241,7 @@ h2 {
 }
 
 .project .task-table li form button:hover {
-    background-color: #c82333;
+    background-color: #6a6363;
 }
 
 .project .task-table li.no-tasks, .project .no-task-tables {
@@ -245,4 +256,44 @@ button[onclick] {
 .user-info p {
     color: #555;
     margin: 10px 0;
+}
+
+.task-item {
+    display: flex;
+     margin-bottom: 10px; 
+    font-size: 12px;
+    list-style: none; 
+    position: relative;
+    padding-left: 20px; 
+}
+
+.task-item::before {
+    content: "•"; 
+    position: absolute;
+    left: 0; 
+    color: black; 
+    font-size: 16px; 
+    line-height: 1; 
+}
+
+.task-name {
+    flex-grow: 1;
+}
+
+.remove-task-form {
+    margin-left: 5px;
+    width: 50px;
+}
+
+button.delete-button {
+    font-size: 12px; 
+    padding: 2px 6px; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+
+.delete-button:hover {
+    background-color: #6a6363; 
 }

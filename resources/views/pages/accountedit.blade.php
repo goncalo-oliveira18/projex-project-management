@@ -101,7 +101,6 @@
     </section> 
     <section id="edit-projects" class="projects-page"> 
     
-
 @if (Auth::user()->admin && $isAdminViewingFromAdmin)
 <h2>{{ $account->name }} Projects</h2>
         @forelse ($projects as $project)
@@ -124,13 +123,13 @@
                             <h5><strong>{{ $taskTable->name }}</strong></h5>
                             <ul>
                             @forelse ($taskTable->tasks as $task)
-                                <li>
-                                    <strong>{{ $task->name }}</strong>
-                                    <form action="{{ route('tasks.removeUser', ['task' => $task->id, 'user' => $account->id]) }}" method="POST" style="display:inline;">
+                                <li class="task-item">
+                                    <div class="task-name"><strong>{{ $task->name }}</strong></div>
+                                    <form action="{{ route('tasks.removeUser', ['task' => $task->id, 'user' => $account->id]) }}" method="POST" class="remove-task-form">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" onclick="return confirm('Are you sure you want to remove this user from the task?')">
-                                            Remove Task
+                                        <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to remove this user from the task?')">
+                                            Remove
                                         </button>
                                     </form>
                                 </li>
