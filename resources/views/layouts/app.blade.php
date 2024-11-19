@@ -34,6 +34,9 @@
                     </a>
                 </div>
                 @if (Auth::check())
+                    @if (Request::is('project/*'))
+                        <h1 id="projectName">{{ $project->name }}</h1>
+                    @endif
                     <div class="header-icons">
                         <a href="/invitations"><i class="fas fa-envelope"></i></a>
                         <a href="/notifications"><i class="fas fa-bell"></i></a>
