@@ -41,7 +41,6 @@ class Task extends Model
         return $this->belongsTo(TaskTable::class, 'task_table');
     }
 
-    //duvida
     public function accounts()
     {
         return $this->belongsToMany(Account::class, 'account_task', 'task', 'account');

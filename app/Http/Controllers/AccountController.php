@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\City;
 use App\Models\Country;
 
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -38,18 +39,44 @@ class AccountController extends Controller
             $countries = Country::all();
             $account = Auth::user(); 
 
-            return view('pages.accountedit', compact('account', 'countries'));
+            $isAdminViewingFromAdmin = false;
+
+            return view('pages.accountedit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
         }
 
         return view('pages.homepage');
     }
 
 
+
+    public function manageAccount($id)
+    {
+        $account = Account::findOrFail($id);
+        $countries = Country::all();
+        $isAdminViewingFromAdmin = true;
+
+        $projects = collect();
+        if (Auth::user()->admin) {
+            $projects = Project::whereHas('members', function ($query) use ($id) {
+                $query->where('account', $id);
+            })
+            ->with(['taskTables.tasks' => function ($query) use ($id) {
+                $query->whereHas('accounts', function ($q) use ($id) {
+                    $q->where('account.id', $id);
+                });
+            }])
+            ->get();
+        }
+
+        return view('pages.accountedit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
+    }
+
+
     // Update the account information
-    public function update(Request $request)
+    public function update(Request $request, $id = null)
     {
         if (Auth::check()) {
-            $account = Auth::user();
+            $account = Auth::user()->admin ? Account::findOrFail($id) : Auth::user();
     
             $request->validate([
                 'username' => [
@@ -86,18 +113,22 @@ class AccountController extends Controller
                 'city' => $request->city,
                 'description' => $request->description,
             ]);
-    
+
+            if (Auth::user()->admin) {
+                return redirect()->route('admin.users')->with('success', 'Account updated successfully!');
+            }
+        
             return redirect()->route('account.show')->with('success', 'Account updated successfully!');
         }
     
         return view('pages.homepage');
     }
     
-    //para admin
-    public function listUsers()
+    public function manage($id)
     {
-        $users = Account::all(); 
-        return view('pages.users', compact('users'));
+        $user = Account::findOrFail($id);
+        return view('pages.manageAccount', compact('user'));
     }
+
 
 }
