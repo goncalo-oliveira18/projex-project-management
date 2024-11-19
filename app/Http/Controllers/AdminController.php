@@ -18,9 +18,9 @@ class AdminController extends Controller
                             //->orWhere('email', 'like', "%{$search}%")
                             //->orWhere('username', 'like', "%{$search}%")
                             //->orderBy('id', 'asc')
-                            ->paginate(10);
+                            ->get();
         } else {
-            $users = Account::orderBy('id', 'asc')->paginate(10);
+            $users = Account::orderBy('id', 'asc')->get();
         }
     
         return view('pages.admin', compact('users', 'search'));

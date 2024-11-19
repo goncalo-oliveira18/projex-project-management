@@ -35,18 +35,25 @@ class AccountController extends Controller
     // Show the edit account page
     public function showEditAccountPage()
     {
-        if(Auth::check()){
+        if (Auth::check()) {
+            $countries = Country::all();
             $account = Auth::user(); 
-            return view('account.edit', compact('account'));
+
+            $isAdminViewingFromAdmin = false;
+
+            return view('pages.accountedit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
         }
+
         return view('pages.homepage');
     }
+
 
 
     public function manageAccount($id)
     {
         $account = Account::findOrFail($id);
         $countries = Country::all();
+        $isAdminViewingFromAdmin = true;
 
         $projects = collect();
         if (Auth::user()->admin) {
@@ -61,7 +68,7 @@ class AccountController extends Controller
             ->get();
         }
 
-        return view('pages.accountedit', compact('account', 'projects', 'countries'));
+        return view('pages.accountedit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
     }
 
 

@@ -4,12 +4,17 @@
 
 @section('content')
 <script src={{ asset('js/register.js') }} defer></script>
-<section id="edit-profile" class="profile-page">
-    <div class="profile-content">
-    @if (Auth::check() && Auth::user()->admin)
+@if (Auth::check() && Auth::user()->admin && $isAdminViewingFromAdmin)
         <a href="{{ route('admin.users') }}" class="btn btn-secondary go-back-button">Go Back</a>
     @endif
-    <form method="POST" action="{{ route('account.update', ['id' => $account->id]) }}">
+<section id="edit-profile" class="profile-page">
+    
+    <div class="profile-content">
+    @if (Auth::user()->admin)
+        <h2>{{ $account->name }} Profile</h2>
+    @endif
+    
+    <form method="POST" class ="remove-button" action="{{ route('account.update', ['id' => $account->id]) }}">
         {{ csrf_field() }}
         {{ method_field('PUT') }}
 
@@ -93,53 +98,56 @@
     </form>
 
     </div>
-</section>
-@if (Auth::user()->admin)
-    <section id="user-projects">
-        <h2>Projects</h2>
+    </section> 
+    <section id="edit-projects" class="projects-page"> 
+    
+
+@if (Auth::user()->admin && $isAdminViewingFromAdmin)
+<h2>{{ $account->name }} Projects</h2>
         @forelse ($projects as $project)
             <div class="project">
+                <div class="project-name">
                 <h3>{{ $project->name }}</h3> 
                 
                 <form method="POST" action="{{ route('projects.removeUser', ['project' => $project->id, 'user' => $account->id]) }}" style="display:inline;">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to remove this user from the project?')">
-                        Remove User from Project
+                    <button type="submit" onclick="return confirm('Are you sure you want to remove this user from the project?')">
+                        Remove Project
                     </button>
                 </form>
-
-                <p>{{ $project->description }}</p>
-
-                
-                <ul>
+                </div>
+                <h4>{{ $project->description }}</h4>
+                <div class="task_table_wrapper">
                     @forelse ($project->taskTables as $taskTable)
-                        <strong>{{ $taskTable->name }}</strong>
-                        @forelse ($taskTable->tasks as $task)
-                            <li>
-                                <strong>{{ $task->name }}</strong>
-                                - {{ $task->description ?? 'No description' }}
-                                <form action="{{ route('tasks.removeUser', ['task' => $task->id, 'user' => $account->id]) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to remove this user from the task?')">
-                                        Remove User from Task
-                                    </button>
-                                </form>
-                            </li>
-                        @empty
-                            <li>No tasks assigned in this task table.</li>
-                        @endforelse
+                        <div class="task_table_column">
+                            <h5><strong>{{ $taskTable->name }}</strong></h5>
+                            <ul>
+                            @forelse ($taskTable->tasks as $task)
+                                <li>
+                                    <strong>{{ $task->name }}</strong>
+                                    <form action="{{ route('tasks.removeUser', ['task' => $task->id, 'user' => $account->id]) }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" onclick="return confirm('Are you sure you want to remove this user from the task?')">
+                                            Remove Task
+                                        </button>
+                                    </form>
+                                </li>
+                            @empty
+                                <li>No tasks assigned in this task table.</li>
+                            </ul>
+                            @endforelse
+                        </div>
                     @empty
                         <li>No task tables available in this project.</li>
                     @endforelse
-                </ul>
-            </div>
+                </div>
+</div>
         @empty
             <p>This user is not part of any projects.</p>
         @endforelse
     </section>
 @endif
-
 
 @endsection
