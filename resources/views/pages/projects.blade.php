@@ -2,20 +2,20 @@
 @section('title', 'Projects')
 @section('content')
 
-    <section class="search">
+    <section class="searchBox">
         <form id="search-form" action="{{ route('projects') }}" method="GET">
             <input
                 type="text"
-                id="search-input"
+                id="project-search"
+                class="search"
                 name="query"
                 value="{{ $query ?? '' }}"
                 placeholder="Search projects..."
                 autocomplete="off"
             >
-            <button type="submit">Search</button>
         </form>
 
-        <div id="results-container" data-url="{{ route('projects.search.ajax') }}" style="max-height: 300px; overflow-y: auto; margin-top: 20px;">
+        <ol id="results-container" data-url="{{ route('projects.search.ajax') }}">
             @if ($query && $projects->isEmpty())
                 <p>No results found for "{{ $query }}".</p>
             @elseif ($query)
@@ -25,15 +25,8 @@
                         <p>{{ $project->description }}</p>
                     </div>
                 @endforeach
-            @else
-                @foreach ($projects as $project)
-                    <div class="project">
-                        <h3>{{ $project->name }}</h3>
-                        <p>{{ $project->description }}</p>
-                    </div>
-                @endforeach
             @endif
-        </div>
+        </ol>
     </section>
 
     <div id="all-projects">

@@ -1,7 +1,7 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     let currentController = null;
-    const searchInput = document.getElementById('search-input');
+    const searchInput = document.getElementById('project-search');
     const resultsContainer = document.getElementById('results-container');
     const searchAjaxUrl = resultsContainer.getAttribute('data-url');
     const searchForm = document.getElementById('search-form');
@@ -23,10 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     resultsContainer.innerHTML = `<p>No results found for "${query}".</p>`;
                 } else {
                     data.projects.forEach(project => {
-                        resultsContainer.innerHTML += `<div class="project">
-                                                            <h3>${project.name}</h3>
-                                                            <p>${project.description}</p>
-                                                        </div>`;
+                        resultsContainer.innerHTML += `<li class="search-result">
+                                                            <a href="/project/${project.id}">
+                                                                <p class="result-name">${project.name}</p>
+                                                                <p class="result-description">${project.description}</p>
+                                                            </a>
+                                                        </li>`;
                     });
                 }
             }).catch(error => {
@@ -60,10 +62,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 resultsContainer.innerHTML = `<p>No results found for "${query}".</p>`;
             } else {
                 data.projects.forEach(project => {
-                    resultsContainer.innerHTML += `<div class="project">
-                                                    <h3>${project.name}</h3>
-                                                    <p>${project.description}</p>
-                                                </div>`;
+                    resultsContainer.innerHTML += `<li class="search-result">
+                                                        <a href="/project/${project.id}">
+                                                            <p class="result-name">${project.name}</p>
+                                                            <p class="result-description">${project.description}</p>
+                                                        </a>
+                                                    </li>`;
                 });
             }
         }).catch(error => {
