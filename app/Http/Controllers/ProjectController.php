@@ -17,16 +17,46 @@ class ProjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function list()
+    public function list(Request $request)
     {
         if (!Auth::check()){
             return redirect('/login');
         } 
         
         else{
-            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->get();
-            $projects = Auth::user()->projects()->orderBy('id')->get();
-            return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,]);
+            $query = $request->input('query', '');
+            $projects = [];
+            if ($query) {
+                $projects = Auth::user()->projects()->whereRaw(
+                    "to_tsvector('english', name || ' ' || description) @@ plainto_tsquery('english', ?)",
+                    ["{$query}*"]
+                )->orderBy('id')->get();
+                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->whereRaw(
+                    "to_tsvector('english', name || ' ' || description) @@ plainto_tsquery('english', ?)",
+                    ["{$query}*"]
+                )->orderBy('id')->get();
+            } else {
+                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->get();
+                $projects = Auth::user()->projects()->orderBy('id')->get();
+            }
+            return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'query' => $query]);
+        }
+    }
+
+    public function searchAjax(Request $request)
+    {
+        if (!Auth::check()){
+            return redirect('/login');
+        }
+
+        else {
+            $query = $request->input('query', '');
+            $projects = Auth::user()->projects()->whereRaw(
+                "to_tsvector('simple', name || ' ' || description) @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                [$query]
+            )->orderBy('id')->get();
+
+            return response()->json(['projects' => $projects]);
         }
     }
 

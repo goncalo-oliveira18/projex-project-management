@@ -27,6 +27,8 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer>
+        </script>
     </head>
     <body>
     <main>

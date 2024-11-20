@@ -37,6 +37,7 @@ Route::controller(CardController::class)->group(function () {
 //Projects
 Route::controller(ProjectController::class)->group(function () {
     Route::get('/projects', 'list')->name('projects');
+    Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
     Route::get('/project/{id}', 'show')->name('projects.show');
     Route::get('/projects/createProject', 'create')->name('projects.create');
     Route::post('/projects', 'store')->name('projects.store');
