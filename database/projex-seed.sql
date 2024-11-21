@@ -265,7 +265,12 @@ BEGIN
    IF TG_OP = 'INSERT' THEN
       NEW.tsvectors :=
          setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
-         setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
+         setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B') ||
+         setweight(to_tsvector('english', coalesce((
+                                            select string_agg(content, ' ')
+                                            from comment
+                                            where task = NEW.id
+                                            ), ' ')), 'C');
       RETURN NEW;
    END IF;
 
@@ -274,7 +279,12 @@ BEGIN
       IF NEW.name <> OLD.name OR NEW.description <> OLD.description THEN
          NEW.tsvectors :=
             setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
-            setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
+            setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B') ||
+             setweight(to_tsvector('english', coalesce((
+                                                select string_agg(content, ' ')
+                                                from comment
+                                                where task = NEW.id
+                                                ), ' ')), 'C');
       	END IF;
 	RETURN NEW;
    END IF;

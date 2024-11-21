@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
         currentController = new AbortController();
 
         window.history.pushState({}, '', `?query=${encodeURIComponent(query)}`);
-        resultsContainer.innerHTML = '<p>Searching...</p>';
+        resultsContainer.innerHTML = '';
 
         fetch(`${searchAjaxUrl}?query=${encodeURIComponent(query)}`,{signal: currentController.signal})
         .then(response => response.json())
