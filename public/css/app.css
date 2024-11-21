@@ -547,6 +547,7 @@ input[type='text'].search:focus {
 }
 
 #results-container {
+  display: none;
   width: 100%;
   max-height: 20rem;
   overflow-y: auto;
@@ -564,11 +565,16 @@ input[type='text'].search:focus {
   border-radius: 2rem;
 }
 
+#results-container > p {
+  color: black;
+  margin: 1rem 0;
+  text-align: center;
+}
+
 .search-result > a {
   text-decoration: none;
   color: black;
   display: block;
-
 }
 
 .search-result:hover {

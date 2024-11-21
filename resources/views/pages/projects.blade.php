@@ -8,22 +8,24 @@
                 type="text"
                 id="project-search"
                 class="search"
-                name="query"
-                value="{{ $query ?? '' }}"
+                name="search"
+                value="{{ $search ?? '' }}"
                 placeholder="Search projects..."
                 autocomplete="off"
             >
         </form>
 
         <ol id="results-container" data-url="{{ route('projects.search.ajax') }}">
-            @if ($query && $projects->isEmpty())
-                <p>No results found for "{{ $query }}".</p>
-            @elseif ($query)
+            @if ($search && $projects->isEmpty())
+                <p>No results found for "{{ $search }}".</p>
+            @elseif ($search)
                 @foreach ($projects as $project)
-                    <div class="project">
-                        <h3>{{ $project->name }}</h3>
-                        <p>{{ $project->description }}</p>
-                    </div>
+                    <li class="search-result">
+                        <a href="/project/{{ $project->id }}">
+                            <p class="result-name">{{ $project->name }}</p>
+                            <p class="result-description">{{ $project->description }}</p>
+                        </a>
+                    </li>
                 @endforeach
             @endif
         </ol>

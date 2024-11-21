@@ -7,20 +7,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchForm = document.getElementById('search-form');
 
     searchInput.addEventListener('input', function () {
-        const query = searchInput.value;
+        const search = searchInput.value;
 
         if (currentController) {
             currentController.abort();
         }
         currentController = new AbortController();
 
-        if (query.length > 0) {
-            fetch(`${searchAjaxUrl}?query=${encodeURIComponent(query)}`,{signal: currentController.signal})
+        if (search.length > 0) {
+            fetch(`${searchAjaxUrl}?search=${encodeURIComponent(search)}`,{signal: currentController.signal})
             .then(response => response.json())
             .then(data => {
                 resultsContainer.innerHTML = '';
                 if (data.projects.length === 0) {
-                    resultsContainer.innerHTML = `<p>No results found for "${query}".</p>`;
+                    resultsContainer.innerHTML = `<p>No results found for "${search}".</p>`;
                 } else {
                     data.projects.forEach(project => {
                         resultsContainer.innerHTML += `<li class="search-result">
@@ -44,36 +44,22 @@ document.addEventListener('DOMContentLoaded', function () {
     // Prevent page reload on form submission
     searchForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        const query = searchInput.value;
 
-        if (currentController) {
-            currentController.abort();
+        const search = searchInput.value;
+
+        if (search === '') {
+            window.location.href = window.location.origin + window.location.pathname;
         }
-        currentController = new AbortController();
+        else {
+            window.location.href = `${window.location.pathname}?search=${encodeURIComponent(search)}`;
+        }
+    });
 
-        window.history.pushState({}, '', `?query=${encodeURIComponent(query)}`);
-        resultsContainer.innerHTML = '';
+    searchInput.addEventListener('focus', function () {
+        resultsContainer.style.display = 'block';
+    });
 
-        fetch(`${searchAjaxUrl}?query=${encodeURIComponent(query)}`,{signal: currentController.signal})
-        .then(response => response.json())
-        .then(data => {
-            resultsContainer.innerHTML = '';
-            if (data.projects.length === 0) {
-                resultsContainer.innerHTML = `<p>No results found for "${query}".</p>`;
-            } else {
-                data.projects.forEach(project => {
-                    resultsContainer.innerHTML += `<li class="search-result">
-                                                        <a href="/project/${project.id}">
-                                                            <p class="result-name">${project.name}</p>
-                                                            <p class="result-description">${project.description}</p>
-                                                        </a>
-                                                    </li>`;
-                });
-            }
-        }).catch(error => {
-            if (error.name !== 'AbortError') {
-                console.error('Error fetching data:', error);
-            }
-        });
+    searchInput.addEventListener('blur', () => {
+        resultsContainer.style.display = 'none';
     });
 });
