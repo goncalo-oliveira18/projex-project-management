@@ -13,6 +13,10 @@ use Illuminate\View\View;
 class LoginController extends Controller
 {
 
+    public function mainPage()
+    {
+        return view('pages.mainPage');
+    }
     /**
      * Display a login form.
      */

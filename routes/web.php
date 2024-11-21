@@ -26,7 +26,7 @@ use App\Http\Controllers\Auth\RegisterController;
 */
 
 // Home
-Route::redirect('/', '/login');
+Route::redirect('/', '/mainPage');
 
 // Cards
 Route::controller(CardController::class)->group(function () {
@@ -59,6 +59,7 @@ Route::controller(ItemController::class)->group(function () {
 
 // Authentication
 Route::controller(LoginController::class)->group(function () {
+    Route::get('/mainPage', 'mainPage')->name('main.page');
     Route::get('/login', 'showLoginForm')->name('login');
     Route::post('/login', 'authenticate');
     Route::get('/logout', 'logout')->name('logout');
