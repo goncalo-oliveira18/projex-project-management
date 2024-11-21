@@ -93,4 +93,7 @@ Route::controller(TaskController::class)->group(function () {
     Route::post('/task/{id}/delete', 'delete')->name('task.delete');
     Route::post('/task/{id}/complete', 'complete')->name('task.complete');
     Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
+    Route::get('/taskTable/{taskTable}/task/create', 'create')->name('task.create');
+    Route::post('/taskTable/{taskTable}/store', 'store')->name('task.store');
+
 });

@@ -12,6 +12,11 @@
                 <th>Start Date</th>
                 <th>Finish Date</th>
                 <th>Position</th>
+                <td>
+                    <a href="{{ route('task.create', ['taskTable' => $taskTable]) }}" target="_top"> Add Task</a>
+                </td>
+
+
             </tr>
             </thead>
             <tbody>

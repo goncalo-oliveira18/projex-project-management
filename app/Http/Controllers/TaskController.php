@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Project;
 use App\Models\Task;
 use App\Models\TaskTable;
 use App\Models\ProjectEvent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TaskController extends Controller
@@ -82,4 +84,41 @@ class TaskController extends Controller
 
         return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
+
+    public function create(TaskTable $taskTable)
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+        return view('pages.createTask', compact('taskTable'));
+    }
+
+    public function store(Request $request, TaskTable $taskTable){
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'start_date' => 'required|date',
+            'delivery_date'=> 'nullable|date|after_or_equal:start_date',
+            'finish_date' => 'nullable|date|after_or_equal:start_date',
+            'priority' => 'required|in:High,Medium,Low',
+        ]);
+
+        $pos = $taskTable->tasks()->count() +1;
+
+        $task = new Task();
+        $task->task_table=$taskTable->id;
+        $task-> name = $request->name;
+        $task->description = $request->description;
+        $task->start_date =$request->start_date;
+        $task->delivery_date = $request->delivery_date;
+        $task->finish_date=$request->finish_date;
+        $task->priority = $request->priority;
+        $task->position = $pos;
+
+        $task->save();
+
+        return redirect()->route('task', $task->id)->with('success', 'Task created successfully.');
+    }
+
 }
