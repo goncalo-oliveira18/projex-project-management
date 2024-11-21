@@ -4,25 +4,25 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeModal = document.getElementById('closeModal');
     const closeEditModal = document.getElementById('closeEditModal');
     const taskLinks = document.querySelectorAll('.task-link');
-    const taskTitle = document.getElementById('taskTitle');
-    const taskDescription = document.getElementById('taskDescription');
-    const taskStartDate = document.getElementById('taskStartDate');
-    const taskDeliveryDate = document.getElementById('taskDeliveryDate');
-    const taskFinishDate = document.getElementById('taskFinishDate');
-    const taskPriority = document.getElementById('taskPriority');
-    const taskPosition = document.getElementById('taskPosition');
+    const taskTitle = document.getElementById('taskTitleModal');
+    const taskDescription = document.getElementById('taskDescriptionModal');
+    const taskStartDate = document.getElementById('taskStartDateModal');
+    const taskDeliveryDate = document.getElementById('taskDeliveryDateModal');
+    const taskFinishDate = document.getElementById('taskFinishDateModal');
+    const taskPriority = document.getElementById('taskPriorityModal');
+    const taskPosition = document.getElementById('taskPositionModal');
 
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markIncompletedForm = document.getElementById('markIncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
     const editTaskLink = document.getElementById('editTaskLink');
     const editTaskForm = document.getElementById('editTaskForm');
-    const editName = document.getElementById('editName');
-    const editDescription = document.getElementById('editDescription');
-    const editStartDate = document.getElementById('editStartDate');
-    const editDeliveryDate = document.getElementById('editDeliveryDate');
-    const editFinishDate = document.getElementById('editFinishDate');
-    const editPriority = document.getElementById('editPriority');
+    const editName = document.getElementById('editTaskName');
+    const editDescription = document.getElementById('editTaskDescription');
+    const editStartDate = document.getElementById('editTaskStartDate');
+    const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
+    const editFinishDate = document.getElementById('editTaskFinishDate');
+    const editPriority = document.getElementById('editTaskPriority');
 
     closeModal.addEventListener('click', () => {
         modal.style.display = 'none';
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     taskFinishDate.textContent = task.finish_date || 'N/A';
                     taskPriority.textContent = task.priority;
                     taskPosition.textContent = task.position;
-
+                    console.log(taskPriority.textContent);
                     if (task.finish_date) {
                         markCompletedForm.style.display = 'none';
                         markIncompletedForm.style.display = 'block';
