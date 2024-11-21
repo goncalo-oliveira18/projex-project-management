@@ -1,5 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
+    let debounceTimer;
     let currentController = null;
     const searchInput = document.getElementById('project-search');
     const resultsContainer = document.getElementById('results-container');
@@ -9,36 +10,39 @@ document.addEventListener('DOMContentLoaded', function () {
     searchInput.addEventListener('input', function () {
         const search = searchInput.value;
 
-        if (currentController) {
-            currentController.abort();
-        }
-        currentController = new AbortController();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            if (currentController) {
+                currentController.abort();
+            }
+            currentController = new AbortController();
 
-        if (search.length > 0) {
-            fetch(`${searchAjaxUrl}?search=${encodeURIComponent(search)}`,{signal: currentController.signal})
-            .then(response => response.json())
-            .then(data => {
-                resultsContainer.innerHTML = '';
-                if (data.projects.length === 0) {
-                    resultsContainer.innerHTML = `<p>No results found for "${search}".</p>`;
-                } else {
-                    data.projects.forEach(project => {
-                        resultsContainer.innerHTML += `<li class="search-result">
+            if (search.length > 0) {
+                fetch(`${searchAjaxUrl}?search=${encodeURIComponent(search)}`, {signal: currentController.signal})
+                    .then(response => response.json())
+                    .then(data => {
+                        resultsContainer.innerHTML = '';
+                        if (data.projects.length === 0) {
+                            resultsContainer.innerHTML = `<p>No results found for "${search}".</p>`;
+                        } else {
+                            data.projects.forEach(project => {
+                                resultsContainer.innerHTML += `<li class="search-result">
                                                             <a href="/project/${project.id}">
                                                                 <p class="result-name">${project.name}</p>
                                                                 <p class="result-description">${project.description}</p>
                                                             </a>
                                                         </li>`;
-                    });
-                }
-            }).catch(error => {
-                if (error.name !== 'AbortError') {
-                    console.error('Error fetching data:', error);
-                }
-            });
-        } else {
-            resultsContainer.innerHTML = '';
-        }
+                            });
+                        }
+                    }).catch(error => {
+                    if (error.name !== 'AbortError') {
+                        console.error('Error fetching data:', error);
+                    }
+                });
+            } else {
+                resultsContainer.innerHTML = '';
+            }
+        }, 500);
     });
 
     // Prevent page reload on form submission

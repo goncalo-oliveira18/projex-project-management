@@ -219,8 +219,8 @@ CREATE FUNCTION project_search_update_tsvector() RETURNS TRIGGER AS $$
 BEGIN
    IF TG_OP = 'INSERT' THEN
       NEW.tsvectors :=
-         setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
-         setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
+         setweight(to_tsvector('simple', coalesce(NEW.name, ' ')), 'A') ||
+         setweight(to_tsvector('simple', coalesce(NEW.description, ' ')), 'B');
       RETURN NEW;
    END IF;
 
@@ -228,8 +228,8 @@ BEGIN
    IF TG_OP = 'UPDATE' THEN
       IF NEW.name <> OLD.name OR NEW.description <> OLD.description THEN
          NEW.tsvectors :=
-            setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
-            setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
+            setweight(to_tsvector('simple', coalesce(NEW.name, ' ')), 'A') ||
+            setweight(to_tsvector('simple', coalesce(NEW.description, ' ')), 'B');
       END IF;
       RETURN NEW;
    END IF;
