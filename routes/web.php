@@ -6,8 +6,9 @@ use App\Http\Controllers\CardController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
-//use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TaskTableController;
+use App\Http\Controllers\TaskController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -39,9 +40,8 @@ Route::controller(ProjectController::class)->group(function () {
     Route::get('/project/{id}', 'show')->name('projects.show');
     Route::get('/projects/createProject', 'create')->name('projects.create');
     Route::post('/projects', 'store')->name('projects.store');
+    Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->name('projects.removeUser');
 });
-
-
 
 
 // API
@@ -73,14 +73,22 @@ Route::controller(RegisterController::class)->group(function () {
 Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
-    Route::put('/account/update', [AccountController::class, 'update'])->name('account.update');
+    Route::put('/account/update/{id?}', [AccountController::class, 'update'])->name('account.update');
     //Route::get('/admin', 'listUsers')->name('admin.show');
 
 });
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
-    Route::get('/admin', [AccountController::class, 'listUsers'])->name('admin.users');
+    Route::post('/admin', [RegisterController::class, 'register']);
+    Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
+    //Route::get('/account/manage/{id}', [AccountController::class, 'manage'])->name('account.manage');
+    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->name('admin.delete');
+    Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->name('admin.block');
+    Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->name('manageAccount.show');
 });
 
 // TaskTAbles
 Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show'])->name('taskTables.show');
+Route::get('/project/{project}/task-tables', [TaskTableController::class, 'create'])->name('taskTable.create');
+Route::post('/project/{project}/task-tables', [TaskTableController::class, 'store'])->name('taskTable.store');
+Route::delete('/tasks/{task}/remove-user/{user}', [TaskController::class, 'removeUser'])->name('tasks.removeUser');

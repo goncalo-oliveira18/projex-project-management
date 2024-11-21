@@ -7,7 +7,7 @@ use App\Models\Invitation;
 use App\Models\Project;
 use App\Models\City;
 use App\Models\Country;
-use App\Models\AccountImage;
+
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -39,18 +39,45 @@ class AccountController extends Controller
             $countries = Country::all();
             $account = Auth::user(); 
 
-            return view('pages.accountedit', compact('account', 'countries'));
+            $isAdminViewingFromAdmin = false;
+
+            return view('pages.accountedit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
         }
 
         return view('pages.homepage');
     }
 
 
+
+    public function manageAccount($id)
+    {
+        $account = Account::findOrFail($id);
+        $countries = Country::all();
+        $isAdminViewingFromAdmin = true;
+
+        $projects = collect();
+        if (Auth::user()->admin) {
+            $projects = Project::whereHas('members', function ($query) use ($id) {
+                $query->where('account', $id);
+            })
+            ->with(['taskTables.tasks' => function ($query) use ($id) {
+                $query->whereHas('accounts', function ($q) use ($id) {
+                    $q->where('account.id', $id);
+                });
+            }])
+            ->get();
+        }
+
+        return view('pages.accountedit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
+    }
+
+
     // Update the account information
-    public function update(Request $request)
+    public function update(Request $request, $id = null)
     {
         if (Auth::check()) {
-            $account = Auth::user();
+            $account = Auth::user()->admin ? Account::findOrFail($id) : Auth::user();
+    
             $request->validate([
                 'username' => [
                     'required',
@@ -71,35 +98,11 @@ class AccountController extends Controller
                 'workfield' => 'nullable|string|max:250',
                 'city' => 'nullable|integer|exists:city,id',
                 'description' => 'nullable|string|max:255',
-                'account_image' => 'nullable|mimes:png'
             ]);
     
             if ($request->password && !Hash::check($request->current_password, $account->password)) {
                 return back()->withErrors(['current_password' => 'The current password is incorrect.']);
             }
-
-
-        if ($request->hasFile('account_image')) {
-            if ($account->accountImage) {
-                $oldImagePath = $account->accountImage->image;
-                if (file_exists($oldImagePath)) {
-                    unlink($oldImagePath); 
-                }
-                else{
-                }
-                $accountImage = $account->accountImage; 
-            } else {
-                $accountImage = new AccountImage();
-            }
-            $image = $request->file('account_image');
-            $imageName = uniqid() . '.png'; 
-            $image->move(public_path('assets/account'), $imageName);
-            $accountImage->image = 'assets/account/' . $imageName;
-            $accountImage->save(); 
-
-            $account->account_image_id = $accountImage->id;
-        }
-
     
             $account->update([
                 'username' => $request->username,
@@ -110,18 +113,22 @@ class AccountController extends Controller
                 'city' => $request->city,
                 'description' => $request->description,
             ]);
-    
+
+            if (Auth::user()->admin) {
+                return redirect()->route('admin.users')->with('success', 'Account updated successfully!');
+            }
+        
             return redirect()->route('account.show')->with('success', 'Account updated successfully!');
         }
     
         return view('pages.homepage');
     }
     
-    //para admin
-    public function listUsers()
+    public function manage($id)
     {
-        $users = Account::all(); 
-        return view('pages.users', compact('users'));
+        $user = Account::findOrFail($id);
+        return view('pages.manageAccount', compact('user'));
     }
+
 
 }

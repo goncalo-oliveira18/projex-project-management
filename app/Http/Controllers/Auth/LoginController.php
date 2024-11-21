@@ -31,11 +31,13 @@ class LoginController extends Controller
     public function authenticate(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'username/email' => ['required', 'string'],
             'password' => ['required'],
         ]);
+
+        $loginField = filter_var($credentials['username/email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
  
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
+        if (Auth::attempt([$loginField => $credentials['username/email'], 'password' => $credentials['password']], $request->filled('remember'))) {
             $request->session()->regenerate();
  
             //return redirect()->intended('/cards');
@@ -44,8 +46,8 @@ class LoginController extends Controller
         }
  
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+            'username/email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('username/email');
     }
 
     /**

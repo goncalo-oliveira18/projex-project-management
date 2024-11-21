@@ -4,11 +4,11 @@
 <form method="POST" action="{{ route('login') }}">
     {{ csrf_field() }}
 
-    <label for="email">E-mail</label>
-    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
-    @if ($errors->has('email'))
+    <label for="username/email">Username or E-mail</label>
+    <input id="username/email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
+    @if ($errors->has('username/email'))
         <span class="error">
-          {{ $errors->first('email') }}
+          {{ $errors->first('username/email') }}
         </span>
     @endif
 

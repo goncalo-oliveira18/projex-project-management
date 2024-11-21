@@ -3,10 +3,9 @@
 @section('content')
 
 <div class="project-details">
-    <h1>{{ $project->name }}</h1>
     <p><strong>Description:</strong> {{ $project->description }}</p>
 
-    @if ($project->coordinator)
+    {{--@if ($project->coordinator)
         <p><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>
     @endif
 
@@ -26,10 +25,11 @@
                 @endif
             </li>
         @endforeach
-    </ul>
+    </ul>--}}
 
 
 
+    <a href="{{ route('taskTables.show', ['project' => $project->id]) }}">Full Page</a>
     <iframe src="{{ route('taskTables.show', ['project' => $project->id]) }}" style="width:100%; border:none; height:400px;"></iframe>
 
 
