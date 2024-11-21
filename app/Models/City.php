@@ -9,4 +9,13 @@ class City extends Model
 {
     use HasFactory;
     public $timestamps = false;
+
+    protected $table = 'city';
+
+    public function country(){
+        return $this->belongsTo(Country::class, 'country');
+    }
+    public function account(){
+        return $this->hasOne(City::class, 'city');
+    }
 }

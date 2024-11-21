@@ -22,6 +22,8 @@ CREATE TYPE Priority AS ENUM('High', 'Medium', 'Low');
 CREATE TYPE EventType AS ENUM('Task_Created', 'Task_Completed', 'Task_Priority_Changed', 'Task_Deactivated', 'Task_Assigned', 'Task_Unassigned');
 
 
+-- NotificationType domain definition
+CREATE TYPE NotificationType AS ENUM('Coordinator_Change', 'Accepted_Invite', 'Task_Completed', 'Assigned_Task');
 
 -----------------------------------------
 -- Tables
@@ -63,7 +65,8 @@ CREATE TABLE account (
     city INT REFERENCES city(id) ON DELETE SET NULL,
     blocked BOOLEAN NOT NULL DEFAULT FALSE,
     admin BOOLEAN NOT NULL DEFAULT FALSE,
-    account_image_id INT UNIQUE REFERENCES account_image(id) ON DELETE SET NULL
+    account_image_id INT UNIQUE REFERENCES account_image(id) ON DELETE SET NULL,
+    remember_token VARCHAR
 );
 
 
@@ -171,41 +174,12 @@ CREATE TABLE forum_message (
 -- R14: notification
 CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
+    type NotificationType NOT NULL,
     create_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (create_date <= CURRENT_TIMESTAMP),
     viewed BOOLEAN NOT NULL DEFAULT FALSE,
-    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE
-);
-
-
--- R15: coordinator_notification
-CREATE TABLE coordinator_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project(id),
-    PRIMARY KEY (id)
-);
-
-
--- R16: accepted_invite_notification
-CREATE TABLE accepted_invite_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project(id),
-    PRIMARY KEY (id)
-);
-
-
--- R17: task_completed_notification
-CREATE TABLE task_completed_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project_event(id),
-    PRIMARY KEY (id)
-);
-
-
--- R18: assigned_task_notification
-CREATE TABLE assigned_task_notification (
-    id INT REFERENCES notification(id) ON DELETE CASCADE,
-    notifies INT NOT NULL REFERENCES project_event(id),
-    PRIMARY KEY (id)
+    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+    project INT REFERENCES project(id) CHECK ((type IN('Coordinator_Change', 'Accepted_Invite') AND project != NULL) OR project IS NULL),
+    project_event INT REFERENCES project_event(id) CHECK ((type IN('Task_Completed', 'Assigned_Task') AND project_event != NULL) OR project_event IS NULL)
 );
 
 
@@ -244,18 +218,18 @@ DROP FUNCTION IF EXISTS project_search_update_tsvector();
 CREATE FUNCTION project_search_update_tsvector() RETURNS TRIGGER AS $$
 BEGIN
    IF TG_OP = 'INSERT' THEN
-      NEW.tsvectors := 
-         setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
-         setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
+      NEW.tsvectors :=
+         setweight(to_tsvector('simple', coalesce(NEW.name, ' ')), 'A') ||
+         setweight(to_tsvector('simple', coalesce(NEW.description, ' ')), 'B');
       RETURN NEW;
    END IF;
 
 
    IF TG_OP = 'UPDATE' THEN
       IF NEW.name <> OLD.name OR NEW.description <> OLD.description THEN
-         NEW.tsvectors := 
-            setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
-            setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B');
+         NEW.tsvectors :=
+            setweight(to_tsvector('simple', coalesce(NEW.name, ' ')), 'A') ||
+            setweight(to_tsvector('simple', coalesce(NEW.description, ' ')), 'B');
       END IF;
       RETURN NEW;
    END IF;
@@ -273,7 +247,7 @@ CREATE TRIGGER project_search_update
    EXECUTE PROCEDURE project_search_update_tsvector();
 
 
--- Create a GiST index on the tsvectors column 
+-- Create a GiST index on the tsvectors column
 CREATE INDEX project_search_idx ON project USING GiST(tsvectors);
 
 
@@ -289,18 +263,28 @@ DROP FUNCTION IF EXISTS task_search_update_tsvector();
 CREATE FUNCTION task_search_update_tsvector() RETURNS TRIGGER AS $$
 BEGIN
    IF TG_OP = 'INSERT' THEN
-      NEW.tsvectors := 
-         setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') || 
-         setweight(to_tsvector('english', coalesce(NEW.description, '')), 'B');
+      NEW.tsvectors :=
+         setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
+         setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B') ||
+         setweight(to_tsvector('english', coalesce((
+                                            select string_agg(content, ' ')
+                                            from comment
+                                            where task = NEW.id
+                                            ), ' ')), 'C');
       RETURN NEW;
    END IF;
 
 
    IF TG_OP = 'UPDATE' THEN
       IF NEW.name <> OLD.name OR NEW.description <> OLD.description THEN
-         NEW.tsvectors := 
-            setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') || 
-            setweight(to_tsvector('english', coalesce(NEW.description, '')), 'B');
+         NEW.tsvectors :=
+            setweight(to_tsvector('english', coalesce(NEW.name, ' ')), 'A') ||
+            setweight(to_tsvector('english', coalesce(NEW.description, ' ')), 'B') ||
+             setweight(to_tsvector('english', coalesce((
+                                                select string_agg(content, ' ')
+                                                from comment
+                                                where task = NEW.id
+                                                ), ' ')), 'C');
       	END IF;
 	RETURN NEW;
    END IF;
@@ -351,11 +335,11 @@ CREATE TRIGGER check_account_ban
 
 
 --TRIGGER02: A user can only send messages in forums related to projects they are members of -> BR04
-  CREATE OR REPLACE FUNCTION check_account_in_project_for_forum_message() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION check_account_in_project_for_forum_message() RETURNS TRIGGER AS $$
 BEGIN
    IF NOT EXISTS (
-      SELECT 1 
-      FROM project_member 
+      SELECT 1
+      FROM project_member
       WHERE account = NEW.account AND project = NEW.project
    ) THEN
       RAISE EXCEPTION 'User can only send messages in forums related to projects they are members of';
@@ -392,7 +376,7 @@ BEGIN
     END LOOP;
 
     RETURN OLD;
-END 
+END
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER delete_project_member
@@ -406,11 +390,11 @@ EXECUTE FUNCTION delete_user_tasks();
 CREATE OR REPLACE FUNCTION check_account_membership_in_project() RETURNS TRIGGER AS $$
 BEGIN
    IF NOT EXISTS (
-     SELECT 1 
+     SELECT 1
      FROM project_member pm
      JOIN task t ON t.id = NEW.task
      JOIN task_table tt ON t.task_table = tt.id
-     WHERE pm.account = NEW.account 
+     WHERE pm.account = NEW.account
        AND pm.project = tt.project
    ) THEN
       RAISE EXCEPTION 'User is not a member of the project related to this task';
@@ -430,33 +414,33 @@ CREATE TRIGGER check_account_membership_in_project
 --TRIGGER05: A user cannot have more than one component in the same position within the same project -> BR11
 CREATE OR REPLACE FUNCTION check_unique_component_layout() RETURNS TRIGGER AS $$
 BEGIN
-   IF NEW.forum_component != 'None' AND 
-      (NEW.forum_component = NEW.analytics_component 
-       OR NEW.forum_component = NEW.members_component 
+   IF NEW.forum_component != 'None' AND
+      (NEW.forum_component = NEW.analytics_component
+       OR NEW.forum_component = NEW.members_component
        OR NEW.forum_component = NEW.productivity_component) THEN
       RAISE EXCEPTION 'Forum component layout is already in use by another component in this project';
    END IF;
 
 
-   IF NEW.analytics_component != 'None' AND 
-      (NEW.analytics_component = NEW.forum_component 
-       OR NEW.analytics_component = NEW.members_component 
+   IF NEW.analytics_component != 'None' AND
+      (NEW.analytics_component = NEW.forum_component
+       OR NEW.analytics_component = NEW.members_component
        OR NEW.analytics_component = NEW.productivity_component) THEN
       RAISE EXCEPTION 'Analytics component layout is already in use by another component in this project';
    END IF;
 
 
-   IF NEW.members_component != 'None' AND 
-      (NEW.members_component = NEW.forum_component 
-       OR NEW.members_component = NEW.analytics_component 
+   IF NEW.members_component != 'None' AND
+      (NEW.members_component = NEW.forum_component
+       OR NEW.members_component = NEW.analytics_component
        OR NEW.members_component = NEW.productivity_component) THEN
       RAISE EXCEPTION 'Members component layout is already in use by another component in this project';
    END IF;
 
 
-   IF NEW.productivity_component != 'None' AND 
-      (NEW.productivity_component = NEW.forum_component 
-       OR NEW.productivity_component = NEW.analytics_component 
+   IF NEW.productivity_component != 'None' AND
+      (NEW.productivity_component = NEW.forum_component
+       OR NEW.productivity_component = NEW.analytics_component
        OR NEW.productivity_component = NEW.members_component) THEN
       RAISE EXCEPTION 'Productivity component layout is already in use by another component in this project';
    END IF;
@@ -474,32 +458,31 @@ CREATE TRIGGER check_unique_component_layout
 --TRIGGER06: When a project coordinator exits the project, a new coordinator is assigned if there are other project members. If no members remain, the project is automatically archived -> BR12
 CREATE OR REPLACE FUNCTION handle_coordinator_exit() RETURNS TRIGGER AS $$
 DECLARE
- remaining_member INT;
+    remaining_member INT;
 BEGIN
- IF OLD.account IN (SELECT project_coordinator_id
+    IF OLD.account IN (SELECT project_coordinator_id
                    FROM project
                    WHERE id = OLD.project) THEN
-    SELECT account INTO remaining_member
-    FROM project_member
-    WHERE project = OLD.project AND account != OLD.account 
-    LIMIT 1;
+        SELECT account INTO remaining_member
+        FROM project_member
+        WHERE project = OLD.project AND account != OLD.account
+        LIMIT 1;
 
 
-   IF remaining_member IS NOT NULL THEN
-       UPDATE project
-       SET project_coordinator_id = remaining_member
-       WHERE id = OLD.project;
-   ELSE
-       UPDATE project
-       SET archived = TRUE
-       WHERE id = OLD.project;
-   END IF;
+       IF remaining_member IS NOT NULL THEN
+           UPDATE project
+           SET project_coordinator_id = remaining_member
+           WHERE id = OLD.project;
+       ELSE
+           UPDATE project
+           SET archived = TRUE
+           WHERE id = OLD.project;
+       END IF;
+
+    END IF;
 
 
- END IF;
-
-
- RETURN OLD;
+RETURN OLD;
 END;
 $$ LANGUAGE plpgsql;
 
@@ -515,8 +498,8 @@ EXECUTE FUNCTION handle_coordinator_exit();
 CREATE OR REPLACE FUNCTION check_account_assigned_once() RETURNS TRIGGER AS $$
 BEGIN
    IF EXISTS (
-      SELECT 1 
-      FROM account_task 
+      SELECT 1
+      FROM account_task
       WHERE account = NEW.account AND task = NEW.task
    ) THEN
       RAISE EXCEPTION 'User is already assigned to this task';
@@ -542,35 +525,29 @@ DECLARE
    rec INT;
    event INT;
 BEGIN
-   IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
-	FOR rec IN
-		SELECT account_task.account 
-		FROM account_task
-		WHERE task = NEW.id
-	LOOP
-		INSERT INTO notification (create_date, viewed, emmited_to)
-      	VALUES (CURRENT_DATE, FALSE, rec)
-      	RETURNING id INTO notification_id;
-		
-		INSERT INTO project_event(account, task, eventType)
-		VALUES (rec, NEW.id, 'Task_Completed')
-		RETURNING id INTO event;
-		
+    IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
+    FOR rec IN
+    SELECT account_task.account
+    FROM account_task
+    WHERE task = NEW.id
+        LOOP
+            INSERT INTO project_event(account, task, eventType)
+            VALUES (rec, NEW.id, 'Task_Completed')
+                RETURNING id INTO event;
 
+            INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+            VALUES ('Task_Completed', CURRENT_DATE, FALSE, rec, event);
 
-		INSERT INTO task_completed_notification (id, notifies)
-         	VALUES (notification_id, event);
-      END LOOP;
-   END IF;
-   RETURN NEW;
+        END LOOP;
+    END IF;
+RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
 
-
 CREATE TRIGGER notify_task_update
-   AFTER UPDATE ON task
-   FOR EACH ROW
-   EXECUTE PROCEDURE notify_task_update();
+    AFTER UPDATE ON task
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_task_update();
 
 
 
@@ -579,7 +556,7 @@ CREATE OR REPLACE FUNCTION check_proj_member() RETURNS TRIGGER AS $BODY$
 BEGIN
    IF EXISTS (SELECT 1 FROM project_member WHERE NEW.account = project_member.account AND NEW.project = project_member.project) THEN
        RAISE EXCEPTION 'User is already a project member';
-   END IF;
+END IF;
 RETURN NEW;
 END
 $BODY$ LANGUAGE plpgsql;
@@ -592,117 +569,99 @@ CREATE TRIGGER check_proj_member
 
 
 
---TRIGGER10: Notifications must be sent to all assigned members and a project event with eventType = ‘Task_Completed’ must be created when a task is completed. -> BR21
+--TRIGGER10: Notifications must be sent to all project members when the project coordinator changes. -> BR20
 CREATE OR REPLACE FUNCTION notify_project_coordinator_change() RETURNS TRIGGER AS $$
 DECLARE
-   notification_id INT;
+notification_id INT;
    rec INT;
 
 
 BEGIN
-   IF EXISTS (
-	SELECT 1 
-	FROM project_member
-	WHERE account = NEW.project_coordinator_id
-	AND project = NEW.id
-) THEN
-   IF OLD.project_coordinator_id IS DISTINCT FROM NEW.project_coordinator_id THEN
-     FOR rec IN
-        SELECT project_member.account FROM project_member WHERE project = NEW.id
-     LOOP
-      INSERT INTO notification (create_date, viewed, emmited_to)
-      VALUES (CURRENT_DATE, FALSE, rec)
-      RETURNING id INTO notification_id;
-     
-      INSERT INTO coordinator_notification (id, notifies)
-      VALUES (notification_id, NEW.id);
-      END LOOP;
-   END IF;
-   RETURN NEW;
-   END IF;
-   RAISE EXCEPTION 'Project coordinator is not member of project';
+    IF EXISTS (
+    SELECT 1
+    FROM project_member
+    WHERE account = NEW.project_coordinator_id
+    AND project = NEW.id
+    ) THEN
+    IF OLD.project_coordinator_id IS DISTINCT FROM NEW.project_coordinator_id THEN
+    FOR rec IN
+    SELECT project_member.account FROM project_member WHERE project = NEW.id
+        LOOP
+            INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+            VALUES ('Coordinator_Change', CURRENT_DATE, FALSE, rec, NEW.id);
+
+        END LOOP;
+    END IF;
+RETURN NEW;
+END IF;
+  RAISE EXCEPTION 'Project coordinator is not member of project';
 END
 $$ LANGUAGE plpgsql;
 
 
 CREATE TRIGGER notify_project_coordinator_change
-   BEFORE UPDATE OF project_coordinator_id ON project
-   FOR EACH ROW
-   EXECUTE PROCEDURE notify_project_coordinator_change();
+    BEFORE UPDATE OF project_coordinator_id ON project
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_project_coordinator_change();
 
 
---TRIGGER11: Notifications must be sent when a task is completed, and a project event with eventType = 'Task_Assigned' must be created when a task is assigned to a project member.-> BR22
+
+--TRIGGER11: Notifications must be sent and a project event with eventType = 'Task_Assigned' must be created when a task is assigned to a project member. -> BR22
 CREATE OR REPLACE FUNCTION notify_task_assigned() RETURNS TRIGGER AS $$
 DECLARE
-   notification_id INT;
-   event INT;
+notification_id INT;
+    event INT;
 BEGIN
-	IF NOT EXISTS(
-	SELECT 1 
-	FROM account_task
-	WHERE account = NEW.account
-	AND task = NEW.task
-	) THEN
-     
-      INSERT INTO notification (create_date, viewed, emmited_to)
-      VALUES (CURRENT_DATE, FALSE, NEW.account)
-     	RETURNING id INTO notification_id;
-		
-	INSERT INTO project_event(account, task, eventType)
-	VALUES (NEW.account, NEW.task, 'Task_Assigned')
-	RETURNING id INTO event;
-		
+    IF NOT EXISTS(
+    SELECT 1
+    FROM account_task
+    WHERE account = NEW.account
+    AND task = NEW.task
+    ) THEN
 
+    INSERT INTO project_event(account, task, eventType)
+    VALUES (NEW.account, NEW.task, 'Task_Assigned')
+    RETURNING id INTO event;
 
-	INSERT INTO assigned_task_notification (id, notifies)
-     	VALUES (notification_id, event);
+INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+VALUES ('Assigned_Task', CURRENT_DATE, FALSE, NEW.account, event);
 
-
-   END IF;
-   RETURN NEW;
+END IF;
+RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
 
 
 CREATE TRIGGER notify_task_assigned
-   BEFORE INSERT ON account_task
-   FOR EACH ROW
-   EXECUTE PROCEDURE notify_task_assigned();
-
+    BEFORE INSERT ON account_task
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_task_assigned();
 
 
 
 --TRIGGER12: When an invitation is accepted, a notification must be sent to all current project members to inform them of the new member’s addition to the project. -> BR23
-
 CREATE OR REPLACE FUNCTION notify_accepted_invitation() RETURNS TRIGGER AS $$
 DECLARE
-  notification_id INT;
-  rec INT;
-
+notification_id INT;
+    rec INT;
 BEGIN
-
-   INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
-  
-   FOR rec IN
-       SELECT project_member.account FROM project_member WHERE project = NEW.project
-   LOOP
-       INSERT INTO notification (emmited_to) VALUES (rec)
-       RETURNING id INTO notification_id;
-   INSERT INTO accepted_invite_notification (id, notifies) VALUES (notification_id, NEW.project);
-   END LOOP;
-   RETURN NEW;
-
-
+INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
+FOR rec IN
+SELECT project_member.account FROM project_member WHERE project = NEW.project
+    LOOP
+INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, NEW.account, NEW.project);
+END LOOP;
+RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
 
 
---
 CREATE TRIGGER notify_accepted_invitation
-  AFTER UPDATE OF accepted
-  ON "invitation"
-  FOR EACH ROW
-  EXECUTE PROCEDURE notify_accepted_invitation();
+    AFTER UPDATE OF accepted
+    ON "invitation"
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_accepted_invitation();
 
 -----------------------------------------
 -- end
@@ -727,7 +686,9 @@ VALUES
 (9, 'Australia'),
 (10, 'Mexico');
 
-INSERT INTO city (id, name, country) 
+SELECT SETVAL('country_id_seq', (SELECT MAX(id) FROM country) + 1);
+
+INSERT INTO city (id, name, country)
 VALUES 
 (1, 'New York', 1),
 (2, 'Los Angeles', 1),
@@ -757,36 +718,39 @@ VALUES
 (26, 'Mexico City', 10),
 (27, 'Guadalajara', 10);
 
+SELECT SETVAL('city_id_seq', (SELECT MAX(id) FROM city) + 1);
+
 INSERT INTO account (id,username, password, name, email, workfield, city, blocked, admin, account_image_id)
 VALUES
-    (0,'unknown', 'hashed_password_1', 'Unknown', 'unknown@example.com', NULL, NULL, false, false, NULL), --Unknown 
-    (1,'admin_1', 'hashed_password_1', 'Alice Smith', 'alice.smith@example.com', 'Software Developer', NULL, false, true, NULL), --Project 0
-    (2,'adriana_almeida', 'hashed_password_2', 'Adriana Almeida', 'adriana.almeida@example.com', 'Software Developer', NULL, false, false, NULL),
-    (3,'bruno_aguiar', 'hashed_password_3', 'Bruno Aguiar', 'bruno.aguiar@example.com', 'Software Developer', NULL, false, false, NULL),
-    (4,'marta_silva', 'hashed_password_4', 'Marta Silva', 'marta.silva@example.com', 'Software Developer', NULL, false, false, NULL),
-    (5,'pedro_oliveira', 'hashed_password_5', 'Pedro Gonçalo Oliveira', 'pedro.oliveira@example.com', 'Software Developer', NULL, false, false, NULL),
-    (6,'marketing_user', 'hashed_password_6', 'Bob Johnson', 'bob.johnson@example.com', 'Marketing Specialist', NULL, false, false, NULL), --Project 1
-    (7,'tom_davis', 'hashed_password_7', 'Tom Davis', 'tom.davis@example.com', 'Task Manager', NULL, false, false, NULL),
-    (8,'jessica_turner', 'hashed_password_8', 'Jessica Turner', 'jessica.turner@example.com', 'Marketing Specialist', NULL, false, false, NULL),
-    (9,'michael_green', 'hashed_password_9', 'Michael Green', 'michael.green@example.com', 'Content Creator', NULL, false, false, NULL),
-    (10,'emily_walker', 'hashed_password_10', 'Emily Walker', 'emily.walker@example.com', 'Ad Placements Specialist', NULL, false, false, NULL),
-    (11,'dev_user', 'hashed_password_7', 'Charlie Brown', 'charlie.brown@example.com', 'Software Developer', NULL, false, false, NULL),--Project 2
-    (12,'daniel_king', 'hashed_password_11', 'Daniel King', 'daniel.king@example.com', 'Software Developer', NULL, false, false, NULL),
-    (13,'olivia_clark', 'hashed_password_12', 'Olivia Clark', 'olivia.clark@example.com', 'QA Tester', NULL, false, false, NULL),
-    (14,'noah_wright', 'hashed_password_13', 'Noah Wright', 'noah.wright@example.com', 'Backend Developer', NULL, false, false, NULL),
-    (15,'ava_scott', 'hashed_password_14', 'Ava Scott', 'ava.scott@example.com', 'Frontend Developer', NULL, false, false, NULL),
-    (16,'architecture_user', 'hashed_password_9', 'Eve White', 'eve.white@example.com', 'System Architect', NULL, false, false, NULL), --Project 3
-    (17,'lucas_perez', 'hashed_password_15', 'Lucas Perez', 'lucas.perez@example.com', 'Deployment Specialist', NULL, false, false, NULL),
-    (18,'ethan_carter', 'hashed_password_16', 'Ethan Carter', 'ethan.carter@example.com', 'System Architect', NULL, false, false, NULL),
-    (19,'mia_robinson', 'hashed_password_17', 'Mia Robinson', 'mia.robinson@example.com', 'Systems Designer', NULL, false, false, NULL),
-    (20,'samuel_harris', 'hashed_password_18', 'Samuel Harris', 'samuel.harris@example.com', 'System Architect', NULL, false, false, NULL),
-    (21,'chloe_martinez', 'hashed_password_19', 'Chloe Martinez', 'chloe.martinez@example.com', 'System Design Specialist', NULL, false, false, NULL),
-    (22, 'henry_douglas', 'hashed_password_20', 'Henry Douglas', 'henry.douglas@example.com', 'Data Analyst', NULL, false, false, NULL),
-    (23, 'sophia_lee', 'hashed_password_21', 'Sophia Lee', 'sophia.lee@example.com', 'Business Analyst', NULL, false, false, NULL),
-    (24, 'william_jones', 'hashed_password_22', 'William Jones', 'william.jones@example.com', 'Software Developer', NULL, false, false, NULL),
-    (25, 'amelia_moore', 'hashed_password_23', 'Amelia Moore', 'amelia.moore@example.com', 'QA Engineer', NULL, false, false, NULL),
-    (26, 'nathan_taylor', 'hashed_password_24', 'Nathan Taylor', 'nathan.taylor@example.com', 'System Administrator', NULL, false, false, NULL);
+    (0, 'unknown', '$2y$10$sDG7/jtFTLrnUY3KVwXPzOBB5S50MmOZMpzeUNikh9rIZ9SWuTKWa', 'Unknown', 'unknown@example.com', NULL, NULL, false, false, NULL), -- Password: hashed_password_1
+    (1, 'admin_1', '$2y$10$4ZZyLt7L1lN.rsFXhiXdmOk1tbeYahNx887YIU99KNcCcnmvMVao2', 'Alice Smith', 'alice.smith@example.com', 'Software Developer', NULL, false, true, NULL), -- Password: hashed_password_1
+    (2, 'adriana_almeida', '$2y$10$SlJHnh57wWgP3nzG3q.nJe8RxA53o5d9VYyAwEQAQgY3FtxBvYOfW', 'Adriana Almeida', 'adriana.almeida@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_2
+    (3, 'bruno_aguiar', '$2y$10$9fC32elQagBGfuRYs8mzf.wBopVjanVZqsPXp4yv7xFGimxdkWdq.', 'Bruno Aguiar', 'bruno.aguiar@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_3
+    (4, 'marta_silva', '$2y$10$H2ewvYnZalWlQ80hrT3ntuS4qVaRmi/0ZhPxCC49Zq5Pjxg9KzUka', 'Marta Silva', 'marta.silva@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_4
+    (5, 'pedro_oliveira', '$2y$10$Nz7JO66Immiedb7SJK0YrOag1nrJMUq6kL5hbOdUdTkKzp9ZpRGVK', 'Pedro Gonçalo Oliveira', 'pedro.oliveira@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_5
+    (6, 'marketing_user', '$2y$10$me6s8Uz7iq0E1KyMSEPpmeHoovtm12rM7k9Zcb4AFd1MosBZDeB/2', 'Bob Johnson', 'bob.johnson@example.com', 'Marketing Specialist', NULL, false, false, NULL), -- Password: hashed_password_6
+    (7, 'tom_davis', '$2y$10$lOzdbZYZ3vz.CFIVvs8Zu.kvFAgpDHG5V9jJTRi5ik/7K36Jia3pi', 'Tom Davis', 'tom.davis@example.com', 'Task Manager', NULL, false, false, NULL), -- Password: hashed_password_7
+    (8, 'jessica_turner', '$2y$10$bvo8jhK3bxcZWsvezc16.uDqNm3v.njGgCsr.ChHDT9f.HvmsT16C', 'Jessica Turner', 'jessica.turner@example.com', 'Marketing Specialist', NULL, false, false, NULL), -- Password: hashed_password_8
+    (9, 'michael_green', '$2y$10$53ISNe9gZsapx9cxIYqMburf.5N4/VkdohJeU9/SJkO0pkKYpDW.S', 'Michael Green', 'michael.green@example.com', 'Content Creator', NULL, false, false, NULL), -- Password: hashed_password_9
+    (10, 'emily_walker', '$2y$10$y.uOu58OX5h.xMcwHNW71.HYtXc/zuA2WEvv/p4xAKZRvzJgLnHIu', 'Emily Walker', 'emily.walker@example.com', 'Ad Placements Specialist', NULL, false, false, NULL), -- Password: hashed_password_10
+    (11, 'dev_user', '$2y$10$1VycM8VwKoYZLsA8j8gI4e7l4oWujSKlc51IATMd9sflRxhkBqOuS', 'Charlie Brown', 'charlie.brown@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_11
+    (12, 'daniel_king', '$2y$10$AxcRkeQrhRzvSIEj0kySMuATQdR54IYVfCOGKDkoDToHsOGGMidDS', 'Daniel King', 'daniel.king@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_12
+    (13, 'olivia_clark', '$2y$10$82V3zShtHBOvGWqOYNReJOqUsOe7kZVo.GVtAdltimLWfEE4pmIA.', 'Olivia Clark', 'olivia.clark@example.com', 'QA Tester', NULL, false, false, NULL), -- Password: hashed_password_13
+    (14, 'noah_wright', '$2y$10$gj5BI2BuJk8g4oJrpamhheYJqBV0CDdoBLC6kiWK4cMOm04FBRX46', 'Noah Wright', 'noah.wright@example.com', 'Backend Developer', NULL, false, false, NULL), -- Password: hashed_password_14
+    (15, 'ava_scott', '$2y$10$bgolGf1bHK8qRgGQfRbGu.6YeDC/COyAcrpA0KKbFuhmREKvBBGo.', 'Ava Scott', 'ava.scott@example.com', 'Frontend Developer', NULL, false, false, NULL), -- Password: hashed_password_15
+    (16, 'architecture_user', '$2y$10$zg2FjEpBO9XhCoxPlSnBrOAt/2BiHQ3tFAW.KKvSF.1CHhzP/g8sa', 'Eve White', 'eve.white@example.com', 'System Architect', NULL, false, false, NULL), -- Password: hashed_password16
+    (17, 'lucas_perez', '$2y$10$1dFAOjPKhcFcEtMX3D7ayetip43W4d7eDaUYb6pFtYIJmZ8yYN/SS', 'Lucas Perez', 'lucas.perez@example.com', 'Deployment Specialist', NULL, false, false, NULL), -- Password: hashed_password_17
+    (18, 'ethan_carter', '$2y$10$I6jabJbBEnnmjTHY9ymyOegnHTI6ZnG96t/c.Y7RDLFQhVT5cLBnm', 'Ethan Carter', 'ethan.carter@example.com', 'System Architect', NULL, false, false, NULL), -- Password: hashed_password_18
+    (19, 'mia_robinson', '$2y$10$9s69051B.7TbI0gwLKmwI.CQMntkfrelFONWQIlRar4kYZ6SUf5P6', 'Mia Robinson', 'mia.robinson@example.com', 'Systems Designer', NULL, false, false, NULL), -- Password: hashed_password_19
+    (20, 'samuel_harris', '$2y$10$l/n7zT910pEJFBR1tIGoJ..DKr4SYMY2PgWeDB3ElTJ3g9G0/xzku', 'Samuel Harris', 'samuel.harris@example.com', 'System Architect', NULL, false, false, NULL), -- Password: hashed_password_20
+    (21, 'chloe_martinez', '$2y$10$SYCQ473PgaymiAxuKVKn5uAWUMGMfJD755RPeFgLbIFDPxMBZVnrO', 'Chloe Martinez', 'chloe.martinez@example.com', 'System Design Specialist', NULL, false, false, NULL), -- Password: hashed_password_21
+    (22, 'henry_douglas', '$2y$10$SBgfY9OpBwi.45sxw/UMLeD9rKl9botWNIE1lmPQqStTSYD/8.omq', 'Henry Douglas', 'henry.douglas@example.com', 'Data Analyst', NULL, false, false, NULL), -- Password: hashed_password_22
+    (23, 'sophia_lee', '$2y$10$wB71t7995BoT5/tXRbNTN.afipvvZ2.TSzME87k3cwLHq1fpgQPBu', 'Sophia Lee', 'sophia.lee@example.com', 'Business Analyst', NULL, false, false, NULL), -- Password: hashed_password_23
+    (24, 'william_jones', '$2y$10$MTWVEIgdUyLyRFA4SSZ.PO9DUacHaxRScmMkbqgsWCoISFZZTU/nq', 'William Jones', 'william.jones@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_24
+    (25, 'amelia_moore', '$2y$10$wB71t7995BoT5/tXRbNTN.afipvvZ2.TSzME87k3cwLHq1fpgQPBu', 'Amelia Moore', 'amelia.moore@example.com', 'QA Engineer', NULL, false, false, NULL), -- Password: hashed_password_23
+    (26, 'nathan_taylor', '$2y$10$MTWVEIgdUyLyRFA4SSZ.PO9DUacHaxRScmMkbqgsWCoISFZZTU/nq', 'Nathan Taylor', 'nathan.taylor@example.com', 'System Administrator', NULL, false, false, NULL); -- Password: hashed_password_24
 
+SELECT SETVAL('account_id_seq', (SELECT MAX(id) FROM account) + 1);
 
 INSERT INTO project (id,name, description, isPublic, archived, createDate, finishDate, project_coordinator_id)
 VALUES
@@ -795,6 +759,7 @@ VALUES
     (2,'Software Development Project', 'A project to design, develop, and deploy a software application', false, false, CURRENT_DATE, NULL, 10),
     (3,'System Architecture Design Project', 'A project to design the architecture and models for a new system', false, false, CURRENT_DATE, NULL, 15);
 
+SELECT SETVAL('project_id_seq', (SELECT MAX(id) FROM project) + 1);
 
 INSERT INTO project_member (account, project, is_favourite, forum_component, analytics_component, members_component, productivity_component)
 VALUES
@@ -818,7 +783,6 @@ VALUES
     (19, 3, false, 'None', 'None', 'None', 'None'), -- Mia Robinson
     (20, 3, false, 'None', 'None', 'None', 'None'); -- Samuel Harris
 
-
 INSERT INTO invitation (id,project, account, accepted)
 VALUES
     (0,2, 15, false), -- Invitation for Ava Scott to Project 2
@@ -830,6 +794,7 @@ VALUES
     (6, 2, 25, false), -- Invitation for Amelia Moore to Project 2
     (7, 3, 26, false); -- Invitation for Nathan Taylor to Project 3
 
+SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 INSERT INTO task_table (id, name, project, position)
 VALUES
@@ -862,6 +827,7 @@ VALUES
     (26,'Pending Approval', 3, 5),
     (27,'Completed', 3, 6); 
 
+SELECT SETVAL('task_table_id_seq', (SELECT MAX(id) FROM task_table) + 1);
 
 INSERT INTO task (id, task_table, name, description, start_date, finish_date, priority, position)
 VALUES
@@ -900,6 +866,7 @@ VALUES
     (28, 25, 'Review Task Completion', 'Ensure tasks meet quality standards.', CURRENT_DATE, NULL, 'High', 0),
     (29, 26, 'Approval Meeting', 'Hold a meeting to approve project milestones.', CURRENT_DATE, NULL, 'High', 0);
 
+SELECT SETVAL('task_id_seq', (SELECT MAX(id) FROM task) + 1);
 
 INSERT INTO account_task (account, task) 
 VALUES 
@@ -934,7 +901,6 @@ VALUES
     (19, 28),  -- Mia Robinson assigned to "Review Task Completion"
     (20, 29);  -- Samuel Harris assigned to "Approval Meeting"
 
-
 INSERT INTO comment (id, account, project, content, create_date, task)
 VALUES 
     (0, 1, 0, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
@@ -945,6 +911,8 @@ VALUES
     (5, 11, 2, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
     (6, 16, 3, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
 
+SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
+
 INSERT INTO forum_message (id, account, project, content, create_date)
 VALUES 
     (0, 1, 0, 'Welcome to the Project Management System! Let’s get started!', CURRENT_TIMESTAMP), -- Alice Smith in Project 0
@@ -954,18 +922,7 @@ VALUES
     (4, 11, 2, 'Please review the wireframes I uploaded.', CURRENT_TIMESTAMP),                     -- Charlie Brown in Project 2
     (5, 16, 3, 'Architecture design phase is almost complete.', CURRENT_TIMESTAMP);                -- Eve White in Project 3
 
-
--- Update SERIAL counters
-SELECT setval('country_id_seq', (SELECT MAX(id) FROM country));
-SELECT setval('city_id_seq', (SELECT MAX(id) FROM city));
--- SELECT setval('account_image_id_seq', (SELECT MAX(id) FROM account_image));
-SELECT setval('account_id_seq', (SELECT MAX(id) FROM account));
-SELECT setval('project_id_seq', (SELECT MAX(id) FROM project));
-SELECT setval('invitation_id_seq', (SELECT MAX(id) FROM invitation));
-SELECT setval('task_table_id_seq', (SELECT MAX(id) FROM task_table));
-SELECT setval('task_id_seq', (SELECT MAX(id) FROM task));
-SELECT setval('comment_id_seq', (SELECT MAX(id) FROM comment));
-SELECT setval('forum_message_id_seq', (SELECT MAX(id) FROM forum_message));
+SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
 
 -----------------------------------------
 -- end

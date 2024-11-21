@@ -9,4 +9,28 @@ class ForumMessage extends Model
 {
     use HasFactory;
     public $timestamps = false;
+
+    protected $table = 'forum_message';
+
+    protected $fillable = [
+        'account',
+        'project',
+        'content',
+        'create_date'
+    ];
+
+    protected $casts =[
+        'create_date' => 'datetime',
+        'content' => 'string',
+    ];
+
+    public function account()
+    {
+        return $this->belongsTo(Account::class, 'account');
+    }
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class, 'project');
+    }
 }

@@ -8,6 +8,8 @@ use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 
 use App\Models\Card;
+use App\Models\City;
+use App\Models\Country;
 
 class CardController extends Controller
 {
@@ -16,16 +18,7 @@ class CardController extends Controller
      */
     public function show(string $id): View
     {
-        // Get the card.
-        $card = Card::findOrFail($id);
-
-        // Check if the current user can see (show) the card.
-        $this->authorize('show', $card);  
-
-        // Use the pages.card template to display the card.
-        return view('pages.card', [
-            'card' => $card
-        ]);
+        return view('pages.card');
     }
 
     /**
@@ -37,25 +30,17 @@ class CardController extends Controller
         if (!Auth::check()) {
             // Not logged in, redirect to login.
             return redirect('/login');
-
         } else {
-            // The user is logged in.
-
-            // Get cards for user ordered by id.
-            $cards = Auth::user()->cards()->orderBy('id')->get();
-
-            // Check if the current user can list the cards.
-            $this->authorize('list', Card::class);
-
-            // The current user is authorized to list cards.
-
-            // Use the pages.cards template to display all cards.
+            $user = Auth::user();
+            $city = $user->city ? City::find($user->city) : null;
+            $country = $city ? Country::find($city->country) : null;
             return view('pages.cards', [
-                'cards' => $cards
+                'user' => $user,
+                'city' => $city,
+                'country' => $country,
             ]);
         }
     }
-
     /**
      * Creates a new card.
      */

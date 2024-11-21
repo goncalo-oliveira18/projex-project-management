@@ -1,0 +1,163 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Project;
+use Illuminate\Http\Request;
+use App\Models\Task;
+use App\Models\Account;
+
+use Illuminate\View\View;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+
+
+class ProjectController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function list(Request $request)
+    {
+        if (!Auth::check()){
+            return redirect('/login');
+        } 
+        
+        else{
+            $search = $request->input('search', '');
+            $projects = [];
+            if ($search) {
+                $projects = Auth::user()->projects()->selectraw(
+                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                    [$search]
+                )->whereRaw(
+                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                    [$search]
+                )->orderByDesc('rank')->get();
+                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
+                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                    [$search]
+                )->whereRaw(
+                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                    [$search]
+                )->orderByDesc('rank')->get();
+            } else {
+                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->get();
+                $projects = Auth::user()->projects()->orderBy('id')->get();
+            }
+            return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
+        }
+    }
+
+    public function searchAjax(Request $request)
+    {
+        if (!Auth::check()){
+            return redirect('/login');
+        }
+
+        else {
+            $search = $request->input('search', '');
+            $projects = Auth::user()->projects()->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->get();
+
+            return response()->json(['projects' => $projects]);
+        }
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+    
+        return view('pages.createProject');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'isPublic' => 'required|boolean',
+            'finishDate' => 'nullable|date|after_or_equal:today',
+        ]);
+
+        $project = new Project();
+        //$project->id = 18; 
+        $project->name = $request->name;
+        $project->description = $request->description;
+        $project->project_coordinator_id = Auth::user()->id;
+        $project->save();
+
+        $user = Auth::user();
+        $user->projects()->attach($project->id, ['is_favourite' => false]);
+        $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
+
+        return redirect()->route('projects')->with('success', 'Projeto criado com sucesso!');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show($id)
+    {
+        if(!Auth::check()) return redirect('/login');
+
+        $user = Auth::user();
+        $projects = Auth::user()->projects()->orderBy('id')->get();
+        $project = Project::with(['members', 'coordinator'])->find($id);
+
+        $this->authorize('memberAccess', $project); // nao a funcionar 
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects]);
+    }
+
+    public function removeUserFromProject(Project $project, Account $user)
+    {
+        $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
+            $query->where('project', $project->id);
+        })->get();
+    
+        foreach ($tasks as $task) {
+            $task->accounts()->detach($user->id);
+        }
+
+        $project->members()->detach($user->id);
+
+        return redirect()->back()->with('success', 'User removed from the project.');
+    }
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Project $project)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Project $project)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Project $project)
+    {
+        //
+    }
+}

@@ -1,0 +1,299 @@
+/* Profile Page Styling */
+.profile-page {
+    display: flex;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin-bottom: 10px;
+}
+
+.projects-page {
+    padding: 20px;
+    padding-top: 5px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+
+
+/* Profile Details Styling */
+.profile-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    padding-bottom: 0px;
+    border-bottom: #000000  ;
+}
+
+.profile-details {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-photo .image-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+
+.user-info {
+    margin-left: 20px;
+    flex-grow: 1;
+}
+
+.user-info h2 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.user-info h2 span {
+    font-size: 1rem;
+    color: #888;
+    margin-left: 10px;
+}
+
+.user-info p {
+    color: #555;
+    margin: 10px 0;
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.contact-info li {
+    margin: 5px 0;
+}
+
+.edit-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.edit-button:hover {
+    background-color: #45a049;
+}
+
+#user-projects {
+    margin: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    font-size: 24px;
+    color: #333;
+    margin-top: 15px;
+    
+}
+
+.project {
+    background-color: #ffffff;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.project h3 {
+    font-size: 20px;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+.project h4 {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 10px;
+}
+.project h5 {
+    font-size: 15px;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.task_table_column ul{
+    font-size: 12px; 
+    list-style: disc;
+}
+
+div.task-name{
+    padding-right: 0;
+}
+
+.project li p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.task_table_wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+    gap: 10px;
+    padding: 10px;
+}
+
+.task_table_column {
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+
+.project form button {
+    height: 25px;
+    color: white;
+    border: none;
+    margin-bottom: 0px;
+    margin-top: 5px;
+    font-size: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+}
+
+.project-name {
+    display: flex; 
+    justify-content: space-between;
+}
+
+
+.project-name h3 {
+    font-size: 25px;
+    margin: 0; 
+}
+
+.project-name form button {
+    margin: 0;
+    line-height: 1;
+    padding: 0 10px;
+    height: 30px; 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+}
+
+.project form button:hover {
+    background-color: #6a6363;
+}
+
+.project .task-table {
+    margin-top: 15px;
+}
+
+.task_table{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px; 
+    list-style-type: none; 
+    padding: 0;
+}
+
+.project .task-table strong {
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.project .task-table li {
+    font-size: 16px;
+    color: #555;
+    margin-left: 20px;
+    position: relative;
+}
+
+.project .task-table li form button {
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background-color 0.3s;
+}
+
+.project .task-table li form button:hover {
+    background-color: #6a6363;
+}
+
+.project .task-table li.no-tasks, .project .no-task-tables {
+    font-style: italic;
+    color: #888;
+}
+
+button[onclick] {
+    cursor: pointer;
+}
+
+.user-info p {
+    color: #555;
+    margin: 10px 0;
+}
+
+.task-item {
+    display: flex;
+     margin-bottom: 10px; 
+    font-size: 12px;
+    list-style: none; 
+    position: relative;
+    padding-left: 20px; 
+}
+
+.task-item::before {
+    content: "•"; 
+    position: absolute;
+    left: 0; 
+    color: black; 
+    font-size: 16px; 
+    line-height: 1; 
+}
+
+.task-name {
+    flex-grow: 1;
+}
+
+.remove-task-form {
+    margin-left: 5px;
+    width: 50px;
+}
+
+button.delete-button {
+    font-size: 12px; 
+    padding: 2px 6px; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+
+.delete-button:hover {
+    background-color: #6a6363; 
+}

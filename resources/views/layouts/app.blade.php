@@ -8,29 +8,72 @@
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+
+        @if (Request::is('account'))
+            <link href="{{ url('css/account.css') }}" rel="stylesheet">
+        @endif
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+        @if (Request::is('admin'))
+            <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+        @endif
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        @if (Request::is('projects'))
+            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer>
+            </script>
+        @endif
     </head>
     <body>
-        <main>
-            <header>
-                <h1><a href="{{ url('/cards') }}">Thingy!</a></h1>
+    <main>
+        <header>
+            <div class="header">
+                <div class="logo">
+                    <a href="{{ url('/') }}">
+                        <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                    </a>
+                </div>
                 @if (Auth::check())
-                    <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
+                    @if (Request::is('project/*'))
+                        <h1 id="projectName">{{ $project->name }}</h1>
+                    @endif
+                    <div class="header-icons">
+                        <a href="/invitations"><i class="fas fa-envelope"></i></a>
+                        <a href="/notifications"><i class="fas fa-bell"></i></a>
+                        <div class="profile-menu">
+                            <nav class="profile-dropdown">
+
+                                @if(empty(Auth::user()->account_image))
+                                <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
+                                @else
+                                    <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
+                                @endif
+
+                                <ul class ="dropdown-content">
+                                    <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                    @if (Auth::user()->admin)
+                                        <li>
+                                            <a href="{{ url('/admin') }}" >Admin</a>
+                                        </li>
+                                    @endif
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
                 @endif
-            </header>
-            <section id="content">
-                @yield('content')
-            </section>
-        </main>
+            </div>
+        </header>
+        <section id="content">
+            @yield('content')
+        </section>
+    </main>
     </body>
 </html>
