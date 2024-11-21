@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\Account;
 use App\Models\TaskTable;
 use App\Models\ProjectEvent;
 use Illuminate\Http\Request;
@@ -121,4 +122,10 @@ class TaskController extends Controller
         return redirect()->route('task', $task->id)->with('success', 'Task created successfully.');
     }
 
+    public function removeUser(Task $task, Account $user)
+    {
+        $task->accounts()->detach($user->id);
+
+        return redirect()->back()->with('success', 'User removed from the task successfully.');
+    }
 }

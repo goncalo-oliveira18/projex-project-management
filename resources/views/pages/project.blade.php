@@ -3,10 +3,9 @@
 @section('content')
 <script src="{{ asset('js/task.js') }}" defer></script>
 <div class="project-details">
-    <h1>{{ $project->name }}</h1>
     <p><strong>Description:</strong> {{ $project->description }}</p>
 
-    @if ($project->coordinator)
+    {{--@if ($project->coordinator)
         <p><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>
     @endif
 
@@ -15,6 +14,7 @@
         @foreach ($project->members as $member)
             <li>
                 <strong>{{ $member->name }}</strong>
+
                 @if ($member->id == $user->id)
                     <ul>
                         <li><strong>Forum Component:</strong> {{ $member->pivot->forum_component }}</li>
@@ -25,9 +25,13 @@
                 @endif
             </li>
         @endforeach
-    </ul>
+    </ul>--}}
 
-    @include('pages.taskTables', ['taskTables' => $taskTables]) 
+
+
+    <a href="{{ route('taskTables.show', ['project' => $project->id]) }}">Full Page</a>
+    @include('pages.taskTables', ['taskTables' => $taskTables])
+
 
     <a href="{{ route('projects') }}">Back to Projects</a>
 </div>

@@ -62,7 +62,7 @@ class Account extends Authenticatable
     /**
      * Define relationship with the City model.
      */
-    public function city(): BelongsTo
+    public function city()
     {
         return $this->belongsTo(City::class, 'city');
     }

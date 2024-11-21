@@ -19,4 +19,4 @@ Route::middleware('auth:sanctum')->get('/account', function (Request $request) {
 });
 
 Route::middleware('auth')->get('/project/{id}', [ProjectController::class, 'show'])->name('projects.show');
-Route::middleware(['auth', 'is_admin'])->get('/admin', [AccountController::class, 'listUsers']);
+Route::middleware(['auth', 'is_admin'])->get('/admin', [AdminController::class, 'listUsers']);

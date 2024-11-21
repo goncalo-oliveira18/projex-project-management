@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use App\Models\Task;
+use App\Models\Account;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+
 
 
 class ProjectController extends Controller
@@ -82,6 +85,20 @@ class ProjectController extends Controller
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables]);
     }
 
+    public function removeUserFromProject(Project $project, Account $user)
+    {
+        $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
+            $query->where('project', $project->id);
+        })->get();
+    
+        foreach ($tasks as $task) {
+            $task->accounts()->detach($user->id);
+        }
+
+        $project->members()->detach($user->id);
+
+        return redirect()->back()->with('success', 'User removed from the project.');
+    }
     /**
      * Show the form for editing the specified resource.
      */

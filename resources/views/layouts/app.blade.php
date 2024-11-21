@@ -13,9 +13,15 @@
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
-        <link href="{{ url('css/account.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
+
+        @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
+            <link href="{{ url('css/account.css') }}" rel="stylesheet">
+        @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+        @if (Request::is('admin'))
+            <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+        @endif
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -33,6 +39,9 @@
                     </a>
                 </div>
                 @if (Auth::check())
+                    @if (Request::is('project/*'))
+                        <h1 id="projectName">{{ $project->name }}</h1>
+                    @endif
                     <div class="header-icons">
                         <a href="/invitations"><i class="fas fa-envelope"></i></a>
                         <a href="/notifications"><i class="fas fa-bell"></i></a>
@@ -44,18 +53,16 @@
                                 @else
                                     <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
                                 @endif
-                                     
-                                    <ul class ="dropdown-content">
-                                        <li><a href="{{ url('/logout') }}">Logout</a></li>
-                                        @if (Auth::user()->admin)
-                                            <li>
-                                                <a href="{{ url('/admin') }}" >Manage Users</a>
-                                            </li>
-                                        @endif
-                                    </ul>
 
-                                </nav>
-                            </div>
+                                <ul class ="dropdown-content">
+                                    <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                    @if (Auth::user()->admin)
+                                        <li>
+                                            <a href="{{ url('/admin') }}" >Admin</a>
+                                        </li>
+                                    @endif
+                                </ul>
+                            </nav>
                         </div>
                     </div>
                 @endif

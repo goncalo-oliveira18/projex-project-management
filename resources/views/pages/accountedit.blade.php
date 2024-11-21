@@ -4,21 +4,29 @@
 
 @section('content')
 <script src={{ asset('js/register.js') }} defer></script>
+@if (Auth::check() && Auth::user()->admin && $isAdminViewingFromAdmin)
+        <a href="{{ route('admin.users') }}" class="btn btn-secondary go-back-button">Go Back</a>
+    @endif
 <section id="edit-profile" class="profile-page">
+    
     <div class="profile-content">
-    <form method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
+    @if (Auth::user()->admin)
+        <h2>{{ $account->name }} Profile</h2>
+    @endif
+    
+    <form method="POST" class ="remove-button" action="{{ route('account.update', ['id' => $account->id]) }}">
         {{ csrf_field() }}
         {{ method_field('PUT') }}
 
         <div class="profile-photo">
             <div class="image-container">
-                @if(Auth::user()->accountImage)
-                    <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
-                @else
+                @if(empty(Auth::user()->account_image))
                     <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
+                @else
+                    <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
                 @endif
             </div>
-            <input id="account_image" type="file" name="account_image" accept="image/png">
+            <input type="file" name="account_image" accept="image/*">
         </div>
 
         <label for="name">Name</label>
@@ -90,5 +98,55 @@
     </form>
 
     </div>
-</section>
+    </section> 
+    <section id="edit-projects" class="projects-page"> 
+    
+@if (Auth::user()->admin && $isAdminViewingFromAdmin)
+<h2>{{ $account->name }} Projects</h2>
+        @forelse ($projects as $project)
+            <div class="project">
+                <div class="project-name">
+                <h3>{{ $project->name }}</h3> 
+                
+                <form method="POST" action="{{ route('projects.removeUser', ['project' => $project->id, 'user' => $account->id]) }}" style="display:inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" onclick="return confirm('Are you sure you want to remove this user from the project?')">
+                        Remove Project
+                    </button>
+                </form>
+                </div>
+                <h4>{{ $project->description }}</h4>
+                <div class="task_table_wrapper">
+                    @forelse ($project->taskTables as $taskTable)
+                        <div class="task_table_column">
+                            <h5><strong>{{ $taskTable->name }}</strong></h5>
+                            <ul>
+                            @forelse ($taskTable->tasks as $task)
+                                <li class="task-item">
+                                    <div class="task-name"><strong>{{ $task->name }}</strong></div>
+                                    <form action="{{ route('tasks.removeUser', ['task' => $task->id, 'user' => $account->id]) }}" method="POST" class="remove-task-form">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to remove this user from the task?')">
+                                            Remove
+                                        </button>
+                                    </form>
+                                </li>
+                            @empty
+                                <li>No tasks assigned in this task table.</li>
+                            </ul>
+                            @endforelse
+                        </div>
+                    @empty
+                        <li>No task tables available in this project.</li>
+                    @endforelse
+                </div>
+</div>
+        @empty
+            <p>This user is not part of any projects.</p>
+        @endforelse
+    </section>
+@endif
+
 @endsection
