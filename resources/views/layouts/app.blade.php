@@ -40,9 +40,9 @@
                                 <nav class="profile-dropdown">
                                     
                                 @if(Auth::user()->accountImage)
-                                    <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
+                                    <a href="{{url('/account')}}"><img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture"></a>
                                 @else
-                                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
+                                    <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
                                 @endif
                                      
                                     <ul class ="dropdown-content">
