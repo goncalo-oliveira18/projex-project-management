@@ -3,31 +3,32 @@
 @section('title', 'Profile')
 
 @section('content')
-    <section id="account-info" class="profile-page">
-
-        <div class="profile-content">
-
-            <div class="profile-details">
-                <div class="profile-photo">
-                    <div class="image-container">
-                    @if(Auth::user()->accountImage)
-                        <img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture">
-                    @else
-                        <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
-                    @endif
-                    </div>
-                </div>
-                <div class="user-info">
-                    <h2>{{ $account->name }} <span>{{ '@' . $account->username }}</span></h2>
-                    <p>{{ $account->description }}</p>
-                    <ul class="contact-info">
-                        <li>Email: {{ $account->email }}</li>
-                        <li>Location: {{ $city ? $city->name : 'No city' }}, {{ $country ? $country->name : 'No country' }}</li>
-                        <li>Work field: {{ $account->workfield }}</li>
-                    </ul>
-                    <a href="/edit-account" class="edit-button">Edit</a>
-                </div>
+<section id="account-info" class="profile-page">
+    <div class="profile-container">
+        <!-- Left Section: Profile Photo and Edit Button -->
+        <div class="left-section">
+            <div class="profile-photo">
+                @if(Auth::user()->accountImage)
+                    <img src="{{ Auth::user()->accountImage->image }}" alt="Profile Picture">
+                @else
+                    <img src="/assets/account/defaultUser.png" alt="Profile Picture">
+                @endif
             </div>
+            <a href="/edit-account" class="edit-profile-button">Edit Profile</a>
         </div>
-    </section>
+
+        <!-- Right Section: User Details -->
+        <div class="right-section">
+            <div class="profile-header-bar">
+                <h1>{{ $account->name }}</h1>
+                <p>{{ '@' . $account->username }}</p>
+            </div>
+            <ul class="contact-info">
+                <li><strong>Email:</strong> {{ $account->email }}</li>
+                <li><strong>Location:</strong> {{ $city ? $city->name : 'No city' }}, {{ $country ? $country->name : 'No country' }}</li>
+                <li><strong>Work Field:</strong> {{ $account->workfield }}</li>
+            </ul>
+        </div>
+    </div>
+</section>
 @endsection

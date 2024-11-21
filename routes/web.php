@@ -75,7 +75,8 @@ Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
     //Route::put('/account/update', 'update')->name('account.update');
-    Route::put('/account/update/{id?}', [AccountController::class, 'update'])->name('account.update');
+    Route::put('/account/update/{id?}', 'update')->name('account.update');
+    Route::put('/account/updatePassword/{id?}', 'updatePassword')->name('account.update.password');
     //Route::get('/admin', 'listUsers')->name('admin.show');
 
 });

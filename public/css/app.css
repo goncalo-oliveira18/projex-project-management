@@ -128,11 +128,11 @@ header .round-photo{
     max-width: 20em;
     border: 1px solid #d2afe7;
   }
-  #content > form .error {
+  form .error {
     font-weight: bold;
     color: #ff3333;
   }
-  #content > form .success {
+  form .success {
     font-weight: bold;
     color: #106af1;
   }

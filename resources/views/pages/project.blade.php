@@ -98,26 +98,41 @@
                 <div class="task-attribute">
                     <label for="editTaskName" class="form-label">Name</label>
                     <input type="text" class="form-control" id="editTaskName" name="name" required>
+                    @if ($errors->has('editTaskName'))
+                        <span class="error" >{{ $errors->first('editTaskName') }}</span>
+                    @endif
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskDescription" class="form-label">Description</label>
                     <textarea class="form-control" id="editTaskDescription" name="description"></textarea>
+                    @if ($errors->has('editTaskDescription'))
+                        <span class="error" >{{ $errors->first('editTaskDescription') }}</span>
+                    @endif
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskStartDate" class="form-label">Start Date</label>
                     <input type="date" class="form-control" id="editTaskStartDate" name="start_date"required>
+                    @if ($errors->has('editTaskStartDate'))
+                        <span class="error" >{{ $errors->first('editTaskStartDate') }}</span>
+                    @endif
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskDeliveryDate" class="form-label">Delivery Date</label>
                     <input type="date" class="form-control" id="editTaskDeliveryDate" name="delivery_date">
+                    @if ($errors->has('editTaskDeliveryDate'))
+                        <span class="error" >{{ $errors->first('editTaskDeliveryDate') }}</span>
+                    @endif
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskFinishDate" class="form-label">Finish Date</label>
                     <input type="date" class="form-control" id="editTaskFinishDate" name="finish_date">
+                    @if ($errors->has('editTaskFinishDate'))
+                        <span class="error" >{{ $errors->first('editTaskFinishDate') }}</span>
+                    @endif
                 </div>
 
                 <div class="task-attribute">
@@ -127,6 +142,9 @@
                         <option value="Medium">Medium</option>
                         <option value="Low">Low</option>
                     </select>
+                    @if ($errors->has('editTaskPriority'))
+                        <span class="error" >{{ $errors->first('editTaskPriority') }}</span>
+                    @endif
                 </div>
 
                 <button type="submit" class="btn btn-primary">Update Task</button>
