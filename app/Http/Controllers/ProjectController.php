@@ -9,6 +9,7 @@ use App\Models\Account;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 
 
@@ -27,14 +28,20 @@ class ProjectController extends Controller
             $query = $request->input('query', '');
             $projects = [];
             if ($query) {
-                $projects = Auth::user()->projects()->whereRaw(
-                    "to_tsvector('english', name || ' ' || description) @@ plainto_tsquery('english', ?)",
-                    ["{$query}*"]
-                )->orderBy('id')->get();
-                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->whereRaw(
-                    "to_tsvector('english', name || ' ' || description) @@ plainto_tsquery('english', ?)",
-                    ["{$query}*"]
-                )->orderBy('id')->get();
+                $projects = Auth::user()->projects()->selectraw(
+                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                    [$query]
+                )->whereRaw(
+                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                    [$query]
+                )->orderByDesc('rank')->get();
+                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
+                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                    [$query]
+                )->whereRaw(
+                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                    [$query]
+                )->orderByDesc('rank')->get();
             } else {
                 $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->get();
                 $projects = Auth::user()->projects()->orderBy('id')->get();
@@ -51,10 +58,13 @@ class ProjectController extends Controller
 
         else {
             $query = $request->input('query', '');
-            $projects = Auth::user()->projects()->whereRaw(
-                "to_tsvector('simple', name || ' ' || description) @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+            $projects = Auth::user()->projects()->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
                 [$query]
-            )->orderBy('id')->get();
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                [$query]
+            )->orderByDesc('rank')->get();
 
             return response()->json(['projects' => $projects]);
         }
