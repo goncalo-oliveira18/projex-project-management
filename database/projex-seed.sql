@@ -48,7 +48,7 @@ CREATE TABLE city (
 -- R03: account_image
 CREATE TABLE account_image (
     id serial PRIMARY KEY,
-    image BYTEA NOT NULL
+    image VARCHAR(255) NOT NULL
 );
 
 
@@ -146,7 +146,7 @@ CREATE TABLE project_event (
     account INT NOT NULL REFERENCES account(id),
     task INT NOT NULL REFERENCES task(id),
     date DATE NOT NULL DEFAULT CURRENT_DATE CHECK (date <= CURRENT_DATE),
-    eventType VARCHAR(255) NOT NULL
+    event_type EventType NOT NULL
 );
 
 
@@ -371,7 +371,7 @@ BEGIN
     LOOP
         DELETE FROM account_task
         WHERE account = OLD.account AND task = task_id;
-        INSERT INTO project_event (account, task, eventType) 
+        INSERT INTO project_event (account, task, event_type) 
         VALUES (OLD.account, task_id, 'Task_Unassigned'); 
     END LOOP;
 
@@ -531,7 +531,7 @@ BEGIN
     FROM account_task
     WHERE task = NEW.id
         LOOP
-            INSERT INTO project_event(account, task, eventType)
+            INSERT INTO project_event(account, task, event_type)
             VALUES (rec, NEW.id, 'Task_Completed')
                 RETURNING id INTO event;
 
@@ -606,7 +606,7 @@ CREATE TRIGGER notify_project_coordinator_change
 
 
 
---TRIGGER11: Notifications must be sent and a project event with eventType = 'Task_Assigned' must be created when a task is assigned to a project member. -> BR22
+--TRIGGER11: Notifications must be sent and a project event with event_type = 'Task_Assigned' must be created when a task is assigned to a project member. -> BR22
 CREATE OR REPLACE FUNCTION notify_task_assigned() RETURNS TRIGGER AS $$
 DECLARE
 notification_id INT;
@@ -619,7 +619,7 @@ BEGIN
     AND task = NEW.task
     ) THEN
 
-    INSERT INTO project_event(account, task, eventType)
+    INSERT INTO project_event(account, task, event_type)
     VALUES (NEW.account, NEW.task, 'Task_Assigned')
     RETURNING id INTO event;
 

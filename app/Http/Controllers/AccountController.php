@@ -7,7 +7,7 @@ use App\Models\Invitation;
 use App\Models\Project;
 use App\Models\City;
 use App\Models\Country;
-
+use App\Models\AccountImage;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -73,11 +73,10 @@ class AccountController extends Controller
 
 
     // Update the account information
-    public function update(Request $request, $id = null)
+    public function update(Request $request)
     {
         if (Auth::check()) {
-            $account = Auth::user()->admin ? Account::findOrFail($id) : Auth::user();
-    
+            $account = Auth::user();
             $request->validate([
                 'username' => [
                     'required',
@@ -98,11 +97,35 @@ class AccountController extends Controller
                 'workfield' => 'nullable|string|max:250',
                 'city' => 'nullable|integer|exists:city,id',
                 'description' => 'nullable|string|max:255',
+                'account_image' => 'nullable|mimes:png'
             ]);
     
             if ($request->password && !Hash::check($request->current_password, $account->password)) {
                 return back()->withErrors(['current_password' => 'The current password is incorrect.']);
             }
+
+
+        if ($request->hasFile('account_image')) {
+            if ($account->accountImage) {
+                $oldImagePath = $account->accountImage->image;
+                if (file_exists($oldImagePath)) {
+                    unlink($oldImagePath); 
+                }
+                else{
+                }
+                $accountImage = $account->accountImage; 
+            } else {
+                $accountImage = new AccountImage();
+            }
+            $image = $request->file('account_image');
+            $imageName = uniqid() . '.png'; 
+            $image->move(public_path('assets/account'), $imageName);
+            $accountImage->image = '/assets/account/' . $imageName;
+            $accountImage->save(); 
+
+            $account->account_image_id = $accountImage->id;
+        }
+
     
             $account->update([
                 'username' => $request->username,
@@ -113,16 +136,13 @@ class AccountController extends Controller
                 'city' => $request->city,
                 'description' => $request->description,
             ]);
-
-            if (Auth::user()->admin) {
-                return redirect()->route('admin.users')->with('success', 'Account updated successfully!');
-            }
-        
+    
             return redirect()->route('account.show')->with('success', 'Account updated successfully!');
         }
     
         return view('pages.homepage');
     }
+    
     
     public function manage($id)
     {

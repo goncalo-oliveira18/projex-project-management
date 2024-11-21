@@ -9,7 +9,6 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TaskTableController;
 use App\Http\Controllers\TaskController;
-
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
@@ -45,6 +44,8 @@ Route::controller(ProjectController::class)->group(function () {
 });
 
 
+
+
 // API
 Route::controller(CardController::class)->group(function () {
     Route::put('/api/cards', 'create');
@@ -74,6 +75,7 @@ Route::controller(RegisterController::class)->group(function () {
 Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
+    //Route::put('/account/update', 'update')->name('account.update');
     Route::put('/account/update/{id?}', [AccountController::class, 'update'])->name('account.update');
     //Route::get('/admin', 'listUsers')->name('admin.show');
 
@@ -88,8 +90,21 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->name('manageAccount.show');
 });
 
-// TaskTAbles
+// TaskTables
 Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show'])->name('taskTables.show');
 Route::get('/project/{project}/task-tables', [TaskTableController::class, 'create'])->name('taskTable.create');
 Route::post('/project/{project}/task-tables', [TaskTableController::class, 'store'])->name('taskTable.store');
 Route::delete('/tasks/{task}/remove-user/{user}', [TaskController::class, 'removeUser'])->name('tasks.removeUser');
+
+
+//Tasks
+Route::controller(TaskController::class)->group(function () {
+    Route::get('/task/{id}', 'show')->name('task');
+    Route::put('/task/{id}', 'update')->name('task.update');
+    Route::post('/task/{id}/delete', 'delete')->name('task.delete');
+    Route::post('/task/{id}/complete', 'complete')->name('task.complete');
+    Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
+    Route::get('/taskTable/{taskTable}/task/create', 'create')->name('task.create');
+    Route::post('/taskTable/{taskTable}/store', 'store')->name('task.store');
+
+});

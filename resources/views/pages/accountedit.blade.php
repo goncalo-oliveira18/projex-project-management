@@ -8,13 +8,12 @@
         <a href="{{ route('admin.users') }}" class="btn btn-secondary go-back-button">Go Back</a>
     @endif
 <section id="edit-profile" class="profile-page">
-    
     <div class="profile-content">
     @if (Auth::user()->admin)
         <h2>{{ $account->name }} Profile</h2>
     @endif
     
-    <form method="POST" class ="remove-button" action="{{ route('account.update', ['id' => $account->id]) }}">
+    <form method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
         {{ csrf_field() }}
         {{ method_field('PUT') }}
 

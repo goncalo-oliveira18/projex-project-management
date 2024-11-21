@@ -10,7 +10,6 @@
 .projects-page {
     padding: 20px;
     padding-top: 5px;
-    min-height: 100vh;
     font-family: Arial, sans-serif;
     background-color: #f0f0f0;
 }
@@ -113,7 +112,7 @@ h2 {
 
 .project h3 {
     font-size: 20px;
-    color: #000000;
+    color: #106af1;
     margin-bottom: 10px;
 }
 
@@ -131,10 +130,12 @@ h2 {
 .task_table_column ul{
     font-size: 12px; 
     list-style: disc;
+    color: #000000;
 }
 
 div.task-name{
     padding-right: 0;
+    color: #000000;
 }
 
 .project li p {

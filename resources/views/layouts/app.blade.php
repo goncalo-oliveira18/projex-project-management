@@ -13,8 +13,9 @@
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="{{ url('css/project.css') }}" rel="stylesheet">
 
-        @if (Request::is('account'))
+        @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -49,12 +50,12 @@
                         <a href="/invitations"><i class="fas fa-envelope"></i></a>
                         <a href="/notifications"><i class="fas fa-bell"></i></a>
                         <div class="profile-menu">
-                            <nav class="profile-dropdown">
-
-                                @if(empty(Auth::user()->account_image))
-                                <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
+                                <nav class="profile-dropdown">
+                                    
+                                @if(Auth::user()->accountImage)
+                                    <a href="{{url('/account')}}"><img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture"></a>
                                 @else
-                                    <img src="{{ Auth::user()->account_image }}" class="round-photo" alt="Profile Picture">
+                                    <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
                                 @endif
 
                                 <ul class ="dropdown-content">
