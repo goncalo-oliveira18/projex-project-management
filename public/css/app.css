@@ -99,12 +99,14 @@ header .round-photo{
 }
 
 .dropdown-content li:first-child{
+  text-align: center;
   color: #636363;
   border-bottom:#cecdcd;
   border-bottom-width:2px;
   border-bottom-style:solid;
 }
 .dropdown-content li{
+  text-align: right;
   color: #000000;
   padding: 10px;
   display: block;
@@ -112,12 +114,7 @@ header .round-photo{
 }
 .dropdown-content li > a{
   color: #000000;
-  padding-top:10px;
-  padding-bottom: 10px;
   text-decoration:underline;
-  display: block;
-  font-size: 1.5rem;
-  align-self: center;
 }
 
 .dropdown-content li:has(a):hover {
