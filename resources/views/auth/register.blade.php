@@ -80,7 +80,7 @@
     @if (!Auth::check())
         <a class="button button-outline" href="{{ route('login') }}">Login</a>
     @endif
-    @if (Auth::user()->admin)
+    @if (Auth::check() && Auth::user()->admin)
         <a class="button button-outline" href="{{ route('admin.users') }}">Go back</a>
     @endif
 </form>

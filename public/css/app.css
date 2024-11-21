@@ -44,6 +44,34 @@ body {
   }
 }
 
+.project-intro  {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 40px;
+  flex-wrap: wrap;
+  color: #fff;
+  gap: 50px;
+  background-image: url('/assets/mainPageBackground.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  position: relative;
+}
+
+.intro-text {
+  max-width: 55%; 
+  text-align: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+}
+
+.project-intro form{
+  margin-top: 20px;
+}
+
 .header-icons {
   display: flex;
   align-items: center;

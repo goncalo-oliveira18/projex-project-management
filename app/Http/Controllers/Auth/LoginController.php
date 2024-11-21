@@ -13,6 +13,10 @@ use Illuminate\View\View;
 class LoginController extends Controller
 {
 
+    public function mainPage()
+    {
+        return view('pages.mainPage');
+    }
     /**
      * Display a login form.
      */
@@ -58,7 +62,7 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login')
+        return redirect()->route('main.page')
             ->withSuccess('You have logged out successfully!');
     } 
 }
