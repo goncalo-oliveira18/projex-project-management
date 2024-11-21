@@ -14,7 +14,7 @@
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
 
-        @if (Request::is('account'))
+        @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
