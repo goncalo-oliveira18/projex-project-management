@@ -50,10 +50,10 @@ body {
   min-width: fit-content;
 }
 
-.header-icons a {
+.header-icons > a {
   color: #333;
   font-size: 1.8rem;
-  margin-left: 20px;
+  margin-right: 20px;
   text-decoration: none;
 }
 
@@ -98,15 +98,29 @@ header .round-photo{
   list-style-type: none;
 }
 
-.dropdown-content a {
-  color: #333;
-  padding: 10px 20px; 
-  text-decoration: none;
+.dropdown-content li:first-child{
+  color: #636363;
+  border-bottom:#cecdcd;
+  border-bottom-width:2px;
+  border-bottom-style:solid;
+}
+.dropdown-content li{
+  color: #000000;
+  padding: 10px;
   display: block;
   font-size: 1.5rem;
 }
+.dropdown-content li > a{
+  color: #000000;
+  padding-top:10px;
+  padding-bottom: 10px;
+  text-decoration:underline;
+  display: block;
+  font-size: 1.5rem;
+  align-self: center;
+}
 
-.dropdown-content a:hover {
+.dropdown-content li:has(a):hover {
   background-color: #f1f1f1;
 }
 
