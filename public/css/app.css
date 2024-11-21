@@ -509,7 +509,7 @@ input[type="radio"]:checked.tab + label {
   margin-bottom: 1rem;
 }
 
-.task:last-child {
+.task-link:last-child > .task {
   margin-bottom: 0;
 }
 
