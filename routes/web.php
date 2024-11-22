@@ -9,8 +9,10 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TaskTableController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+
 
 
 /*
@@ -82,6 +84,13 @@ Route::controller(AccountController::class)->group(function () {
     //Route::get('/admin', 'listUsers')->name('admin.show');
 
 });
+
+// Invitations
+Route::controller(InvitationController::class)->group(function () {
+    Route::post('/invitations/{invitation}/accept', 'accept')->name('invitation.accept');
+    Route::delete('/invitations/{invitation}/decline', 'decline')->name('invitation.decline');
+});
+
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);

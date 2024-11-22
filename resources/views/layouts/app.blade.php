@@ -37,39 +37,69 @@
     <main>
         <header>
             <div class="header">
-                <div class="logo">
-                    <a href="{{ url('/') }}">
-                        <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
-                    </a>
-                </div>
                 @if (Auth::check())
+                    <div class="logo">
+                        <a href="{{ url('/projects') }}">
+                            <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                        </a>
+                    </div>
                     @if (Request::is('project/*'))
                         <h1 id="projectName">{{ $project->name }}</h1>
                     @endif
                     <div class="header-icons">
-                        <a href="/invitations"><i class="fas fa-envelope"></i></a>
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-toggle">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <div class="dropdown-content invitations-dropdown">
+                                @if ($headerInvitations->isEmpty())
+                                    <p>No new invitations.</p>
+                                @else
+                                    @foreach ($headerInvitations as $invitation)
+                                        <div class="invitation-item">
+                                            <p>{{ $invitation->getProject->name }}</p>
+                                            <div class="invitation-actions">
+                                                <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST" class="accept-form">
+                                                    @csrf
+                                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                                </form>
+                                                <form action="{{ route('invitation.decline', $invitation->id) }}" method="POST" class="decline-form">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all Invitations...</a>
+                                @endif
+                            </div>
+                        </div>
                         <a href="/notifications"><i class="fas fa-bell"></i></a>
                         <div class="profile-menu">
-                                <nav class="profile-dropdown">
-
+                            <nav class="profile-dropdown">
                                 @if(Auth::user()->accountImage)
-                                    <a href="{{url('/account')}}"><img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture"></a>
+                                    <a href="{{ url('/account') }}"><img src="{{ Auth::user()->accountImage->image }}" class="round-photo" alt="Profile Picture"></a>
                                 @else
-                                    <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
+                                    <a href="{{ url('/account') }}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
                                 @endif
-                                <ul class ="dropdown-content">
-                                    <li>{{Auth::user()->username}}</li>
+                                <ul class="dropdown-content">
+                                    <li>{{ Auth::user()->username }}</li>
                                     <li><a href="{{ url('/logout') }}">Logout</a></li>
                                     @if (Auth::user()->admin)
-                                        <li>
-                                            <a href="{{ url('/admin') }}" >Admin</a>
-                                        </li>
+                                        <li><a href="{{ url('/admin') }}">Admin</a></li>
                                     @endif
                                 </ul>
                             </nav>
                         </div>
                     </div>
+
                 @else
+                    <div class="logo">
+                        <a href="{{ url('/') }}">
+                            <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                        </a>
+                    </div>
                     <div class="header-icons">
                         <a href="/login">Login</a>
                         <a href="/register">Sign up</a>

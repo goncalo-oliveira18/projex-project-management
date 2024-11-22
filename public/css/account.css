@@ -111,7 +111,105 @@
     color: #000;
     font-size: 1.5rem;
 }
-/* General Styling */
+
+/* Invitations Section */
+.invitations-section {
+    margin-top: 40px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.invitations-section h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+.no-invitations {
+    font-size: 1.2rem;
+    color: #555;
+    margin: 10px 0;
+}
+
+.invitations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.invitation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.invitation-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.invitation-project {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+}
+
+.invitation-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.accept-btn, .decline-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+}
+
+.accept-btn {
+    color: #28a745;
+    border: 2px solid #28a745;
+}
+
+.accept-btn:hover {
+    background: #28a745;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.decline-btn {
+    color: #dc3545;
+    border: 2px solid #dc3545;
+}
+
+.decline-btn:hover {
+    background: #dc3545;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Edit Profile page */
 #edit-profile {
     font-family: 'Inter', sans-serif;
     background-color: #f9f9f9;
@@ -120,7 +218,6 @@
     align-items: center;
     text-align: center;
     justify-content: flex-start;
-    padding: 20px;
     min-height: 100vh;
 }
 

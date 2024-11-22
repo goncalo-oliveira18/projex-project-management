@@ -21,7 +21,7 @@ class Invitation extends Model
     /**
      * The project that the invitation belongs to.
      */
-    public function project()
+    public function getProject()
     {
         return $this->belongsTo(Project::class, 'project');
     }

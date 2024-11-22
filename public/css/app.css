@@ -79,7 +79,7 @@ body {
   min-width: fit-content;
 }
 
-.header-icons>a {
+.header-icons a {
   color: #333;
   font-size: 1.8rem;
   margin-right: 20px;
@@ -91,6 +91,87 @@ body {
   display: inline-block;
 }
 
+/* Invitations Dropdown */
+.header-icons{
+  .invitations-dropdown {
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    display: none;
+    z-index: 10;
+  }
+
+  .dropdown:hover .invitations-dropdown {
+    display: block;
+  }
+
+  .invitation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .invitation-item p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .invitation-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .accept-btn,
+  .decline-btn {
+    background: none;
+    border: 1px solid;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .accept-btn {
+    border-color: green;
+    color: green;
+  }
+
+  .accept-btn:hover {
+    background-color: green;
+    color: white;
+  }
+
+  .decline-btn {
+    border-color: red;
+    color: red;
+  }
+
+  .decline-btn:hover {
+    background-color: red;
+    color: white;
+  }
+
+  .see-all-invitations {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .see-all-invitations:hover {
+    text-decoration: underline;
+  }
+
+}
 
 .round-photo {
   width: 100%;

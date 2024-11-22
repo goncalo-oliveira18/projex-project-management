@@ -7,11 +7,17 @@
 <script src={{ asset('js/accountEdit.js') }} defer></script>
 
 <section id="edit-profile" class="edit-profile-page">
-    <div class="header-bar">
-        <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-        <h1>Profile Page</h1>
-    </div>
-
+    @if(Auth::user()->admin && Auth::user()->username != $account->username)
+        <div class="header-bar">
+            <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Admin Page</h1>
+        </div>
+    @else
+        <div class="header-bar">
+            <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Profile Page</h1>
+        </div>
+    @endif
         <div id="profile-tabs-container" data-adminView="{{Auth::user()->admin && Auth::user()->username != $account->username}}">
         <div class="profile-tabs">
             <button class="profile-tab-button active" data-tab="profile-details-form">Profile Details</button>

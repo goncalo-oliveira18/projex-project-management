@@ -22,13 +22,11 @@ class AccountController extends Controller
     {
         if(Auth::check()){
             $account = Auth::user(); 
-            $notifications = $account->notifications;
-            $invites = Invitation::where('account', $account->id)->get();
+            $invitations = $account->invitations()->where('accepted', false)->get();
             $city = $account->city ? City::find($account->city) : null;
             $country = $city ? Country::find($city->country) : null;
-            //ToDO create $defaultImage
             $accountImage = $account->accountImage ?? null;
-            return view('pages.accountpage', compact('account', 'notifications', 'invites', 'accountImage', 'city', 'country'));
+            return view('pages.accountpage', compact('account', 'accountImage', 'city', 'country', 'invitations'));
         }
         return view('pages.homepage');
     }
