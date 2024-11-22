@@ -8,7 +8,7 @@ use App\Models\Project;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\AccountImage;
-
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -81,6 +81,7 @@ class AccountController extends Controller
                 'username' => [
                     'required',
                     'string',
+                    'min:8',
                     'max:250',
                     Rule::unique('account', 'username')->ignore($account->id),
                 ],
@@ -91,18 +92,11 @@ class AccountController extends Controller
                     'max:250',
                     Rule::unique('account', 'email')->ignore($account->id),
                 ],
-
-                'current_password' => $request->password ? 'required|string' : 'nullable',
-                'password' => 'nullable|string|min:8|confirmed', 
                 'workfield' => 'nullable|string|max:250',
                 'city' => 'nullable|integer|exists:city,id',
                 'description' => 'nullable|string|max:255',
                 'account_image' => 'nullable|mimes:png'
             ]);
-    
-            if ($request->password && !Hash::check($request->current_password, $account->password)) {
-                return back()->withErrors(['current_password' => 'The current password is incorrect.']);
-            }
 
 
         if ($request->hasFile('account_image')) {
@@ -131,7 +125,6 @@ class AccountController extends Controller
                 'username' => $request->username,
                 'name' => $request->name,
                 'email' => $request->email,
-                'password' => $request->password ? bcrypt($request->password) : $account->password,
                 'workfield' => $request->workfield,
                 'city' => $request->city,
                 'description' => $request->description,
@@ -142,6 +135,45 @@ class AccountController extends Controller
     
         return view('pages.homepage');
     }
+    
+    public function updatePassword(Request $request)
+    {
+        if (Auth::check()) {
+            $account = Auth::user();
+    
+            $validator = Validator::make($request->all(),
+                [
+                    'current_password' => 'required|string|min:8',
+                    'password' => 'required|string|min:8|confirmed', 
+                ],
+                [
+                    'current_password.min' => 'The current password must be at least 8 characters.',
+                    'password.min' => 'The new password must be at least 8 characters.',
+                    'password.confirmed' => 'The new password confirmation does not match.',
+                ]
+            );
+            if ($validator->fails()) {
+                return back()
+                    ->withErrors($validator) 
+                    ->withInput()
+                    ->with('activeTab', 'password-form');
+            }
+            if (!Hash::check($request->current_password, $account->password)) {
+                return back()
+                    ->withErrors(['current_password' => 'The current password is incorrect.'])
+                    ->with('activeTab', 'password-form');
+            }
+    
+            $account->update([
+                'password' => bcrypt($request->password),
+            ]);
+    
+            return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
+        }
+    
+        return view('pages.homepage');
+    }
+    
     
     
     public function manage($id)

@@ -58,6 +58,7 @@
                                     <a href="{{url('/account')}}"><img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture"></a>
                                 @endif
                                 <ul class ="dropdown-content">
+                                    <li>{{Auth::user()->username}}</li>
                                     <li><a href="{{ url('/logout') }}">Logout</a></li>
                                     @if (Auth::user()->admin)
                                         <li>

@@ -32,7 +32,7 @@
                 @endforelse
             </ol>
             <div id= "add-task">
-                    <a href="{{ route('task.create', ['taskTable' => $taskTable]) }}" target="_top"> Add Task</a>
+                <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">Add Task</a>
             </div>
         </div>
     @empty
