@@ -4,6 +4,7 @@
 
 @section('content')
 <script src={{ asset('js/register.js') }} defer></script>
+<script src={{ asset('js/accountEdit.js') }} defer></script>
 
 <section id="edit-profile" class="edit-profile-page">
     <div class="header-bar">
@@ -17,6 +18,9 @@
             <button class="profile-tab-button" data-tab="password-form">Change Password</button>
         </div>
     </div>
+    <!-- Injecting the session value into a data attribute -->
+    <div id="activeTab" data-active-tab="{{ session('activeTab', 'profile-details-form') }}"></div>
+
 
     <div class="profile-tab-content">
         <!-- Profile Details Form -->
@@ -121,47 +125,4 @@
     </div>
 </section>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const tabs = document.querySelectorAll('.profile-tab-button');
-        const forms = document.querySelectorAll('.profile-tab-content form');
-
-        // Check for active tab from the server-side
-        const activeTab = "{{ session('activeTab', 'profile-details-form') }}";
-
-        tabs.forEach(tab => {
-            tab.classList.remove('active');
-            const targetForm = document.getElementById(tab.dataset.tab);
-            if (tab.dataset.tab === activeTab) {
-                tab.classList.add('active');
-                targetForm.classList.add('active');
-            } else {
-                targetForm.classList.remove('active');
-            }
-
-            // Add event listeners for tab clicks
-            tab.addEventListener('click', function () {
-                tabs.forEach(t => t.classList.remove('active'));
-                forms.forEach(form => form.classList.remove('active'));
-
-                tab.classList.add('active');
-                const activeForm = document.getElementById(tab.dataset.tab);
-                activeForm.classList.add('active');
-            });
-        });
-    });
-    document.addEventListener("DOMContentLoaded", () => {
-        const fileInput = document.getElementById('file-input');
-        const fileNameDisplay = document.getElementById('file-name');
-
-        // Add the 'change' event listener to the file input
-        fileInput.addEventListener('change', () => {
-            if (fileInput.files.length > 0) {
-                fileNameDisplay.textContent = `Selected file: ${fileInput.files[0].name}`;
-            } else {
-                fileNameDisplay.textContent = ''; // Clear the display if no file is selected
-            }
-        });
-    });
-</script>
 @endsection

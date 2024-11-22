@@ -21,8 +21,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const editDescription = document.getElementById('editTaskDescription');
     const editStartDate = document.getElementById('editTaskStartDate');
     const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
-    const editFinishDate = document.getElementById('editTaskFinishDate');
     const editPriority = document.getElementById('editTaskPriority');
+
+    const createModal = document.getElementById('createModal');
+    const taskTableLinks = document.querySelectorAll('.taskTable-link');
+    const closeCreateModal = document.getElementById('closeCreateModal');
 
     closeModal.addEventListener('click', () => {
         modal.style.display = 'none';
@@ -32,6 +35,9 @@ document.addEventListener('DOMContentLoaded', function () {
         editModal.style.display = 'none';
     });
 
+    closeCreateModal.addEventListener('click', () => {
+        createModal.style.display = 'none';
+    });
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {
             e.preventDefault();
@@ -40,8 +46,6 @@ document.addEventListener('DOMContentLoaded', function () {
             fetch(`/task/${taskId}`)
                 .then(response => response.json()) 
                 .then(task => {
-                    console.log('Task details:', task);
-
                     taskTitle.textContent = task.name;
                     taskDescription.textContent = task.description;
                     taskStartDate.textContent = task.start_date;
@@ -49,11 +53,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     taskFinishDate.textContent = task.finish_date || 'N/A';
                     taskPriority.textContent = task.priority;
                     taskPosition.textContent = task.position;
-                    console.log(taskPriority.textContent);
                     if (task.finish_date) {
                         markCompletedForm.style.display = 'none';
                         markIncompletedForm.style.display = 'block';
                     } else {
+                        const taskFinishDateWrapper = taskFinishDate.parentElement;
+                        taskFinishDateWrapper.style.display = 'none';
                         markIncompletedForm.style.display = 'none';
                         markCompletedForm.style.display = 'block'; 
                     }
@@ -64,7 +69,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     editDescription.value = task.description;
                     editStartDate.value = task.start_date;
                     editDeliveryDate.value = task.delivery_date;
-                    editFinishDate.value = task.finish_date;
                     editPriority.value = task.priority;
 
                     editTaskForm.action = `/task/${taskId}`;
@@ -80,5 +84,81 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.error('Error fetching task details:', err);
                 });
         });
+    });
+
+    taskTableLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const taskTableId = this.dataset.id;
+            createModal.style.display = 'block';
+            createTaskForm.action = `/taskTable/${taskTableId}/storeTask`;
+
+        });
+    })
+
+    function showValidationErrors(form, errors) {
+        // Clear previous errors
+        form.querySelectorAll('.error').forEach(error => error.remove());
+        for (let field in errors) {
+            const input = form.querySelector(`[name="${field}"]`);
+            if (input) {
+                const error = document.createElement('span');
+                error.className = 'error';
+                error.textContent = errors[field][0];
+                input.parentNode.appendChild(error);
+            }
+        }
+    }
+
+    // Handle form submission for Create Task
+    createTaskForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const actionUrl = this.action;
+
+        fetch(actionUrl, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            },
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.errors) {
+                    showValidationErrors(createTaskForm, data.errors);
+                } else {
+                    alert('Task created successfully!');
+                    // Optionally, reload tasks or close the modal
+                }
+            })
+            .catch(err => console.error('Error:', err));
+    });
+
+    // Handle form submission for Edit Task
+    editTaskForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const actionUrl = this.action;
+
+        fetch(actionUrl, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            },
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.errors) {
+                    showValidationErrors(editTaskForm, data.errors);
+                } else {
+                    alert('Task updated successfully!');
+                    // Optionally, reload tasks or close the modal
+                }
+            })
+            .catch(err => console.error('Error:', err));
     });
 });

@@ -98,41 +98,21 @@
                 <div class="task-attribute">
                     <label for="editTaskName" class="form-label">Name</label>
                     <input type="text" class="form-control" id="editTaskName" name="name" required>
-                    @if ($errors->has('editTaskName'))
-                        <span class="error" >{{ $errors->first('editTaskName') }}</span>
-                    @endif
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskDescription" class="form-label">Description</label>
-                    <textarea class="form-control" id="editTaskDescription" name="description"></textarea>
-                    @if ($errors->has('editTaskDescription'))
-                        <span class="error" >{{ $errors->first('editTaskDescription') }}</span>
-                    @endif
+                    <textarea class="form-control" id="editTaskDescription" name="description" style="resize:none"></textarea>
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskStartDate" class="form-label">Start Date</label>
                     <input type="date" class="form-control" id="editTaskStartDate" name="start_date"required>
-                    @if ($errors->has('editTaskStartDate'))
-                        <span class="error" >{{ $errors->first('editTaskStartDate') }}</span>
-                    @endif
                 </div>
 
                 <div class="task-attribute">
                     <label for="editTaskDeliveryDate" class="form-label">Delivery Date</label>
                     <input type="date" class="form-control" id="editTaskDeliveryDate" name="delivery_date">
-                    @if ($errors->has('editTaskDeliveryDate'))
-                        <span class="error" >{{ $errors->first('editTaskDeliveryDate') }}</span>
-                    @endif
-                </div>
-
-                <div class="task-attribute">
-                    <label for="editTaskFinishDate" class="form-label">Finish Date</label>
-                    <input type="date" class="form-control" id="editTaskFinishDate" name="finish_date">
-                    @if ($errors->has('editTaskFinishDate'))
-                        <span class="error" >{{ $errors->first('editTaskFinishDate') }}</span>
-                    @endif
                 </div>
 
                 <div class="task-attribute">
@@ -142,9 +122,6 @@
                         <option value="Medium">Medium</option>
                         <option value="Low">Low</option>
                     </select>
-                    @if ($errors->has('editTaskPriority'))
-                        <span class="error" >{{ $errors->first('editTaskPriority') }}</span>
-                    @endif
                 </div>
 
                 <button type="submit" class="btn btn-primary">Update Task</button>
@@ -153,6 +130,54 @@
     </div>
 </div>
 
+<!-- Create Task Modal -->
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create New Task</h2>
+            <div class="modal-actions">
+                <button class="icon-button close-modal" id="closeCreateModal">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <form id="createTaskForm" action="" method="POST">
+                @csrf
+                @method('POST')
+                <div class="task-attribute">
+                    <label for="createTaskName" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="createTaskName" name="name" required>
+                </div>
+
+                <div class="task-attribute">
+                    <label for="createTaskDescription" class="form-label">Description</label>
+                    <textarea class="form-control" id="createTaskDescription" name="description" style="resize:none"></textarea>
+                </div>
+
+                <div class="task-attribute">
+                    <label for="createTaskStartDate" class="form-label">Start Date</label>
+                    <input type="date" class="form-control" id="createTaskStartDate" name="start_date" required>
+                </div>
+
+                <div class="task-attribute">
+                    <label for="createTaskDeliveryDate" class="form-label">Delivery Date</label>
+                    <input type="date" class="form-control" id="createTaskDeliveryDate" name="delivery_date">
+                </div>
+
+                <div class="task-attribute">
+                    <label for="createTaskPriority" class="form-label">Priority</label>
+                    <select class="form-select" id="createTaskPriority" name="priority" required>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Task</button>
+            </form>
+        </div>
+    </div>
+</div>
 
 @endsection
-
