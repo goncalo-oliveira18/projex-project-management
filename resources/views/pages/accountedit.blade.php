@@ -12,7 +12,7 @@
         <h1>Profile Page</h1>
     </div>
 
-    <div class="profile-tabs-container">
+        <div id="profile-tabs-container" data-adminView="{{Auth::user()->admin && Auth::user()->username != $account->username}}">
         <div class="profile-tabs">
             <button class="profile-tab-button active" data-tab="profile-details-form">Profile Details</button>
             <button class="profile-tab-button" data-tab="password-form">Change Password</button>
@@ -29,8 +29,8 @@
             {{ method_field('PUT') }}
             <div class="profile-photo-container">
                 <div class="profile-photo">
-                    @if(Auth::user()->accountImage)
-                        <img src="{{ Auth::user()->accountImage->image }}" alt="Profile Picture">
+                    @if($account->accountImage)
+                        <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
                     @else
                         <img src="/assets/account/defaultUser.png" alt="Profile Picture">
                     @endif
