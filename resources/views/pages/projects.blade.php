@@ -57,6 +57,9 @@
                 @else
                     <h2>Currently you have no projects.</h2>
                 @endif
+                <div class="pagination">
+                    {{ $projects->links() }}
+                </div>
             </li>
             <li class="tab-content Fav">
                 @if (count($favouriteProjects) > 0)
@@ -72,6 +75,9 @@
                 @else
                     <h2>Currently you have no favourite projects.</h2>
                 @endif
+                <div class="pagination">
+                    {{ $favouriteProjects->links() }}
+                </div>
             </li>
         </ul>
     </div>

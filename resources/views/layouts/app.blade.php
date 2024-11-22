@@ -15,6 +15,7 @@
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
 
+
         @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
@@ -30,6 +31,12 @@
         </script>
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer>
+            </script>
+        @endif
+        <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
+            </script>
+        @if (Request::is('admin'))
+            <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
             </script>
         @endif
     </head>

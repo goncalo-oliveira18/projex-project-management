@@ -5,33 +5,46 @@
 <h1>Users Management</h1>
 <div class="d-flex">
     
-    <form method="GET" action="{{ route('admin.users') }}" class="input-group">
-        <input 
-            type="text" 
-            name="search" 
-            class="form-control" 
-            placeholder="Search users..." 
-            value="{{ $search }}"
+<section class="searchBox">
+    <form id="search-form" action="{{ route('admin.users') }}" method="GET">
+        <input
+            type="text"
+            id="user-search"
+            class="search"
+            name="search"
+            value="{{ $search ?? '' }}"
+            placeholder="Search accounts..."
+            autocomplete="off"
         >
-        <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
+    <ol id="results-container" data-url="{{ route('users.search.ajax') }}">
+        @if ($search && $users->isEmpty())
+            <p>No results found for "{{ $search }}".</p>
+        @elseif ($search)
+            @foreach ($users as $user)
+                <li class="search-result">
+                    <a href="/user/{{ $user->id }}">
+                        <p class="result-name">{{ $user->name }}</p>
+                        <p class="result-email">{{ $user->email }}</p>
+                    </a>
+                </li>
+            @endforeach
+        @endif
+    </ol>
+</section>
+
+
     <div class="buttons-row">
-    @if(request()->has('search') && request('search') !== '')
-        <form method="GET" action="{{ route('admin.users') }}">
-            <button type="submit" class="btn btn-secondary">Show All</button>
-        </form>
-    @endif
+    <form method="GET" action="{{ route('admin.users') }}">
+        <button type="submit" class="btn btn-secondary">Show All</button>
+    </form>
 
     <form method="GET" action="{{ route('register') }}">
         <button type="submit" class="btn btn-success">Add User</button>
     </form>
-    </div>
-</div>
-
-<div style="margin-bottom: 20px;">
-    <button id="showAllUsersBtn" class="btn btn-success" onclick="showTable('all')">All Users</button>
     <button id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked')">Blocked Users</button>
+    </div>
 </div>
 
 <table id="all_users">
@@ -80,8 +93,6 @@
 </table>
 
 
-
-
 <table id="blocked_users">
     <thead>
     <tr>
@@ -120,6 +131,9 @@
     </tbody>
 </table>
 
+<div class="pagination">
+    {{ $users->links() }}
+</div>
 
 <script>
     function showTable(type) {
