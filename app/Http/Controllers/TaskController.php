@@ -31,10 +31,9 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'nullable|string|max:255',
             'start_date' => 'required|date',
             'delivery_date' => 'nullable|date|after_or_equal:start_date',
-            'finish_date' => 'nullable|date|after_or_equal:start_date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
         $task->update($validatedData);
@@ -76,7 +75,7 @@ class TaskController extends Controller
     }
 
     /**
-     * Mark a task as icompleted.
+     * Mark a task as incompleted.
      */
     public function incomplete($id)
     {
@@ -86,22 +85,13 @@ class TaskController extends Controller
         return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
-    public function create(TaskTable $taskTable)
-    {
-        if (!Auth::check()) {
-            return redirect('/login');
-        }
-        return view('pages.createTask', compact('taskTable'));
-    }
-
     public function store(Request $request, TaskTable $taskTable){
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'nullable|string|max:255',
             'start_date' => 'required|date',
             'delivery_date'=> 'nullable|date|after_or_equal:start_date',
-            'finish_date' => 'nullable|date|after_or_equal:start_date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
 
@@ -113,13 +103,12 @@ class TaskController extends Controller
         $task->description = $request->description;
         $task->start_date =$request->start_date;
         $task->delivery_date = $request->delivery_date;
-        $task->finish_date=$request->finish_date;
         $task->priority = $request->priority;
         $task->position = $pos;
 
         $task->save();
 
-        return redirect()->route('task', $task->id)->with('success', 'Task created successfully.');
+        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task created successfully.');
     }
 
     public function removeUser(Task $task, Account $user)

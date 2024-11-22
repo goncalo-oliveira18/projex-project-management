@@ -50,7 +50,7 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'username' => 'required|string|max:250|unique:account,username',
+            'username' => 'required|string|min:8|max:250|unique:account,username',
             'name' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:account,email',
             'password' => 'required|string|min:8|confirmed',

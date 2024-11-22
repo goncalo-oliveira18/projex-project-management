@@ -77,7 +77,8 @@ Route::controller(AccountController::class)->group(function () {
     Route::get('/account', 'showAccountPage')->name('account.show');
     Route::get('edit-account', 'showEditAccountPage');
     //Route::put('/account/update', 'update')->name('account.update');
-    Route::put('/account/update/{id?}', [AccountController::class, 'update'])->name('account.update');
+    Route::put('/account/update/{id?}', 'update')->name('account.update');
+    Route::put('/account/updatePassword/{id?}', 'updatePassword')->name('account.update.password');
     //Route::get('/admin', 'listUsers')->name('admin.show');
 
 });
@@ -105,7 +106,6 @@ Route::controller(TaskController::class)->group(function () {
     Route::post('/task/{id}/delete', 'delete')->name('task.delete');
     Route::post('/task/{id}/complete', 'complete')->name('task.complete');
     Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
-    Route::get('/taskTable/{taskTable}/task/create', 'create')->name('task.create');
-    Route::post('/taskTable/{taskTable}/store', 'store')->name('task.store');
+    Route::post('/taskTable/{taskTable}/storeTask', 'store')->name('task.store');
 
 });
