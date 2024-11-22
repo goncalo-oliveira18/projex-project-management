@@ -19,11 +19,13 @@ class AdminController extends Controller
                             //->orWhere('username', 'like', "%{$search}%")
                             //->orderBy('id', 'asc')
                             ->get();
+            $blocked_users =  Account::where('name', 'ILIKE', '%' . $search . '%') -> where('blocked', true) -> get();
         } else {
-            $users = Account::orderBy('id', 'asc')->get();
+            $users = Account::orderBy('id', 'asc') ->get();
+            $blocked_users = Account::where('blocked', true)->orderBy('id', 'asc')->get();
         }
     
-        return view('pages.admin', compact('users', 'search'));
+        return view('pages.admin', compact('users', 'search', 'blocked_users'));
     }
 
     public function delete($id)
