@@ -95,7 +95,6 @@ class ProjectController extends Controller
         ]);
 
         $project = new Project();
-        //$project->id = 18; 
         $project->name = $request->name;
         $project->description = $request->description;
         $project->project_coordinator_id = Auth::user()->id;

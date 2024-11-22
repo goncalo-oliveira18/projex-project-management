@@ -90,6 +90,7 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->name('admin.delete');
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->name('manageAccount.show');
+    Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
 });
 
 // TaskTables

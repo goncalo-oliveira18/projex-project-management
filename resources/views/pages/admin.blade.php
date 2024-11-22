@@ -5,16 +5,35 @@
 <h1>Users Management</h1>
 <div class="d-flex">
     
-    <form method="GET" action="{{ route('admin.users') }}" class="input-group">
-        <input 
-            type="text" 
-            name="search" 
-            class="form-control" 
-            placeholder="Search users..." 
-            value="{{ $search }}"
+<section class="searchBox">
+    <form id="search-form" action="{{ route('admin.users') }}" method="GET">
+        <input
+            type="text"
+            id="user-search"
+            class="search"
+            name="search"
+            value="{{ $search ?? '' }}"
+            placeholder="Search accounts..."
+            autocomplete="off"
         >
-        <button type="submit" class="btn btn-primary">Search</button>
     </form>
+
+    <ol id="results-container" data-url="{{ route('users.search.ajax') }}">
+        @if ($search && $users->isEmpty())
+            <p>No results found for "{{ $search }}".</p>
+        @elseif ($search)
+            @foreach ($users as $user)
+                <li class="search-result">
+                    <a href="/user/{{ $user->id }}">
+                        <p class="result-name">{{ $user->name }}</p>
+                        <p class="result-email">{{ $user->email }}</p>
+                    </a>
+                </li>
+            @endforeach
+        @endif
+    </ol>
+</section>
+
 
     <div class="buttons-row">
     <form method="GET" action="{{ route('admin.users') }}">
