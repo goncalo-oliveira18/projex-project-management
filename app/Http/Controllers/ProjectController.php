@@ -34,17 +34,17 @@ class ProjectController extends Controller
                 )->whereRaw(
                     "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
                     [$search]
-                )->orderByDesc('rank')->get();
+                )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
                 $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
                     "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
                     [$search]
                 )->whereRaw(
                     "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
                     [$search]
-                )->orderByDesc('rank')->get();
+                )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
             } else {
-                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->get();
-                $projects = Auth::user()->projects()->orderBy('id')->get();
+                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
+                $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
             }
             return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
         }
