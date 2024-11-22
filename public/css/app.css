@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Carrois+Gothic+SC&display=swap');
+@import "~bootstrap/dist/css/bootstrap.min.css";
+
 
 /* COLORS */
 :root {

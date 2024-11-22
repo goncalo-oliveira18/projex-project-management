@@ -75,32 +75,35 @@
             <span class="error">{{ $errors->first('workfield') }}</span>
         @endif
 
-        <label for="current_password">Current Password</label>
-        <input id="current_password" type="password" name="current_password">
-        @if ($errors->has('current_password'))
-            <span class="error">{{ $errors->first('current_password') }}</span>
-        @endif
+        @if ( !$isAdminViewingFromAdmin)
 
-        <label for="password">New Password</label>
-        <input id="password" type="password" name="password">
-        @if ($errors->has('password'))
-            <span class="error">{{ $errors->first('password') }}</span>
-        @endif
+            <label for="current_password">Current Password</label>
+            <input id="current_password" type="password" name="current_password">
+            @if ($errors->has('current_password'))
+                <span class="error">{{ $errors->first('current_password') }}</span>
+            @endif
 
-        <label for="password_confirmation">Confirm New Password</label>
-        <input id="password_confirmation" type="password" name="password_confirmation">
-        @if ($errors->has('password_confirmation'))
-            <span class="error">{{ $errors->first('password_confirmation') }}</span>
+            <label for="password">New Password</label>
+            <input id="password" type="password" name="password">
+            @if ($errors->has('password'))
+                <span class="error">{{ $errors->first('password') }}</span>
+            @endif
+
+            <label for="password_confirmation">Confirm New Password</label>
+            <input id="password_confirmation" type="password" name="password_confirmation">
+            @if ($errors->has('password_confirmation'))
+                <span class="error">{{ $errors->first('password_confirmation') }}</span>
+            @endif
         @endif
 
         <button type="submit" class="save-button">Save Changes</button>
     </form>
-
+    
     </div>
     </section> 
     <section id="edit-projects" class="projects-page"> 
     
-@if (Auth::user()->admin && $isAdminViewingFromAdmin)
+<!-- @if (Auth::user()->admin && $isAdminViewingFromAdmin)
 <h2>{{ $account->name }} Projects</h2>
         @forelse ($projects as $project)
             <div class="project">
@@ -146,6 +149,6 @@
             <p>This user is not part of any projects.</p>
         @endforelse
     </section>
-@endif
+@endif -->
 
 @endsection

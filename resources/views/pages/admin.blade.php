@@ -17,21 +17,15 @@
     </form>
 
     <div class="buttons-row">
-    @if(request()->has('search') && request('search') !== '')
-        <form method="GET" action="{{ route('admin.users') }}">
-            <button type="submit" class="btn btn-secondary">Show All</button>
-        </form>
-    @endif
+    <form method="GET" action="{{ route('admin.users') }}">
+        <button type="submit" class="btn btn-secondary">Show All</button>
+    </form>
 
     <form method="GET" action="{{ route('register') }}">
         <button type="submit" class="btn btn-success">Add User</button>
     </form>
-    </div>
-</div>
-
-<div style="margin-bottom: 20px;">
-    <button id="showAllUsersBtn" class="btn btn-success" onclick="showTable('all')">All Users</button>
     <button id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked')">Blocked Users</button>
+    </div>
 </div>
 
 <table id="all_users">
@@ -80,8 +74,6 @@
 </table>
 
 
-
-
 <table id="blocked_users">
     <thead>
     <tr>
@@ -120,6 +112,9 @@
     </tbody>
 </table>
 
+<div class="pagination">
+    {{ $users->links() }}
+</div>
 
 <script>
     function showTable(type) {
