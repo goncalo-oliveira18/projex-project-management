@@ -5,7 +5,7 @@ let currentRequest = 0;
 document.addEventListener('DOMContentLoaded', function () {
     let debounceTimer;
     const searchInput = document.getElementById('user-search');
-    const resultsContainer = document.getElementById('results-container');
+    const resultsContainer = document.getElementById('results-container-users');
     const searchAjaxUrl = resultsContainer.getAttribute('data-url');
     const searchForm = document.getElementById('search-form');
 
@@ -63,7 +63,7 @@ document.addEventListener('click', function (event) {
 });
 
 function searchHandler() {
-    const resultsContainer = document.getElementById('results-container');
+    const resultsContainer = document.getElementById('results-container-users');
     const searchInput = document.getElementById('user-search');
     const data = JSON.parse(this.responseText);
 

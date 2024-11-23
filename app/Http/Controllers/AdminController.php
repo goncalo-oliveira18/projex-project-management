@@ -14,15 +14,24 @@ class AdminController extends Controller
     {
         $search = $request->input('search', '');
         if ($search) {
-            $users =  Account::where('name', 'ILIKE', '%' . $search . '%')
-                            //->orWhere('email', 'like', "%{$search}%")
-                            //->orWhere('username', 'like', "%{$search}%")
-                            //->orderBy('id', 'asc')
+            $users =  Account::where(function ($query) use ($search) {
+                                $query->where('name', 'ILIKE', '%' . $search . '%');
+                                    //->orWhere('email', 'ILIKE', '%' . $search . '%')
+                                    //->orWhere('username', 'ILIKE', '%' . $search . '%');
+                            })
+                            ->with('accountImage')
                             ->paginate(10);
-            $blocked_users =  Account::where('name', 'ILIKE', '%' . $search . '%') -> where('blocked', true) ->paginate(10);
+            $blocked_users =  Account::where('blocked', true)
+                                ->where(function ($query) use ($search) {
+                                    $query->where('name', 'ILIKE', '%' . $search . '%');
+                                        //->orWhere('email', 'ILIKE', '%' . $search . '%')
+                                        //->orWhere('username', 'ILIKE', '%' . $search . '%');
+                                })
+                                ->with('accountImage')
+                                ->paginate(10); 
         } else {
-            $users = Account::orderBy('id', 'asc') ->paginate(10);
-            $blocked_users = Account::where('blocked', true)->orderBy('id', 'asc')->paginate(10);
+            $users = Account::with('accountImage')->orderBy('id', 'asc')->paginate(10);
+            $blocked_users = Account::where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
         }
     
         return view('pages.admin', compact('users', 'search', 'blocked_users'));

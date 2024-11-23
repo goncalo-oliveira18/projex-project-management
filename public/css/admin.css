@@ -13,18 +13,7 @@ h1 {
     margin-bottom: 0px;
 }
 
-.d-flex {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    position: relative;
-    width: 100%;
-    justify-self: center;
-    margin: 3rem 0;
 
-}
 
 .search-bar {
     padding-top: 50px;
@@ -58,7 +47,9 @@ h1 {
 .dynamic-content {
     flex-grow: 1;
     overflow-y: auto; 
-    margin: 0px 40px;
+    margin: 0px;
+    width: 100%;
+    padding: 0px 55px;
 }
 
 .input-group {
@@ -95,57 +86,67 @@ button {
     transition: background-color 0.3s ease;
 }
 
+.add-user h1{
+    margin-top: 0px;
+    font-size: 30px;
+}
+
+.add-user{
+    background-color: #f0f0f0; /* Fundo cinzento claro */
+    padding: 1.5rem; /* Espaçamento interno */
+    width: fit-content; /* Ajusta a largura ao conteúdo interno */
+    margin: 1rem auto; /* Centraliza o elemento horizontalmente e adiciona margem */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    padding: 0px 15px;    
+    margin-top: 10px;
+    margin-left: 150px;
+    margin-right: 150px;
+    max-height: 55px;
+}
+
+.add-user form{
+    margin-top: 10px;
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+    align-self: center;
+}
+
+.search-user h1{
+    margin-top: 0px;
+    font-size: 30px;
+} 
+
+
+
+.search-user{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0px 125px;
+    margin-top: 10px;
+    align-items: center;
+}
+
 button.btn-primary {
     background-color: #007bff;
     color: #fff;
 }
 
 button.btn-primary:hover {
-    background-color: #0056b3;
+    background-color: #e2e8ef;
 }
 
-button.btn-secondary {
-    background-color: #6c757d;
-    color: #fff;
-}
-
-button.btn-secondary:hover {
-    background-color: #5a6268;
-}
-
-button.btn-success {
-    background-color: #007bff;
-    color: #fff;
-}
-
-button.btn-success:hover {
-    background-color: #0056b3;
-}
-
-button.btn-warning {
-    background-color: #ffc107;
-    color: #212529;
-}
-
-button.btn-warning:hover {
-    background-color: #e0a800;
-}
-
-button.btn-danger {
-    background-color: #dc3545;
-    color: #fff;
-}
-
-button.btn-danger:hover {
-    background-color: #c82333;
-}
 
 /* Tabela de usuários */
 table {
     width: 100%;
     border-collapse: collapse;
     
-    padding: 20px;
     background-color: #fff;
     border: 1px solid #ddd;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -154,8 +155,33 @@ table {
 table th, table td {
     padding: 10px;
     text-align: left;
-    border: 10px solid #ddd;
+    border: 1px solid #ddd;
 }
+
+
+
+
+.d-flex{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+    width: 100%;
+    justify-self: center;
+    margin-top: 3rem;
+    margin-bottom: 0;
+}
+
+
 
 table th {
     background-color: #343a40;
@@ -172,3 +198,132 @@ table tr:hover {
     background-color: #e9ecef;
 }
 
+/* Container de pesquisa */
+.searchBoxUsers .search-container {
+    display: flex;
+    gap: 10px;
+    position: relative;
+    align-items: center; 
+}
+
+.searchBoxUsers {
+    position: relative;
+    justify-content: center;    
+    margin-bottom: 1rem;
+    display: flex;
+    width: 100%;
+  
+    form {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      width: 400px;
+      align-self: center;
+      display: flex;    
+    }
+  }
+
+
+
+/* Botão de filtro */
+.filter-btn {
+    background-color: transparent;
+    color: gray;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.filter-btn:hover {
+    background-color: #e3e8ee;
+}
+
+/* Ícone de filtro */
+.filter-btn i {
+    margin: 0;
+}
+
+/* Dropdown de filtro */
+.filter-options {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: 95%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    overflow: hidden;
+    min-width: 150px;
+}
+
+.filter-options a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #151515;
+    font-size: 14px;
+}
+
+.filter-options a:hover {
+    background-color: #f1f1f1;
+    color: #0056b3;
+}
+
+/* Mostrar dropdown ao passar o mouse */
+.filter-dropdown:hover .filter-options {
+    display: block;
+}
+
+
+/* Botões com ícones */
+button.iconB {
+    display: inline-flex; /* Alinha o texto e o ícone em linha */
+    align-items: center; /* Centraliza verticalmente */
+    gap: 0.4rem; /* Espaço entre o ícone e o texto */
+    font-size: 1.25rem; /* Texto menor */
+    color: #333; /* Cor do texto */
+    border: 1px solid #ccc; /* Borda fina */
+    background: transparent; /* Remove o fundo */
+    padding: 0.3rem 0.6rem; /* Espaçamento interno */
+    border-radius: 4px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de clique */
+    transition: all 0.2s ease; /* Transição suave para hover */
+}
+
+/* Ícones */
+button.iconB i {
+    font-size: 1rem; /* Tamanho do ícone */
+    color: #666; /* Cor do ícone */
+}
+
+/* Efeitos ao passar o mouse */
+button.iconB:hover {
+    background-color: #999;
+    border-color: #eaedf0; /* Cor da borda ao passar o mouse */
+    color: #333; /* Cor do texto ao passar o mouse */
+}
+
+button.iconB:hover i {
+    color: #333; /* Cor do ícone ao passar o mouse */
+}
+
+/* Remover borda ao clicar */
+button.iconB:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Ajuste de estilo para botões desativados (opcional) */
+button.iconB:disabled {
+    color: #999;
+    border-color: #ddd;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
