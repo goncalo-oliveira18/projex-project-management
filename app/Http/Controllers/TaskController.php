@@ -37,7 +37,7 @@ class TaskController extends Controller
             'priority' => 'required|in:High,Medium,Low',
         ]);
         $task->update($validatedData);
-        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        return response()->json(['success' => true, 'message' => 'Task updated successfully.']);
     }
 
     /**
@@ -85,9 +85,9 @@ class TaskController extends Controller
         return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
-    public function store(Request $request, TaskTable $taskTable){
-
-        $request->validate([
+    public function store(Request $request, TaskTable $taskTable)
+    {
+        $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'start_date' => 'required|date',
@@ -95,20 +95,20 @@ class TaskController extends Controller
             'priority' => 'required|in:High,Medium,Low',
         ]);
 
-        $pos = $taskTable->tasks()->count() +1;
+        $pos = $taskTable->tasks()->count() + 1;
 
         $task = new Task();
-        $task->task_table=$taskTable->id;
-        $task-> name = $request->name;
-        $task->description = $request->description;
-        $task->start_date =$request->start_date;
-        $task->delivery_date = $request->delivery_date;
-        $task->priority = $request->priority;
+        $task->task_table = $taskTable->id;
+        $task->name = $validatedData['name'];
+        $task->description = $validatedData['description'];
+        $task->start_date = $validatedData['start_date'];
+        $task->delivery_date = $validatedData['delivery_date'];
+        $task->priority = $validatedData['priority'];
         $task->position = $pos;
 
         $task->save();
 
-        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task created successfully.');
+        return response()->json(['success' => true, 'message' => 'Task created successfully.']);
     }
 
     public function removeUser(Task $task, Account $user)
