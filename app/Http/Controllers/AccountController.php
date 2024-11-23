@@ -73,8 +73,15 @@ class AccountController extends Controller
     // Update the account information
     public function update(Request $request)
     {
-        if (Auth::check()) {
-            $account = Auth::user();
+        if(Auth::check()){
+            if (Auth::user()->admin) {
+                $userId = $request->input('user_id');
+                $account = Account::findOrFail($userId);
+            }
+            else{
+                $account = Auth::user();
+            }
+
             $request->validate([
                 'username' => [
                     'required',
@@ -118,7 +125,7 @@ class AccountController extends Controller
             $account->account_image_id = $accountImage->id;
         }
 
-    
+
             $account->update([
                 'username' => $request->username,
                 'name' => $request->name,
@@ -127,10 +134,16 @@ class AccountController extends Controller
                 'city' => $request->city,
                 'description' => $request->description,
             ]);
-    
-            return redirect()->route('account.show')->with('success', 'Account updated successfully!');
+
+
+            if(Auth::user()->admin){
+                return redirect('/admin');
+            }
+            else{
+                return redirect()->route('account.show')->with('success', 'Account updated successfully!');
+            }
         }
-    
+
         return view('pages.homepage');
     }
     

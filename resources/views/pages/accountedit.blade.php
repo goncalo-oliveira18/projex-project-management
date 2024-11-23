@@ -17,7 +17,7 @@
             <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
             <h1>Profile Page</h1>
         </div>
-
+@endif
     @if ( !$isAdminViewingFromAdmin)
     <div class="profile-tabs-container">
         <div class="profile-tabs">
@@ -27,13 +27,18 @@
     </div>
     <!-- Injecting the session value into a data attribute -->
     <div id="activeTab" data-active-tab="{{ session('activeTab', 'profile-details-form') }}"></div>
-
+@endif
 
     <div class="profile-tab-content">
         <!-- Profile Details Form -->
         <form id="profile-details-form" class="active" method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
             {{ csrf_field() }}
             {{ method_field('PUT') }}
+            
+            @if(Auth::user()->admin)
+                <input type="hidden" name="user_id" value="{{ $account->id }}">
+            @endif
+
             <div class="profile-photo-container">
                 <div class="profile-photo">
                     @if($account->accountImage)
@@ -96,6 +101,7 @@
             <button type="submit" class="profile-save-button">Save Changes</button>
         </form>
 
+        @if(!$isAdminViewingFromAdmin)
         <!-- Change Password Form -->
         <form id="password-form" method="POST" action="{{ route('account.update.password') }}">
             {{ csrf_field() }}
@@ -129,6 +135,7 @@
             @endif
             <button type="submit" class="profile-save-button">Update Password</button>
         </form>
+        @endif
     </div>
 </section>
 
