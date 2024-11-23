@@ -1,11 +1,6 @@
 
 <section id="project-middle">
     <div id="taskTables">
-        @if($user->id === $project->project_coordinator_id)
-            <a href="{{ route('taskTable.create', ['project' => $project->id]) }}">New Task Table</a>
-        @endif
-
-
         @forelse ($taskTables as $taskTable)
             <div class="taskTable">
                 <h4>{{ $taskTable->name }}</h4>
@@ -37,7 +32,16 @@
                 </div>
             </div>
         @empty
-            <p>No task tables available for this project.</p>
         @endforelse
     </div>
+    @if($taskTables->isEmpty())
+        <p>No task tables available for this project.</p>
+        @if($user->id === $project->project_coordinator_id)
+            <a href="{{ route('taskTable.create', ['project' => $project->id]) }}" id="create-first-task-table">Create task table</a>
+        @endif
+    @else
+        @if($user->id === $project->project_coordinator_id)
+            <a href="{{ route('taskTable.create', ['project' => $project->id]) }}" id="create-task-table">+</a>
+        @endif
+    @endif
 </section>
