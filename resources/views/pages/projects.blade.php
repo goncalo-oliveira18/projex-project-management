@@ -6,7 +6,7 @@
         <form id="search-form" action="{{ route('projects') }}" method="GET">
             <input
                 type="text"
-                id="project-search"
+                id="search-input"
                 class="search"
                 name="search"
                 value="{{ $search ?? '' }}"

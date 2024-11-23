@@ -9,7 +9,7 @@
     <form id="search-form" action="{{ route('admin.users') }}" method="GET">
         <input
             type="text"
-            id="user-search"
+            id="search-input"
             class="search"
             name="search"
             value="{{ $search ?? '' }}"

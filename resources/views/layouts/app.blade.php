@@ -29,12 +29,12 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        <script type="text/javascript" src={{ url('js/search.js') }} defer>
+        </script>
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer>
             </script>
         @endif
-        <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
-            </script>
         @if (Request::is('admin'))
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
             </script>
