@@ -128,6 +128,11 @@
                 </tr>
                 </thead>
                 <tbody>
+                    @if($blocked_users->isEmpty()) 
+                        <tr>
+                            <td colspan="4" style="text-align: center;">No blocked users</td>
+                        </tr>
+                    @else
                     @foreach ($blocked_users as $key => $blocked_user)
                         <tr>
                             <td>{{ $key + 1 }}</td>
@@ -158,6 +163,7 @@
                             </td>
                         </tr>
                     @endforeach
+                    @endif  
                 </tbody>
             </table>
         </div>

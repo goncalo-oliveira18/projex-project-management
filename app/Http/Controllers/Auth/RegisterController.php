@@ -68,10 +68,16 @@ class RegisterController extends Controller
             'admin' => false,
         ]);
 
-        $credentials = $request->only('email', 'password');
-        Auth::attempt($credentials);
-        $request->session()->regenerate();
-        return redirect()->route('cards')
-            ->withSuccess('You have successfully registered & logged in!');
+         if (Auth::check()) {
+            return redirect('/admin');
+        } else {
+            $credentials = $request->only('email', 'password');
+            Auth::attempt($credentials);
+            $request->session()->regenerate();
+            
+            return redirect()->route('cards')
+                ->withSuccess('You have successfully registered & logged in!');
+        }
+        
     }
 }
