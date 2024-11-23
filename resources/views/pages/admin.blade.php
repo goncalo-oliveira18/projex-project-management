@@ -9,7 +9,7 @@
     <form id="search-form" action="{{ route('admin.users') }}" method="GET">
         <input
             type="text"
-            id="user-search"
+            id="search-input"
             class="search"
             name="search"
             value="{{ $search ?? '' }}"
@@ -36,14 +36,14 @@
 
 
     <div class="buttons-row">
-    <form method="GET" action="{{ route('admin.users') }}">
-        <button type="submit" class="btn btn-secondary">Show All</button>
-    </form>
+        <form method="GET" action="{{ route('admin.users') }}" id="users-form">
+            <button type="submit" class="btn btn-secondary" value="{{ $search ?? '' }}">Show All</button>
+        </form>
 
-    <form method="GET" action="{{ route('register') }}">
-        <button type="submit" class="btn btn-success">Add User</button>
-    </form>
-    <button id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked')">Blocked Users</button>
+        <form method="GET" action="{{ route('register') }}">
+            <button type="submit" class="btn btn-success">Add User</button>
+        </form>
+        <button id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked')">Blocked Users</button>
     </div>
 </div>
 
@@ -91,6 +91,9 @@
         @endforeach
     </tbody>
 </table>
+<div class="pagination">
+    {{ $users->links() }}
+</div>
 
 
 <table id="blocked_users">
@@ -101,18 +104,18 @@
     </tr>
     </thead>
     <tbody>
-    @foreach ($blocked_users as $user)
+    @foreach ($blocked_users as $blocked_user)
         <tr>
-            <td>{{ $user->name }}</td>
+            <td>{{ $blocked_user->name }}</td>
             <td>
                 <!-- Botão para Gerenciar Conta -->
-                <form action="{{ url('/account/manage', $user->id) }}" method="GET" style="display:inline;">
+                <form action="{{ url('/account/manage', $blocked_user->id) }}" method="GET" style="display:inline;">
                     @csrf
                     <button type="submit" class="btn btn-primary">Manage Account</button>
                 </form>
 
                 <!-- Botão para Bloquear/Desbloquear Usuário -->
-                <form action="{{ url('/admin/block', $user->id) }}" method="POST" style="display:inline;">
+                <form action="{{ url('/admin/block', $blocked_user->id) }}" method="POST" style="display:inline;">
                     @csrf
                     @method('PATCH')
                         <button type="submit" class="btn btn-warning">Unblock</button>
@@ -120,7 +123,7 @@
                 </form>
 
                 <!-- Botão para Deletar Usuário -->
-                <!--  <form action="{{ url('/admin/delete', $user->id) }}" method="POST" style="display:inline;">
+                <!--  <form action="{{ url('/admin/delete', $blocked_user->id) }}" method="POST" style="display:inline;">
                         @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
@@ -130,9 +133,8 @@
     @endforeach
     </tbody>
 </table>
-
 <div class="pagination">
-    {{ $users->links() }}
+    {{ $blocked_users->links() }}
 </div>
 
 <script>

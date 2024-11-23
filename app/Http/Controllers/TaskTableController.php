@@ -19,7 +19,7 @@ class TaskTableController extends Controller{
         //$this->authorize('view', $project); aaa morre
         $taskTables = $project->taskTables()->with('tasks')->orderBy('position')->get();
 
-        return view('pages.taskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables]);
+        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables]);
     }
 
     public function create(Project $project)

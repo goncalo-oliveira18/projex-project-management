@@ -103,10 +103,11 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
 });
 
 // TaskTables
-Route::get('/projects/{project}/task-tables', [TaskTableController::class, 'show'])->name('taskTables.show');
-Route::get('/project/{project}/task-tables', [TaskTableController::class, 'create'])->name('taskTable.create');
-Route::post('/project/{project}/task-tables', [TaskTableController::class, 'store'])->name('taskTable.store');
-Route::delete('/tasks/{task}/remove-user/{user}', [TaskController::class, 'removeUser'])->name('tasks.removeUser');
+Route::controller(TaskTableController::class)->group(function () {
+    Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
+    Route::get('/project/{project}/task-tables', 'create')->name('taskTable.create');
+    Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
+});
 
 
 //Tasks
@@ -117,5 +118,5 @@ Route::controller(TaskController::class)->group(function () {
     Route::post('/task/{id}/complete', 'complete')->name('task.complete');
     Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
     Route::post('/taskTable/{taskTable}/storeTask', 'store')->name('task.store');
-
+    Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->name('tasks.removeUser');
 });

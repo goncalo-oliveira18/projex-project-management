@@ -545,12 +545,6 @@ input[type="radio"]:checked.tab+label {
   min-width: 0;
 }
 
-.project-details>iframe {
-  flex-grow: 1;
-  padding: 1rem;
-  background-color: var(--background);
-  border-radius: 2rem 2rem 0 0;
-}
 
 #taskTables {
   background-color: var(--primary);
@@ -563,7 +557,19 @@ input[type="radio"]:checked.tab+label {
   max-height: 100dvh;
 }
 
+#project-middle {
+  background-color: var(--background);
+  border-radius: 3.5rem 3.5rem 0 0;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  height: 100%;
+  max-height: 100dvh;
+  padding: 2rem;
+}
+
 .taskTable {
+  position: relative;
   background: none;
   min-width: 24rem;
   height: 100%;
@@ -1035,4 +1041,35 @@ input[type='text'].search:focus {
   justify-content: center;
   bottom: 1rem;
   width: 100%;
+}
+
+/* TASK TABLE */
+.add-task {
+  position: absolute;
+  bottom: 1rem;
+  right: 2rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: var(--tertiary);
+  border-radius: 1.5rem;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  align-content: center;
+  transition: all 0.3s ease;
+  > a {
+    display: block;
+    width: min-content;
+    margin: auto;
+    height: min-content;
+    color: gray;
+    font-size: xxx-large;
+    line-height: 100%;
+    transition: all 0.3s ease;
+  }
+  > a:hover {
+    color: black;
+  }
+}
+
+.add-task:hover {
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
 }

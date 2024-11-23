@@ -156,3 +156,11 @@ table tr:hover {
     background-color: #e9ecef;
 }
 
+#all_users[style*="display: none;"] + .pagination {
+    display: none;
+}
+
+#blocked_users[style*="display: none;"] + .pagination {
+    display: none;
+}
+
