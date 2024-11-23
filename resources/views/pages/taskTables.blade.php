@@ -10,29 +10,29 @@
             <h4>{{ $taskTable->name }}</h4>
             <ol class="taskList">
                 @forelse ($taskTable->tasksByPosition as $task)
-                    <a href="#" class="task-link" data-id="{{ $task->id }}">
-                        <li class="task">
-                            <section class="taskHead">
-                                <p id="taskName">{{ $task->name }}</p>
-                                <p id="taskPriority">{{ $task->priority }}</p>
-                            </section>
-                            <section class="taskBody">
-                                <p>{{ $task->description }}</p>
-                                <p>{{ $task->start_date}}</p>
-                                <p>{{ $task->delivery_date}}</p>
-                                <p>{{ $task->finish_date}}</p>
-                                <p>{{ $task->position}}</p>
-                            </section>
-                        </li>
-                    </a>
+                    <li class="task">
+                        <a href="#" class="task-link" data-id="{{ $task->id }}">
+                        <section class="taskHead">
+                            <p id="taskName">{{ $task->name }}</p>
+                            <p id="taskPriority">{{ $task->priority }}</p>
+                        </section>
+                        <section class="taskBody">
+                            <p>{{ $task->description }}</p>
+                            <p>{{ $task->start_date}}</p>
+                            <p>{{ $task->delivery_date}}</p>
+                            <p>{{ $task->finish_date}}</p>
+                            <p>{{ $task->position}}</p>
+                        </section>
+                        </a>
+                    </li>
                 @empty
                     <li>
                         <p>No tasks available in this table.</p>
                     </li>
                 @endforelse
             </ol>
-            <div id= "add-task">
-                <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">Add Task</a>
+            <div class="add-task">
+                <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
             </div>
         </div>
     @empty

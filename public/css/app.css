@@ -564,6 +564,7 @@ input[type="radio"]:checked.tab+label {
 }
 
 .taskTable {
+  position: relative;
   background: none;
   min-width: 24rem;
   height: 100%;
@@ -1035,4 +1036,35 @@ input[type='text'].search:focus {
   justify-content: center;
   bottom: 1rem;
   width: 100%;
+}
+
+/* TASK TABLE */
+.add-task {
+  position: absolute;
+  bottom: 1rem;
+  right: 2rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: var(--tertiary);
+  border-radius: 1.5rem;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  align-content: center;
+  transition: all 0.3s ease;
+  > a {
+    display: block;
+    width: min-content;
+    margin: auto;
+    height: min-content;
+    color: gray;
+    font-size: xxx-large;
+    line-height: 100%;
+    transition: all 0.3s ease;
+  }
+  > a:hover {
+    color: black;
+  }
+}
+
+.add-task:hover {
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
 }

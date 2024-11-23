@@ -21,7 +21,6 @@ function searchHandler() {
     const data = JSON.parse(this.responseText);
 
     currentRequest -= 1;
-    console.log(currentRequest);
 
     if (currentRequest === 0) {
         resultsContainer.innerHTML = '';
