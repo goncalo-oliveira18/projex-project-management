@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
@@ -15,14 +16,20 @@ class AdminController extends Controller
         $search = $request->input('search', '');
         if ($search) {
             $users =  Account::where('name', 'ILIKE', '%' . $search . '%')
+                            ->orWhere('email', 'ILIKE', '%' . $search . '%')
+                            ->orderBy('name', 'asc') // Ordena por nome
                             //->orWhere('email', 'like', "%{$search}%")
                             //->orWhere('username', 'like', "%{$search}%")
                             //->orderBy('id', 'asc')
-                            ->paginate(10);
-            $blocked_users =  Account::where('name', 'ILIKE', '%' . $search . '%') -> where('blocked', true) ->paginate(10);
+                            ->paginate(10, ['*'], 'users');
+            $blocked_users =  Account::where(function ($query) use ($search) {
+                                        $query->where('name', 'ILIKE', '%' . $search . '%')
+                                            ->orWhere('email', 'ILIKE', '%' . $search . '%');
+                                    })
+                                    -> where('blocked', true) ->paginate(10, ['*'], 'blocked_users');
         } else {
-            $users = Account::orderBy('id', 'asc') ->paginate(10);
-            $blocked_users = Account::where('blocked', true)->orderBy('id', 'asc')->paginate(10);
+            $users = Account::orderBy('id', 'asc') ->paginate(10, ['*'], 'users');
+            $blocked_users = Account::where('blocked', true)->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
         }
     
         return view('pages.admin', compact('users', 'search', 'blocked_users'));
@@ -42,7 +49,6 @@ class AdminController extends Controller
                             ->get();
             return response()->json(['users' => $users]);
         }
-    
     }
 
 
