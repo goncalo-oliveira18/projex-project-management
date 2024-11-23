@@ -5,7 +5,7 @@
 @section('content')
 <section id="account-info" class="profile-page">
     <div class="header-bar">
-    <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
         <h1>Projects</h1>
     </div>
     <div class="profile-container">
@@ -33,6 +33,33 @@
                 <li><strong>Work Field:</strong> {{ $account->workfield }}</li>
             </ul>
         </div>
+    </div>
+    <!-- Invitations Section -->
+    <div class="invitations-section">
+        <h2>Pending Invitations</h2>
+        @if($invitations->isEmpty())
+            <p class="no-invitations">You have no pending invitations.</p>
+        @else
+            <ul class="invitations-list">
+                @foreach($invitations as $invitation)
+                    <li class="invitation-item">
+                        <p class="invitation-project">{{ $invitation->getProject->name }}</p>
+                        <div class="invitation-actions">
+                            <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                            </form>
+                            <form action="{{ route('invitation.decline', $invitation->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
+                            </form>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+
     </div>
 </section>
 @endsection

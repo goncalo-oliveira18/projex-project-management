@@ -13,13 +13,46 @@ use App\Models\Account;
 class TaskTableController extends Controller{
 
 
-    public function show(Project $project)
+    public function show(Project $project, Request $request)
     {
         $user = Auth::user();
+        $search = $request->input('search', '');
         //$this->authorize('view', $project); aaa morre
         $taskTables = $project->taskTables()->with('tasks')->orderBy('position')->get();
 
-        return view('pages.taskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables]);
+        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search]);
+    }
+
+    public function searchAjax(Project $project, Request $request)
+    {
+        if (!Auth::check()){
+            return redirect('/login');
+        }
+
+        else {
+            $search = $request->input('search', '');
+            /*$taskTables = $project->taskTables()->with('tasks')->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->get();*/
+
+            $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
+                if ($search) {
+                    $query->selectraw(
+                        "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                        [$search]
+                    )->whereRaw(
+                        "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                        [$search]
+                    )->orderByDesc('rank')->get();
+                }
+            }])->orderBy('position')->get();
+
+            return response()->json(['taskTables' => $tasks]);
+        }
     }
 
     public function create(Project $project)

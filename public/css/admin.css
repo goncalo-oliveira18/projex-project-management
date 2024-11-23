@@ -14,7 +14,6 @@ h1 {
 }
 
 
-
 .search-bar {
     padding-top: 50px;
     display: flex;
@@ -197,7 +196,6 @@ table tr:nth-child(even) {
 table tr:hover {
     background-color: #e9ecef;
 }
-
 /* Container de pesquisa */
 .searchBoxUsers .search-container {
     display: flex;

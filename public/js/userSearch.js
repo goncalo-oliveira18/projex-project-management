@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
     searchInput.addEventListener('blur', () => {
         resultsContainer.style.display = 'none';
     });
-});
+    });
 
 function sendAjaxRequest(method, url, data, callback) {
     const xhr = new XMLHttpRequest();

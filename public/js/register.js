@@ -18,7 +18,7 @@ document.getElementById('country').addEventListener('change', function() {
                 option.textContent = city.name;
                 citySelect.appendChild(option);
             });
-            citySelect.disabled = false; // Enable the city dropdown
+            if (countryId === document.getElementById('country').value) citySelect.disabled = false; // Enable the city dropdown
         })
         .catch(error => {
             console.error('Error fetching cities:', error);

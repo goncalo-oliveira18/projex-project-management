@@ -7,18 +7,16 @@
 <script src={{ asset('js/accountEdit.js') }} defer></script>
 
 <section id="edit-profile" class="edit-profile-page">
-    @if(!$isAdminViewingFromAdmin)
-    <div class="header-bar">
-        <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-        <h1>Profile Page</h1>
-    </div>
+@if(Auth::user()->admin && Auth::user()->username != $account->username)
+        <div class="header-bar">
+            <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Admin Page</h1>
+        </div>
     @else
-    <div class="header-bar">
-        <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-        <h1>Admin Page</h1>
-    </div>
-    @endif
-
+        <div class="header-bar">
+            <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Profile Page</h1>
+        </div>
 
     @if ( !$isAdminViewingFromAdmin)
     <div class="profile-tabs-container">
@@ -30,7 +28,6 @@
     <!-- Injecting the session value into a data attribute -->
     <div id="activeTab" data-active-tab="{{ session('activeTab', 'profile-details-form') }}"></div>
 
-    @endif
 
     <div class="profile-tab-content">
         <!-- Profile Details Form -->
@@ -39,8 +36,8 @@
             {{ method_field('PUT') }}
             <div class="profile-photo-container">
                 <div class="profile-photo">
-                    @if(Auth::user()->accountImage)
-                        <img src="{{ Auth::user()->accountImage->image }}" alt="Profile Picture">
+                    @if($account->accountImage)
+                        <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
                     @else
                         <img src="/assets/account/defaultUser.png" alt="Profile Picture">
                     @endif
@@ -99,8 +96,6 @@
             <button type="submit" class="profile-save-button">Save Changes</button>
         </form>
 
-        @if ( !$isAdminViewingFromAdmin)
-
         <!-- Change Password Form -->
         <form id="password-form" method="POST" action="{{ route('account.update.password') }}">
             {{ csrf_field() }}
@@ -134,9 +129,7 @@
             @endif
             <button type="submit" class="profile-save-button">Update Password</button>
         </form>
-        @endif
     </div>
 </section>
 
 @endsection
-

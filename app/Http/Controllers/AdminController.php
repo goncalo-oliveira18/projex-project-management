@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
@@ -28,7 +29,7 @@ class AdminController extends Controller
                                         //->orWhere('username', 'ILIKE', '%' . $search . '%');
                                 })
                                 ->with('accountImage')
-                                ->paginate(10); 
+                                ->paginate(10);
         } else {
             $users = Account::with('accountImage')->orderBy('id', 'asc')->paginate(10);
             $blocked_users = Account::where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
@@ -51,7 +52,6 @@ class AdminController extends Controller
                             ->get();
             return response()->json(['users' => $users]);
         }
-    
     }
 
 

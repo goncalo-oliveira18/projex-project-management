@@ -9,7 +9,6 @@ use App\Models\Account;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 
 
@@ -110,18 +109,27 @@ class ProjectController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show($id, Request $request)
     {
         if(!Auth::check()) return redirect('/login');
 
         $user = Auth::user();
+        $search = $request->input('search', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
 
-        $taskTables = $project->taskTables;
+//        $taskTables = $project->taskTables;
+        $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
+            if ($search) {
+                $query->whereRaw(
+                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                    [$search]
+                )->orderBy('position')->get();
+            }
+        }])->orderBy('position')->get();
 
         $this->authorize('memberAccess', $project); // nao a funcionar 
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables]);
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search]);
     }
 
     public function removeUserFromProject(Project $project, Account $user)

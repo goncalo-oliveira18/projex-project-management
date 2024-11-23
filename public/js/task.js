@@ -38,6 +38,19 @@ document.addEventListener('DOMContentLoaded', function () {
     closeCreateModal.addEventListener('click', () => {
         createModal.style.display = 'none';
     });
+
+    function closeAllModals() {
+        modal.style.display = 'none';
+        editModal.style.display = 'none';
+        createModal.style.display = 'none';
+    }
+    
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
+            closeAllModals();
+        }
+    });
+    
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {
             e.preventDefault();
@@ -110,6 +123,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function resetForm(form) {
+        form.reset(); // Clear all inputs
+        form.querySelectorAll('.error').forEach(error => error.remove()); // Remove error messages
+    }
+
     // Handle form submission for Create Task
     createTaskForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -129,8 +147,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (data.errors) {
                     showValidationErrors(createTaskForm, data.errors);
                 } else {
-                    alert('Task created successfully!');
-                    // Optionally, reload tasks or close the modal
+                    //Refresh the page
+                    location.reload();
+                    setTimeout(() => {
+                        alert(data.message);
+                    },)
+                    resetForm(createTaskForm);
                 }
             })
             .catch(err => console.error('Error:', err));
@@ -155,8 +177,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (data.errors) {
                     showValidationErrors(editTaskForm, data.errors);
                 } else {
-                    alert('Task updated successfully!');
-                    // Optionally, reload tasks or close the modal
+                    location.reload();
+                    setTimeout(() => {
+                        alert(data.message);
+                    },)
+                    resetForm(editTaskForm);
                 }
             })
             .catch(err => console.error('Error:', err));
