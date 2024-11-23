@@ -3,18 +3,17 @@ body {
     font-family: 'Arial', sans-serif;
     background-color: #f8f9fa; /* Cor de fundo clara */
     color: #333;
-    margin: 20;
-    padding: 20px;
 }
 
 h1 {
     text-align: center;
     color: #333;
     margin-top: 30px;
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .d-flex {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
