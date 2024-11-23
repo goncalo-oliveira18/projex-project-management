@@ -31,6 +31,10 @@
         </script>
         <script type="text/javascript" src={{ url('js/search.js') }} defer>
         </script>
+        @if (Request::is('register'))
+            <script type="text/javascript" src={{ url('js/register.js') }} defer>
+            </script>
+        @endif
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer>
             </script>
