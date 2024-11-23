@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Prevent page reload on form submission
     searchForm.addEventListener('submit', function (event) {
-        event.preventDefault();
+        //event.preventDefault();
 
         const search = searchInput.value;
 
@@ -55,6 +55,13 @@ function sendAjaxRequest(method, url, data, callback) {
     xhr.send(JSON.stringify(data));
 }
 
+document.addEventListener('click', function (event) {
+    const target = event.target.closest('a');
+    if (target && target.getAttribute('href')) {
+        window.location.href = target.getAttribute('href');
+    }
+});
+
 function searchHandler() {
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('user-search');
@@ -70,7 +77,7 @@ function searchHandler() {
         } else {
             data.users.forEach(user => {
                 resultsContainer.innerHTML += `<li class="search-result">
-                                                    <a href="/user/${user.id}">
+                                                    <a href="/account/manage/${user.id}">
                                                         <p class="result-name">${user.name}</p>
                                                         <p class="result-description">${user.email}</p>
                                                     </a>

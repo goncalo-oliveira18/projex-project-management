@@ -272,11 +272,6 @@ main {
   height: 100%;
 }
 
-#content {
-  flex-grow: 1;
-  align-content: center;
-}
-
 #all-projects {
   display: grid;
   grid-template-areas: 'My content'

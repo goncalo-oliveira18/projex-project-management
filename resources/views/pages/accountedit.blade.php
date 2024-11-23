@@ -7,10 +7,18 @@
 <script src={{ asset('js/accountEdit.js') }} defer></script>
 
 <section id="edit-profile" class="edit-profile-page">
+    @if(!$isAdminViewingFromAdmin)
     <div class="header-bar">
         <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
         <h1>Profile Page</h1>
     </div>
+    @else
+    <div class="header-bar">
+        <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+        <h1>Admin Page</h1>
+    </div>
+    @endif
+
 
     @if ( !$isAdminViewingFromAdmin)
     <div class="profile-tabs-container">

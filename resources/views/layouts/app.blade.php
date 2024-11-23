@@ -45,9 +45,15 @@
         <header>
             <div class="header">
                 <div class="logo">
+                    @if (!Auth::check())
                     <a href="{{ url('/') }}">
                         <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
                     </a>
+                    @else
+                    <a href="{{ url('/projects') }}">
+                        <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                    </a>
+                    @endif
                 </div>
                 @if (Auth::check())
                     @if (Request::is('project/*'))
@@ -86,7 +92,7 @@
             </div>
         </header>
         <section id="content">
-            @yield('content')
+            @yield('content') 
         </section>
     </main>
     </body>
