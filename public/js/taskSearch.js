@@ -1,0 +1,27 @@
+function searchHandler() {
+    const resultsContainer = document.getElementById('results-container');
+    const searchInput = document.getElementById('search-input');
+    const data = JSON.parse(this.responseText);
+
+    currentRequest -= 1;
+    // the order that the tasks are appearing is best match of each column, so it can be
+    // medium worst of the same column and then the best because it is of the next column
+
+    if (currentRequest === 0) {
+        resultsContainer.innerHTML = '';
+        if (data.taskTables.length === 0|| data.taskTables.every(taskTable => taskTable.tasks.length === 0)) {
+            resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
+        } else {
+            data.taskTables.forEach(taskTable => {
+                taskTable.tasks.forEach(task => {
+                    resultsContainer.innerHTML += `<li class="search-result">
+                                                        <a href="#" class="task-link" data-id="${ task.id }">
+                                                            <p class="result-name">${task.name}</p>
+                                                            <p class="result-description">${task.description}</p>
+                                                        </a>
+                                                    </li>`;
+                });
+            });
+        }
+    }
+}

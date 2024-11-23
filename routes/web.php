@@ -105,6 +105,7 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
 // TaskTables
 Route::controller(TaskTableController::class)->group(function () {
     Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
+    Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
     Route::get('/project/{project}/task-tables', 'create')->name('taskTable.create');
     Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
 });

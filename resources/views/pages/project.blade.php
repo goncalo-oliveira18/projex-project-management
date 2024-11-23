@@ -1,9 +1,40 @@
 @extends('layouts.app')
 @section('title', 'Project Details')
 @section('content')
+    <script src="{{ asset('js/taskSearch.js') }}" defer></script>
     <script src="{{ asset('js/task.js') }}" defer></script>
     <div class="project-details">
         <p><strong>Description:</strong> {{ $project->description }}</p>
+        <section class="searchBox">
+            <form id="search-form" action="{{ route('projects.show', ['id' => $project->id]) }}" method="GET">
+                <input
+                        type="text"
+                        id="search-input"
+                        class="search"
+                        name="search"
+                        value="{{ $search ?? '' }}"
+                        placeholder="Search projects..."
+                        autocomplete="off"
+                >
+            </form>
+
+            <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
+                @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
+                    <p>No results found for "{{ $search }}".</p>
+                @elseif ($search)
+                    @foreach ($taskTables as $taskTable)
+                        @foreach ($taskTable->tasks as $task)
+                            <li class="search-result">
+                                <a href="#" class="task-link" data-id="{{ $task->id }}">
+                                    <p class="result-name">{{ $task->name }}</p>
+                                    <p class="result-description">{{ $task->description }}</p>
+                                </a>
+                            </li>
+                        @endforeach
+                    @endforeach
+                @endif
+            </ol>
+        </section>
 
         {{--@if ($project->coordinator)
             <p><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>

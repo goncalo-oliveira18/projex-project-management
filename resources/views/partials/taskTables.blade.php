@@ -5,7 +5,7 @@
             <div class="taskTable">
                 <h4>{{ $taskTable->name }}</h4>
                 <ol class="taskList">
-                    @forelse ($taskTable->tasksByPosition as $task)
+                    @forelse ($taskTable->tasks as $task)
                         <li class="task">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
                                 <section class="taskHead">
