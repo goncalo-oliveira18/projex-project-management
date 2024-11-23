@@ -13,7 +13,7 @@
                         class="search"
                         name="search"
                         value="{{ $search ?? '' }}"
-                        placeholder="Search projects..."
+                        placeholder="Search tasks..."
                         autocomplete="off"
                 >
             </form>
