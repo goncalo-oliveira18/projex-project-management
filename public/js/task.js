@@ -187,3 +187,174 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(err => console.error('Error:', err));
     });
 });
+
+let tasks = document.querySelectorAll('.taskList > *');
+
+if (tasks) {
+    tasks.forEach(function(task) {
+        task.addEventListener('dragstart', handleDragStart);
+        task.addEventListener('dragover', handleDragOver);
+        task.addEventListener('dragenter', handleDragEnter);
+        task.addEventListener('dragleave', handleDragLeave);
+        task.addEventListener('dragend', handleDragEnd);
+        task.addEventListener('drop', handleDrop);
+    });
+
+    let dragSrcEl
+
+    function handleDragStart() {
+        this.style.opacity = '0.2';
+        dragSrcEl = this;
+    }
+
+    function handleDragEnd() {
+        this.style.opacity = '';
+        tasks.forEach(function (item) {
+            item.classList.remove('over')
+        })
+    }
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        return false;
+    }
+
+    function handleDragEnter() {
+        if (this.classList.contains('table-empty')) {
+            if (this.getElementsByClassName('task-position').length === 0) {
+                let taskPosition = document.createElement("div");
+                taskPosition.classList.add('task-position');
+                taskPosition.appendChild(document.createElement("p"));
+                this.insertBefore(taskPosition, this.firstChild);
+            }
+        }
+        else if (this.getElementsByClassName('task-position').length === 0 && dragSrcEl !== this) {
+            let taskPositionBefore = document.createElement("div");
+            let taskPositionAfter = document.createElement("div");
+            taskPositionBefore.classList.add('task-position');
+            taskPositionBefore.appendChild(document.createElement("p"));
+            taskPositionAfter.classList.add('task-position');
+            taskPositionAfter.appendChild(document.createElement("p"));
+            this.appendChild(taskPositionBefore);
+            this.appendChild(taskPositionAfter);
+            this.insertBefore(taskPositionBefore, this.firstChild);
+        }
+    }
+
+    function handleDragLeave(e) {
+        if (e.currentTarget === this && !this.contains(e.relatedTarget)) {
+            const taskPositions = this.getElementsByClassName('task-position');
+            if (taskPositions.length > 1) taskPositions[1].remove();
+            if (taskPositions.length > 0) taskPositions[0].remove();
+        }
+        else if (e.relatedTarget.classList.contains('task-position')) {
+            e.relatedTarget.classList.add('over');
+        }
+        else if (e.relatedTarget.parentElement.classList.contains('task-position')) {
+            e.relatedTarget.parentElement.classList.add('over');
+        }
+        else {
+            this.firstElementChild.classList.remove('over');
+            this.lastElementChild.classList.remove('over');
+        }
+    }
+
+    function handleDrop(e) {
+        e.stopPropagation() // stops the browser from redirecting.
+
+        const taskPositions = this.getElementsByClassName('task-position');
+        const dragDestEl = this;
+
+        if (dragSrcEl !== this
+        && ((this.classList.contains('task')
+            && (taskPositions[0].classList.contains('over')
+                || taskPositions[1].classList.contains('over')))
+        || (this.classList.contains('table-empty')
+                && (taskPositions[0].classList.contains('over'))))) {
+
+            const taskId = dragSrcEl.getElementsByClassName('task-link')[0].getAttribute('data-id');
+
+            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                const data = JSON.parse(this.responseText);
+                firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl);
+            });
+        }
+        return false
+    }
+}
+
+
+function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
+    const idSrc = data.id;
+
+    if (dragDestEl.classList.contains('table-empty')) {
+        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 1;
+        console.log(posTable)
+        const url = id_by_posUrl.replace(':pos', posTable);
+
+        sendAjaxRequest('get', `${url}`, {}, function () {
+            const data = JSON.parse(this.responseText);
+
+            sendAjaxRequest('post', `/task/${idSrc}/change-position/${1}/${data.table_id}`, {}, function () {
+                const data = JSON.parse(this.responseText);
+                swapHandler(data, dragSrcEl, dragDestEl, false)
+            });
+
+            taskPositions[0].remove();
+        });
+
+    }
+    else {
+        const taskId = dragDestEl.getElementsByClassName('task-link')[0].getAttribute('data-id');
+
+        sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+            const data = JSON.parse(this.responseText);
+            secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc)
+        });
+    }
+}
+
+function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
+    let posDest = data.position;
+    const posTable = data.task_table;
+
+    let after = false;
+    if (taskPositions[1].classList.contains('over')) {
+        posDest += 1;
+        after = true;
+    }
+
+    sendAjaxRequest('post', `/task/${idSrc}/change-position/${posDest}/${posTable}`, {}, function () {
+        const data = JSON.parse(this.responseText);
+        swapHandler(data, dragSrcEl, dragDestEl, after)
+    });
+
+    taskPositions[1].remove();
+    taskPositions[0].remove();
+}
+
+function swapHandler(data, dragSrcEl, dragDestEl, after) {
+    if (data.success) {
+        console.log(dragSrcEl);
+        console.log(dragDestEl);
+        if (dragSrcEl.parentElement.childElementCount === 1) {
+            let taskEmpty = document.createElement("li");
+            let text = document.createElement("p");
+            text.innerText = "No tasks available in this table.";
+            taskEmpty.classList.add('table-empty');
+            taskEmpty.appendChild(text);
+            taskEmpty.addEventListener('dragstart', handleDragStart);
+            taskEmpty.addEventListener('dragover', handleDragOver);
+            taskEmpty.addEventListener('dragenter', handleDragEnter);
+            taskEmpty.addEventListener('dragleave', handleDragLeave);
+            taskEmpty.addEventListener('dragend', handleDragEnd);
+            taskEmpty.addEventListener('drop', handleDrop);
+            dragSrcEl.parentElement.append(taskEmpty);
+        }
+        if (after) dragDestEl.parentElement.insertBefore(dragSrcEl, dragDestEl.nextElementSibling);
+        else dragDestEl.parentElement.insertBefore(dragSrcEl, dragDestEl);
+        if (dragDestEl.classList.contains('table-empty')) dragDestEl.remove();
+    }
+    console.log(data);
+}
+
