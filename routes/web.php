@@ -88,11 +88,11 @@ Route::middleware(['auth', 'project.member'])->group(function () {
 
     //Tasks
     Route::controller(TaskController::class)->group(function () {
-        Route::get('/task/{id}', 'show')->name('task');
-        Route::put('/task/{id}', 'update')->where('id', '[0-9]+')->name('task.update');
-        Route::post('/task/{id}/delete', 'delete')->where('id', '[0-9]+')->name('task.delete');
-        Route::post('/task/{id}/complete', 'complete')->where('id', '[0-9]+')->name('task.complete');
-        Route::post('/task/{id}/incomplete', 'incomplete')->where('id', '[0-9]+')->name('task.incomplete');
+        Route::get('/task/{task}', 'show')->name('task');
+        Route::put('/task/{task}', 'update')->where('task', '[0-9]+')->name('task.update');
+        Route::post('/task/{task}/delete', 'delete')->where('task', '[0-9]+')->name('task.delete');
+        Route::post('/task/{task}/complete', 'complete')->where('task', '[0-9]+')->name('task.complete');
+        Route::post('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
     });
