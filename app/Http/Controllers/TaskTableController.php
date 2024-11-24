@@ -17,10 +17,9 @@ class TaskTableController extends Controller{
     {
         $user = Auth::user();
         $search = $request->input('search', '');
-        //$this->authorize('view', $project); aaa morre
         $taskTables = $project->taskTables()->with('tasks')->orderBy('position')->get();
-
-        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search]);
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator'=>$isCoordinator]);
     }
 
     public function searchAjax(Project $project, Request $request)
@@ -55,17 +54,6 @@ class TaskTableController extends Controller{
         }
     }
 
-    public function create(Project $project)
-    {
-        if (!Auth::check()) {
-            return redirect('/login');
-        }
-        $user = Auth::user();
-        if($user->id !== $project->project_coordinator_id){
-            return redirect('/project');
-        }
-        return view('pages.createTaskTable', ['project' => $project]);
-    }
 
     public function store(Project $project, Request $request)
     {

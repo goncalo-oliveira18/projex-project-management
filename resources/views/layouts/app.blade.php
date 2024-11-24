@@ -43,6 +43,10 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
             </script>
         @endif
+        @if (Request::is('project/*') && $isCoordinator)
+            <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
+        @endif
+
     </head>
     <body>
     <main>

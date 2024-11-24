@@ -32,7 +32,6 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'start_date' => 'required|date',
             'delivery_date' => 'nullable|date|after_or_equal:start_date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
@@ -90,7 +89,6 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'start_date' => 'required|date',
             'delivery_date'=> 'nullable|date|after_or_equal:start_date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
@@ -101,7 +99,6 @@ class TaskController extends Controller
         $task->task_table = $taskTable->id;
         $task->name = $validatedData['name'];
         $task->description = $validatedData['description'];
-        $task->start_date = $validatedData['start_date'];
         $task->delivery_date = $validatedData['delivery_date'];
         $task->priority = $validatedData['priority'];
         $task->position = $pos;

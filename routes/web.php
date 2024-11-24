@@ -80,9 +80,8 @@ Route::middleware(['auth', 'project.member'])->group(function () {
 
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
-        Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
-        Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
-        Route::get('/project/{project}/task-tables/create', 'create')->name('taskTable.create');
+        Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
+        Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
 

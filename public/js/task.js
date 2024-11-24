@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const editTaskForm = document.getElementById('editTaskForm');
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
-    const editStartDate = document.getElementById('editTaskStartDate');
     const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
     const editPriority = document.getElementById('editTaskPriority');
 
@@ -38,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
     closeCreateModal.addEventListener('click', () => {
         createModal.style.display = 'none';
     });
+
 
     function closeAllModals() {
         modal.style.display = 'none';
@@ -80,7 +80,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     deleteTaskForm.action = `/task/${taskId}/delete`;
                     editName.value = task.name;
                     editDescription.value = task.description;
-                    editStartDate.value = task.start_date;
                     editDeliveryDate.value = task.delivery_date;
                     editPriority.value = task.priority;
 

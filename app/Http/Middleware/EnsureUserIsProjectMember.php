@@ -23,12 +23,10 @@ class EnsureUserIsProjectMember
         ]);
 
         // 1. Check if project is directly passed in the route
-        
         if ($request->route('project') !== null) {
             $projectParam = $request->route('project'); // Could be a model or an ID
             if ($projectParam instanceof Project) {
                 $projectId = $projectParam->id; // If it's a model, get its ID
-                $project = $projectParam; // Use the resolved model directly
                 Log::info('Project resolved from route model binding', ['project_id' => $projectId]);
             } else {
                 $projectId = $projectParam; // If it's not a model, assume it's the raw ID
@@ -50,21 +48,24 @@ class EnsureUserIsProjectMember
                     'error' => $e->getMessage(),
                 ]);
             }
-        } 
+        }
         // 3. Check if the route involves a task table and resolve the project via the task table
         elseif ($request->route('taskTable') !== null) {
-            $taskTableId = $request->route('taskTable');
-            Log::info('TaskTable ID found in route', ['task_table_id' => $taskTableId]);
-
-            try {
-                $taskTable = TaskTable::findOrFail($taskTableId);
-                $projectId = $taskTable->project_id; 
-                Log::info('Resolved project ID from task table', ['project_id' => $projectId]);
-            } catch (\Exception $e) {
-                Log::error('Error resolving project ID from task table', [
-                    'task_table_id' => $taskTableId,
-                    'error' => $e->getMessage(),
-                ]);
+            $taskTableParam = $request->route('taskTable'); // Could be a model or an ID
+            if ($taskTableParam instanceof TaskTable) {
+                $projectId = $taskTableParam->project; // Directly access the project_id if it's a resolved model
+                Log::info('Project resolved from TaskTable model binding', ['project_id' => $projectId]);
+            } else {
+                try {
+                    $taskTable = TaskTable::findOrFail($taskTableParam);
+                    $projectId = $taskTable->project_id;
+                    Log::info('Resolved project ID from TaskTable ID', ['project_id' => $projectId]);
+                } catch (\Exception $e) {
+                    Log::error('Error resolving project ID from task table', [
+                        'task_table_id' => $taskTableParam,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
             }
         }
 

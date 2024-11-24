@@ -128,8 +128,8 @@ class ProjectController extends Controller
             }
         }])->orderBy('position')->get();
 
-        $this->authorize('memberAccess', $project); // nao a funcionar 
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search]);
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator]);
     }
 
     public function removeUserFromProject(Project $project, Account $user)

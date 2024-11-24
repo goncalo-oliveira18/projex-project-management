@@ -137,11 +137,6 @@
                     </div>
 
                     <div class="task-attribute">
-                        <label for="editTaskStartDate" class="form-label">Start Date</label>
-                        <input type="date" class="form-control" id="editTaskStartDate" name="start_date" required>
-                    </div>
-
-                    <div class="task-attribute">
                         <label for="editTaskDeliveryDate" class="form-label">Delivery Date</label>
                         <input type="date" class="form-control" id="editTaskDeliveryDate" name="delivery_date">
                     </div>
@@ -185,11 +180,6 @@
                         <label for="createTaskDescription" class="form-label">Description</label>
                         <textarea class="form-control" id="createTaskDescription" name="description"
                                   style="resize:none"></textarea>
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="createTaskStartDate" class="form-label">Start Date</label>
-                        <input type="date" class="form-control" id="createTaskStartDate" name="start_date" required>
                     </div>
 
                     <div class="task-attribute">
