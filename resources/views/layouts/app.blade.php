@@ -14,6 +14,7 @@
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
+        <link href="{{url('css/invite.css')}}" rel="stylesheet">
 
 
         @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
