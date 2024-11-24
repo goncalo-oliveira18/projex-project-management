@@ -126,9 +126,12 @@ class ProjectController extends Controller
                     [$search]
                 )->orderBy('position')->get();
             }
+            else {
+                $query->orderBy('position')->get();
+            }
         }])->orderBy('position')->get();
 
-        $this->authorize('memberAccess', $project); // nao a funcionar 
+        $this->authorize('memberAccess', $project); // nao a funcionar
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search]);
     }
 

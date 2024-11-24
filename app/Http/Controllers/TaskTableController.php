@@ -85,6 +85,14 @@ class TaskTableController extends Controller{
         return redirect()->route('project.show', $project->id)->with('success', 'Projeto criado com sucesso!');
     }
 
+    public function id_by_pos(Project $project, $pos)
+    {
+        if (!Auth::check()) {
+            return redirect('/login');
+        }
+        $taskTable = $project->taskTables()->where('position', $pos)->first();
 
-
+        if ($taskTable) return response()->json(['table_id' => $taskTable->id]);
+        return response()->json(['error' => 'Task table not found'], 404);
+    }
 }

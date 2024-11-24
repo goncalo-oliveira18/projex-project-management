@@ -22,7 +22,7 @@
                             </a>
                         </li>
                     @empty
-                        <li>
+                        <li class="table-empty">
                             <p>No tasks available in this table.</p>
                         </li>
                     @endforelse
@@ -45,3 +45,6 @@
         @endif
     @endif
 </section>
+<script>
+    const id_by_posUrl = "{{ route('taskTable.id_by_pos', ['project' => $project->id, 'pos' => ':pos']) }}";
+</script>

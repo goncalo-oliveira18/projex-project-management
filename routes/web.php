@@ -27,7 +27,7 @@ use App\Http\Controllers\Auth\RegisterController;
 // Home
 Route::get('/', function () {
     if (Auth::check()) {
-        return redirect()->route('projects'); 
+        return redirect()->route('projects');
     }
     return redirect()->route('main.page');
 });
@@ -62,6 +62,8 @@ Route::middleware('auth')->group(function () {
     Route::controller(InvitationController::class)->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
+        Route::get('/invite/account/{account}/project/{project}/show', 'show')->name('invitation.show');
+        Route::post('/projects/{project}/invite',  'invite')->name('invitation.invite');
     });
 
     //Projects
@@ -79,6 +81,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
         Route::get('/project/{project}/task-tables/create', 'create')->name('taskTable.create');
+        Route::get('/project/{project}/task-tables/{pos}', 'id_by_pos')->name('taskTable.id_by_pos');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
 
@@ -91,6 +94,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/task/{id}/incomplete', 'incomplete')->where('id', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
+        Route::post('/task/{id}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('taskTable', '[0-9]+')->name('tasks.changePosition');
     });
 
 });

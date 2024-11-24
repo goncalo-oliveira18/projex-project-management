@@ -117,4 +117,88 @@ class TaskController extends Controller
 
         return redirect()->back()->with('success', 'User removed from the task successfully.');
     }
+
+    // TRAN8: change task position
+    public function changeTaskPosition($id, $posDest, $tableDest)
+    {
+        try {
+            $taskId = $id;
+            $newPosition = $posDest;
+            $newTaskTableId = $tableDest;
+            DB::transaction(function () use ($taskId, $newPosition, $newTaskTableId) {
+                // Retrieve the old task table and position
+                $task = Task::findOrFail($taskId);
+                $oldTaskTableId = $task->task_table;
+                $oldPosition = $task->position;
+
+                if ($oldTaskTableId === $newTaskTableId) {
+                    if ($oldPosition < $newPosition) $newPosition = $newPosition - 1;
+                    if ($oldPosition === $newPosition) return;
+
+                    $tempPosition = DB::table('task')
+                        ->where('task_table', $newTaskTableId)
+                        ->select(DB::raw('COALESCE(MAX(position), 0) + 1 as next_position'))
+                        ->value('next_position');
+                    $task->update(['position' => $tempPosition]);
+
+                    $tasksNew = DB::table('task')
+                        ->where('task_table', $newTaskTableId)
+                        ->where('position', '>=', $newPosition)
+                        ->where('position', '<', $oldPosition)
+                        ->orderByDesc('position')
+                        ->get();
+
+                    foreach ($tasksNew as $taskUpdate) {
+                        $tempTask = Task::findOrFail($taskUpdate->id);
+                        $tempTask->update(['position' => $taskUpdate->position + 1]);
+                    }
+
+                    $tasksOld = DB::table('task')
+                        ->where('task_table', $oldTaskTableId)
+                        ->where('position', '<=', $newPosition)
+                        ->where('position', '>', $oldPosition)
+                        ->orderBy('position')
+                        ->get();
+
+                    foreach ($tasksOld as $taskUpdate) {
+                        $tempTask = Task::findOrFail($taskUpdate->id);
+                        $tempTask->update(['position' => $taskUpdate->position - 1]);
+                    }
+
+                    $task->update(['position' => $newPosition]);
+                }
+                else {
+                    $tasksNew = DB::table('task')
+                        ->where('task_table', $newTaskTableId)
+                        ->where('position', '>=', $newPosition)
+                        ->orderByDesc('position')
+                        ->get();
+
+                    foreach ($tasksNew as $taskUpdate) {
+                        $tempTask = Task::findOrFail($taskUpdate->id);
+                        $tempTask->update(['position' => $taskUpdate->position + 1]);
+                    }
+
+                    $task->update(['position' => $newPosition, 'task_table' => $newTaskTableId]);
+
+                    $tasksOld = DB::table('task')
+                        ->where('task_table', $oldTaskTableId)
+                        ->where('position', '>', $oldPosition)
+                        ->orderBy('position')
+                        ->get();
+
+                    foreach ($tasksOld as $taskUpdate) {
+                        $tempTask = Task::findOrFail($taskUpdate->id);
+                        $tempTask->update(['position' => $taskUpdate->position - 1]);
+                    }
+                }
+            }, 2); // Retry the transaction up to 2 times in case of deadlocks
+        } catch (\Exception $e) {
+            // Handle exceptions and rollback
+            report($e);
+            return response()->json(['error' => 'Failed to update task position.'], 500);
+        }
+
+        return response()->json(['success' => 'Task position updated successfully.']);
+    }
 }

@@ -13,37 +13,34 @@
         </div>
 
           
-            <section class="searchBoxUsers">
-                <div class="search-container">
-                    <form id="search-form" action="{{ route('admin.users') }}" method="GET">
-                        <input
-                            type="text"
-                            id="user-search"
-                            class="search"
-                            name="search"
-                            value="{{ $search ?? '' }}"
-                            placeholder="Search accounts..."
-                            autocomplete="off"
-                        >
-                    </form>
-
-                    <div class="filter-dropdown">
-                        <button id="filter-btn" class="filter-btn">
-                            <i class="fas fa-filter"></i> 
-                        </button>
-                        <div class="filter-options">
-                            <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
-                                All Users
-                            </a>
-                            <a href="#" id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked'); return false;">
-                                Blocked Users
-                            </a>
-                            </div>
-                        </div>
+            <section class="searchBox searchUsers">
+                <form id="search-form" action="{{ route('admin.users') }}" method="GET">
+                    <input
+                        type="text"
+                        id="search-input"
+                        class="search"
+                        name="search"
+                        value="{{ $search ?? '' }}"
+                        placeholder="Search accounts..."
+                        autocomplete="off"
+                    >
+                </form>
+                <div class="filter-dropdown">
+                    <button id="filter-btn" class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                    <div class="filter-options">
+                        <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
+                            All Users
+                        </a>
+                        <a href="#" id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked'); return false;">
+                            Blocked Users
+                        </a>
+                    </div>
                 </div>
 
 
-                <ol id="results-container-users" data-url="{{ route('users.search.ajax') }}">
+                <ol id="results-container" data-url="{{ route('users.search.ajax') }}">
                     @if ($search && $users->isEmpty())
                         <p>No results found for "{{ $search }}".</p>
                     @elseif ($search)
