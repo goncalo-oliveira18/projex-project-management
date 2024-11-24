@@ -60,7 +60,7 @@ class TaskController extends Controller
             ]);
         });
         $task = Task::findOrFail($id);
-        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -71,7 +71,7 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->update(['finish_date' => now()]);
 
-        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -82,7 +82,7 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->update(['finish_date' => null]);
 
-        return redirect()->route('projects.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     public function store(Request $request, TaskTable $taskTable)

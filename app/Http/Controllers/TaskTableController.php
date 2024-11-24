@@ -82,7 +82,7 @@ class TaskTableController extends Controller{
 
         $taskTable->save();
         
-        return redirect()->route('projects')->with('success', 'Projeto criado com sucesso!');
+        return redirect()->route('project.show', $project->id)->with('success', 'Projeto criado com sucesso!');
     }
 
 

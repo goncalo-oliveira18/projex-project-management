@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     location.reload();
                     setTimeout(() => {
                         alert(data.message);
-                    },)
+                    },1000)
                     resetForm(createTaskForm);
                 }
             })
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     location.reload();
                     setTimeout(() => {
                         alert(data.message);
-                    },)
+                    },1000)
                     resetForm(editTaskForm);
                 }
             })

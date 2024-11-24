@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CityController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,8 +16,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('auth:sanctum')->get('/account', function (Request $request) {
-    return $request->account();
+    return $request->user();
 });
 
-Route::middleware('auth')->get('/project/{id}', [ProjectController::class, 'show'])->name('projects.show');
+Route::middleware('auth')->get('/project/{id}', [ProjectController::class, 'show'])->name('project.show');
 Route::middleware(['auth', 'is_admin'])->get('/admin', [AdminController::class, 'listUsers']);
+
+Route::get('/get-cities/{country}', [CityController::class, 'getCitiesByCountry'])
+    ->where('country', '[0-9]+')
+    ->middleware('auth:sanctum') 
+    ->name('getCities');

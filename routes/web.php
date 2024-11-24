@@ -2,8 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminController;
@@ -27,37 +25,11 @@ use App\Http\Controllers\Auth\RegisterController;
 */
 
 // Home
-Route::redirect('/', '/mainPage');
-
-// Cards
-Route::controller(CardController::class)->group(function () {
-    Route::get('/cards', 'list')->name('cards');
-    Route::get('/cards/{id}', 'show');
-});
-
-//Projects
-Route::controller(ProjectController::class)->group(function () {
-    Route::get('/projects', 'list')->name('projects');
-    Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
-    Route::get('/project/{id}', 'show')->name('projects.show');
-    Route::get('/projects/createProject', 'create')->name('projects.create');
-    Route::post('/projects', 'store')->name('projects.store');
-    Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->name('projects.removeUser');
-});
-
-
-
-
-// API
-Route::controller(CardController::class)->group(function () {
-    Route::put('/api/cards', 'create');
-    Route::delete('/api/cards/{card_id}', 'delete');
-});
-
-Route::controller(ItemController::class)->group(function () {
-    Route::put('/api/cards/{card_id}', 'create');
-    Route::post('/api/item/{id}', 'update');
-    Route::delete('/api/item/{id}', 'delete');
+Route::get('/', function () {
+    if (Auth::check()) {
+        return redirect()->route('projects'); 
+    }
+    return redirect()->route('main.page');
 });
 
 
@@ -72,52 +44,63 @@ Route::controller(LoginController::class)->group(function () {
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
-    Route::get('/get-cities/{country}', 'getCitiesByCountry')->name('getCities'); 
 });
 
-Route::controller(AccountController::class)->group(function () {
-    Route::get('/account', 'showAccountPage')->name('account.show');
-    Route::get('edit-account', 'showEditAccountPage');
-    //Route::put('/account/update', 'update')->name('account.update');
-    Route::put('/account/update/{id?}', 'update')->name('account.update');
-    Route::put('/account/updatePassword/{id?}', 'updatePassword')->name('account.update.password');
-    //Route::get('/admin', 'listUsers')->name('admin.show');
 
-});
+//Routes that require authentication
+Route::middleware('auth')->group(function () {
 
-// Invitations
-Route::controller(InvitationController::class)->group(function () {
-    Route::post('/invitations/{invitation}/accept', 'accept')->name('invitation.accept');
-    Route::delete('/invitations/{invitation}/decline', 'decline')->name('invitation.decline');
+    //Account
+    Route::controller(AccountController::class)->group(function () {
+        Route::get('/account', 'showAccountPage')->name('account.show');
+        Route::get('edit-account', 'showEditAccountPage');
+        Route::put('/account/update/{id?}', 'update')->where('id', '[0-9]+')->name('account.update');
+        Route::put('/account/updatePassword/{id?}', 'updatePassword')->where('id', '[0-9]+')->name('account.update.password');
+    });
+
+    // Invitations
+    Route::controller(InvitationController::class)->group(function () {
+        Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
+        Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
+    });
+
+    //Projects
+    Route::controller(ProjectController::class)->group(function () {
+        Route::get('/projects', 'list')->name('projects');
+        Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
+        Route::get('/project/{id}', 'show')->where('id', '[0-9]+')->name('project.show');
+        Route::get('/projects/create', 'create')->name('projects.create');
+        Route::post('/projects', 'store')->name('projects.store');
+        Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser');
+    });
+
+    // TaskTables
+    Route::controller(TaskTableController::class)->group(function () {
+        Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
+        Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
+        Route::get('/project/{project}/task-tables/create', 'create')->name('taskTable.create');
+        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
+    })->where(['project' => '[0-9]+']);
+
+    //Tasks
+    Route::controller(TaskController::class)->group(function () {
+        Route::get('/task/{id}', 'show')->name('task');
+        Route::put('/task/{id}', 'update')->where('id', '[0-9]+')->name('task.update');
+        Route::post('/task/{id}/delete', 'delete')->where('id', '[0-9]+')->name('task.delete');
+        Route::post('/task/{id}/complete', 'complete')->where('id', '[0-9]+')->name('task.complete');
+        Route::post('/task/{id}/incomplete', 'incomplete')->where('id', '[0-9]+')->name('task.incomplete');
+        Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
+        Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
+    });
+
 });
 
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);
     Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
-    //Route::get('/account/manage/{id}', [AccountController::class, 'manage'])->name('account.manage');
-    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->name('admin.delete');
-    Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->name('admin.block');
-    Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->name('manageAccount.show');
+    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->where('id', '[0-9]+')->name('admin.delete');
+    Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
+    Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
-});
-
-// TaskTables
-Route::controller(TaskTableController::class)->group(function () {
-    Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
-    Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
-    Route::get('/project/{project}/task-tables', 'create')->name('taskTable.create');
-    Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
-});
-
-
-//Tasks
-Route::controller(TaskController::class)->group(function () {
-    Route::get('/task/{id}', 'show')->name('task');
-    Route::put('/task/{id}', 'update')->name('task.update');
-    Route::post('/task/{id}/delete', 'delete')->name('task.delete');
-    Route::post('/task/{id}/complete', 'complete')->name('task.complete');
-    Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
-    Route::post('/taskTable/{taskTable}/storeTask', 'store')->name('task.store');
-    Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->name('tasks.removeUser');
 });
