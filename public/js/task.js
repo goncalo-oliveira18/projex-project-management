@@ -50,6 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
             closeAllModals();
         }
     });
+    // Close modal when clicking outside the content
+    window.addEventListener('click', (event) => {
+        if (event.target === modal || event.target === editModal || event.target === createModal) {
+            closeAllModals();
+        }
+    });
     
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {
@@ -107,25 +113,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
     })
-
-    function showValidationErrors(form, errors) {
-        // Clear previous errors
-        form.querySelectorAll('.error').forEach(error => error.remove());
-        for (let field in errors) {
-            const input = form.querySelector(`[name="${field}"]`);
-            if (input) {
-                const error = document.createElement('span');
-                error.className = 'error';
-                error.textContent = errors[field][0];
-                input.parentNode.appendChild(error);
-            }
-        }
-    }
-
-    function resetForm(form) {
-        form.reset(); // Clear all inputs
-        form.querySelectorAll('.error').forEach(error => error.remove()); // Remove error messages
-    }
 
     // Handle form submission for Create Task
     createTaskForm.addEventListener('submit', function (e) {
