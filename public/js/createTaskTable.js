@@ -1,14 +1,16 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const createTaskTableModalLink = document.getElementById('create-task-table');
+    const createTaskTableModalLink = document.getElementsByClassName('create-task-table');
     const createTaskTableModal = document.getElementById('createTaskTableModal');
     const closeCreateTaskTableModalButton = document.getElementById('closeCreateTaskTableModal');
     const createTaskTableForm = document.getElementById('createTaskTableForm');
 
     // Open modal
-    createTaskTableModalLink.addEventListener('click', function (e) {
+    for (let i = 0; i < createTaskTableModalLink.length; i++) {
+        createTaskTableModalLink[i].addEventListener('click', function (e) {
             e.preventDefault();
             createTaskTableModal.style.display = 'block';
-    });
+        });
+    }
 
     // Close modal
     closeCreateTaskTableModalButton.addEventListener('click', () => {
@@ -40,6 +42,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     }
+    function resetForm(form) {
+        form.reset(); // Clear all inputs
+        form.querySelectorAll('.error').forEach(error => error.remove()); // Remove error messages
+    }
 
 
     // Handle form submission for Edit Task
@@ -65,10 +71,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     setTimeout(() => {
                         alert(data.message);
                     },1000)
-                    resetForm(editTaskForm);
+                    resetForm(createTaskTableForm);
                 }
             })
             .catch(err => console.error('Error:', err));
     });
+    
     
 });

@@ -37,13 +37,13 @@
         <p>No task tables available for this project.</p>
         @if($isCoordinator)
             <div class = "openCreateTaskTable">
-                <a id="create-task-table" class="create-task-table" >Create task table</a>
+                <a id="create-first-task-table" class="create-task-table" >Create task table</a>
             </div>
         @endif
     @else
         @if($isCoordinator)
             <div class = "openCreateTaskTable">
-                <a id="create-task-table">+</a>
+                <a id="create-task-table" class="create-task-table">+</a>
             </div>
         @endif
     @endif

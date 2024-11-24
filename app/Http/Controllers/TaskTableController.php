@@ -60,6 +60,19 @@ class TaskTableController extends Controller{
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
+
+        // Check if the task table name already exists within the given project
+        $existingTaskTable = $project->taskTables()->where('name', $request->name)->first();
+
+        // If the name exists, return an error response
+        if ($existingTaskTable) {
+            return response()->json([
+                'errors' => [
+                    'name' => ['The task table name already exists in this project.'],
+                ]
+            ], 422); // 422 Unprocessable Entity (validation error)
+        }
+
         //default vai para ultima posiçao
         $pos = $project->taskTables()->count() + 1;
 
@@ -69,7 +82,8 @@ class TaskTableController extends Controller{
         $taskTable->position = $pos;
 
         $taskTable->save();
-        response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
+        
+        return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
     }
 
 
