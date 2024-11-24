@@ -89,7 +89,11 @@ Route::controller(AccountController::class)->group(function () {
 Route::controller(InvitationController::class)->group(function () {
     Route::post('/invitations/{invitation}/accept', 'accept')->name('invitation.accept');
     Route::delete('/invitations/{invitation}/decline', 'decline')->name('invitation.decline');
+    Route::get('/invite/account/{account}/project/{project}/show', 'show')->name('invitation.show');
+    Route::post('/projects/{project}/invite',  'invite')->name('invitation.invite');
 });
+
+
 
 
 Route::middleware(['auth', 'is_admin'])->group(function () {

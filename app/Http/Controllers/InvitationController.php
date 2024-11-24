@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Account;
 use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Project;
 
 class InvitationController extends Controller
 {
@@ -37,4 +39,43 @@ class InvitationController extends Controller
 
         return redirect()->back()->with('success', 'Invitation declined.');
     }
+
+    /**
+    * Send an invitation.
+    */
+    public function invite(Request $request, Project $project){
+        if($project->project_coordinator_id !== Auth::id()){
+            return redirect()->back();
+        }
+
+        $request->validate([
+            'email' => 'required|string',
+        ]);
+
+        $email = $request->input('email');
+        //$project_members = $project-> members()->get();
+        $project_members = $project->members()->pluck('id')->toArray();
+        $user = Account::where('email', $email)->firstOrFail();
+
+        if (!$user) {
+            return redirect()->back()->with('error', 'No user found.');
+        }
+        if (in_array($user->id, $project_members)) {
+            return redirect()->back()->with('error', 'This user is already a member.');
+        }
+
+        $newInvite = New Invitation();
+        $newInvite -> project = $project->id;
+        $newInvite -> account = $user-> id;
+        $newInvite ->accepted = False;
+
+        $newInvite -> save();
+        return redirect()->back()->with('success', 'Invitation sent.');
+    }
+
+    public function show(Account $account, Project $project){
+
+        return view('pages.invite', compact('account', 'project'));
+    }
+
 }
