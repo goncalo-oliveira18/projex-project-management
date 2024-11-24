@@ -96,7 +96,7 @@ Route::middleware(['auth', 'project.member'])->group(function () {
         Route::post('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
-        Route::post('/task/{id}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('id', '[0-9]+')->where('posDest', '[0-9]+')->where('tableDest', '[0-9]+')->name('tasks.changePosition');
+        Route::post('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->where('tableDest', '[0-9]+')->name('tasks.changePosition');
     });
 
 });

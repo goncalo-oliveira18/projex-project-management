@@ -128,10 +128,10 @@ class TaskController extends Controller
     }
 
     // TRAN8: change task position
-    public function changeTaskPosition($id, $posDest, $tableDest)
+    public function changeTaskPosition($task, $posDest, $tableDest)
     {
         try {
-            $taskId = $id;
+            $taskId = $task;
             $newPosition = $posDest;
             $newTaskTableId = $tableDest;
             DB::transaction(function () use ($taskId, $newPosition, $newTaskTableId) {
