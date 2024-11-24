@@ -55,13 +55,23 @@ class InvitationController extends Controller
         $email = $request->input('email');
         //$project_members = $project-> members()->get();
         $project_members = $project->members()->pluck('id')->toArray();
-        $user = Account::where('email', $email)->firstOrFail();
+
+        $user = Account::where('email', $email)->first();
 
         if (!$user) {
             return redirect()->back()->with('error', 'No user found.');
         }
+
         if (in_array($user->id, $project_members)) {
             return redirect()->back()->with('error', 'This user is already a member.');
+        }
+
+        $existingInvitation = Invitation::where('project', $project->id)
+            ->where('account', $user->id)
+            ->first();
+
+        if ($existingInvitation) {
+            return redirect()->back()->with('error', 'User has already been invited.');
         }
 
         $newInvite = New Invitation();
