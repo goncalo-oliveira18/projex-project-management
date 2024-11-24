@@ -49,7 +49,6 @@ Route::controller(RegisterController::class)->group(function () {
 
 //Routes that require authentication
 Route::middleware('auth')->group(function () {
-
     //Account
     Route::controller(AccountController::class)->group(function () {
         Route::get('/account', 'showAccountPage')->name('account.show');
@@ -63,15 +62,20 @@ Route::middleware('auth')->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
     });
-
     //Projects
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
-        Route::get('/project/{id}', 'show')->where('id', '[0-9]+')->name('project.show');
         Route::get('/projects/create', 'create')->name('projects.create');
         Route::post('/projects', 'store')->name('projects.store');
-        Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser');
+    });
+});
+//Routes that require authentication and being a project member
+Route::middleware(['auth', 'project.member'])->group(function () {
+    //Projects
+    Route::controller(ProjectController::class)->group(function () {
+        Route::get('/project/{id}', 'show')->where('id', '[0-9]+')->name('project.show');
+        Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser'); //ToDo middleware ProjectCoordinator 
     });
 
     // TaskTables
