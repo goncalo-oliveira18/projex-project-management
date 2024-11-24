@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(InvitationController::class)->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
-        Route::get('/invite/account/{account}/project/{project}/show', 'show')->name('invitation.show');
+        Route::get('/invite/account/{account}/project/{project}/show', 'show')->where('account', '[0-9]+')->where('project', '[0-9]+')->name('invitation.show');
         Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
     });
     //Projects

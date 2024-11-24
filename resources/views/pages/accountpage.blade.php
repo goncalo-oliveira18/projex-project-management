@@ -12,7 +12,7 @@
         <!-- Left Section: Profile Photo and Edit Button -->
         <div class="left-section">
             <div class="profile-photo">
-                @if(Auth::user()->accountImage)
+                @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))
                     <img src="{{ Auth::user()->accountImage->image }}" alt="Profile Picture">
                 @else
                     <img src="/assets/account/defaultUser.png" alt="Profile Picture">
