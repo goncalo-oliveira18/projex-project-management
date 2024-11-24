@@ -6,7 +6,7 @@
     <div class="project-details">
         <p><strong>Description:</strong> {{ $project->description }}</p>
         <section class="searchBox">
-            <form id="search-form" action="{{ route('project.show', ['id' => $project->id]) }}" method="GET">
+            <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
                 <input
                         type="text"
                         id="search-input"

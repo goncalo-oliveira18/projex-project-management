@@ -74,7 +74,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'project.member'])->group(function () {
     //Projects
     Route::controller(ProjectController::class)->group(function () {
-        Route::get('/project/{id}', 'show')->where('id', '[0-9]+')->name('project.show');
+        Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
         Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser'); //ToDo middleware ProjectCoordinator 
     });
 
