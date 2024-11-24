@@ -63,7 +63,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::get('/invite/account/{account}/project/{project}/show', 'show')->name('invitation.show');
-        Route::post('/projects/{project}/invite',  'invite')->name('invitation.invite');
+        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
     });
 
     //Projects
@@ -94,7 +94,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/task/{id}/incomplete', 'incomplete')->where('id', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
-        Route::post('/task/{id}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('taskTable', '[0-9]+')->name('tasks.changePosition');
+        Route::post('/task/{id}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('id', '[0-9]+')->where('posDest', '[0-9]+')->where('tableDest', '[0-9]+')->name('tasks.changePosition');
     });
 
 });
