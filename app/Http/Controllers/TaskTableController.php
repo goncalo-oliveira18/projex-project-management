@@ -69,8 +69,7 @@ class TaskTableController extends Controller{
         $taskTable->position = $pos;
 
         $taskTable->save();
-        
-        return redirect()->route('project.show', $project->id)->with('success', 'Projeto criado com sucesso!');
+        response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
     }
 
 

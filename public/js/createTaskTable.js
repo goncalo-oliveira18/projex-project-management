@@ -2,11 +2,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const createTaskTableModalLink = document.getElementById('create-task-table');
     const createTaskTableModal = document.getElementById('createTaskTableModal');
     const closeCreateTaskTableModalButton = document.getElementById('closeCreateTaskTableModal');
+    const createTaskTableForm = document.getElementById('createTaskTableForm');
 
     // Open modal
     createTaskTableModalLink.addEventListener('click', function (e) {
             e.preventDefault();
-            console.log("BOAS");
             createTaskTableModal.style.display = 'block';
     });
 
@@ -25,6 +25,50 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
             createTaskTableModal.style.display = 'none';
         }
+    });
+
+    function showValidationErrors(form, errors) {
+        // Clear previous errors
+        form.querySelectorAll('.error').forEach(error => error.remove());
+        for (let field in errors) {
+            const input = form.querySelector(`[name="${field}"]`);
+            if (input) {
+                const error = document.createElement('span');
+                error.className = 'error';
+                error.textContent = errors[field][0];
+                input.parentNode.appendChild(error);
+            }
+        }
+    }
+
+
+    // Handle form submission for Edit Task
+    createTaskTableForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const actionUrl = this.action;
+
+        fetch(actionUrl, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            },
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.errors) {
+                    showValidationErrors(createTaskTableForm, data.errors);
+                } else {
+                    location.reload();
+                    setTimeout(() => {
+                        alert(data.message);
+                    },1000)
+                    resetForm(editTaskForm);
+                }
+            })
+            .catch(err => console.error('Error:', err));
     });
     
 });
