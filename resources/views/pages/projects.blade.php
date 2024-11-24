@@ -21,7 +21,7 @@
             @elseif ($search)
                 @foreach ($projects as $project)
                     <li class="search-result">
-                        <a href="/project/{{ $project->id }}">
+                        <a href="{{ route('project.show', ['project' => $project->id]) }}">
                             <p class="result-name">{{ $project->name }}</p>
                             <p class="result-description">{{ $project->description }}</p>
                         </a>

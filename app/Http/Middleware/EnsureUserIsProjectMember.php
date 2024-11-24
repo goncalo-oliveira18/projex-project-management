@@ -22,7 +22,7 @@ class EnsureUserIsProjectMember
             'authenticated_user_id' => Auth::id(),
         ]);
 
-        // 1. Check if project ID is directly passed in the route
+        // 1. Check if project is directly passed in the route
         
         if ($request->route('project') !== null) {
             $projectParam = $request->route('project'); // Could be a model or an ID
@@ -42,7 +42,7 @@ class EnsureUserIsProjectMember
 
             try {
                 $task = Task::findOrFail($taskId);
-                $projectId = $task->taskTable->project; // Assuming task has taskTable relationship
+                $projectId = $task->taskTable->project;
                 Log::info('Resolved project ID from task', ['project_id' => $projectId]);
             } catch (\Exception $e) {
                 Log::error('Error resolving project ID from task', [
@@ -58,7 +58,7 @@ class EnsureUserIsProjectMember
 
             try {
                 $taskTable = TaskTable::findOrFail($taskTableId);
-                $projectId = $taskTable->project_id; // Assuming task table directly has project_id
+                $projectId = $taskTable->project_id; 
                 Log::info('Resolved project ID from task table', ['project_id' => $projectId]);
             } catch (\Exception $e) {
                 Log::error('Error resolving project ID from task table', [

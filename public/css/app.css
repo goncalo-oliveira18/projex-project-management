@@ -24,7 +24,7 @@ body {
   background-color: var(--background);
   color: #0191DA;
   margin: 0;
-  height: 100vh;
+  height: 100%;
 }
 
 
@@ -61,7 +61,6 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   height: 100vh;
-  width: 100%;
   position: relative;
 }
 
@@ -357,7 +356,6 @@ main {
 #content {
   flex-grow: 1;
   align-content: center;
-  overflow-y: auto;
 }
 
 #all-projects {
@@ -556,68 +554,10 @@ input[type="radio"]:checked.tab+label {
   border: var(--primary) solid 1rem;
   overflow-x: auto;
   height: 100%;
-  width: 100%;
   max-height: 100dvh;
 }
 
-#project-middle > p {
-  top: 0;
-  left: 0;
-  color: black;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  align-content: center;
-}
-
-#create-first-task-table {
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, 2rem);
-  color: black;
-  position: absolute;
-  text-align: center;
-  align-content: center;
-  background-color: var(--tertiary);
-  border-radius: 1rem;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-  padding: 0.5rem 1.5rem;
-}
-
-#create-first-task-table:hover {
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
-}
-
-#create-task-table {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  width: 4.5rem;
-  height: 4.5rem;
-  background-color: var(--tertiary);
-  border-radius: 1.5rem;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
-  align-content: center;
-  display: block;
-  text-align: center;
-  /*width: min-content;*/
-  margin: auto;
-  /*height: min-content;*/
-  color: gray;
-  font-size: xxx-large;
-  line-height: 100%;
-  transition: all 0.3s ease;
-}
-
-#create-task-table:hover {
-  color: black;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
-}
-
 #project-middle {
-  position: relative;
   background-color: var(--background);
   border-radius: 3.5rem 3.5rem 0 0;
   display: flex;
@@ -632,7 +572,6 @@ input[type="radio"]:checked.tab+label {
   position: relative;
   background: none;
   min-width: 24rem;
-  width: min-content;
   height: 100%;
 }
 
@@ -643,11 +582,7 @@ input[type="radio"]:checked.tab+label {
   text-align: center;
   align-content: center;
   height: 6rem;
-  padding: 0 1.5rem;
   color: black;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .taskList {
@@ -659,17 +594,6 @@ input[type="radio"]:checked.tab+label {
   padding: 1rem;
   border-radius: 0 0 2rem 2rem;
   list-style: none;
-  > li > p {
-    top: 0;
-    left: 0;
-    color: black;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    text-align: center;
-    align-content: center;
-    margin: 0;
-  }
 }
 
 ::-webkit-scrollbar {
@@ -688,7 +612,7 @@ input[type="radio"]:checked.tab+label {
   background-clip: content-box;
 }
 
-#taskTables>.taskTable:not(:last-child)>h4::after, #taskTables>.taskTable:not(:first-child)>h4::before {
+#taskTables>.taskTable:not(:last-child)>h4::after {
   content: '';
   position: absolute;
   right: -0.5rem;
@@ -698,14 +622,6 @@ input[type="radio"]:checked.tab+label {
   height: 70%;
   background-color: var(--accent-secondary);
   z-index: 1;
-}
-
-#taskTables>.taskTable:not(:last-child)>h4::after {
-  right: -0.5rem;
-}
-
-#taskTables>.taskTable:not(:first-child)>h4::before {
-  left: -0.5rem;
 }
 
 #taskTables>.taskTable:not(:last-child)>ol {
@@ -730,8 +646,7 @@ input[type="radio"]:checked.tab+label {
   position: relative;
   background-color: var(--secondary);
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: 'name nothing priority';
+  grid-template-columns: 1fr auto;
   justify-content: space-between;
   padding: 1rem;
   border-radius: 2rem 2rem 0 0;
@@ -745,16 +660,10 @@ input[type="radio"]:checked.tab+label {
   }
 }
 
-#taskName {
-  grid-area: name;
-}
-
 #taskName:hover {
-  grid-area: none;
   overflow: visible;
   white-space: normal;
-  overflow-wrap: break-word;
-  max-width: 100%;
+  width: auto;
   position: absolute;
   background-color: var(--tertiary);
   border-radius: 1rem;
@@ -763,7 +672,6 @@ input[type="radio"]:checked.tab+label {
 }
 
 #taskPriority {
-  grid-area: priority;
   margin-left: 1rem;
   text-align: right;
   flex-grow: 1;
@@ -778,17 +686,13 @@ input[type="radio"]:checked.tab+label {
 
 .searchBox {
   position: relative;
+  width: 30%;
   justify-self: center;
   margin: 2rem 0;
-  display: flex;
 
   form {
     margin: 0;
   }
-}
-
-.project-details > .searchBox {
-  margin: 2rem auto 2rem auto;
 }
 
 input[type='text'].search {
@@ -808,7 +712,7 @@ input[type='text'].search:focus {
   max-height: 20rem;
   overflow-y: auto;
   position: absolute;
-  z-index: 10;
+  z-index: 1;
   background-color: var(--secondary);
   border-radius: 2rem;
   margin: 0;
@@ -816,26 +720,12 @@ input[type='text'].search:focus {
 }
 
 .search-result {
-  margin-top: 5rem;
   margin: 0.5rem;
   padding: 1rem 2rem;
   border-radius: 2rem;
 }
 
-#results-container-users {
-  display: none;
-  width: 100%;
-  max-height: 20rem;
-  overflow-y: auto;
-  position: absolute;
-  z-index: 1;
-  background-color: var(--secondary);
-  border-radius: 2rem;
-  margin-top: 45px;
-  list-style-type: none;
-}
-
-#results-container-users>p {
+#results-container>p {
   color: black;
   margin: 1rem 0;
   text-align: center;
@@ -872,11 +762,20 @@ input[type='text'].search:focus {
 #login-page {
   position: relative;
   width: 100%;
+  height: 100vh;
+}
+
+.login-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 400px;
+  width: 100%;
+  padding: 20px;
 }
 
 .login-box {
-  margin: 20px auto 20px auto;
-  max-width: 400px;
   background: #ffffff;
   padding: 40px;
   border-radius: 8px;
@@ -975,12 +874,27 @@ input[type='text'].search:focus {
 }
 
 /*Register page*/
+#register-page {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--header-height)); 
+  background-color: #f8f9fa;
+  padding-top: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.register-container {
+  max-width: 500px;
+  width: 100%;
+  padding: 20px;
+}
+
 .register-box {
-  background: var(--background);
-  width: 500px;
-  max-width: 50%;
+  background: #ffffff;
   padding: 30px;
-  margin: 20px auto 20px auto;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
