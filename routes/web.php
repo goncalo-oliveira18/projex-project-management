@@ -107,6 +107,7 @@ Route::controller(TaskTableController::class)->group(function () {
     Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
     Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
     Route::get('/project/{project}/task-tables', 'create')->name('taskTable.create');
+    Route::get('/project/{project}/task-tables/{pos}', 'id_by_pos')->name('taskTable.id_by_pos');
     Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
 });
 
@@ -120,4 +121,5 @@ Route::controller(TaskController::class)->group(function () {
     Route::post('/task/{id}/incomplete', 'incomplete')->name('task.incomplete');
     Route::post('/taskTable/{taskTable}/storeTask', 'store')->name('task.store');
     Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->name('tasks.removeUser');
+    Route::post('/task/{id}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->name('tasks.changePosition');
 });
