@@ -94,23 +94,16 @@
                 </div>
             </div>
             <div class="modal-body">
-                <!-- Form for creating a new project -->
                 <form id="createProjectForm" action="{{ route('projects.store') }}" method="POST">
                     @csrf
-
-                    <!-- Project Name -->
                     <div class="form-group">
                         <label for="createProjectName">Project Name</label>
                         <input type="text" class="form-control" id="createProjectName" name="name" required>
                     </div>
-
-                    <!-- Description -->
                     <div class="form-group">
                         <label for="createProjectDescription">Description</label>
                         <textarea class="form-control" id="createProjectDescription" name="description"></textarea>
                     </div>
-
-                    <!-- Is Public -->
                     <div class="form-group">
                         <label for="createProjectIsPublic">Is Public</label>
                         <select class="form-control" id="createProjectIsPublic" name="isPublic" required>
@@ -118,8 +111,6 @@
                             <option value="0">No</option>
                         </select>
                     </div>
-
-                    <!-- Submit Button -->
                     <button type="submit" class="btn btn-primary">Create Project</button>
                 </form>
             </div>

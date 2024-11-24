@@ -70,25 +70,13 @@ class ProjectController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        if (!Auth::check()) {
-            return redirect('/login');
-        }
-    
-        return view('pages.createProject');
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'nullable|string|max:500',
             'isPublic' => 'required|boolean',
             'finishDate' => 'nullable|date|after_or_equal:today',
         ]);
@@ -103,7 +91,7 @@ class ProjectController extends Controller
         $user->projects()->attach($project->id, ['is_favourite' => false]);
         $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
 
-        return redirect()->route('projects')->with('success', 'Projeto criado com sucesso!');
+        return response()->json(['success' => true, 'message' => 'Project created successfully.']);
     }
 
     /**

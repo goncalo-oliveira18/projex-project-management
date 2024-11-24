@@ -66,7 +66,6 @@ Route::middleware('auth')->group(function () {
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
-        Route::get('/projects/create', 'create')->name('projects.create');
         Route::post('/projects', 'store')->name('projects.store');
     });
 });

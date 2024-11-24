@@ -101,7 +101,7 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'delivery_date'=> 'nullable|date|after_or_equal:start_date',
+            'delivery_date'=> 'nullable|date|after_or_equal:today',
             'priority' => 'required|in:High,Medium,Low',
         ]);
 
