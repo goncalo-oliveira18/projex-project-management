@@ -29,7 +29,7 @@
 
                     <div class="filter-dropdown">
                         <button id="filter-btn" class="filter-btn">
-                            <i class="fas fa-filter"></i> <!-- Font Awesome Icon -->
+                            <i class="fas fa-filter"></i> 
                         </button>
                         <div class="filter-options">
                             <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
@@ -58,17 +58,6 @@
                     @endif
                 </ol>
         </section>
-
-
-        <!-- <div class="buttons-row">
-        <form method="GET" action="{{ route('admin.users') }}">
-            <button type="submit" class="btn btn-secondary">Show All</button>
-        </form>
-
-        <button id="showBlockedUsersBtn" class="btn btn-secondary" onclick="showTable('blocked')">Blocked Users</button>
-
-        
-        </div> -->
 
         <div class="dynamic-content">
             <table id="all_users">

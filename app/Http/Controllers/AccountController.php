@@ -28,7 +28,7 @@ class AccountController extends Controller
             $accountImage = $account->accountImage ?? null;
             return view('pages.accountpage', compact('account', 'accountImage', 'city', 'country', 'invitations'));
         }
-        return view('pages.homepage');
+        return view('pages.mainPage');
     }
     // Show the edit account page
     public function showEditAccountPage()
@@ -42,7 +42,7 @@ class AccountController extends Controller
             return view('pages.accountedit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
         }
 
-        return view('pages.homepage');
+        return view('pages.mainPage');
     }
 
 
@@ -144,7 +144,7 @@ class AccountController extends Controller
             }
         }
 
-        return view('pages.homepage');
+        return view('pages.mainPage');
     }
     
     public function updatePassword(Request $request)
@@ -182,7 +182,7 @@ class AccountController extends Controller
             return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
         }
     
-        return view('pages.homepage');
+        return view('pages.mainPage');
     }
     
     
