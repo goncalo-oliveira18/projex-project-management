@@ -19,7 +19,7 @@
         </div>
 @endif
     @if ( !$isAdminViewingFromAdmin)
-    <div class="profile-tabs-container">
+    <div id="profile-tabs-container">
         <div class="profile-tabs">
             <button class="profile-tab-button active" data-tab="profile-details-form">Profile Details</button>
             <button class="profile-tab-button" data-tab="password-form">Change Password</button>

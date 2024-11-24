@@ -32,10 +32,21 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'start_date' => 'required|date',
-            'delivery_date' => 'nullable|date|after_or_equal:start_date',
+            'delivery_date' => 'nullable|date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
+        if ($request->has('delivery_date') && $request->delivery_date) {
+            $deliveryDate = strtotime($request->delivery_date);
+            $startDate = strtotime($task->start_date);
+            $formattedStartDate = date('Y-m-d', $startDate);
+            if ($deliveryDate < $startDate) {
+                return response()->json([
+                    'errors' => [
+                        'delivery_date' => ['The delivery date must be after or equal to the start date: ' . $formattedStartDate,],
+                    ]
+                ], 422);
+            }
+        }
         $task->update($validatedData);
         return response()->json(['success' => true, 'message' => 'Task updated successfully.']);
     }
@@ -90,8 +101,7 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'start_date' => 'required|date',
-            'delivery_date'=> 'nullable|date|after_or_equal:start_date',
+            'delivery_date'=> 'nullable|date|after_or_equal:today',
             'priority' => 'required|in:High,Medium,Low',
         ]);
 
@@ -101,7 +111,6 @@ class TaskController extends Controller
         $task->task_table = $taskTable->id;
         $task->name = $validatedData['name'];
         $task->description = $validatedData['description'];
-        $task->start_date = $validatedData['start_date'];
         $task->delivery_date = $validatedData['delivery_date'];
         $task->priority = $validatedData['priority'];
         $task->position = $pos;

@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const editTaskForm = document.getElementById('editTaskForm');
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
-    const editStartDate = document.getElementById('editTaskStartDate');
     const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
     const editPriority = document.getElementById('editTaskPriority');
 
@@ -39,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
         createModal.style.display = 'none';
     });
 
+
     function closeAllModals() {
         modal.style.display = 'none';
         editModal.style.display = 'none';
@@ -47,6 +47,12 @@ document.addEventListener('DOMContentLoaded', function () {
     
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
+            closeAllModals();
+        }
+    });
+    // Close modal when clicking outside the content
+    window.addEventListener('click', (event) => {
+        if (event.target === modal || event.target === editModal || event.target === createModal) {
             closeAllModals();
         }
     });
@@ -80,7 +86,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     deleteTaskForm.action = `/task/${taskId}/delete`;
                     editName.value = task.name;
                     editDescription.value = task.description;
-                    editStartDate.value = task.start_date;
                     editDeliveryDate.value = task.delivery_date;
                     editPriority.value = task.priority;
 
@@ -108,25 +113,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
     })
-
-    function showValidationErrors(form, errors) {
-        // Clear previous errors
-        form.querySelectorAll('.error').forEach(error => error.remove());
-        for (let field in errors) {
-            const input = form.querySelector(`[name="${field}"]`);
-            if (input) {
-                const error = document.createElement('span');
-                error.className = 'error';
-                error.textContent = errors[field][0];
-                input.parentNode.appendChild(error);
-            }
-        }
-    }
-
-    function resetForm(form) {
-        form.reset(); // Clear all inputs
-        form.querySelectorAll('.error').forEach(error => error.remove()); // Remove error messages
-    }
 
     // Handle form submission for Create Task
     createTaskForm.addEventListener('submit', function (e) {

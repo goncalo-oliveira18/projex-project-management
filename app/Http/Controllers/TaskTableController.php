@@ -17,10 +17,9 @@ class TaskTableController extends Controller{
     {
         $user = Auth::user();
         $search = $request->input('search', '');
-        //$this->authorize('view', $project); aaa morre
         $taskTables = $project->taskTables()->with('tasks')->orderBy('position')->get();
-
-        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search]);
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator'=>$isCoordinator]);
     }
 
     public function searchAjax(Project $project, Request $request)
@@ -55,23 +54,25 @@ class TaskTableController extends Controller{
         }
     }
 
-    public function create(Project $project)
-    {
-        if (!Auth::check()) {
-            return redirect('/login');
-        }
-        $user = Auth::user();
-        if($user->id !== $project->project_coordinator_id){
-            return redirect('/project');
-        }
-        return view('pages.createTaskTable', ['project' => $project]);
-    }
 
     public function store(Project $project, Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
+
+        // Check if the task table name already exists within the given project
+        $existingTaskTable = $project->taskTables()->where('name', $request->name)->first();
+
+        // If the name exists, return an error response
+        if ($existingTaskTable) {
+            return response()->json([
+                'errors' => [
+                    'name' => ['The task table name already exists in this project.'],
+                ]
+            ], 422); // 422 Unprocessable Entity (validation error)
+        }
+
         //default vai para ultima posiçao
         $pos = $project->taskTables()->count() + 1;
 
@@ -82,7 +83,7 @@ class TaskTableController extends Controller{
 
         $taskTable->save();
         
-        return redirect()->route('project.show', $project->id)->with('success', 'Projeto criado com sucesso!');
+        return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
     }
 
     public function id_by_pos(Project $project, $pos)

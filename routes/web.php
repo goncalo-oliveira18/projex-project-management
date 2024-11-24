@@ -27,7 +27,7 @@ use App\Http\Controllers\Auth\RegisterController;
 // Home
 Route::get('/', function () {
     if (Auth::check()) {
-        return redirect()->route('projects');
+        return redirect()->route('projects'); 
     }
     return redirect()->route('main.page');
 });
@@ -49,7 +49,6 @@ Route::controller(RegisterController::class)->group(function () {
 
 //Routes that require authentication
 Route::middleware('auth')->group(function () {
-
     //Account
     Route::controller(AccountController::class)->group(function () {
         Route::get('/account', 'showAccountPage')->name('account.show');
@@ -65,33 +64,36 @@ Route::middleware('auth')->group(function () {
         Route::get('/invite/account/{account}/project/{project}/show', 'show')->name('invitation.show');
         Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
     });
-
     //Projects
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
-        Route::get('/project/{id}', 'show')->where('id', '[0-9]+')->name('project.show');
-        Route::get('/projects/create', 'create')->name('projects.create');
         Route::post('/projects', 'store')->name('projects.store');
-        Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser');
+    });
+});
+//Routes that require authentication and being a project member
+Route::middleware(['auth', 'project.member'])->group(function () {
+    //Projects
+    Route::controller(ProjectController::class)->group(function () {
+        Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
+        Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser'); //ToDo middleware ProjectCoordinator
     });
 
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
-        Route::get('/projects/{project}/task-tables', 'show')->name('taskTables.show');
-        Route::get('/projects/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
-        Route::get('/project/{project}/task-tables/create', 'create')->name('taskTable.create');
+        Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
+        Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
         Route::get('/project/{project}/task-tables/{pos}', 'id_by_pos')->name('taskTable.id_by_pos');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
 
     //Tasks
     Route::controller(TaskController::class)->group(function () {
-        Route::get('/task/{id}', 'show')->name('task');
-        Route::put('/task/{id}', 'update')->where('id', '[0-9]+')->name('task.update');
-        Route::post('/task/{id}/delete', 'delete')->where('id', '[0-9]+')->name('task.delete');
-        Route::post('/task/{id}/complete', 'complete')->where('id', '[0-9]+')->name('task.complete');
-        Route::post('/task/{id}/incomplete', 'incomplete')->where('id', '[0-9]+')->name('task.incomplete');
+        Route::get('/task/{task}', 'show')->name('task');
+        Route::put('/task/{task}', 'update')->where('task', '[0-9]+')->name('task.update');
+        Route::post('/task/{task}/delete', 'delete')->where('task', '[0-9]+')->name('task.delete');
+        Route::post('/task/{task}/complete', 'complete')->where('task', '[0-9]+')->name('task.complete');
+        Route::post('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
         Route::post('/task/{id}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('id', '[0-9]+')->where('posDest', '[0-9]+')->where('tableDest', '[0-9]+')->name('tasks.changePosition');

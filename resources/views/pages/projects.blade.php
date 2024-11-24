@@ -21,7 +21,7 @@
             @elseif ($search)
                 @foreach ($projects as $project)
                     <li class="search-result">
-                        <a href="/project/{{ $project->id }}">
+                        <a href="{{ route('project.show', ['project' => $project->id]) }}">
                             <p class="result-name">{{ $project->name }}</p>
                             <p class="result-description">{{ $project->description }}</p>
                         </a>
@@ -39,7 +39,7 @@
 
         <ul>
             <li class="tab-content My">
-                <a href="{{ route('projects.create') }}" class="btn-project">
+                <a id="createNewProject" class="btn-project">
                     <div class="project-icon create-project">
                         <p>Create New Project</p>
                     </div>
@@ -81,5 +81,41 @@
             </li>
         </ul>
     </div>
+
+    <!-- Create Project Modal -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create a New Project</h2>
+                <div class="modal-actions">
+                    <button class="icon-button close-modal" id="closeCreateProjectModal">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="createProjectForm" action="{{ route('projects.store') }}" method="POST">
+                    @csrf
+                    <div class="form-group">
+                        <label for="createProjectName">Project Name</label>
+                        <input type="text" class="form-control" id="createProjectName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="createProjectDescription">Description</label>
+                        <textarea class="form-control" id="createProjectDescription" name="description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="createProjectIsPublic">Is Public</label>
+                        <select class="form-control" id="createProjectIsPublic" name="isPublic" required>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Project</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
 
 @endsection
