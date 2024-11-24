@@ -40,8 +40,10 @@ document.addEventListener('DOMContentLoaded', function () {
             resultsContainer.style.display = 'block';
         });
 
-        searchInput.addEventListener('blur', () => {
-            resultsContainer.style.display = 'none';
+        document.addEventListener('click', (event) => {
+            if (resultsContainer.style.display !== 'none' && !resultsContainer.contains(event.target) && event.target !== searchInput) {
+                resultsContainer.style.display = 'none';
+            }
         });
     }
 });
