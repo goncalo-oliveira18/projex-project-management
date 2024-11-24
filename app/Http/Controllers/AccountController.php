@@ -136,7 +136,7 @@ class AccountController extends Controller
             ]);
 
 
-            if(Auth::user()->admin){
+            if(Auth::user()->admin && (Auth::user()->id != $userId)){
                 return redirect('/admin');
             }
             else{
