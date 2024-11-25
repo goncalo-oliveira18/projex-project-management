@@ -57,7 +57,7 @@ class TaskPolicy
     }
 
     /**
-     * Determine if the account can change the position of a task.
+     * Determine if the account can create a task.
      */
     public function store(Account $account, Task $task)
     {
