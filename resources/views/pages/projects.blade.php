@@ -4,15 +4,23 @@
 
     <section class="searchBox">
         <form id="search-form" action="{{ route('projects') }}" method="GET">
-            <input
-                type="text"
-                id="search-input"
-                class="search"
-                name="search"
-                value="{{ $search ?? '' }}"
-                placeholder="Search projects..."
-                autocomplete="off"
-            >
+            <div class="search-container" style="position: relative;">
+                <input
+                        type="text"
+                        id="search-input"
+                        class="search"
+                        name="search"
+                        value="{{ $search ?? '' }}"
+                        placeholder="Search projects..."
+                        autocomplete="off"
+                        style="padding-right: 30px;"
+                >
+                <i
+                        class="fa fa-times-circle clear-icon"
+                        id="clear-input"
+                        style="display: {{ $search ? 'block' : 'none' }};">
+                </i>
+            </div>
         </form>
 
         <ol id="results-container" data-url="{{ route('projects.search.ajax') }}">

@@ -7,17 +7,25 @@
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
             <h1>Projects</h1>
         </div>
-        <section class ="search-box">
+        <section class ="searchBox">
             <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
-                <input
-                        type="text"
-                        id="search-input"
-                        class="search"
-                        name="search"
-                        value="{{ $search ?? '' }}"
-                        placeholder="Search tasks..."
-                        autocomplete="off"
-                >
+                <div class="search-box-input">
+                    <input
+                            type="text"
+                            id="search-input"
+                            class="search"
+                            name="search"
+                            value="{{ $search ?? '' }}"
+                            placeholder="Search tasks..."
+                            autocomplete="off"
+                            style="padding-right: 30px;"
+                    >
+                    <i
+                            class="fa fa-times-circle clear-icon"
+                            id="clear-input"
+                            style="display: {{ $search ? 'block' : 'none' }};">
+                    </i>
+                </div>
             </form>
         </section>
     <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}">Project Members</a>
