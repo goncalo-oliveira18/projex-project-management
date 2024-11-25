@@ -47,16 +47,16 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
             </script>
         @endif
-        @if (Request::is('project/*'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers'))
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
         @endif
-        @if (Request::is('invite/*'))
+        @if (Request::is('project/*/projectMembers') && $isCoordinator )
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/invite.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && $isCoordinator)
+        @if (Request::is('project/*') && $isCoordinator && !Request::is('project/*/projectMembers')))
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
 
