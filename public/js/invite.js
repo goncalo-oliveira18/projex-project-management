@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (xhr.status === 200) {
                 resetForm(form);
                 const response = JSON.parse(xhr.responseText);
-                alert(response.message);
             } else if (xhr.status === 422) {
                 const response = JSON.parse(xhr.responseText);
                 if (response.errors) {

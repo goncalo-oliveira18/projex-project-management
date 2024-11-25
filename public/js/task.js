@@ -94,12 +94,6 @@ document.addEventListener('DOMContentLoaded', function () {
             closeAllModals();
         }
     });
-    // Close modal when clicking outside the content
-    window.addEventListener('click', (event) => {
-        if (event.target === modal || event.target === editModal || event.target === createModal) {
-            closeAllModals();
-        }
-    });
     
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {

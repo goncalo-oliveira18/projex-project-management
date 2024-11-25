@@ -23,7 +23,7 @@ class InvitationController extends Controller
             'type' => 'success',
             'text' => 'Invitation accepted.',
         ]);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Invitation accepted.');
     }
 
     /**
@@ -96,6 +96,8 @@ class InvitationController extends Controller
             'type' => 'success',
             'text' => 'Invitation sent successfully.',
         ]);
-        return redirect()->back()->with('success', 'Invitation sent.');
+        return response()->json([
+            'success' => 'Invitation sent successfully.',
+        ]);
     }
 }
