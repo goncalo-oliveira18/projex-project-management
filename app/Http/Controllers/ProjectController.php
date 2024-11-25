@@ -129,7 +129,7 @@ class ProjectController extends Controller
             else {
                 $query->orderBy('position')->get();
             }
-        }])->orderBy('position')->get();
+        }])->where('position', '>', 0)->orderBy('position')->get();
 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator]);

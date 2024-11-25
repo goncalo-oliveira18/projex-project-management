@@ -274,7 +274,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     const idSrc = data.id;
 
     if (dragDestEl.classList.contains('table-empty')) {
-        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 1;
+        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 2;
         console.log(posTable)
         const url = id_by_posUrl.replace(':pos', posTable);
 
