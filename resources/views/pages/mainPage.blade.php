@@ -11,13 +11,15 @@
             <li>Real-time notifications and project tracking</li>
             <li>Personalized workspace and advanced tools</li>
         </ul>
-        <form action="/login" method="GET">
-                <button type="submit" class="btn btn-primary">Get Started Now</button>
-        </form>
+        <div class="button-container">
+            <form action="/login" method="GET">
+                    <button type="submit" class="btn btn-primary">Get Started Now</button>
+            </form>
+        </div>
         </div>
 
         <div class="intro-image">
-            <img src="{{ asset('assets/logo.png') }}" alt="ProjeX - Manage Your Projects" class="img-fluid">
+            <img src="{{ asset('assets/projex_logo.png') }}" alt="ProjeX - Manage Your Projects" class="img-fluid">
         </div>
         
     </div>

@@ -62,7 +62,7 @@
                     @if (Auth::check())
                         <div class="logo">
                             <a href="{{ url('/projects') }}">
-                                <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                                <img src="/assets/projex_logo.png" alt="ProjeX logo">
                             </a>
                         </div>
 
