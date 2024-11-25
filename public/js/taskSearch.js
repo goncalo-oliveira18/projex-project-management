@@ -20,6 +20,16 @@ function searchHandler() {
                                                             <p class="result-description">${task.description}</p>
                                                         </a>
                                                     </li>`;
+
+                    resultsContainer.lastElementChild.getElementsByClassName('task-link')[0].addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const taskId = this.dataset.id;
+
+                        sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                            const task = JSON.parse(this.responseText);
+                            openTaskModal(task, taskId);
+                        });
+                    });
                 });
             });
         }

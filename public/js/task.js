@@ -1,9 +1,6 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const modal = document.getElementById('taskDetailsModal');
-    const editModal = document.getElementById('editTaskModal');
-    const closeModal = document.getElementById('closeModal');
-    const closeEditModal = document.getElementById('closeEditModal');
-    const taskLinks = document.querySelectorAll('.task-link');
+function openTaskModal(task, taskId) {
+    const resultsContainer = document.getElementById('results-container');
+
     const taskTitle = document.getElementById('taskTitleModal');
     const taskDescription = document.getElementById('taskDescriptionModal');
     const taskStartDate = document.getElementById('taskStartDateModal');
@@ -16,11 +13,57 @@ document.addEventListener('DOMContentLoaded', function () {
     const markIncompletedForm = document.getElementById('markIncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
     const editTaskLink = document.getElementById('editTaskLink');
-    const editTaskForm = document.getElementById('editTaskForm');
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
     const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
     const editPriority = document.getElementById('editTaskPriority');
+
+    const modal = document.getElementById('taskDetailsModal');
+    const editModal = document.getElementById('editTaskModal');
+    const editTaskForm = document.getElementById('editTaskForm');
+
+    taskTitle.textContent = task.name;
+    taskDescription.textContent = task.description;
+    taskStartDate.textContent = task.start_date;
+    taskDeliveryDate.textContent = task.delivery_date || 'N/A';
+    taskFinishDate.textContent = task.finish_date || 'N/A';
+    taskPriority.textContent = task.priority;
+    taskPosition.textContent = task.position;
+    if (task.finish_date) {
+        markCompletedForm.style.display = 'none';
+        markIncompletedForm.style.display = 'block';
+    } else {
+        const taskFinishDateWrapper = taskFinishDate.parentElement;
+        taskFinishDateWrapper.style.display = 'none';
+        markIncompletedForm.style.display = 'none';
+        markCompletedForm.style.display = 'block';
+    }
+    markCompletedForm.action = `/task/${taskId}/complete`;
+    markIncompletedForm.action = `/task/${taskId}/incomplete`;
+    deleteTaskForm.action = `/task/${taskId}/delete`;
+    editName.value = task.name;
+    editDescription.value = task.description;
+    editDeliveryDate.value = task.delivery_date;
+    editPriority.value = task.priority;
+
+    editTaskForm.action = `/task/${taskId}`;
+
+    modal.style.display = 'block';
+    resultsContainer.style.display = 'none';
+
+    editTaskLink.addEventListener('click', function () {
+        modal.style.display = 'none';
+        editModal.style.display = 'block';
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('taskDetailsModal');
+    const editModal = document.getElementById('editTaskModal');
+    const closeModal = document.getElementById('closeModal');
+    const closeEditModal = document.getElementById('closeEditModal');
+    const taskLinks = document.querySelectorAll('.task-link');
+    const editTaskForm = document.getElementById('editTaskForm');
 
     const createModal = document.getElementById('createModal');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
@@ -62,45 +105,10 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             const taskId = this.dataset.id;
 
-            fetch(`/task/${taskId}`)
-                .then(response => response.json()) 
-                .then(task => {
-                    taskTitle.textContent = task.name;
-                    taskDescription.textContent = task.description;
-                    taskStartDate.textContent = task.start_date;
-                    taskDeliveryDate.textContent = task.delivery_date || 'N/A';
-                    taskFinishDate.textContent = task.finish_date || 'N/A';
-                    taskPriority.textContent = task.priority;
-                    taskPosition.textContent = task.position;
-                    if (task.finish_date) {
-                        markCompletedForm.style.display = 'none';
-                        markIncompletedForm.style.display = 'block';
-                    } else {
-                        const taskFinishDateWrapper = taskFinishDate.parentElement;
-                        taskFinishDateWrapper.style.display = 'none';
-                        markIncompletedForm.style.display = 'none';
-                        markCompletedForm.style.display = 'block'; 
-                    }
-                    markCompletedForm.action = `/task/${taskId}/complete`;
-                    markIncompletedForm.action = `/task/${taskId}/incomplete`;
-                    deleteTaskForm.action = `/task/${taskId}/delete`;
-                    editName.value = task.name;
-                    editDescription.value = task.description;
-                    editDeliveryDate.value = task.delivery_date;
-                    editPriority.value = task.priority;
-
-                    editTaskForm.action = `/task/${taskId}`;
-
-                    modal.style.display = 'block';
-
-                    editTaskLink.addEventListener('click', function () {
-                        modal.style.display = 'none';
-                        editModal.style.display = 'block';
-                    });
-                })
-                .catch(err => {
-                    console.error('Error fetching task details:', err);
-                });
+            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                const task = JSON.parse(this.responseText);
+                openTaskModal(task, taskId);
+            });
         });
     });
 
@@ -274,7 +282,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     const idSrc = data.id;
 
     if (dragDestEl.classList.contains('table-empty')) {
-        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 1;
+        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 2;
         console.log(posTable)
         const url = id_by_posUrl.replace(':pos', posTable);
 

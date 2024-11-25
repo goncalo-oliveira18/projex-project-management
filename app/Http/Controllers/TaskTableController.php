@@ -18,24 +18,18 @@ class TaskTableController extends Controller{
         $this->authorize('view', $project);
         $user = Auth::user();
         $search = $request->input('search', '');
-        $taskTables = $project->taskTables()->with('tasks')->orderBy('position')->get();
+        $taskTables = $project->taskTables()
+            ->with(['tasks' => function ($query) use ($search) {
+                $query->orderBy('position')->get();
+            }])->where('position', '>', 0)->orderBy('position')->get();
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator'=>$isCoordinator]);
     }
 
     public function searchAjax(Project $project, Request $request)
     {
-
         $this->authorize('view', $project);
         $search = $request->input('search', '');
-        /*$taskTables = $project->taskTables()->with('tasks')->selectraw(
-            "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
-            [$search]
-        )->whereRaw(
-            "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
-            [$search]
-        )->orderByDesc('rank')->get();*/
-
         $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
                 $query->selectraw(
@@ -46,7 +40,7 @@ class TaskTableController extends Controller{
                     [$search]
                 )->orderByDesc('rank')->get();
             }
-        }])->orderBy('position')->get();
+        }])->where('position', '>', 0)->orderBy('position')->get();
 
         return response()->json(['taskTables' => $tasks]);
     }

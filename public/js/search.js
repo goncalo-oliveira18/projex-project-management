@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
             resultsContainer.style.display = 'block';
         });
 
-        document.addEventListener('click', (event) => {
+        document.addEventListener('mousedown', (event) => {
             if (resultsContainer.style.display !== 'none' && !resultsContainer.contains(event.target) && event.target !== searchInput) {
                 resultsContainer.style.display = 'none';
             }
