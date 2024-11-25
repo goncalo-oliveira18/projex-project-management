@@ -356,6 +356,7 @@ input[type=password]:focus {
 
 /* FROM HERE DOWN STARTS OUR CODE */
 
+
 main {
   min-height: 100dvh;
   display: flex;
@@ -926,6 +927,32 @@ input[type='text'].search:focus {
   -webkit-box-orient: vertical;
 }
 
+
+/* Header Bar */
+.header-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+.header-bar h1 {
+  font-size: 2rem;
+  margin: 0;
+  padding-left: 10px;
+}
+
+.header-bar .back-arrow {
+  color: #333;
+  font-size: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.header-bar .back-arrow:hover {
+  color: #007bff;
+}
 /*Login page*/
 #login-page {
   position: relative;

@@ -1,7 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Users Management')
+@section('title', 'Project Members')
 @section('content')
 
+<section id="project-members">
+    <div class="header-bar">
+        <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+        <h1>Project Page</h1>
+    </div>
     <div class="project-details-container">
         <h2 class="project-title">{{ $project->name }}</h2>
         <p class="project-coordinator"><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>
