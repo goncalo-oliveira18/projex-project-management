@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
 
@@ -30,7 +31,7 @@ class RegisterController extends Controller
      */
     public function register(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(),[
             'username' => 'required|string|min:8|max:250|unique:account,username',
             'name' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:account,email',
@@ -38,6 +39,15 @@ class RegisterController extends Controller
             'workfield' => 'nullable|string|max:250',
             'city' => 'nullable|integer|exists:city,id',
         ]);
+        if ($validator->fails()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
+            return back()
+                ->withErrors($validator)
+                ->withInput();
+        }
 
         Account::create([
             'username' => $request->username,
@@ -49,13 +59,28 @@ class RegisterController extends Controller
             'admin' => false,
         ]);
 
-         if (Auth::check()) {
+        if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
+            return redirect('/login');
+        }
+        if (Auth::check()) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'User created successfully.',
+            ]);
             return redirect('/admin');
         } else {
             $credentials = $request->only('email', 'password');
             Auth::attempt($credentials);
             $request->session()->regenerate();
-            
+
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Successfully registered and logged in.',
+            ]);
             return redirect()->route('/projects')
                 ->withSuccess('You have successfully registered & logged in!');
         }
