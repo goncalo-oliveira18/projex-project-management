@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Account;
 use Illuminate\Http\Request;
 
 use Illuminate\Http\RedirectResponse;
@@ -40,7 +41,15 @@ class LoginController extends Controller
         ]);
 
         $loginField = filter_var($credentials['username/email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        $user = \App\Models\Account::where($loginField, $credentials['username/email'])->first();
  
+        if ($user && $user->blocked) {
+            return back()->withErrors([
+                'username/email' => 'Your account has been blocked.',
+            ])->onlyInput('username/email');
+        }
+
         if (Auth::attempt([$loginField => $credentials['username/email'], 'password' => $credentials['password']], $request->filled('remember'))) {
             $request->session()->regenerate();
  

@@ -124,7 +124,7 @@
                 @else
                     <div class="logo">
                         <a href="{{ url('/') }}">
-                            <img src="/assets/projex-logo-transparent.png" alt="ProjeX logo">
+                            <img src="/assets/projex_logo.png" alt="ProjeX logo">
                         </a>
                     </div>
                     <div class="header-icons">
