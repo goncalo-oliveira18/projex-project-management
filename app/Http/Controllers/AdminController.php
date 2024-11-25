@@ -93,7 +93,7 @@ class AdminController extends Controller
         $user->blocked = !$user->blocked;
         $user->save();
 
-        if ($user->is_blocked) {
+        if ($user->blocked) {
             session()->flash('message', [
                 'type' => 'success',
                 'text' => 'User blocked successfully.',
@@ -101,12 +101,12 @@ class AdminController extends Controller
         }
         else {
             session()->flash('message', [
-                'type' => 'error',
+                'type' => 'success',
                 'text' => 'User unblocked successfully.',
             ]);
         }
 
-        $message = $user->is_blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
+        $message = $user->blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
         return redirect()->back()->with('success', $message);
     }
