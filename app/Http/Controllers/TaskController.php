@@ -46,22 +46,6 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $validator = Validator::make($request->all(),[
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string|max:255',
-            'delivery_date' => 'nullable|date',
-            'priority' => 'required|in:High,Medium,Low',
-        ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('activeTab', 'editTaskForm');
-        }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -73,10 +57,6 @@ class TaskController extends Controller
             $startDate = strtotime($task->start_date);
             $formattedStartDate = date('Y-m-d', $startDate);
             if ($deliveryDate < $startDate) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Invalid data.',
-                ]);
                 return response()->json([
                     'errors' => [
                         'delivery_date' => ['The delivery date must be after or equal to the start date: ' . $formattedStartDate,],
@@ -148,7 +128,7 @@ class TaskController extends Controller
             'type' => 'success',
             'text' => 'Task deactivated successfully.',
         ]);
-        return redirect()->route('project.show', $task->taskTable->project);
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     /**
@@ -171,7 +151,7 @@ class TaskController extends Controller
             'type' => 'success',
             'text' => 'Task completed successfully.',
         ]);
-        return redirect()->route('project.show', $task->taskTable->project);
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task completed successfully.');
     }
 
     /**
@@ -194,27 +174,11 @@ class TaskController extends Controller
             'type' => 'success',
             'text' => 'Task changed to incomplete successfully.',
         ]);
-        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task changed to incomplete successfully.');
     }
 
     public function store(Request $request, TaskTable $taskTable)
     {
-        $validator = Validator::make($request->all(),[
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string|max:255',
-            'delivery_date'=> 'nullable|date|after_or_equal:today',
-            'priority' => 'required|in:High,Medium,Low',
-        ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('activeTab', 'createTaskForm');
-        }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',

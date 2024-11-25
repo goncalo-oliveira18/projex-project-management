@@ -39,19 +39,6 @@ class LoginController extends Controller
      */
     public function authenticate(Request $request): RedirectResponse
     {
-        $validator = Validator::make($request->all(),[
-            'username/email' => ['required', 'string'],
-            'password' => ['required'],
-        ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid credentials.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput();
-        }
         $credentials = $request->validate([
             'username/email' => ['required', 'string'],
             'password' => ['required'],

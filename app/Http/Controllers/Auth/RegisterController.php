@@ -31,7 +31,7 @@ class RegisterController extends Controller
      */
     public function register(Request $request)
     {
-        $validator = Validator::make($request->all(),[
+        $request->validate([
             'username' => 'required|string|min:8|max:250|unique:account,username',
             'name' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:account,email',
@@ -39,15 +39,6 @@ class RegisterController extends Controller
             'workfield' => 'nullable|string|max:250',
             'city' => 'nullable|integer|exists:city,id',
         ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput();
-        }
 
         Account::create([
             'username' => $request->username,

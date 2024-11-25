@@ -75,7 +75,7 @@ class AdminController extends Controller
             'type' => 'success',
             'text' => 'User deleted successfully.',
         ]);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'User deleted successfully.');
     }
 
     public function blockAccount($id)
@@ -107,7 +107,9 @@ class AdminController extends Controller
             ]);
         }
 
-        return redirect()->back();
+        $message = $user->is_blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
+
+        return redirect()->back()->with('success', $message);
     }
 
 }

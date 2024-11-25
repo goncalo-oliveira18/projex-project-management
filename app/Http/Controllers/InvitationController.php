@@ -69,19 +69,9 @@ class InvitationController extends Controller
             return redirect()->back();
         }
 
-        $validator = Validator::make($request->all(),[
+        $request->validate([
             'email' => 'required|string',
         ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('activeTab', 'invite-user-form');
-        }
 
         $email = $request->input('email');
         $project_members = $project->members()->pluck('id')->toArray();
@@ -93,7 +83,7 @@ class InvitationController extends Controller
                 'type' => 'error',
                 'text' => 'No user found.',
             ]);
-            return redirect()->back();
+            return redirect()->back()->with('error', 'No user found.');
         }
 
         if (in_array($user->id, $project_members)) {
@@ -101,7 +91,7 @@ class InvitationController extends Controller
                 'type' => 'error',
                 'text' => 'User is already a member.',
             ]);
-            return redirect()->back();
+            return redirect()->back()->with('error', 'This user is already a member.');
         }
 
         $existingInvitation = Invitation::where('project', $project->id)
@@ -113,7 +103,7 @@ class InvitationController extends Controller
                 'type' => 'error',
                 'text' => 'User has already been invited.',
             ]);
-            return redirect()->back();
+            return redirect()->back()->with('error', 'User has already been invited.');
         }
 
         $newInvite = New Invitation();
@@ -126,7 +116,7 @@ class InvitationController extends Controller
             'type' => 'success',
             'text' => 'Invitation sent successfully.',
         ]);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Invitation sent.');
     }
 
     public function show(Account $account, Project $project){

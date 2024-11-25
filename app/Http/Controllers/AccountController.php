@@ -111,7 +111,7 @@ class AccountController extends Controller
                 $account = Auth::user();
             }
 
-            $validator = Validator::make($request->all(),[
+            $request->validate([
                 'username' => [
                     'required',
                     'string',
@@ -130,18 +130,7 @@ class AccountController extends Controller
                 'city' => 'nullable|integer|exists:city,id',
                 'description' => 'nullable|string|max:255',
                 'account_image' => 'nullable|mimes:png'
-                ]
-            );
-            if ($validator->fails()) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Invalid data.',
-                ]);
-                return back()
-                    ->withErrors($validator)
-                    ->withInput()
-                    ->with('activeTab', 'password-form');
-            }
+            ]);
 
             if ($request->hasFile('account_image')) {
                 if ($account->accountImage) {
@@ -183,7 +172,7 @@ class AccountController extends Controller
                     'type' => 'success',
                     'text' => 'Profile edited successfully.',
                 ]);
-                return redirect()->route('account.show');
+                return redirect()->route('account.show')->with('success', 'Account updated successfully!');
             }
         }
 
@@ -238,7 +227,7 @@ class AccountController extends Controller
                 'type' => 'success',
                 'text' => 'Account password updated successfully.',
             ]);
-            return redirect()->route('account.show');
+            return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
         }
 
         session()->flash('message', [

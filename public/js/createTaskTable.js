@@ -49,14 +49,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(createTaskTableForm, data.errors);
                 } else {
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(createTaskTableForm);
                 }
             })
             .catch(err => console.error('Error:', err));
     });
-    
-    
 });

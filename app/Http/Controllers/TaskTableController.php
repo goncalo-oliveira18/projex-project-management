@@ -63,29 +63,15 @@ class TaskTableController extends Controller{
 
     public function store(Project $project, Request $request)
     {
-        $validator = Validator::make($request->all(),[
+        $request->validate([
             'name' => 'required|string|max:255',
         ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('activeTab', 'createTaskTableForm');
-        }
 
         // Check if the task table name already exists within the given project
         $existingTaskTable = $project->taskTables()->where('name', $request->name)->first();
 
         // If the name exists, return an error response
         if ($existingTaskTable) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
             return response()->json([
                 'errors' => [
                     'name' => ['The task table name already exists in this project.'],

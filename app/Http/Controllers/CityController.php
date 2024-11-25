@@ -21,7 +21,6 @@ class CityController extends Controller
             $cities = City::where('country', $countryId)->get();
             return response()->json($cities);
         } catch (\Exception $e) {
-
             session()->flash('message', [
                 'type' => 'error',
                 'text' => 'Unable to fetch cities.',

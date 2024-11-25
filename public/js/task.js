@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeEditModal = document.getElementById('closeEditModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const editTaskForm = document.getElementById('editTaskForm');
+    const createTaskForm = document.getElementById('createTaskForm');
 
     const createModal = document.getElementById('createModal');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
@@ -143,9 +144,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 } else {
                     //Refresh the page
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(createTaskForm);
                 }
             })
@@ -172,9 +170,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(editTaskForm, data.errors);
                 } else {
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(editTaskForm);
                 }
             })
@@ -323,8 +318,6 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
 
 function swapHandler(data, dragSrcEl, dragDestEl, after) {
     if (data.success) {
-        console.log(dragSrcEl);
-        console.log(dragDestEl);
         if (dragSrcEl.parentElement.childElementCount === 1) {
             let taskEmpty = document.createElement("li");
             let text = document.createElement("p");
@@ -343,6 +336,8 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
         else dragDestEl.parentElement.insertBefore(dragSrcEl, dragDestEl);
         if (dragDestEl.classList.contains('table-empty')) dragDestEl.remove();
     }
-    console.log(data);
+    else {
+        location.reload();
+    }
 }
 

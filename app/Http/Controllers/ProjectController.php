@@ -93,22 +93,12 @@ class ProjectController extends Controller
             return redirect('/login');
         }
 
-        $validator = Validator::make($request->all(),[
+        $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:500',
             'isPublic' => 'required|boolean',
             'finishDate' => 'nullable|date|after_or_equal:today',
         ]);
-        if ($validator->fails()) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Invalid data.',
-            ]);
-            return back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('activeTab', 'createProjectForm');
-        }
 
         DB::transaction(function () use ($request) {
             $project = new Project();
@@ -134,7 +124,7 @@ class ProjectController extends Controller
             'type' => 'success',
             'text' => 'Project created successfully.',
         ]);
-        return response();
+        return response()->json(['success' => true, 'message' => 'Project created successfully.']);
     }
 
     /**
@@ -187,7 +177,7 @@ class ProjectController extends Controller
             'type' => 'success',
             'text' => 'User removed from the project.',
         ]);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'User removed from the project.');
     }
     /**
      * Show the form for editing the specified resource.
