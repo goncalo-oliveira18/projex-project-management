@@ -61,7 +61,7 @@ class TaskController extends Controller
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
                 ->where('name', 'Deleted tasks')
                 ->firstOrFail();
-            $task->update(['task_table' => $deletedTasksTable->id]);
+            $task->update(['position' => $deletedTasksTable->tasks()->count() + 1,'task_table' => $deletedTasksTable->id]);
 
             ProjectEvent::create([
                 'account' => auth()->id(),
