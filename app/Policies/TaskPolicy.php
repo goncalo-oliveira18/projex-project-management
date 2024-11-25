@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Account;
+use App\Models\Task;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
+class TaskPolicy
+{
+    /**
+     * Determine whether the account can view the model.
+     */
+    public function view(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+
+    /**
+     * Determine if the account can update the task.
+     */
+    public function update(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+
+    /**
+     * Determine if the account can delete the task.
+     */
+    public function delete(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+
+    /**
+     * Determine if the account can mark the task as complete.
+     */
+    public function complete(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+    /**
+     * Determine if the account can mark the task as incomplete.
+     */
+    public function incomplete(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+
+    /**
+     * Determine if the account can change the position of a task.
+     */
+    public function changePosition(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+
+    /**
+     * Determine if the account can change the position of a task.
+     */
+    public function store(Account $account, Task $task)
+    {
+        return $task->taskTable->getProject->members->contains($account->id);
+    }
+}
