@@ -15,11 +15,7 @@ class InvitationController extends Controller
      */
     public function accept(Invitation $invitation)
     {
-        // Ensure the logged-in user owns the invitation
-        if (Auth::user()->id != $invitation->account){
-            abort(403, 'Unauthorized action.');
-        }
-
+        $this->authorize('accept', $invitation);
         $invitation->update(['accepted' => true]);
 
         return redirect()->back()->with('success', 'Invitation accepted.');
@@ -30,10 +26,7 @@ class InvitationController extends Controller
      */
     public function decline(Invitation $invitation)
     {
-        // Ensure the logged-in user owns the invitation
-        if (Auth::user()->id != $invitation->account){
-            abort(403, 'Unauthorized action.');
-        }
+        $this->authorize('decline', $invitation);
         // Delete the invitation
         $invitation->delete();
 

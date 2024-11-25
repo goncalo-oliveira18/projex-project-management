@@ -97,6 +97,11 @@ body {
 
 /* Invitations Dropdown */
 .header-icons{
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
   .invitations-dropdown {
     position: absolute;
     background-color: white;
@@ -107,9 +112,11 @@ body {
     width: 300px;
     display: none;
     z-index: 10;
+    top: 100%;
+    left: -1;
   }
 
-  .dropdown:hover .invitations-dropdown {
+  .dropdown:hover .invitations-dropdown{
     display: block;
   }
 
@@ -201,7 +208,7 @@ header .round-photo {
 .dropdown-content {
   display: none;
   position: absolute;
-  top: 50px;
+  top: 100%;
   right: 0;
   background-color: var(--background);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
