@@ -89,7 +89,6 @@ class AdminController extends Controller
             ]);
             return redirect()->back();
         }
-        $user->delete();
 
         $user->blocked = !$user->blocked;
         $user->save();
