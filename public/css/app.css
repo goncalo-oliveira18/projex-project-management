@@ -495,7 +495,7 @@ input[type="radio"]:checked.tab+label {
   text-decoration: none;
   color: black;
   display: block;
-  background-color: var(--accent-primary);
+  background-color: #00589b;
   border-radius: 2rem;
   margin: 1.5rem;
   box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
@@ -543,6 +543,21 @@ input[type="radio"]:checked.tab+label {
   -webkit-line-clamp: 3;
   line-clamp: 3;
   -webkit-box-orient: vertical;
+}
+
+#createNewProject .create-project {
+  text-decoration: none;
+  color: black;
+  display: block;
+  background-color: #84caff;
+  border-radius: 2rem;
+  box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+#createNewProject .create-project:hover {
+  background-color: #e0e0e0; /* Muda a cor ao passar o mouse (opcional) */
 }
 
 .create-project p {
@@ -607,6 +622,9 @@ input[type="radio"]:checked.tab+label {
   height: 100%;
   width: 100%;
   max-height: 100dvh;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
 }
 
 #project-middle > p {
@@ -699,6 +717,10 @@ input[type="radio"]:checked.tab+label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+  border-top-left-radius: 12px; 
+  border-top-right-radius: 12px; 
+  overflow: hidden;
 }
 
 .taskList {
@@ -1242,4 +1264,89 @@ input[type='text'].search:focus {
 
 .add-task:hover {
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+}
+
+.header-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  justify-content: space-between;
+}
+
+.header-bar h1 {
+  font-size: 2rem;
+  margin: 0;
+  padding-left: 10px;
+}
+
+.header-bar .back-arrow {
+  color: #333;
+  font-size: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.header-bar .back-arrow:hover {
+  color: #007bff;
+}
+
+.project-info-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 20px;
+}
+
+.project-info-container p {
+  margin: 0;
+  font-size: 13px;
+  flex: 1;
+}
+
+.project-info-container h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.header-bar .btn-manage-members {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.header-bar .btn-manage-members:hover {
+  background-color: #0056b3;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+}
+
+.description-card {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  flex: 1;
+} 
+
+.full-page-link a {
+  color: #007bff;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.full-page-link a:hover {
+  color: #0056b3;
 }

@@ -1,9 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Project Details')
 @section('content')
-    <div class="project-details">
-        <p><strong>Description:</strong> {{ $project->description }}</p>
-        <section class="searchBox">
+
+<div class="header-bar">
+        <div class="left-section">
+            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+            <h1>Projects</h1>
+        </div>
+        <section class ="search-box">
             <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
                 <input
                         type="text"
@@ -15,7 +19,14 @@
                         autocomplete="off"
                 >
             </form>
+        </section>
+            <a href="{{ route('invitation.show', ['account' => $user->id, 'project' => $project->id]) }}" class="btn-manage-members">Manage Project Members</a>
+            
 
+</div>
+    <div class="project-details">
+        <section class="searchBox">
+            
             <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
                 @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
                     <p>No results found for "{{ $search }}".</p>
@@ -35,7 +46,6 @@
         </section>
 
 
-        <a href="{{ route('invitation.show', ['account' => $user->id, 'project' => $project->id]) }}">Manage Project Members</a>
 
 
         {{--@if ($project->coordinator)
@@ -60,12 +70,11 @@
             @endforeach
         </ul>--}}
 
-
-        <a href="{{ route('taskTables.show', ['project' => $project->id]) }}">Full Page</a>
+        <div class="full-page-link">    
+            <a href="{{ route('taskTables.show', ['project' => $project->id]) }}">Full Page</a>
+        </div>
         @include('partials.taskTables', ['taskTables' => $taskTables])
 
-
-        <a href="{{ route('projects') }}">Back to Projects</a>
     </div>
 
 
