@@ -139,6 +139,14 @@ class ProjectController extends Controller
         return redirect()->back()->with('success', 'User removed from the project.');
     }
     /**
+     * Show the project members page
+     */
+    public function showProjectMembers(Project $project){
+        $this->authorize('view', $project);
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
+    }
+    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Project $project)

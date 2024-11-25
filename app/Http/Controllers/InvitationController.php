@@ -84,9 +84,4 @@ class InvitationController extends Controller
         return response()->json(['message' => 'Invitation sent successfully.'], 200);
     }
 
-    public function show(Account $account, Project $project){
-        $this->authorize('view', $project);
-        return view('pages.invite', compact('account', 'project'));
-    }
-
 }

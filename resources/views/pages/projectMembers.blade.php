@@ -27,7 +27,7 @@
         </table>
     </div>
 
-    @if($account->id === $project->project_coordinator_id)
+    @if($isCoordinator)
     <div class="invite-user">
         <h3>Invite User</h3>
         <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">

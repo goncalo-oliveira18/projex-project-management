@@ -35,7 +35,7 @@
         </section>
 
 
-        <a href="{{ route('invitation.show', ['account' => $user->id, 'project' => $project->id]) }}">Manage Project Members</a>
+        <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}">Manage Project Members</a>
 
 
         {{--@if ($project->coordinator)

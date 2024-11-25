@@ -61,7 +61,6 @@ Route::middleware('auth')->group(function () {
     Route::controller(InvitationController::class)->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
-        Route::get('/invite/account/{account}/project/{project}/show', 'show')->where('account', '[0-9]+')->where('project', '[0-9]+')->name('invitation.show'); //ToDo
         Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
     });
     //Projects
@@ -70,6 +69,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
+        Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
