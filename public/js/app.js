@@ -176,6 +176,31 @@ function addEventListeners() {
   
     return new_item;
   }
-  
-  addEventListeners();
+
+  function createToastNotification(success, msg) {
+    let toast = document.getElementById('notification');
+    if (toast) toast.remove();
+
+    let type = document.createElement('article');
+    if (success) {
+      type.classList.add('success');
+      type.innerHTML += `<i class="material-symbols-outlined green"> check_circle </i>`;
+    }
+    else {
+      type.classList.add('error');
+      type.innerHTML += `<i class="material-symbols-outlined red"> error </i>`;
+    }
+    type.innerHTML += `<p>${msg}</p>
+                       <div class="notification-progress"></div>`;
+
+    toast = document.createElement('section');
+    toast.id = 'notification';
+
+    toast.append(type);
+
+    const mainHeader = document.querySelector('main > header');
+    mainHeader.insertAdjacentElement('afterend', toast);
+  }
+
+addEventListeners();
   

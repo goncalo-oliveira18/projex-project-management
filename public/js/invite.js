@@ -11,10 +11,11 @@ document.addEventListener('DOMContentLoaded', function () {
         xhr.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
 
         xhr.onload = function () {
-            if (xhr.status === 200) {
+            if (!xhr.errors) {
                 resetForm(form);
+                console.log(xhr)
                 const response = JSON.parse(xhr.responseText);
-                alert(response.message);
+                createToastNotification(true, response.message);
             } else if (xhr.status === 422) {
                 const response = JSON.parse(xhr.responseText);
                 if (response.errors) {
