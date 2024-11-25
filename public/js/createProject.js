@@ -53,9 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(createProjectForm, data.errors);
                 } else {
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(createProjectForm);
                 }
             })

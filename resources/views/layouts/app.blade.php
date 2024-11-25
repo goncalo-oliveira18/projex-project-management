@@ -7,15 +7,17 @@
 
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="public-token" content="{{ env('PUBLIC_ACCESS_TOKEN') }}">
 
         <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
         <!-- Styles -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
-
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
         @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
@@ -24,6 +26,7 @@
         @if (Request::is('admin'))
             <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
         @endif
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -39,18 +42,22 @@
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/modal.js') }} defer></script>
+            <script type="text/javascript" src={{ url('js/utils.js') }} defer></script>
         @endif
         @if (Request::is('admin'))
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
             </script>
         @endif
-        @if (Request::is('project/*'))
-            <script src="{{ asset('js/modal.js') }}" defer></script>
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers'))
+            <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && $isCoordinator)
+        @if (Request::is('project/*/projectMembers') && $isCoordinator )
+            <script src="{{ asset('js/utils.js') }}" defer></script>
+            <script src="{{ asset('js/invite.js') }}" defer></script>
+        @endif
+        @if (Request::is('project/*') && $isCoordinator && !Request::is('project/*/projectMembers')))
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
 
@@ -135,6 +142,19 @@
 
             </div>
         </header>
+        @if(session('message'))
+            <section id="notification">
+                <article class="{{session('message.type')}}">
+                    @if (session('message.type') === 'success')
+                        <i class="material-symbols-outlined green"> check_circle </i>
+                    @elseif(session('message.type') === 'error')
+                        <i class="material-symbols-outlined red"> error </i>
+                    @endif
+                    <p>{{session('message.text')}}</p>
+                    <div class="notification-progress"></div>
+                </article>
+            </section>
+        @endif
         <section id="content">
             @yield('content') 
         </section>

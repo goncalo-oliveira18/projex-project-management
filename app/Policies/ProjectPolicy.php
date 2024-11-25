@@ -5,24 +5,24 @@ namespace App\Policies;
 use App\Models\Account;
 use App\Models\Project;
 use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 
 class ProjectPolicy
 {
-    
+
     public function memberAccess(Account $account, Project $project){
         if ($project->archived) return FALSE;
-        //dd($account->id, $project->members->pluck('id'));
         if ($project->members->contains('id', $account->id)) {
             return true;
         }
         return false;
     }
-    /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(Account $account): bool
-    {
-        //
+
+
+    public function coordinatorAccess(Account $account, Project $project){
+        if ($project->archived) return FALSE;
+        return ($project->project_coordinator_id === $account->id);
     }
 
     /**
@@ -30,46 +30,34 @@ class ProjectPolicy
      */
     public function view(Account $account, Project $project): bool
     {
-        //
+        return $this->memberAccess($account, $project);
     }
 
     /**
-     * Determine whether the user can create models.
+     * Determine whether the user can create Task Table models.
      */
-    public function create(Account $account): bool
+    public function createTaskTable(Account $account, Project $project): bool
     {
-        //
+        return $this->coordinatorAccess($account, $project);
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Determine whether the user can update the model (including update Tasks).
      */
     public function update(Account $account, Project $project): bool
     {
-        //
+        Log::info('In Update Project Policy.');
+        return $this->memberAccess($account, $project);
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Determine whether the user can send an invitation
      */
-    public function delete(Account $account, Project $project): bool
+    public function sendInvite(Account $account, Project $project): bool
     {
-        //
+        return $this->coordinatorAccess($account, $project);
     }
 
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(Account $account, Project $project): bool
-    {
-        //
-    }
 
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(Account $account, Project $project): bool
-    {
-        //
-    }
+
 }

@@ -41,9 +41,12 @@ class AdminController extends Controller
     public function searchAjax(Request $request)
     {
         if (!Auth::check()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
             return redirect('/login');
         }
-
         else{
             $search = $request->input('search', '');
             $users = Account::where('name', 'ILIKE', '%' . $search . '%')
@@ -57,20 +60,53 @@ class AdminController extends Controller
 
     public function delete($id)
     {
-        $user = Account::findOrFail($id);
+        try {
+            $user = Account::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested user could not be found.',
+            ]);
+            return redirect()->back();
+        }
         $user->delete();
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User deleted successfully.',
+        ]);
         return redirect()->back()->with('success', 'User deleted successfully.');
     }
 
     public function blockAccount($id)
     {
-        $user = Account::findOrFail($id);
+        try {
+            $user = Account::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested user could not be found.',
+            ]);
+            return redirect()->back();
+        }
 
         $user->blocked = !$user->blocked;
         $user->save();
 
-        $message = $user->is_blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
+        if ($user->blocked) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'User blocked successfully.',
+            ]);
+        }
+        else {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'User unblocked successfully.',
+            ]);
+        }
+
+        $message = $user->blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
         return redirect()->back()->with('success', $message);
     }

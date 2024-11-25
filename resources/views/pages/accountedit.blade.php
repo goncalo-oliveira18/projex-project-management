@@ -25,7 +25,6 @@
             <button class="profile-tab-button" data-tab="password-form">Change Password</button>
         </div>
     </div>
-    <!-- Injecting the session value into a data attribute -->
     <div id="activeTab" data-active-tab="{{ session('activeTab', 'profile-details-form') }}"></div>
 @endif
 

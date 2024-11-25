@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('country').addEventListener('change', function () {
+        const publicToken = document.querySelector('meta[name="public-token"]').getAttribute('content');
         const countryId = this.value;
         const citySelect = document.getElementById('city');
         citySelect.innerHTML = '<option value="">Select a city</option>';
@@ -8,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!countryId) return;
     
         const xhr = new XMLHttpRequest();
-        xhr.open('GET', `/api/get-cities/${countryId}`, true);
+        xhr.open('GET', `/api/get-cities/${countryId}?public_token=${publicToken}`, true);
         xhr.setRequestHeader('Accept', 'application/json');
     
         xhr.onload = function () {

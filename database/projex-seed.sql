@@ -755,7 +755,7 @@ SELECT SETVAL('account_id_seq', (SELECT MAX(id) FROM account) + 1);
 INSERT INTO project (id,name, description, isPublic, archived, createDate, finishDate, project_coordinator_id)
 VALUES
     (0,'Project Management System', 'A system to manage tasks for different projects including status tracking', false, false, CURRENT_DATE, NULL, 4),
-    (1,'Marketing Campaign Project', 'A project to plan, design, and execute a marketing campaign', false, false, CURRENT_DATE, NULL, 5),
+    (1,'Marketing Campaign Project', 'A project to plan, design, and execute a marketing campaign', false, false, CURRENT_DATE, NULL, 6),
     (2,'Software Development Project', 'A project to design, develop, and deploy a software application', false, false, CURRENT_DATE, NULL, 10),
     (3,'System Architecture Design Project', 'A project to design the architecture and models for a new system', false, false, CURRENT_DATE, NULL, 15);
 

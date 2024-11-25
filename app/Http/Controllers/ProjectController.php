@@ -7,6 +7,7 @@ use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
+use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -21,54 +22,42 @@ class ProjectController extends Controller
      */
     public function list(Request $request)
     {
-        if (!Auth::check()){
-            return redirect('/login');
-        } 
-        
-        else{
-            $search = $request->input('search', '');
-            $projects = [];
-            if ($search) {
-                $projects = Auth::user()->projects()->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
-                    [$search]
-                )->whereRaw(
-                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
-                    [$search]
-                )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
-                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
-                    [$search]
-                )->whereRaw(
-                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
-                    [$search]
-                )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
-            } else {
-                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-                $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
-            }
-            return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
-        }
-    }
-
-    public function searchAjax(Request $request)
-    {
-        if (!Auth::check()){
-            return redirect('/login');
-        }
-
-        else {
-            $search = $request->input('search', '');
+        $search = $request->input('search', '');
+        $projects = [];
+        if ($search) {
             $projects = Auth::user()->projects()->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
                 [$search]
             )->whereRaw(
                 "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
                 [$search]
-            )->orderByDesc('rank')->get();
-
-            return response()->json(['projects' => $projects]);
+            )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
+            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
+        } else {
+            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
+            $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
+        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
+    }
+
+    public function searchAjax(Request $request)
+    {
+        $search = $request->input('search', '');
+        $projects = Auth::user()->projects()->selectraw(
+            "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+            [$search]
+        )->whereRaw(
+            "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+            [$search]
+        )->orderByDesc('rank')->get();
+
+        return response()->json(['projects' => $projects]);
     }
 
     /**
@@ -103,6 +92,10 @@ class ProjectController extends Controller
             $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
         });
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project created successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Project created successfully.']);
     }
 
@@ -111,14 +104,12 @@ class ProjectController extends Controller
      */
     public function show($id, Request $request)
     {
-        if(!Auth::check()) return redirect('/login');
-
         $user = Auth::user();
         $search = $request->input('search', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
+        $this->authorize('view', $project);
 
-//        $taskTables = $project->taskTables;
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
                 $query->whereRaw(
@@ -147,7 +138,19 @@ class ProjectController extends Controller
 
         $project->members()->detach($user->id);
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User removed from the project.',
+        ]);
         return redirect()->back()->with('success', 'User removed from the project.');
+    }
+    /**
+     * Show the project members page
+     */
+    public function showProjectMembers(Project $project){
+        $this->authorize('view', $project);
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
     }
     /**
      * Show the form for editing the specified resource.

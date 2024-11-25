@@ -55,7 +55,7 @@ class Project extends Model
      * Get the task tables for the project.
      *
      */
-    public function taskTables(): HasMany
+    public function taskTables()
     {
         return $this->hasMany(TaskTable::class, 'project');
     }
