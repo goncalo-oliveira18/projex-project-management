@@ -108,7 +108,12 @@ class ProjectController extends Controller
         $search = $request->input('search', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
-        $this->authorize('view', $project);
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
 
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
@@ -148,7 +153,12 @@ class ProjectController extends Controller
      * Show the project members page
      */
     public function showProjectMembers(Project $project){
-        $this->authorize('view', $project);
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
     }

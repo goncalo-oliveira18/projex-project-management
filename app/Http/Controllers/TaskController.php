@@ -28,7 +28,12 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $this->authorize('view', $task);
+        try {
+            $this->authorize('view', $task);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         return response()->json($task);
     }
     
@@ -47,7 +52,12 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $this->authorize('update', $task);
+        try {
+            $this->authorize('update', $task);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -90,7 +100,12 @@ class TaskController extends Controller
                 ]);
                 return redirect()->back();
             }
-            $this->authorize('delete', $task);
+            try {
+                $this->authorize('delete', $task);
+            }
+            catch (\Exception $e) {
+                return redirect()->route('projects');
+            }
             $oldTaskTableId = $task->task_table;
             $oldPosition = $task->position;
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
@@ -148,7 +163,12 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $this->authorize('complete', $task);
+        try {
+            $this->authorize('complete', $task);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $task->update(['finish_date' => now()]);
 
         session()->flash('message', [
@@ -184,7 +204,12 @@ class TaskController extends Controller
 
     public function store(Request $request, TaskTable $taskTable)
     {
-        $this->authorize('update', $taskTable->getProject);
+        try {
+            $this->authorize('update', $taskTable->getProject);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
