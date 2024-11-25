@@ -10,6 +10,7 @@ use App\Models\ProjectEvent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
 {
@@ -18,7 +19,15 @@ class TaskController extends Controller
      */
     public function show($id)
     {
-        $task = Task::findOrFail($id);
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
         return response()->json($task);
     }
     
@@ -28,7 +37,31 @@ class TaskController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        $validator = Validator::make($request->all(),[
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string|max:255',
+            'delivery_date' => 'nullable|date',
+            'priority' => 'required|in:High,Medium,Low',
+        ]);
+        if ($validator->fails()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('activeTab', 'editTaskForm');
+        }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -40,6 +73,10 @@ class TaskController extends Controller
             $startDate = strtotime($task->start_date);
             $formattedStartDate = date('Y-m-d', $startDate);
             if ($deliveryDate < $startDate) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Invalid data.',
+                ]);
                 return response()->json([
                     'errors' => [
                         'delivery_date' => ['The delivery date must be after or equal to the start date: ' . $formattedStartDate,],
@@ -48,6 +85,11 @@ class TaskController extends Controller
             }
         }
         $task->update($validatedData);
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task updated successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Task updated successfully.']);
     }
 
@@ -57,7 +99,15 @@ class TaskController extends Controller
     public function delete($id)
     {
         DB::transaction(function () use ($id) {
-            $task = Task::findOrFail($id);
+            try {
+                $task = Task::findOrFail($id);
+            } catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'The requested task could not be found.',
+                ]);
+                return redirect()->back();
+            }
             $oldTaskTableId = $task->task_table;
             $oldPosition = $task->position;
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
@@ -84,8 +134,21 @@ class TaskController extends Controller
                 'event_type' => 'Task_Deactivated',
             ]);
         });
-        $task = Task::findOrFail($id);
-        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task deactivated successfully.',
+        ]);
+        return redirect()->route('project.show', $task->taskTable->project);
     }
 
     /**
@@ -93,10 +156,22 @@ class TaskController extends Controller
      */
     public function complete($id)
     {
-        $task = Task::findOrFail($id);
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
         $task->update(['finish_date' => now()]);
 
-        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task completed successfully.',
+        ]);
+        return redirect()->route('project.show', $task->taskTable->project);
     }
 
     /**
@@ -104,14 +179,42 @@ class TaskController extends Controller
      */
     public function incomplete($id)
     {
-        $task = Task::findOrFail($id);
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
         $task->update(['finish_date' => null]);
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task changed to incomplete successfully.',
+        ]);
         return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
     }
 
     public function store(Request $request, TaskTable $taskTable)
     {
+        $validator = Validator::make($request->all(),[
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string|max:255',
+            'delivery_date'=> 'nullable|date|after_or_equal:today',
+            'priority' => 'required|in:High,Medium,Low',
+        ]);
+        if ($validator->fails()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('activeTab', 'createTaskForm');
+        }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -131,6 +234,10 @@ class TaskController extends Controller
 
         $task->save();
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task created successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Task created successfully.']);
     }
 
@@ -138,6 +245,10 @@ class TaskController extends Controller
     {
         $task->accounts()->detach($user->id);
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User removed from the task successfully.',
+        ]);
         return redirect()->back()->with('success', 'User removed from the task successfully.');
     }
 
@@ -147,12 +258,42 @@ class TaskController extends Controller
         try {
             $taskId = $task;
             $newPosition = $posDest;
-            $newTaskTableId = $tableDest;
-            DB::transaction(function () use ($taskId, $newPosition, $newTaskTableId) {
+            $newTaskTableName = $tableDest;
+
+            DB::transaction(function () use ($taskId, $newPosition, $newTaskTableName) {
                 // Retrieve the old task table and position
-                $task = Task::findOrFail($taskId);
+                try {
+                    $task = Task::findOrFail($taskId);
+                } catch (\Exception $e) {
+                    session()->flash('message', [
+                        'type' => 'error',
+                        'text' => 'The requested task could not be found.',
+                    ]);
+                    return redirect()->back();
+                }
                 $oldTaskTableId = $task->task_table;
                 $oldPosition = $task->position;
+
+                try {
+                    $taskTable = TaskTable::findOrFail($task->task_table);
+                } catch (\Exception $e) {
+                    session()->flash('message', [
+                        'type' => 'error',
+                        'text' => 'The requested task table could not be found.',
+                    ]);
+                    return redirect()->back();
+                }
+                try {
+                    $newTaskTableId = TaskTable::where('name', $newTaskTableName)
+                        ->where('project', $taskTable->project)
+                        ->first()->id;
+                } catch (\Exception $e) {
+                    session()->flash('message', [
+                        'type' => 'error',
+                        'text' => 'The requested task table could not be found.',
+                    ]);
+                    return redirect()->back();
+                }
 
                 if ($oldTaskTableId === $newTaskTableId) {
                     if ($oldPosition < $newPosition) $newPosition = $newPosition - 1;
@@ -219,6 +360,10 @@ class TaskController extends Controller
         } catch (\Exception $e) {
             // Handle exceptions and rollback
             report($e);
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Failed to update task position.',
+            ]);
             return response()->json(['error' => 'Failed to update task position.'], 500);
         }
 

@@ -7,6 +7,7 @@ use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
+use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -22,8 +23,12 @@ class ProjectController extends Controller
     public function list(Request $request)
     {
         if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
             return redirect('/login');
-        } 
+        }
         
         else{
             $search = $request->input('search', '');
@@ -54,6 +59,10 @@ class ProjectController extends Controller
     public function searchAjax(Request $request)
     {
         if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
             return redirect('/login');
         }
 
@@ -76,12 +85,30 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
+            return redirect('/login');
+        }
+
+        $validator = Validator::make($request->all(),[
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:500',
             'isPublic' => 'required|boolean',
             'finishDate' => 'nullable|date|after_or_equal:today',
         ]);
+        if ($validator->fails()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('activeTab', 'createProjectForm');
+        }
 
         DB::transaction(function () use ($request) {
             $project = new Project();
@@ -103,7 +130,11 @@ class ProjectController extends Controller
             $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
         });
 
-        return response()->json(['success' => true, 'message' => 'Project created successfully.']);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project created successfully.',
+        ]);
+        return response();
     }
 
     /**
@@ -111,14 +142,19 @@ class ProjectController extends Controller
      */
     public function show($id, Request $request)
     {
-        if(!Auth::check()) return redirect('/login');
+        if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
+            return redirect('/login');
+        }
 
         $user = Auth::user();
         $search = $request->input('search', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
 
-//        $taskTables = $project->taskTables;
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
                 $query->whereRaw(
@@ -147,7 +183,11 @@ class ProjectController extends Controller
 
         $project->members()->detach($user->id);
 
-        return redirect()->back()->with('success', 'User removed from the project.');
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User removed from the project.',
+        ]);
+        return redirect()->back();
     }
     /**
      * Show the form for editing the specified resource.

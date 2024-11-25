@@ -15,6 +15,7 @@
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
 
         @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
@@ -135,6 +136,19 @@
 
             </div>
         </header>
+        @if(session('message'))
+            <section id="notification">
+                <article class="{{session('message.type')}}">
+                    @if (session('message.type') === 'success')
+                        <i class="material-symbols-outlined green"> check_circle </i>
+                    @elseif(session('message.type') === 'error')
+                        <i class="material-symbols-outlined red"> error </i>
+                    @endif
+                    <p>{{session('message.text')}}</p>
+                    <div class="notification-progress"></div>
+                </article>
+            </section>
+        @endif
         <section id="content">
             @yield('content') 
         </section>

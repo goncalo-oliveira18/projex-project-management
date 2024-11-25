@@ -7,6 +7,7 @@ use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use Illuminate\Support\Facades\Validator;
 
 class InvitationController extends Controller
 {
@@ -17,12 +18,20 @@ class InvitationController extends Controller
     {
         // Ensure the logged-in user owns the invitation
         if (Auth::user()->id != $invitation->account){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
             abort(403, 'Unauthorized action.');
         }
 
         $invitation->update(['accepted' => true]);
 
-        return redirect()->back()->with('success', 'Invitation accepted.');
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation accepted.',
+        ]);
+        return redirect()->back();
     }
 
     /**
@@ -32,11 +41,19 @@ class InvitationController extends Controller
     {
         // Ensure the logged-in user owns the invitation
         if (Auth::user()->id != $invitation->account){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
             abort(403, 'Unauthorized action.');
         }
         // Delete the invitation
         $invitation->delete();
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation declined.',
+        ]);
         return redirect()->back()->with('success', 'Invitation declined.');
     }
 
@@ -45,25 +62,46 @@ class InvitationController extends Controller
     */
     public function invite(Request $request, Project $project){
         if($project->project_coordinator_id !== Auth::id()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
             return redirect()->back();
         }
 
-        $request->validate([
+        $validator = Validator::make($request->all(),[
             'email' => 'required|string',
         ]);
+        if ($validator->fails()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('activeTab', 'invite-user-form');
+        }
 
         $email = $request->input('email');
-        //$project_members = $project-> members()->get();
         $project_members = $project->members()->pluck('id')->toArray();
 
         $user = Account::where('email', $email)->first();
 
         if (!$user) {
-            return redirect()->back()->with('error', 'No user found.');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'No user found.',
+            ]);
+            return redirect()->back();
         }
 
         if (in_array($user->id, $project_members)) {
-            return redirect()->back()->with('error', 'This user is already a member.');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'User is already a member.',
+            ]);
+            return redirect()->back();
         }
 
         $existingInvitation = Invitation::where('project', $project->id)
@@ -71,7 +109,11 @@ class InvitationController extends Controller
             ->first();
 
         if ($existingInvitation) {
-            return redirect()->back()->with('error', 'User has already been invited.');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'User has already been invited.',
+            ]);
+            return redirect()->back();
         }
 
         $newInvite = New Invitation();
@@ -80,7 +122,11 @@ class InvitationController extends Controller
         $newInvite ->accepted = False;
 
         $newInvite -> save();
-        return redirect()->back()->with('success', 'Invitation sent.');
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation sent successfully.',
+        ]);
+        return redirect()->back();
     }
 
     public function show(Account $account, Project $project){

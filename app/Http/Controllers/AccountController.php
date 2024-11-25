@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 
 class AccountController extends Controller
@@ -28,6 +27,11 @@ class AccountController extends Controller
             $accountImage = $account->accountImage ?? null;
             return view('pages.accountpage', compact('account', 'accountImage', 'city', 'country', 'invitations'));
         }
+
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Not logged-in.',
+        ]);
         return view('pages.mainPage');
     }
     // Show the edit account page
@@ -42,6 +46,10 @@ class AccountController extends Controller
             return view('pages.accountedit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
         }
 
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Not logged-in.',
+        ]);
         return view('pages.mainPage');
     }
 
@@ -49,7 +57,15 @@ class AccountController extends Controller
 
     public function manageAccount($id)
     {
-        $account = Account::findOrFail($id);
+        try {
+            $account = Account::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested user could not be found.',
+            ]);
+            return redirect()->back();
+        }
         $countries = Country::all();
         $isAdminViewingFromAdmin = true;
 
@@ -64,9 +80,14 @@ class AccountController extends Controller
                 });
             }])
             ->get();
+            return view('pages.accountedit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
         }
 
-        return view('pages.accountedit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
+        return view('pages.mainPage');
     }
 
 
@@ -76,13 +97,21 @@ class AccountController extends Controller
         if(Auth::check()){
             if (Auth::user()->admin) {
                 $userId = $request->input('user_id');
-                $account = Account::findOrFail($userId);
+                try {
+                    $account = Account::findOrFail($userId);
+                } catch (\Exception $e) {
+                    session()->flash('message', [
+                        'type' => 'error',
+                        'text' => 'The requested user could not be found.',
+                    ]);
+                    return redirect()->back();
+                }
             }
             else{
                 $account = Auth::user();
             }
 
-            $request->validate([
+            $validator = Validator::make($request->all(),[
                 'username' => [
                     'required',
                     'string',
@@ -101,30 +130,37 @@ class AccountController extends Controller
                 'city' => 'nullable|integer|exists:city,id',
                 'description' => 'nullable|string|max:255',
                 'account_image' => 'nullable|mimes:png'
-            ]);
-
-
-        if ($request->hasFile('account_image')) {
-            if ($account->accountImage) {
-                $oldImagePath = $account->accountImage->image;
-                if (file_exists($oldImagePath)) {
-                    unlink($oldImagePath); 
-                }
-                else{
-                }
-                $accountImage = $account->accountImage; 
-            } else {
-                $accountImage = new AccountImage();
+                ]
+            );
+            if ($validator->fails()) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Invalid data.',
+                ]);
+                return back()
+                    ->withErrors($validator)
+                    ->withInput()
+                    ->with('activeTab', 'password-form');
             }
-            $image = $request->file('account_image');
-            $imageName = uniqid() . '.png'; 
-            $image->move(public_path('assets/account'), $imageName);
-            $accountImage->image = '/assets/account/' . $imageName;
-            $accountImage->save(); 
 
-            $account->account_image_id = $accountImage->id;
-        }
+            if ($request->hasFile('account_image')) {
+                if ($account->accountImage) {
+                    $oldImagePath = $account->accountImage->image;
+                    if (file_exists($oldImagePath)) {
+                        unlink($oldImagePath);
+                    }
+                    $accountImage = $account->accountImage;
+                } else {
+                    $accountImage = new AccountImage();
+                }
+                $image = $request->file('account_image');
+                $imageName = uniqid() . '.png';
+                $image->move(public_path('assets/account'), $imageName);
+                $accountImage->image = '/assets/account/' . $imageName;
+                $accountImage->save();
 
+                $account->account_image_id = $accountImage->id;
+            }
 
             $account->update([
                 'username' => $request->username,
@@ -135,15 +171,26 @@ class AccountController extends Controller
                 'description' => $request->description,
             ]);
 
-
             if(Auth::user()->admin && (Auth::user()->id != $userId)){
+                session()->flash('message', [
+                    'type' => 'success',
+                    'text' => 'Profile edited successfully.',
+                ]);
                 return redirect('/admin');
             }
             else{
-                return redirect()->route('account.show')->with('success', 'Account updated successfully!');
+                session()->flash('message', [
+                    'type' => 'success',
+                    'text' => 'Profile edited successfully.',
+                ]);
+                return redirect()->route('account.show');
             }
         }
 
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Not logged-in.',
+        ]);
         return view('pages.mainPage');
     }
     
@@ -164,12 +211,20 @@ class AccountController extends Controller
                 ]
             );
             if ($validator->fails()) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Invalid data.',
+                ]);
                 return back()
                     ->withErrors($validator) 
                     ->withInput()
                     ->with('activeTab', 'password-form');
             }
             if (!Hash::check($request->current_password, $account->password)) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Current password is incorrect.',
+                ]);
                 return back()
                     ->withErrors(['current_password' => 'The current password is incorrect.'])
                     ->with('activeTab', 'password-form');
@@ -178,10 +233,18 @@ class AccountController extends Controller
             $account->update([
                 'password' => bcrypt($request->password),
             ]);
-    
-            return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
+
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Account password updated successfully.',
+            ]);
+            return redirect()->route('account.show');
         }
-    
+
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Not logged-in.',
+        ]);
         return view('pages.mainPage');
     }
     
@@ -189,7 +252,15 @@ class AccountController extends Controller
     
     public function manage($id)
     {
-        $user = Account::findOrFail($id);
+        try {
+            $user = Account::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested user could not be found.',
+            ]);
+            return redirect()->back();
+        }
         return view('pages.manageAccount', compact('user'));
     }
 

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\TaskTable;
 use App\Models\Project;
 use App\Models\Account;
-
+use Illuminate\Support\Facades\Validator;
 
 
 class TaskTableController extends Controller{
@@ -15,6 +15,13 @@ class TaskTableController extends Controller{
 
     public function show(Project $project, Request $request)
     {
+        if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
+            return redirect('/login');
+        }
         $user = Auth::user();
         $search = $request->input('search', '');
         $taskTables = $project->taskTables()
@@ -28,6 +35,10 @@ class TaskTableController extends Controller{
     public function searchAjax(Project $project, Request $request)
     {
         if (!Auth::check()){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
             return redirect('/login');
         }
 
@@ -52,15 +63,29 @@ class TaskTableController extends Controller{
 
     public function store(Project $project, Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(),[
             'name' => 'required|string|max:255',
         ]);
+        if ($validator->fails()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('activeTab', 'createTaskTableForm');
+        }
 
         // Check if the task table name already exists within the given project
         $existingTaskTable = $project->taskTables()->where('name', $request->name)->first();
 
         // If the name exists, return an error response
         if ($existingTaskTable) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invalid data.',
+            ]);
             return response()->json([
                 'errors' => [
                     'name' => ['The task table name already exists in this project.'],
@@ -77,18 +102,11 @@ class TaskTableController extends Controller{
         $taskTable->position = $pos;
 
         $taskTable->save();
-        
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task Table created successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
-    }
-
-    public function id_by_pos(Project $project, $pos)
-    {
-        if (!Auth::check()) {
-            return redirect('/login');
-        }
-        $taskTable = $project->taskTables()->where('position', $pos)->first();
-
-        if ($taskTable) return response()->json(['table_id' => $taskTable->id]);
-        return response()->json(['error' => 'Task table not found'], 404);
     }
 }

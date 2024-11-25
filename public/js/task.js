@@ -282,20 +282,14 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     const idSrc = data.id;
 
     if (dragDestEl.classList.contains('table-empty')) {
-        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 2;
-        console.log(posTable)
-        const url = id_by_posUrl.replace(':pos', posTable);
+        const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
 
-        sendAjaxRequest('get', `${url}`, {}, function () {
+        sendAjaxRequest('post', `/task/${idSrc}/change-position/${0}/${encodeURIComponent(table)}`, {}, function () {
             const data = JSON.parse(this.responseText);
-
-            sendAjaxRequest('post', `/task/${idSrc}/change-position/${1}/${data.table_id}`, {}, function () {
-                const data = JSON.parse(this.responseText);
-                swapHandler(data, dragSrcEl, dragDestEl, false)
-            });
-
-            taskPositions[0].remove();
+            swapHandler(data, dragSrcEl, dragDestEl, false)
         });
+
+        taskPositions[0].remove();
 
     }
     else {
@@ -310,7 +304,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
 
 function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
     let posDest = data.position;
-    const posTable = data.task_table;
+    const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
 
     let after = false;
     if (taskPositions[1].classList.contains('over')) {
@@ -318,7 +312,7 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
         after = true;
     }
 
-    sendAjaxRequest('post', `/task/${idSrc}/change-position/${posDest}/${posTable}`, {}, function () {
+    sendAjaxRequest('post', `/task/${idSrc}/change-position/${posDest}/${encodeURIComponent(table)}`, {}, function () {
         const data = JSON.parse(this.responseText);
         swapHandler(data, dragSrcEl, dragDestEl, after)
     });
