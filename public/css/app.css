@@ -113,7 +113,6 @@ body {
     display: none;
     z-index: 10;
     top: 100%;
-    left: -1;
   }
 
   .dropdown:hover .invitations-dropdown{
@@ -265,9 +264,12 @@ header .round-photo {
 }
 
 form .error {
-  font-weight: bold;
-  color: #ff3333;
+  display: block;
+  color: red;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
+
 
 form .success {
   font-weight: bold;

@@ -4,7 +4,6 @@ function resetForm(form) {
 }
 
 function showValidationErrors(form, errors) {
-    // Clear previous errors
     form.querySelectorAll('.error').forEach(error => error.remove());
     for (let field in errors) {
         const input = form.querySelector(`[name="${field}"]`);

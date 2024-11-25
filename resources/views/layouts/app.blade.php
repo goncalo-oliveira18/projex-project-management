@@ -40,16 +40,20 @@
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/modal.js') }} defer></script>
+            <script type="text/javascript" src={{ url('js/utils.js') }} defer></script>
         @endif
         @if (Request::is('admin'))
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer>
             </script>
         @endif
         @if (Request::is('project/*'))
-            <script src="{{ asset('js/modal.js') }}" defer></script>
+            <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
+        @endif
+        @if (Request::is('invite/*'))
+            <script src="{{ asset('js/utils.js') }}" defer></script>
+            <script src="{{ asset('js/invite.js') }}" defer></script>
         @endif
         @if (Request::is('project/*') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>

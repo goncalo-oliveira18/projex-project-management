@@ -36,25 +36,33 @@ class InvitationController extends Controller
     /**
     * Send an invitation.
     */
-    public function invite(Request $request, Project $project){
+    public function invite(Request $request, Project $project)
+    {
         $this->authorize('sendInvite', $project);
 
         $request->validate([
-            'email' => 'required|string',
+            'email' => 'required|string|email',
         ]);
 
         $email = $request->input('email');
-        //$project_members = $project-> members()->get();
         $project_members = $project->members()->pluck('id')->toArray();
 
         $user = Account::where('email', $email)->first();
 
         if (!$user) {
-            return redirect()->back()->with('error', 'No user found.');
+            return response()->json([
+                'errors' => [
+                    'email' => ['No user found with this email.'],
+                ]
+            ], 422);
         }
 
         if (in_array($user->id, $project_members)) {
-            return redirect()->back()->with('error', 'This user is already a member.');
+            return response()->json([
+                'errors' => [
+                    'email' => ['This user is already a member.'],
+                ]
+            ], 422);
         }
 
         $existingInvitation = Invitation::where('project', $project->id)
@@ -62,16 +70,18 @@ class InvitationController extends Controller
             ->first();
 
         if ($existingInvitation) {
-            return redirect()->back()->with('error', 'User has already been invited.');
+            return response()->json([
+                'errors' => [
+                    'email' => ['User has already been invited.'],
+                ]
+            ], 422);
         }
-
-        $newInvite = New Invitation();
-        $newInvite -> project = $project->id;
-        $newInvite -> account = $user-> id;
-        $newInvite ->accepted = False;
-
-        $newInvite -> save();
-        return redirect()->back()->with('success', 'Invitation sent.');
+        $newInvite = new Invitation();
+        $newInvite->project = $project->id;
+        $newInvite->account = $user->id;
+        $newInvite->accepted = false;
+        $newInvite->save();
+        return response()->json(['message' => 'Invitation sent successfully.'], 200);
     }
 
     public function show(Account $account, Project $project){
