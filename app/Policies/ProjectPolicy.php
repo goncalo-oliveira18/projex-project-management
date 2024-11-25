@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class ProjectPolicy
 {
-    
+
     public function memberAccess(Account $account, Project $project){
         if ($project->archived) return FALSE;
         if ($project->members->contains('id', $account->id)) {
@@ -19,7 +19,7 @@ class ProjectPolicy
         return false;
     }
 
-        
+
     public function coordinatorAccess(Account $account, Project $project){
         if ($project->archived) return FALSE;
         return ($project->project_coordinator_id === $account->id);
@@ -42,15 +42,16 @@ class ProjectPolicy
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Determine whether the user can update the model (including update Tasks).
      */
     public function update(Account $account, Project $project): bool
     {
+        Log::info('In Update Project Policy.');
         return $this->memberAccess($account, $project);
     }
 
     /**
-     * Determine whether the user can send an invite
+     * Determine whether the user can send an invitation
      */
     public function sendInvite(Account $account, Project $project): bool
     {

@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeEditModal = document.getElementById('closeEditModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const editTaskForm = document.getElementById('editTaskForm');
+    const createTaskForm = document.getElementById('createTaskForm');
 
     const createModal = document.getElementById('createModal');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');

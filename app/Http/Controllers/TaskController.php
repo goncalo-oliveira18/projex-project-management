@@ -8,7 +8,7 @@ use App\Models\Account;
 use App\Models\TaskTable;
 use App\Models\ProjectEvent;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 
 class TaskController extends Controller
@@ -117,7 +117,7 @@ class TaskController extends Controller
 
     public function store(Request $request, TaskTable $taskTable)
     {
-        $this->authorize('store', $taskTable->getProject());
+        $this->authorize('update', $taskTable->getProject);
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',

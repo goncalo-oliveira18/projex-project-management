@@ -22,7 +22,3 @@ Route::middleware('auth:sanctum')->get('/account', function (Request $request) {
 Route::middleware('auth')->get('/project/{id}', [ProjectController::class, 'show'])->name('project.show');
 Route::middleware(['auth', 'is_admin'])->get('/admin', [AdminController::class, 'listUsers']);
 
-Route::get('/get-cities/{country}', [CityController::class, 'getCitiesByCountry'])
-    ->where('country', '[0-9]+')
-    ->middleware('auth:sanctum') 
-    ->name('getCities');
