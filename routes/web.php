@@ -61,8 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(InvitationController::class)->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
-        Route::get('/invite/account/{account}/project/{project}/show', 'show')->where('account', '[0-9]+')->where('project', '[0-9]+')->name('invitation.show');
-        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
+        Route::get('/invite/account/{account}/project/{project}/show', 'show')->where('account', '[0-9]+')->where('project', '[0-9]+')->name('invitation.show'); //ToDo
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {
@@ -76,7 +75,6 @@ Route::middleware(['auth', 'project.member'])->group(function () {
     //Projects
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
-        Route::delete('/projects/{project}/remove-user/{user}', 'removeUserFromProject')->where('project', '[0-9]+')->where('user', '[0-9]+')->name('projects.removeUser'); //ToDo middleware ProjectCoordinator
     });
 
     // TaskTables
@@ -84,7 +82,6 @@ Route::middleware(['auth', 'project.member'])->group(function () {
         Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
         Route::get('/project/{project}/task-tables/{pos}', 'id_by_pos')->name('taskTable.id_by_pos');
-        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
 
     //Tasks
@@ -101,6 +98,20 @@ Route::middleware(['auth', 'project.member'])->group(function () {
 
 });
 
+//Routes that require authentication and being a project member
+Route::middleware(['auth', 'project.coordinator'])->group(function () {
+    //Project
+    Route::controller(ProjectController::class)->group(function () {
+        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
+    });
+    // TaskTables
+    Route::controller(TaskTableController::class)->group(function () {
+        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
+    });
+    Route::controller(InvitationController::class)->group(function () {
+        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
+    });
+})->where(['project' => '[0-9]+']);
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);

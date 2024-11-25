@@ -108,7 +108,7 @@
             {{ method_field('PUT') }}
             <div class="profile-photo-container">
                 <div class="profile-photo">
-                    @if(Auth::user()->accountImage)
+                    @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
                         <img src="{{ Auth::user()->accountImage->image }}" alt="Profile Picture">
                     @else
                         <img src="/assets/account/defaultUser.png" alt="Profile Picture">
