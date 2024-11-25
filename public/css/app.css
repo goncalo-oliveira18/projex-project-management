@@ -489,11 +489,25 @@ input[type="radio"]:checked.tab+label {
   font-weight: bold;
   font-size: small;
   margin: 0;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .project-description {
   font-size: x-small;
   margin: 0;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
 }
 
 .create-project p {
