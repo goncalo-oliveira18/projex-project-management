@@ -7,6 +7,7 @@
 
         <!-- CSRF Token -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="public-token" content="{{ env('PUBLIC_ACCESS_TOKEN') }}">
 
         <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
