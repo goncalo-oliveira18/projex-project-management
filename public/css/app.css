@@ -10,7 +10,7 @@
   --secondary: #e3e3e3;
   --tertiary: #EEEEEE;
   --accent-primary: #ADADAD;
-  --accent-secondary: #C2C2C2;
+  --accent-secondary: #ffffff;
   --scroll-background-secondary: #19191933;
   --disabled-color: #212529BF;
   --disabled-background: #e9ecef;
@@ -34,7 +34,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: var(--accent-primary);
+  background-color: white;  
   min-width: 100%;
   height: 7rem;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -95,9 +95,13 @@ body {
   text-align: center;
 }
 
+.search-box{
+  justify-content: center;
+}
+
 .button-container .btn-primary {
 
-  background-color: #007bff;
+  background-color: #002256;
   color: white;
   border: none;
 }
@@ -595,8 +599,8 @@ input[type="radio"]:checked.tab+label {
 .project-details {
   display: flex;
   flex-direction: column;
-  background-color: var(--primary);
   height: calc(100dvh - 7rem);
+  background-color: var(--background);
 }
 
 #projectName {
@@ -613,11 +617,11 @@ input[type="radio"]:checked.tab+label {
 
 
 #taskTables {
-  background-color: var(--primary);
+  background-color: var(--background);
   border-radius: 2rem;
   display: flex;
   flex-direction: row;
-  border: var(--primary) solid 1rem;
+  border: #002256 solid 1rem;
   overflow-x: auto;
   height: 100%;
   width: 100%;
@@ -648,7 +652,7 @@ input[type="radio"]:checked.tab+label {
   position: absolute;
   text-align: center;
   align-content: center;
-  background-color: var(--tertiary);
+  background-color: var(--background);
   border-radius: 1rem;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
@@ -707,7 +711,7 @@ input[type="radio"]:checked.tab+label {
 
 .taskTable>h4 {
   position: relative;
-  background-color: var(--tertiary);
+  background-color: white;
   margin: 0;
   text-align: center;
   align-content: center;
@@ -766,7 +770,7 @@ input[type="radio"]:checked.tab+label {
   top: 15%;
   width: 1rem;
   height: 70%;
-  background-color: var(--accent-secondary);
+  background-color: #002256;
   z-index: 1;
 }
 
@@ -848,7 +852,7 @@ input[type="radio"]:checked.tab+label {
 
 .taskHead {
   position: relative;
-  background-color: var(--secondary);
+  background-color: #002256;
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-areas: 'name nothing priority';
@@ -857,7 +861,7 @@ input[type="radio"]:checked.tab+label {
   border-radius: 2rem 2rem 0 0;
 
   p {
-    color: black;
+    color: white;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -880,6 +884,8 @@ input[type="radio"]:checked.tab+label {
   border-radius: 1rem;
   border: 2px solid var(--accent-primary);
   padding: 0.5rem 1rem;
+  color: black;
+
 }
 
 #taskPriority {
@@ -894,6 +900,7 @@ input[type="radio"]:checked.tab+label {
   margin: 0;
   padding: 0.5rem 1rem;
   font-size: small;
+  background-color: white;
 }
 
 .searchBox {
@@ -1019,7 +1026,7 @@ input[type='text'].search:focus {
 
 .form-input:focus {
   outline: none;
-  border-color: #007bff;
+  border-color: #002256;
   box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
 }
 
@@ -1041,7 +1048,7 @@ input[type='text'].search:focus {
   padding: 10px 15px;
   font-size: 1rem;
   color: #fff;
-  background-color: #007bff;
+  background-color: #002256;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -1057,9 +1064,9 @@ input[type='text'].search:focus {
   width: 100%;
   padding: 10px 15px;
   font-size: 1.2rem;
-  color: #007bff;
+  color: #002256;
   background-color: transparent;
-  border: 1px solid #007bff;
+  border: 1px solid ##002256;
   border-radius: 4px;
   margin-top: 10px;
   cursor: pointer;
@@ -1070,7 +1077,7 @@ input[type='text'].search:focus {
 
 .signup-button:hover {
   color: #fff;
-  background-color: #007bff;
+  background-color: #002256;
   border-color: #0056b3;
 }
 
@@ -1116,7 +1123,7 @@ input[type='text'].search:focus {
   margin-bottom: 10px;
   border: none;
   border-radius: 4px;
-  background-color: #007bff;
+  background-color: #002256;
   color: white;
   font-size: 1rem;
   cursor: pointer;
@@ -1242,7 +1249,7 @@ input[type='text'].search:focus {
   right: 2rem;
   width: 4.5rem;
   height: 4.5rem;
-  background-color: var(--tertiary);
+  background-color: #002256;
   border-radius: 1.5rem;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
   align-content: center;
@@ -1252,7 +1259,7 @@ input[type='text'].search:focus {
     width: min-content;
     margin: auto;
     height: min-content;
-    color: gray;
+    color: #e7e7e7;
     font-size: xxx-large;
     line-height: 100%;
     transition: all 0.3s ease;
@@ -1269,9 +1276,9 @@ input[type='text'].search:focus {
 .header-bar {
   width: 100%;
   display: flex;
-  align-items: center;
   padding: 20px;
   justify-content: space-between;
+  height: 85px;
 }
 
 .header-bar h1 {
@@ -1289,7 +1296,7 @@ input[type='text'].search:focus {
 }
 
 .header-bar .back-arrow:hover {
-  color: #007bff;
+  color: #002256;
 }
 
 .project-info-container {
@@ -1312,13 +1319,18 @@ input[type='text'].search:focus {
 }
 
 .header-bar .btn-manage-members {
+  background-color: #002256;
+  color: #ffffff;
+  border: none;
   padding: 10px 20px;
-  background-color: #007bff;
-  color: #fff;
+  font-size: 1.3rem;
+  border-radius: 20px;
+  cursor: pointer;
   text-decoration: none;
-  border-radius: 5px;
-  font-weight: bold;
   text-align: center;
+  max-width: 150px;
+  margin-bottom: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .header-bar .btn-manage-members:hover {
@@ -1340,7 +1352,7 @@ input[type='text'].search:focus {
 } 
 
 .full-page-link a {
-  color: #007bff;
+  color: #002256;
   font-weight: bold;
   font-size: 16px;
   text-decoration: underline;

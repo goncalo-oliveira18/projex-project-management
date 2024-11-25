@@ -14,7 +14,7 @@ body {
 .project-title {
     margin-bottom: 10px;
     font-size: 24px;
-    color: #007bff;
+    color: #002256;
 }
 
 .project-members {
@@ -27,7 +27,7 @@ body {
 
 .project-members h3 {
     margin-bottom: 15px;
-    color: #007bff;
+    color: #002256;
 }
 
 .project-members-table {
@@ -47,7 +47,7 @@ body {
 }
 
 .project-members-table th {
-    background-color: #007bff;
+    background-color: #002256;
     color: white;
 }
 
@@ -62,11 +62,11 @@ body {
 
 .invite-user h3 {
     margin-bottom: 15px;
-    color: #007bff;
+    color: #002256;
 }
 
 .invite-user button {
-    background-color: #007bff;
+    background-color: #002256;
     color: #fff;
     padding: 10px 15px;
 }

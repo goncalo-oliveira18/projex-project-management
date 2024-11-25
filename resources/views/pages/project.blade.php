@@ -20,12 +20,12 @@
                 >
             </form>
         </section>
-            <a href="{{ route('invitation.show', ['account' => $user->id, 'project' => $project->id]) }}" class="btn-manage-members">Manage Project Members</a>
+            <a href="{{ route('invitation.show', ['account' => $user->id, 'project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
             
 
 </div>
     <div class="project-details">
-        <section class="searchBox">
+        
             
             <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
                 @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
@@ -43,7 +43,6 @@
                     @endforeach
                 @endif
             </ol>
-        </section>
 
 
 
@@ -70,9 +69,7 @@
             @endforeach
         </ul>--}}
 
-        <div class="full-page-link">    
-            <a href="{{ route('taskTables.show', ['project' => $project->id]) }}">Full Page</a>
-        </div>
+        
         @include('partials.taskTables', ['taskTables' => $taskTables])
 
     </div>
