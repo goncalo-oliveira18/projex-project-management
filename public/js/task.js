@@ -302,8 +302,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
 
 function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
     let posDest = data.position;
-    const posTable = data.task_table;
-
+    const posTable = data.task_table.id;
     let after = false;
     if (taskPositions[1].classList.contains('over')) {
         posDest += 1;

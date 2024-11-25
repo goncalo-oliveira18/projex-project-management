@@ -68,8 +68,4 @@
         <a href="{{ route('projects') }}">Back to Projects</a>
     </div>
 
-
-
-   
-
 @endsection

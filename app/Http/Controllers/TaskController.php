@@ -19,6 +19,7 @@ class TaskController extends Controller
     public function show($id)
     {
         $task = Task::findOrFail($id);
+        $this->authorize('view', $task);
         return response()->json($task);
     }
     
@@ -29,6 +30,7 @@ class TaskController extends Controller
     public function update(Request $request, $id)
     {
         $task = Task::findOrFail($id);
+        $this->authorize('update', $task);
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -56,8 +58,9 @@ class TaskController extends Controller
      */
     public function delete($id)
     {
-        DB::transaction(function () use ($id) {
-            $task = Task::findOrFail($id);
+        $task = Task::findOrFail($id);
+        $this->authorize('delete', $task);
+        DB::transaction(function () use ($task) {
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
                 ->where('name', 'Deleted tasks')
                 ->firstOrFail();
@@ -80,6 +83,7 @@ class TaskController extends Controller
     public function complete($id)
     {
         $task = Task::findOrFail($id);
+        $this->authorize('complete', $task);
         $task->update(['finish_date' => now()]);
 
         return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
@@ -91,6 +95,7 @@ class TaskController extends Controller
     public function incomplete($id)
     {
         $task = Task::findOrFail($id);
+        $this->authorize('incomplete', $task);
         $task->update(['finish_date' => null]);
 
         return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task deactivated successfully.');
@@ -98,6 +103,7 @@ class TaskController extends Controller
 
     public function store(Request $request, TaskTable $taskTable)
     {
+        $this->authorize('store', $task);
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
