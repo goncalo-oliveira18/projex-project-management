@@ -50,24 +50,21 @@ body {
 
 .project-intro {
   display: flex;
-  justify-content: center;
+  justify-content: left;
   align-items: center;
   padding: 0 40px;
   flex-wrap: wrap;
   color: #fff;
   gap: 50px;
-  background-image: url('/assets/mainPageBackground.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   height: 100vh;
   width: 100%;
   position: relative;
 }
 
 .intro-text {
-  max-width: 55%;
+  max-width: 45%;
   text-align: center;
+  padding-top: 10px;
   justify-content: center;
   background-color: rgba(0, 0, 0, 0.6);
   border-radius: 10px;

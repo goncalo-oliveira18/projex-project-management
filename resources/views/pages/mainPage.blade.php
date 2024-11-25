@@ -15,6 +15,10 @@
                 <button type="submit" class="btn btn-primary">Get Started Now</button>
         </form>
         </div>
+
+        <div class="intro-image">
+            <img src="{{ asset('assets/logo.png') }}" alt="ProjeX - Manage Your Projects" class="img-fluid">
+        </div>
         
     </div>
 

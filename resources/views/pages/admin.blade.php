@@ -69,7 +69,7 @@
                 <tbody>
                     @foreach ($users as $key => $user)
                         <tr>
-                            <td>{{ $key + 1 }}</td>
+                            <td>{{ $users->firstItem() + $key }}</td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
                             <td>
@@ -121,7 +121,7 @@
                     @else
                     @foreach ($blocked_users as $key => $blocked_user)
                         <tr>
-                            <td>{{ $key + 1 }}</td>
+                            <td>{{ $users->firstItem() + $key }}</td>
                             <td>{{ $blocked_user->name }}</td>
                             <td>{{ $blocked_user->email }}</td>
                             <td>
