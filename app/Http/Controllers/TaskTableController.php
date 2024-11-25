@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\TaskTable;
 use App\Models\Project;
 use App\Models\Account;
-
+use Illuminate\Support\Facades\Validator;
 
 
 class TaskTableController extends Controller{
@@ -74,15 +74,11 @@ class TaskTableController extends Controller{
         $taskTable->position = $pos;
 
         $taskTable->save();
-        
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task Table created successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
-    }
-
-    public function id_by_pos(Project $project, $pos)
-    {
-        $taskTable = $project->taskTables()->where('position', $pos)->first();
-
-        if ($taskTable) return response()->json(['table_id' => $taskTable->id]);
-        return response()->json(['error' => 'Task table not found'], 404);
     }
 }

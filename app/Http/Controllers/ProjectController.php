@@ -7,6 +7,7 @@ use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
+use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -91,6 +92,10 @@ class ProjectController extends Controller
             $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
         });
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project created successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Project created successfully.']);
     }
 
@@ -99,15 +104,12 @@ class ProjectController extends Controller
      */
     public function show($id, Request $request)
     {
-        if(!Auth::check()) return redirect('/login');
-
         $user = Auth::user();
         $search = $request->input('search', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
         $this->authorize('view', $project);
 
-//        $taskTables = $project->taskTables;
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
                 $query->whereRaw(
@@ -136,6 +138,10 @@ class ProjectController extends Controller
 
         $project->members()->detach($user->id);
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User removed from the project.',
+        ]);
         return redirect()->back()->with('success', 'User removed from the project.');
     }
     /**

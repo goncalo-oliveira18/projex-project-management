@@ -7,6 +7,7 @@ use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use Illuminate\Support\Facades\Validator;
 
 class InvitationController extends Controller
 {
@@ -18,7 +19,11 @@ class InvitationController extends Controller
         $this->authorize('accept', $invitation);
         $invitation->update(['accepted' => true]);
 
-        return redirect()->back()->with('success', 'Invitation accepted.');
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation accepted.',
+        ]);
+        return redirect()->back();
     }
 
     /**
@@ -30,6 +35,10 @@ class InvitationController extends Controller
         // Delete the invitation
         $invitation->delete();
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation declined.',
+        ]);
         return redirect()->back()->with('success', 'Invitation declined.');
     }
 
@@ -76,12 +85,17 @@ class InvitationController extends Controller
                 ]
             ], 422);
         }
-        $newInvite = new Invitation();
-        $newInvite->project = $project->id;
-        $newInvite->account = $user->id;
-        $newInvite->accepted = false;
-        $newInvite->save();
-        return response()->json(['message' => 'Invitation sent successfully.'], 200);
-    }
 
+        $newInvite = New Invitation();
+        $newInvite -> project = $project->id;
+        $newInvite -> account = $user-> id;
+        $newInvite ->accepted = False;
+
+        $newInvite -> save();
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation sent successfully.',
+        ]);
+        return redirect()->back()->with('success', 'Invitation sent.');
+    }
 }

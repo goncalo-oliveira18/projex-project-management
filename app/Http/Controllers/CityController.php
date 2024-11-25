@@ -21,7 +21,10 @@ class CityController extends Controller
             $cities = City::where('country', $countryId)->get();
             return response()->json($cities);
         } catch (\Exception $e) {
-            \Log::error('Error fetching cities: ' . $e->getMessage());
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unable to fetch cities.',
+            ]);
             return response()->json(['error' => 'Unable to fetch cities'], 500);
         }
     }
