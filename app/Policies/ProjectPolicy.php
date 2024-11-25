@@ -50,11 +50,11 @@ class ProjectPolicy
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Determine whether the user can send an invite
      */
-    public function delete(Account $account, Project $project): bool
+    public function sendInvite(Account $account, Project $project): bool
     {
-        //
+        return $this->coordinatorAccess($account, $project);
     }
 
 

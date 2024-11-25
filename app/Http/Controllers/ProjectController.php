@@ -19,54 +19,42 @@ class ProjectController extends Controller
      */
     public function list(Request $request)
     {
-        if (!Auth::check()){
-            return redirect('/login');
-        } 
-        
-        else{
-            $search = $request->input('search', '');
-            $projects = [];
-            if ($search) {
-                $projects = Auth::user()->projects()->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
-                    [$search]
-                )->whereRaw(
-                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
-                    [$search]
-                )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
-                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
-                    [$search]
-                )->whereRaw(
-                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
-                    [$search]
-                )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
-            } else {
-                $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-                $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
-            }
-            return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
-        }
-    }
-
-    public function searchAjax(Request $request)
-    {
-        if (!Auth::check()){
-            return redirect('/login');
-        }
-
-        else {
-            $search = $request->input('search', '');
+        $search = $request->input('search', '');
+        $projects = [];
+        if ($search) {
             $projects = Auth::user()->projects()->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
                 [$search]
             )->whereRaw(
                 "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
                 [$search]
-            )->orderByDesc('rank')->get();
-
-            return response()->json(['projects' => $projects]);
+            )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
+            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
+        } else {
+            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
+            $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
+        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
+    }
+
+    public function searchAjax(Request $request)
+    {
+        $search = $request->input('search', '');
+        $projects = Auth::user()->projects()->selectraw(
+            "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+            [$search]
+        )->whereRaw(
+            "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+            [$search]
+        )->orderByDesc('rank')->get();
+
+        return response()->json(['projects' => $projects]);
     }
 
     /**
@@ -105,6 +93,7 @@ class ProjectController extends Controller
         $search = $request->input('search', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
+        $this->authorize('view', $project);
 
 //        $taskTables = $project->taskTables;
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {

@@ -62,12 +62,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::get('/invite/account/{account}/project/{project}/show', 'show')->where('account', '[0-9]+')->where('project', '[0-9]+')->name('invitation.show'); //ToDo
+        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
+        Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
@@ -88,23 +90,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->where('tableDest', '[0-9]+')->name('tasks.changePosition');
     });
 });
-//Routes that require authentication and being a project member
-Route::middleware(['auth', 'project.member'])->group(function () {
-    //Projects
-    Route::controller(ProjectController::class)->group(function () {
-        Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
-    });
 
-
-});
-
-//Routes that require authentication and being a project member
-Route::middleware(['auth', 'project.coordinator'])->group(function () {
-    //Project
-    Route::controller(InvitationController::class)->group(function () {
-        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
-    });
-})->where(['project' => '[0-9]+']);
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);

@@ -44,9 +44,7 @@ class InvitationController extends Controller
     * Send an invitation.
     */
     public function invite(Request $request, Project $project){
-        if($project->project_coordinator_id !== Auth::id()){
-            return redirect()->back();
-        }
+        $this->authorize('sendInvite', $project);
 
         $request->validate([
             'email' => 'required|string',
@@ -84,7 +82,7 @@ class InvitationController extends Controller
     }
 
     public function show(Account $account, Project $project){
-
+        $this->authorize('view', $project);
         return view('pages.invite', compact('account', 'project'));
     }
 
