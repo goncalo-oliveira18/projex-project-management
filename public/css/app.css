@@ -955,6 +955,10 @@ input[type='text'].search:focus {
 .header-bar .back-arrow:hover {
   color: #007bff;
 }
+/*Project Members Page */
+#project-members{
+  height: 100%;
+}
 /*Login page*/
 #login-page {
   position: relative;
