@@ -58,10 +58,24 @@ class TaskController extends Controller
     {
         DB::transaction(function () use ($id) {
             $task = Task::findOrFail($id);
+            $oldTaskTableId = $task->task_table;
+            $oldPosition = $task->position;
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
                 ->where('name', 'Deleted tasks')
                 ->firstOrFail();
+
             $task->update(['position' => $deletedTasksTable->tasks()->count() + 1,'task_table' => $deletedTasksTable->id]);
+
+            $tasksOld = DB::table('task')
+                ->where('task_table', $oldTaskTableId)
+                ->where('position', '>', $oldPosition)
+                ->orderBy('position')
+                ->get();
+
+            foreach ($tasksOld as $taskUpdate) {
+                $tempTask = Task::findOrFail($taskUpdate->id);
+                $tempTask->update(['position' => $taskUpdate->position - 1]);
+            }
 
             ProjectEvent::create([
                 'account' => auth()->id(),
@@ -201,7 +215,7 @@ class TaskController extends Controller
                         $tempTask->update(['position' => $taskUpdate->position - 1]);
                     }
                 }
-            }, 2); // Retry the transaction up to 2 times in case of deadlocks
+            });
         } catch (\Exception $e) {
             // Handle exceptions and rollback
             report($e);
