@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
 
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 
 
@@ -81,15 +83,25 @@ class ProjectController extends Controller
             'finishDate' => 'nullable|date|after_or_equal:today',
         ]);
 
-        $project = new Project();
-        $project->name = $request->name;
-        $project->description = $request->description;
-        $project->project_coordinator_id = Auth::user()->id;
-        $project->save();
+        DB::transaction(function () use ($request) {
+            $project = new Project();
+            $project->name = $request->name;
+            $project->description = $request->description;
+            $project->project_coordinator_id = Auth::user()->id;
+            $project->save();
 
-        $user = Auth::user();
-        $user->projects()->attach($project->id, ['is_favourite' => false]);
-        $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
+            $user = Auth::user();
+            $user->projects()->attach($project->id, ['is_favourite' => false]);
+
+            //$pos = 0;
+            $deletedTasksTable = new TaskTable();
+            $deletedTasksTable->name = 'Deleted tasks';
+            $deletedTasksTable->project = $project->id;
+            $deletedTasksTable->position = 0;
+            $deletedTasksTable->save();
+
+            $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
+        });
 
         return response()->json(['success' => true, 'message' => 'Project created successfully.']);
     }
