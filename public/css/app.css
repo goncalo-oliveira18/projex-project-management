@@ -854,8 +854,7 @@ input[type="radio"]:checked.tab+label {
 .searchBox {
   position: relative;
   width: 30%;
-  justify-self: center;
-  margin: 2rem 0;
+  margin: 2rem auto;
 
   form {
     margin: 0;

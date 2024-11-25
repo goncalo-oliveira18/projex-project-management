@@ -20,8 +20,14 @@ function searchHandler() {
                                                             <p class="result-description">${task.description}</p>
                                                         </a>
                                                     </li>`;
+                });
+            });
+            const searchResults = resultsContainer.getElementsByClassName('search-result');
 
-                    resultsContainer.lastElementChild.getElementsByClassName('task-link')[0].addEventListener('click', function (e) {
+            Array.from(searchResults).forEach(result => {
+                const taskLink = result.getElementsByClassName('task-link')[0];
+                if (taskLink) {
+                    taskLink.addEventListener('click', function (e) {
                         e.preventDefault();
                         const taskId = this.dataset.id;
 
@@ -30,7 +36,7 @@ function searchHandler() {
                             openTaskModal(task, taskId);
                         });
                     });
-                });
+                }
             });
         }
     }
