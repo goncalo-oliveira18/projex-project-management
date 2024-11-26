@@ -28,7 +28,7 @@
                 </div>
             </form>
         </section>
-    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}">Project Members</a>
+    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
 
 
 </div>

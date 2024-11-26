@@ -53,9 +53,9 @@
                     <a href="#" id="editTaskLink" class="icon-button">
                         <i class="fa fa-pencil"></i>
                     </a>
-                    <form id="deleteTaskForm" action='' method="POST" style="display:inline;">
+                    <form id="deleteTaskForm" action='' method="POST" class="confirmation" style="display:inline;">
                         @csrf
-                        <button type="submit" class="icon-button">
+                        <button type="submit" class="icon-button confirm-action">
                             <i class="fa fa-trash"></i>
                         </button>
                     </form>

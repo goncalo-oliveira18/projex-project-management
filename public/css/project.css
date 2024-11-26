@@ -40,6 +40,10 @@
 .modal-actions .icon-button {
     background: none;
     border: none;
+    line-height: normal;
+    i {
+        font-size: 18px;
+    }
     font-size: 18px;
     color: var(--primary);
     cursor: pointer;
@@ -67,7 +71,7 @@
 
 /* Buttons in Modals */
 button[type="submit"], .icon-button {
-    background-color: var(--primary); 
+    background-color: var(--primary);
     border: none;
     color: white;
     font-size: 14px;
