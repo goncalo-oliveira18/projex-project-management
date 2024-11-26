@@ -107,6 +107,10 @@ body {
   justify-content: center;
 }
 
+.search-box-input {
+  position: relative;
+}
+
 .button-container .btn-primary {
 
   background-color: var(--primary);
