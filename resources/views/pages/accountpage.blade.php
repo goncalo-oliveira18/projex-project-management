@@ -47,6 +47,7 @@
                         <div class="invitation-actions">
                             <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
                                 @csrf
+                                @method('PATCH')
                                 <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
                             </form>
                             <form action="{{ route('invitation.decline', $invitation->id) }}" method="POST">
