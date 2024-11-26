@@ -80,7 +80,6 @@ Route::middleware('auth')->group(function () {
     Route::controller(TaskTableController::class)->group(function () {
         Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
-        Route::get('/project/{project}/task-tables/{pos}', 'id_by_pos')->name('taskTable.id_by_pos');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
     //Tasks
@@ -91,7 +90,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/task/{task}/complete', 'complete')->where('task', '[0-9]+')->name('task.complete');
         Route::patch('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
-        Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
+        //Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
         Route::put('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
     });
 });
@@ -103,5 +102,5 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
-    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->where('id', '[0-9]+')->name('admin.delete');
+    //Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->where('id', '[0-9]+')->name('admin.delete');
 });

@@ -24,7 +24,7 @@ class InvitationController extends Controller
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
-            return redirect()->back();
+            return redirect()->back()->with('error', 'Unauthorized action.');
         }
         $invitation->update(['accepted' => true]);
 

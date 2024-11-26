@@ -25,5 +25,4 @@ Route::middleware(['auth', 'is_admin'])->get('/admin', [AdminController::class, 
 
 Route::get('/get-cities/{country}', [CityController::class, 'getCitiesByCountry'])
     ->where('country', '[0-9]+')
-    ->middleware('allow-public-access')
     ->name('getCities');
