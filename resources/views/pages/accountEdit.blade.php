@@ -7,13 +7,11 @@
 <section id="edit-profile" class="edit-profile-page">
     @if ($isAdminViewingFromAdmin)
         <div class="header-bar">
-            <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-            <h1>Admin Page</h1>
+            <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Admin Page</h1></a>
         </div>
     @else
         <div class="header-bar">
-            <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-            <h1>Profile Page</h1>
+            <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Profile Page</h1></a>
         </div>
    @endif
     @if ( !$isAdminViewingFromAdmin)
