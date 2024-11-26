@@ -11,7 +11,7 @@
         {{ csrf_field() }}
 
         <label for="username" class="form-label">Username</label>
-        <input id="username" type="text" name="username" value="{{ old('name') }}" required autofocus>
+        <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus>
         @if ($errors->has('username'))
           <span class="form-error">
               {{ $errors->first('username') }}
