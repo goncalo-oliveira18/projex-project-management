@@ -35,9 +35,6 @@
 
                 </form>
                 <div class="filter-dropdown">
-                    <button id="filter-btn" class="filter-btn">
-                        <i class="fas fa-filter"></i>
-                    </button>
                     <div class="filter-options">
                         <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
                             All Users
@@ -46,6 +43,9 @@
                             Blocked Users
                         </a>
                     </div>
+                    <button id="filter-btn" class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                    </button>
                 </div>
 
 
@@ -167,28 +167,54 @@
 
 
 
-    <div class="pagination">
-        {{ $users->appends(request()->query())->links() }}
+    <div id="pag_all" class="pagination">
+        {{ $users->appends(request()->query() + ['filter' => 'all'], 'all_users')->links() }}
+    </div>
+    <div id="pag_blocked" class="pagination">
+        {{ $blocked_users->appends(request()->query() + ['filter' => 'blocked'], 'blocked_users')->links() }}
     </div>
 
     <script>
         function showTable(type) {
-
             var allUsers = document.getElementById("all_users");
             var blockedUsers = document.getElementById("blocked_users");
+            var pagAll = document.getElementById("pag_all");
+            var pagBlocked = document.getElementById("pag_blocked");
 
             if (type === 'all') {
                 allUsers.style.display = "table";
+                pagAll.style.display = "block";
                 blockedUsers.style.display = "none";
+                pagBlocked.style.display = "none";
             } else if (type === 'blocked') {
                 allUsers.style.display = "none";
+                pagAll.style.display = "none";
                 blockedUsers.style.display = "table";
+                pagBlocked.style.display = "block";
             }
+            const url = new URL(window.location.href);
+            url.searchParams.set('filter', type);
+            window.history.replaceState({}, '', url);
         }
 
         // Optionally, set the default view to show all users
         window.onload = function() {
-            showTable('all');
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('filter') || 'all';
+            const pagAllLinks = document.querySelectorAll('#pag_all a');
+            const pagBlockedLinks = document.querySelectorAll('#pag_blocked a');
+            pagAllLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('filter', 'all');
+                link.href = url.toString();
+            });
+
+            pagBlockedLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('filter', 'blocked');
+                link.href = url.toString();
+            });
+            showTable(type);
         };
     </script>
 
