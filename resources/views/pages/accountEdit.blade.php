@@ -29,7 +29,7 @@
         <form id="profile-details-form" class="active" method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
             {{ csrf_field() }}
             {{ method_field('PUT') }}
-            
+
             @if(Auth::user()->admin)
                 <input type="hidden" name="user_id" value="{{ $account->id }}">
             @endif

@@ -108,7 +108,7 @@
             </div>
             <div class="modal-body">
                 <form id="createProjectForm" action="{{ route('projects.store') }}" method="POST">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <div class="form-group">
                         <label for="createProjectName">Project Name</label>
                         <input type="text" class="form-control" id="createProjectName" name="name" required>
@@ -120,6 +120,7 @@
                     <div class="form-group">
                         <label for="createProjectIsPublic">Is Public</label>
                         <select class="form-control" id="createProjectIsPublic" name="isPublic" required>
+                            <option value="">Select an option</option>
                             <option value="1">Yes</option>
                             <option value="0">No</option>
                         </select>

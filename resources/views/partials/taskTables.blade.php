@@ -8,8 +8,8 @@
                         <li class="task">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
                                 <section class="taskHead">
-                                    <p id="taskName">{{ $task->name }}</p>
-                                    <p id="taskPriority">{{ $task->priority }}</p>
+                                    <p class="taskName">{{ $task->name }}</p>
+                                    <p class="taskPriority">{{ $task->priority }}</p>
                                 </section>
                                 <section class="taskBody">
                                     <p>{{ $task->description }}</p>
@@ -53,8 +53,8 @@
                     <a href="#" id="editTaskLink" class="icon-button">
                         <i class="fa fa-pencil"></i>
                     </a>
-                    <form id="deleteTaskForm" action='' method="POST" class="confirmation" style="display:inline;">
-                        @csrf
+                    <form id="deleteTaskForm" action="" method="POST" class="confirmation" style="display:inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('PUT')
                         <button type="submit" class="icon-button confirm-action">
                             <i class="fa fa-trash"></i>
@@ -74,12 +74,12 @@
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
 
                 <form id="markCompletedForm" action="" method="POST" style="display:inline;">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     @method('PATCH')
                     <button type="submit" class="btn btn-success">Mark as Completed</button>
                 </form>
                 <form id="markIncompletedForm" action="" method="POST" style="display:inline;">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     @method('PATCH')
                     <button type="submit" class="btn btn-success">Mark as Incompleted</button>
                 </form>
@@ -101,7 +101,7 @@
             </div>
             <div class="modal-body">
                 <form id="editTaskForm" action="" method="POST">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     @method('PUT')
 
                     <div class="task-attribute">
@@ -123,6 +123,7 @@
                     <div class="task-attribute">
                         <label for="editTaskPriority" class="form-label">Priority</label>
                         <select class="form-select" id="editTaskPriority" name="priority" required>
+                            <option value="" selected>Select an Option</option>
                             <option value="High">High</option>
                             <option value="Medium">Medium</option>
                             <option value="Low">Low</option>
@@ -148,7 +149,7 @@
             </div>
             <div class="modal-body">
                 <form id="createTaskForm" action="" method="POST">
-                    @csrf
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     @method('POST')
                     <div class="task-attribute">
                         <label for="createTaskName" class="form-label">Name</label>
@@ -169,6 +170,7 @@
                     <div class="task-attribute">
                         <label for="createTaskPriority" class="form-label">Priority</label>
                         <select class="form-select" id="createTaskPriority" name="priority" required>
+                            <option value="" selected>Select an Option</option>
                             <option value="High">High</option>
                             <option value="Medium">Medium</option>
                             <option value="Low">Low</option>
@@ -196,7 +198,7 @@
                 </div>
                 <div class="modal-body">
                     <form id="createTaskTableForm" action="{{ route('taskTable.store', ['project' => $project->id]) }}" method="POST">
-                        @csrf
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div class="form-group">
                             <label for="createTaskTableName" class="form-label">Task Table Name</label>
                             <input type="text" class="form-control" id="createTaskTableName" name="name" required>
