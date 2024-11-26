@@ -66,6 +66,15 @@ class AccountController extends Controller
             ]);
             return redirect()->back();
         }
+
+        if($id == 0){
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Access denied',
+            ]);
+            return redirect()->route('admin.users');
+        }
+
         $countries = Country::all();
         $isAdminViewingFromAdmin = true;
 
