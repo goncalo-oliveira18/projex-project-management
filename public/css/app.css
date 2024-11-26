@@ -1066,7 +1066,7 @@ input[type='text'].search:focus {
   font-size: 1.2rem;
   color: #002256;
   background-color: transparent;
-  border: 1px solid ##002256;
+  border: 1px solid #002256;
   border-radius: 4px;
   margin-top: 10px;
   cursor: pointer;
