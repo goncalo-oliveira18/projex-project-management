@@ -55,7 +55,12 @@
                 @if (count($projects) > 0)
                     @foreach($projects as $project)
                         <a href="/project/{{ $project->id }}" class="btn-project">
-                            <div class="project-icon" data-id="{{ $project->id }}"></div>
+                            <div
+                                    class="project-icon {{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                    data-id="{{ $project->id }}"
+                            >
+
+                            </div>
                             <div class="project-info">
                                 <p class="project-name">{{ $project->name }}</p>
                                 <p class="project-description">{{ $project->description }}</p>

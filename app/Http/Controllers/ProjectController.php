@@ -152,6 +152,30 @@ class ProjectController extends Controller
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
     }
+    public function addToFavourites(Request $request, $projectId)
+    {
+        $user = Auth::user(); // Get the currently authenticated user
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        $user->projects()->updateExistingPivot($project->id, [
+            'is_favourite' => true,
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project added to favourites successfully.',
+        ]);
+
+        return response()->json([
+            'message' => 'Project added to favourites successfully!',
+        ], 200);
+    }
     /**
      * Show the form for editing the specified resource.
      */

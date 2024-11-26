@@ -590,13 +590,39 @@ input[type="radio"]:checked.tab+label {
   color: black;
 }
 
-.project-icon:not(.create-project)::after {
+.not-favorite-project:not(.create-project)::after {
   content: '★';
+  width: fit-content;
   position: absolute;
   top: 10px;
   right: 10px;
   color: #d1d5db;
   font-size: 18px;
+}
+
+.favorite-project:not(.create-project)::after {
+  content: '★';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #facc15;
+  font-size: 18px;
+}
+
+
+.add-favorite-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #d1d5db; /* Grey color for non-favorites */
+  font-size: 18px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.add-favorite-button:hover {
+  color: #9ca3af; /* Slightly darker grey on hover */
 }
 
 
