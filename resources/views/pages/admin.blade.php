@@ -168,10 +168,10 @@
 
 
     <div id="pag_all" class="pagination">
-        {{ $users->appends(request()->query(), 'all_users')->links() }}
+        {{ $users->appends(request()->query() + ['filter' => 'all'], 'all_users')->links() }}
     </div>
     <div id="pag_blocked" class="pagination">
-        {{ $blocked_users->appends(request()->query(), 'blocked_users')->links() }}
+        {{ $blocked_users->appends(request()->query() + ['filter' => 'blocked'], 'blocked_users')->links() }}
     </div>
 
     <script>
@@ -192,11 +192,29 @@
                 blockedUsers.style.display = "table";
                 pagBlocked.style.display = "block";
             }
+            const url = new URL(window.location.href);
+            url.searchParams.set('filter', type);
+            window.history.replaceState({}, '', url);
         }
 
         // Optionally, set the default view to show all users
         window.onload = function() {
-            showTable('all');
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('filter') || 'all';
+            const pagAllLinks = document.querySelectorAll('#pag_all a');
+            const pagBlockedLinks = document.querySelectorAll('#pag_blocked a');
+            pagAllLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('filter', 'all');
+                link.href = url.toString();
+            });
+
+            pagBlockedLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('filter', 'blocked');
+                link.href = url.toString();
+            });
+            showTable(type);
         };
     </script>
 
