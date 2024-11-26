@@ -278,7 +278,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     if (dragDestEl.classList.contains('table-empty')) {
         const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
 
-        sendAjaxRequest('post', `/task/${idSrc}/change-position/${0}/${encodeURIComponent(table)}`, {}, function () {
+        sendAjaxRequest('put', `/task/${idSrc}/change-position/${0}/${encodeURIComponent(table)}`, {}, function () {
             const data = JSON.parse(this.responseText);
             swapHandler(data, dragSrcEl, dragDestEl, false)
         });
