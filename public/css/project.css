@@ -40,7 +40,10 @@
 .modal-actions .icon-button {
     background: none;
     border: none;
-    font-size: 18px;
+    line-height: normal;
+    i {
+        font-size: 18px;
+    }
     color: #007bff;
     cursor: pointer;
     margin-left: 10px;
@@ -70,7 +73,6 @@ button[type="submit"], .icon-button {
     background-color: #007bff; 
     border: none;
     color: white;
-    font-size: 14px;
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s;
