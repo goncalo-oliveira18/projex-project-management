@@ -15,14 +15,14 @@ class AdminController extends Controller
     {
         $search = $request->input('search', '');
         if ($search) {
-            $users =  Account::where(function ($query) use ($search) {
+            $users =  Account::where('id', '!=', 0)->where(function ($query) use ($search) {
                                 $query->where('name', 'ILIKE', '%' . $search . '%');
                                     //->orWhere('email', 'ILIKE', '%' . $search . '%')
                                     //->orWhere('username', 'ILIKE', '%' . $search . '%');
                             })
                             ->with('accountImage')
                             ->paginate(10);
-            $blocked_users =  Account::where('blocked', true)
+            $blocked_users =  Account::where('id', '!=', 0)->where('blocked', true)
                                 ->where(function ($query) use ($search) {
                                     $query->where('name', 'ILIKE', '%' . $search . '%');
                                         //->orWhere('email', 'ILIKE', '%' . $search . '%')
@@ -31,8 +31,8 @@ class AdminController extends Controller
                                 ->with('accountImage')
                                 ->paginate(10);
         } else {
-            $users = Account::with('accountImage')->orderBy('id', 'asc')->paginate(10);
-            $blocked_users = Account::where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
+            $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
+            $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
         }
     
         return view('pages.admin', compact('users', 'search', 'blocked_users'));
@@ -49,10 +49,13 @@ class AdminController extends Controller
         }
         else{
             $search = $request->input('search', '');
-            $users = Account::where('name', 'ILIKE', '%' . $search . '%')
-                            ->orWhere('email', 'ILIKE', '%' . $search . '%')
-                            ->orderBy('name', 'asc') // Ordena por nome
-                            ->get();
+            $users = Account::where('id', '!=', 0)
+                ->where(function ($query) use ($search) {
+                    $query->where('name', 'ILIKE', '%' . $search . '%')
+                        ->orWhere('email', 'ILIKE', '%' . $search . '%');
+                })
+                ->orderBy('name', 'asc')
+                ->get();
             return response()->json(['users' => $users]);
         }
     }
@@ -90,24 +93,6 @@ class AdminController extends Controller
         return redirect()->back()->with('success', $message);
     }
 
-    public function delete($id)
-    {
-        try {
-            $user = Account::findOrFail($id);
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested user could not be found.',
-            ]);
-            return redirect()->back();
-        }
-        $user->delete();
-
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'User deleted successfully.',
-        ]);
-        return redirect()->back()->with('success', 'User deleted successfully.');
-    }
+    
 
 }
