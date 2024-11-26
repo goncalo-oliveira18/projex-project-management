@@ -16,7 +16,12 @@ class InvitationController extends Controller
      */
     public function accept(Invitation $invitation)
     {
-        $this->authorize('accept', $invitation);
+        try {
+            $this->authorize('accept', $invitation);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $invitation->update(['accepted' => true]);
 
         session()->flash('message', [
@@ -31,7 +36,12 @@ class InvitationController extends Controller
      */
     public function decline(Invitation $invitation)
     {
-        $this->authorize('decline', $invitation);
+        try {
+            $this->authorize('decline', $invitation);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         // Delete the invitation
         $invitation->delete();
 
@@ -47,7 +57,12 @@ class InvitationController extends Controller
     */
     public function invite(Request $request, Project $project)
     {
-        $this->authorize('sendInvite', $project);
+        try {
+            $this->authorize('sendInvite', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
 
         $request->validate([
             'email' => 'required|string|email',
@@ -92,12 +107,6 @@ class InvitationController extends Controller
         $newInvite ->accepted = False;
 
         $newInvite -> save();
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Invitation sent successfully.',
-        ]);
-        return response()->json([
-            'success' => 'Invitation sent successfully.',
-        ]);
+        return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
     }
 }

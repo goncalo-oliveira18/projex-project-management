@@ -14,7 +14,14 @@ class InvitationPolicy
      */
     public function accept(Account $account, Invitation $invitation): bool
     {
-        return $account->id === $invitation->account;
+        if (!$account->id === $invitation->account) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -22,6 +29,13 @@ class InvitationPolicy
      */
     public function decline(Account $account, Invitation $invitation): bool
     {
-        return $account->id === $invitation->account;
+        if (!$account->id === $invitation->account) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return false;
+        }
+        return true;
     }
 }

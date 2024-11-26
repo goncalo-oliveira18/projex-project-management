@@ -12,17 +12,36 @@ class ProjectPolicy
 {
 
     public function memberAccess(Account $account, Project $project){
-        if ($project->archived) return FALSE;
-        if ($project->members->contains('id', $account->id)) {
-            return true;
+        if ($project->archived) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project is archived.',
+            ]);
+            return false;
         }
+        if ($project->members->contains('id', $account->id)) return true;
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
         return false;
     }
 
 
     public function coordinatorAccess(Account $account, Project $project){
-        if ($project->archived) return FALSE;
-        return ($project->project_coordinator_id === $account->id);
+        if ($project->archived) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project is archived.',
+            ]);
+            return false;
+        }
+        if ($project->project_coordinator_id === $account->id) return true;
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
+        return false;
     }
 
     /**
@@ -46,7 +65,6 @@ class ProjectPolicy
      */
     public function update(Account $account, Project $project): bool
     {
-        Log::info('In Update Project Policy.');
         return $this->memberAccess($account, $project);
     }
 
@@ -57,7 +75,4 @@ class ProjectPolicy
     {
         return $this->coordinatorAccess($account, $project);
     }
-
-
-
 }

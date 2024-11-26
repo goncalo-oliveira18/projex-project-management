@@ -15,7 +15,12 @@ class TaskTableController extends Controller{
 
     public function show(Project $project, Request $request)
     {
-        $this->authorize('view', $project);
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $user = Auth::user();
         $search = $request->input('search', '');
         $taskTables = $project->taskTables()
@@ -28,7 +33,12 @@ class TaskTableController extends Controller{
 
     public function searchAjax(Project $project, Request $request)
     {
-        $this->authorize('view', $project);
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $search = $request->input('search', '');
         $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
@@ -52,7 +62,12 @@ class TaskTableController extends Controller{
             'name' => 'required|string|max:255',
         ]);
 
-        $this->authorize('createTaskTable', $project);
+        try {
+            $this->authorize('createTaskTable', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         // Check if the task table name already exists within the given project
         $existingTaskTable = $project->taskTables()->where('name', $request->name)->first();
 
