@@ -107,6 +107,10 @@ body {
   justify-content: center;
 }
 
+.search-box-input {
+  position: relative;
+}
+
 .button-container .btn-primary {
 
   background-color: var(--primary);
@@ -685,6 +689,7 @@ input[type="radio"]:checked.tab+label {
 .openCreateTaskTable{
   cursor: pointer;
 }
+
 #create-first-task-table {
   top: 50%;
   left: 50%;
@@ -710,7 +715,7 @@ input[type="radio"]:checked.tab+label {
   right: 1.5rem;
   width: 4.5rem;
   height: 4.5rem;
-  background-color: var(--tertiary);
+  background-color: var(--primary);
   border-radius: 1.5rem;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
   align-content: center;
@@ -719,15 +724,16 @@ input[type="radio"]:checked.tab+label {
   /*width: min-content;*/
   margin: auto;
   /*height: min-content;*/
-  color: gray;
-  font-size: xxx-large;
+  color: var(--accent-primary);
+  font-size: xx-large;
   line-height: 100%;
   transition: all 0.3s ease;
 }
 
 #create-task-table:hover {
-  color: black;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  color: var(--background);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-4px);
 }
 
 #project-middle {

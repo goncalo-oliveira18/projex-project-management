@@ -71,7 +71,7 @@ body {
     padding: 10px 15px;
 }
 .invite-user button:hover {
-    background-color: #e9ecef;
+    background-color: var(--secondary);
 }
 
 .header-bar {
