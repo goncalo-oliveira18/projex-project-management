@@ -18,7 +18,7 @@
                     <img src="/assets/account/defaultUser.png" alt="Profile Picture">
                 @endif
             </div>
-            <a href="/edit-account" class="edit-profile-button">Edit Profile</a>
+            <a href="{{route('account.edit')}}" class="edit-profile-button">Edit Profile</a>
         </div>
 
         <!-- Right Section: User Details -->

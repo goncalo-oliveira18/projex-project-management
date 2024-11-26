@@ -3,11 +3,9 @@
 @section('title', 'Edit Profile')
 
 @section('content')
-<script src={{ asset('js/register.js') }} defer></script>
-<script src={{ asset('js/accountEdit.js') }} defer></script>
 
 <section id="edit-profile" class="edit-profile-page">
-@if(Auth::user()->admin && Auth::user()->username != $account->username)
+    @if ($isAdminViewingFromAdmin)
         <div class="header-bar">
             <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
             <h1>Admin Page</h1>
@@ -17,7 +15,7 @@
             <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
             <h1>Profile Page</h1>
         </div>
-@endif
+   @endif
     @if ( !$isAdminViewingFromAdmin)
     <div id="profile-tabs-container">
         <div class="profile-tabs">
@@ -26,7 +24,7 @@
         </div>
     </div>
     <div id="activeTab" data-active-tab="{{ session('activeTab', 'profile-details-form') }}"></div>
-@endif
+   @endif
 
     <div class="profile-tab-content">
         <!-- Profile Details Form -->
@@ -46,14 +44,16 @@
                         <img src="/assets/account/defaultUser.png" alt="Profile Picture">
                     @endif
                 </div>
-                <label class="edit-profile-upload-button" for="file-input">
-                    <i class="fas fa-pencil-alt"></i>
-                </label>
-                <input id="file-input" type="file" name="account_image" accept="image/*" style="display: none;">
-                @if ($errors->has('account_image'))
-                    <span class="error" >{{ $errors->first('account_image') }}</span>
+                @if (!$isAdminViewingFromAdmin)
+                    <label class="edit-profile-upload-button" for="file-input">
+                        <i class="fas fa-pencil-alt"></i>
+                    </label>
+                    <input id="file-input" type="file" name="account_image" accept="image/*" style="display: none;">
+                    @if ($errors->has('account_image'))
+                        <span class="error" >{{ $errors->first('account_image') }}</span>
+                    @endif
+                    <p id="file-name" style="margin-top: 10px; font-size: 1rem; color: #333;">No file selected</p>
                 @endif
-                <p id="file-name" style="margin-top: 10px; font-size: 1rem; color: #333;">No file selected</p>
             </div>
             <label for="name">Name</label>
             <input id="name" type="text" name="name" value="{{ old('name', $account->name) }}" required>

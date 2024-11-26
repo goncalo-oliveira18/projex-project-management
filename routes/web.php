@@ -53,7 +53,7 @@ Route::middleware('auth')->group(function () {
     //Account
     Route::controller(AccountController::class)->group(function () {
         Route::get('/account', 'showAccountPage')->name('account.show');
-        Route::get('edit-account', 'showEditAccountPage');
+        Route::get('account/edit', 'showEditAccountPage')->name('account.edit');
         Route::put('/account/update/{id?}', 'update')->where('id', '[0-9]+')->name('account.update');
         Route::put('/account/updatePassword/{id?}', 'updatePassword')->where('id', '[0-9]+')->name('account.update.password');
     });

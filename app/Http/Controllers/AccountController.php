@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\Log;
 use App\Models\Account;
 use App\Models\Invitation;
 use App\Models\Project;
@@ -110,7 +110,6 @@ class AccountController extends Controller
             else{
                 $account = Auth::user();
             }
-
             $request->validate([
                 'username' => [
                     'required',

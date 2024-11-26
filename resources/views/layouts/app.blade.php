@@ -19,7 +19,7 @@
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
-        @if (Request::is('account') || Request::is('edit-account') || Request::is('account/manage/*'))
+        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -36,6 +36,10 @@
         @if (Request::is('register'))
             <script type="text/javascript" src={{ url('js/register.js') }} defer>
             </script>
+        @endif
+        @if (Request::is('account/edit'))
+            <script src={{ asset('js/register.js') }} defer></script>
+            <script src={{ asset('js/accountEdit.js') }} defer></script>
         @endif
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>

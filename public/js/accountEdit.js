@@ -5,31 +5,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const activeTab = document.getElementById('activeTab').dataset.activeTab;
 
-    if(profileTabs.getAttribute('data-adminView') == '1'){
-        profileTabs.remove();
-    }
-    else{
-        tabs.forEach(tab => {
-            tab.classList.remove('active');
-            const targetForm = document.getElementById(tab.dataset.tab);
-            if (tab.dataset.tab === activeTab) {
-                tab.classList.add('active');
-                targetForm.classList.add('active');
-            } else {
-                targetForm.classList.remove('active');
-            }
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+        const targetForm = document.getElementById(tab.dataset.tab);
+        if (tab.dataset.tab === activeTab) {
+            tab.classList.add('active');
+            targetForm.classList.add('active');
+        } else {
+            targetForm.classList.remove('active');
+        }
 
-            // Add event listeners for tab clicks
-            tab.addEventListener('click', function () {
-                tabs.forEach(t => t.classList.remove('active'));
-                forms.forEach(form => form.classList.remove('active'));
+        // Add event listeners for tab clicks
+        tab.addEventListener('click', function () {
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(form => form.classList.remove('active'));
 
-                tab.classList.add('active');
-                const activeForm = document.getElementById(tab.dataset.tab);
-                activeForm.classList.add('active');
-            });
+            tab.classList.add('active');
+            const activeForm = document.getElementById(tab.dataset.tab);
+            activeForm.classList.add('active');
         });
-    }
+    });
     
 });
 document.addEventListener("DOMContentLoaded", () => {

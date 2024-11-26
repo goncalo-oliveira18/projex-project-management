@@ -84,7 +84,6 @@
                             <td>
                             @if (!$user->admin)
                                 <form action="{{ url('/account/manage', $user->id) }}" method="GET" style="display:inline;">
-                                    @csrf
                                     <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
                                 </form>
                                 @endif
