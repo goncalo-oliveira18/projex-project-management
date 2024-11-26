@@ -14,12 +14,7 @@ class TaskPolicy
      */
     public function view(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
     /**
@@ -27,12 +22,7 @@ class TaskPolicy
      */
     public function update(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
     /**
@@ -40,12 +30,7 @@ class TaskPolicy
      */
     public function delete(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
     /**
@@ -53,37 +38,22 @@ class TaskPolicy
      */
     public function complete(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
     /**
      * Determine if the account can mark the task as incomplete.
      */
     public function incomplete(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
     /**
      * Determine if the account can change the position of a task.
      */
     public function changePosition(Account $account, Task $task)
-    {   Log::info('Change position called:', [['account' => $account], ['task' => $task]]);
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+    {
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
     /**
@@ -91,12 +61,7 @@ class TaskPolicy
      */
     public function store(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
     /**
@@ -104,12 +69,7 @@ class TaskPolicy
      */
     public function removeAccount(Account $account, Task $task)
     {
-        if ($task->taskTable->getProject->members->contains($account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($task->taskTable->getProject->members->contains($account->id));
     }
 
 }

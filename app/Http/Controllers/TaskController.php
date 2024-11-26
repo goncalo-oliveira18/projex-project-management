@@ -10,6 +10,7 @@ use App\Models\ProjectEvent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
@@ -230,7 +231,7 @@ class TaskController extends Controller
     public function store(Request $request, TaskTable $taskTable)
     {
         try {
-            $this->authorize('store', $taskTable->getProject);
+            $this->authorize('update', $taskTable->getProject);
         }
         catch (\Exception $e) {
             session()->flash('message', [

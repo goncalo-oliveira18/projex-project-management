@@ -90,7 +90,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/task/{task}/delete', 'delete')->where('task', '[0-9]+')->name('task.delete');
         Route::patch('/task/{task}/complete', 'complete')->where('task', '[0-9]+')->name('task.complete');
         Route::patch('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
-        Route::patch('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
+        Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
         Route::put('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
     });

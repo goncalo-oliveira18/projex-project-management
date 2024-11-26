@@ -13,35 +13,17 @@ class ProjectPolicy
 
     public function memberAccess(Account $account, Project $project){
         if ($project->archived) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested project is archived.',
-            ]);
             return false;
         }
-        if ($project->members->contains('id', $account->id)) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($project->members->contains('id', $account->id));
     }
 
 
     public function coordinatorAccess(Account $account, Project $project){
         if ($project->archived) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested project is archived.',
-            ]);
             return false;
         }
-        if ($project->project_coordinator_id === $account->id) return true;
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Unauthorized action.',
-        ]);
-        return false;
+        return ($project->project_coordinator_id === $account->id);
     }
 
     /**
