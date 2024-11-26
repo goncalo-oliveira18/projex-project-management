@@ -870,10 +870,10 @@ input[type="radio"]:checked.tab+label {
 .task-position.over {
   padding: 2rem;
   > * {
-    outline: 5px dotted var(--secondary);
+    outline: 5px dotted var(--primary);
     outline-offset: 5px;
     width: 90%;
-    background-color: var(--accent-primary);
+    background-color: var(--secondary);
   }
 }
 
