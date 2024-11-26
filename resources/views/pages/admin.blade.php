@@ -4,6 +4,9 @@
 
 
 
+    <div class="header-bar">
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
+    </div>
     <div class="d-flex">
         <div class = "add-user">
             <h1>Manage Users</h1>

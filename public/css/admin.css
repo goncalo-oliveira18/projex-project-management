@@ -67,9 +67,9 @@ table th, table td {
     border: 1px solid var(--border);
 }
 
-.d-flex{
+.d-flex {
     max-width: 1200px;
-    margin: 3rem auto 0 auto;
+    margin: 0 auto;
     padding: 20px;
     background-color: #fff;
     border-radius: 8px;

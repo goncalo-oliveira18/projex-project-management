@@ -160,6 +160,9 @@ body {
     display: none;
     z-index: 10;
     top: 100%;
+    > p {
+      margin: 0;
+    }
   }
 
   .dropdown:hover .invitations-dropdown{
@@ -1065,6 +1068,9 @@ input[type='text'].search:focus {
 .header-bar .back-arrow:hover {
   color: var(--primary);
   font-size: 1.8rem;
+  * {
+    color: var(--primary);
+  }
 }
 
 /*Project Members Page */
