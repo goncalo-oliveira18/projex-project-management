@@ -21,7 +21,7 @@ class AdminController extends Controller
                                     //->orWhere('username', 'ILIKE', '%' . $search . '%');
                             })
                             ->with('accountImage')
-                            ->paginate(10);
+                            ->paginate(10, ['*'], 'all_users');
             $blocked_users =  Account::where('id', '!=', 0)->where('blocked', true)
                                 ->where(function ($query) use ($search) {
                                     $query->where('name', 'ILIKE', '%' . $search . '%');
@@ -29,10 +29,10 @@ class AdminController extends Controller
                                         //->orWhere('username', 'ILIKE', '%' . $search . '%');
                                 })
                                 ->with('accountImage')
-                                ->paginate(10);
+                                ->paginate(10, ['*'], 'blocked_users');
         } else {
-            $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
-            $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10);
+            $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'all_users');
+            $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
         }
     
         return view('pages.admin', compact('users', 'search', 'blocked_users'));

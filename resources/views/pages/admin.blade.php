@@ -167,22 +167,30 @@
 
 
 
-    <div class="pagination">
-        {{ $users->appends(request()->query())->links() }}
+    <div id="pag_all" class="pagination">
+        {{ $users->appends(request()->query(), 'all_users')->links() }}
+    </div>
+    <div id="pag_blocked" class="pagination">
+        {{ $blocked_users->appends(request()->query(), 'blocked_users')->links() }}
     </div>
 
     <script>
         function showTable(type) {
-
             var allUsers = document.getElementById("all_users");
             var blockedUsers = document.getElementById("blocked_users");
+            var pagAll = document.getElementById("pag_all");
+            var pagBlocked = document.getElementById("pag_blocked");
 
             if (type === 'all') {
                 allUsers.style.display = "table";
+                pagAll.style.display = "block";
                 blockedUsers.style.display = "none";
+                pagBlocked.style.display = "none";
             } else if (type === 'blocked') {
                 allUsers.style.display = "none";
+                pagAll.style.display = "none";
                 blockedUsers.style.display = "table";
+                pagBlocked.style.display = "block";
             }
         }
 
