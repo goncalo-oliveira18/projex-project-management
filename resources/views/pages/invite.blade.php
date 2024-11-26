@@ -2,6 +2,10 @@
 @section('title', 'Users Management')
 @section('content')
 
+    <div class="header-bar">
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
+        <h1>Project</h1>
+    </div>
     <div class="project-details-container">
         <h2 class="project-title">{{ $project->name }}</h2>
         <p class="project-coordinator"><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>

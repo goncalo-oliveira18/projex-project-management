@@ -14,7 +14,7 @@ body {
 .project-title {
     margin-bottom: 10px;
     font-size: 24px;
-    color: #002256;
+    color: var(--primary);
 }
 
 .project-members {
@@ -27,7 +27,7 @@ body {
 
 .project-members h3 {
     margin-bottom: 15px;
-    color: #002256;
+    color: var(--primary);
 }
 
 .project-members-table {
@@ -43,11 +43,11 @@ body {
     border: 1px solid #ddd;
 }
 .project-members-table tr:hover {
-    background-color: rgba(152, 221, 243, 0.28);
+    background-color: #e9ecef;
 }
 
 .project-members-table th {
-    background-color: #002256;
+    background-color: var(--primary);
     color: white;
 }
 
@@ -62,14 +62,39 @@ body {
 
 .invite-user h3 {
     margin-bottom: 15px;
-    color: #002256;
+    color: var(--primary);
 }
 
 .invite-user button {
-    background-color: #002256;
+    background-color: var(--primary);
     color: #fff;
     padding: 10px 15px;
 }
 .invite-user button:hover {
-    background-color: #0056b3;
+    background-color: #e9ecef;
+}
+
+.header-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+.header-bar h1 {
+    font-size: 2rem;
+    margin: 0;
+    padding-left: 10px;
+}
+
+.header-bar .back-arrow {
+    color: #333;
+    font-size: 1.5rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.header-bar .back-arrow:hover {
+    color: var(--primary);
 }

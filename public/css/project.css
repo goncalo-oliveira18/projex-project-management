@@ -41,7 +41,7 @@
     background: none;
     border: none;
     font-size: 18px;
-    color: #002256;
+    color: var(--primary);
     cursor: pointer;
     margin-left: 10px;
 }
@@ -67,7 +67,7 @@
 
 /* Buttons in Modals */
 button[type="submit"], .icon-button {
-    background-color: #002256; 
+    background-color: var(--primary); 
     border: none;
     color: white;
     font-size: 14px;
@@ -94,6 +94,6 @@ button[type="submit"]:hover {
 }
 
 .form-control:focus, .form-select:focus {
-    border-color: #002256;
+    border-color: var(--primary);
     outline: none;
 }

@@ -13,10 +13,6 @@
                                 </section>
                                 <section class="taskBody">
                                     <p>{{ $task->description }}</p>
-                                    <p>{{ $task->start_date}}</p>
-                                    <p>{{ $task->delivery_date}}</p>
-                                    <p>{{ $task->finish_date}}</p>
-                                    <p>{{ $task->position}}</p>
                                 </section>
                             </a>
                         </li>
