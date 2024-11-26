@@ -1045,11 +1045,14 @@ input[type='text'].search:focus {
   text-decoration: none;
   display: flex;
   align-items: center;
+  transition: font-size 0.3s ease;
 }
 
 .header-bar .back-arrow:hover {
-  color: #007bff;
+  color: var(--primary);
+  font-size: 1.8rem;
 }
+
 /*Project Members Page */
 #project-members{
   height: 100%;
@@ -1353,30 +1356,10 @@ input[type='text'].search:focus {
 }
 
 .project-header-bar {
-  width: 100%;
-  display: flex;
-  padding: 20px;
   justify-content: space-between;
   height: 85px;
 }
 
-.project-header-bar h1 {
-  font-size: 2rem;
-  margin: 0;
-  padding-left: 10px;
-}
-
-.project-header-bar .back-arrow {
-  color: #333;
-  font-size: 1.5rem;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-}
-
-.project-header-bar .back-arrow:hover {
-  color: var(--primary);
-}
 
 .project-info-container {
   display: flex;

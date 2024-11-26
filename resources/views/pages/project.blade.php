@@ -2,7 +2,7 @@
 @section('title', 'Project Details')
 @section('content')
 
-<div class="project-header-bar">
+<div class="project-header-bar header-bar">
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
             <h1>Projects</h1>
