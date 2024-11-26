@@ -261,8 +261,13 @@ if (tasks) {
                 const data = JSON.parse(this.responseText);
                 firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl);
             });
+            return true
         }
-        return false
+        else {
+            if (taskPositions.length > 1) taskPositions[1].remove();
+            if (taskPositions.length > 0) taskPositions[0].remove();
+            return false
+        }
     }
 }
 
