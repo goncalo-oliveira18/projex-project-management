@@ -33,7 +33,7 @@ paths:
         - 'M01: Main page and Navigation'
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -48,7 +48,7 @@ paths:
         - 'M02: Authentication and Individual Profile Management'
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -75,7 +75,7 @@ paths:
                 - password
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -94,7 +94,7 @@ paths:
         - 'M02: Authentication and Individual Profile Management'
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -143,7 +143,7 @@ paths:
                 - password_confirmation
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -161,7 +161,7 @@ paths:
         - 'M02: Authentication and Individual Profile Management'
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -175,7 +175,7 @@ paths:
       - 'M02: Authentication and Individual Profile Management'
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -190,7 +190,7 @@ paths:
       - 'M02: Authentication and Individual Profile Management'
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -208,13 +208,13 @@ paths:
       - name: id
         in: path
         required: true
-        description: "**Optional**"
+        description: "Optional"
         schema:
           type: string
         x-optional: true
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -235,7 +235,7 @@ paths:
       - name: id
         in: path
         required: true
-        description: "**Optional**"
+        description: "Optional"
         schema:
           type: string
         x-optional: true
@@ -261,7 +261,7 @@ paths:
               - password_confirmation
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -281,12 +281,12 @@ paths:
         - name: invitation
           in: path
           required: true
-          description: The invitation ID
+          description: User accepts project invitation
           schema:
             type: integer
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -310,12 +310,12 @@ paths:
         - name: invitation
           in: path
           required: true
-          description: The invitation ID
+          description: User declines project invitation
           schema:
             type: integer
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -343,7 +343,7 @@ paths:
             default: ''
       responses:
         '200':
-          description: ''
+          description: 'OK'
           content:
             application/json:
               schema:
@@ -380,7 +380,7 @@ paths:
                 - isPublic
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -414,7 +414,7 @@ paths:
             default: ''
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -441,7 +441,7 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -461,12 +461,12 @@ paths:
         - name: project
           in: path
           required: true
-          description: The project ID
+          description: Project member information
           schema:
             type: integer
       responses:
         '200':
-          description: 'OK. Show Project Members Page'
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -479,7 +479,7 @@ paths:
           "$ref": "#/components/responses/ModelNotFoundException"
 
   "/project/{projectId}/addToFavorites":
-    patch:
+    put:
       operationId: R306
       tags:
         - 'M03: Project Management'
@@ -518,7 +518,7 @@ paths:
         - name: project
           in: path
           required: true
-          description: The project ID
+          description: Show project task tables
           schema:
             type: integer
         - name: search
@@ -528,7 +528,7 @@ paths:
             default: ''
       responses:
         '200':
-          description: 'OK. Show Task Tables'
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -547,7 +547,7 @@ paths:
         - name: project
           in: path
           required: true
-          description: The project ID
+          description: Create new task table
           schema:
             type: integer
       requestBody:
@@ -605,7 +605,7 @@ paths:
             type: string
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -653,7 +653,7 @@ paths:
                 - priority
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -687,7 +687,7 @@ paths:
         - name: taskTable
           in: path
           required: true
-          description: The task table ID
+          description: Create new table
           schema:
             type: integer
       requestBody:
@@ -745,7 +745,7 @@ paths:
         '419':
           "$ref": '#/components/responses/CsrfError'
 
-  "/task/{id}/delete":
+  "/task/{task}/delete":
     put:
       operationId: R406
       summary: Delete the task (deactivate it)
@@ -769,51 +769,208 @@ paths:
         '419':
           "$ref": '#/components/responses/CsrfError'
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  "/account/manage/{id}":
-    get:
-      operationId: manageAccount.show
+  "/task/{task}/complete":
+    patch:
+      operationId: R407
+      summary: Mark a task as completed
       tags:
-      - Account
+        - 'M04: Task Management'
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
                 type: string
         '401':
           "$ref": "#/components/responses/AuthenticationException"
-  "/admin":
-    get:
-      operationId: admin.users
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '419':
+          "$ref": '#/components/responses/CsrfError'
+
+  "/task/{task}/incomplete":
+    patch:
+      operationId: R408
+      summary: Mark a task as incompleted
       tags:
-      - Admin
+        - 'M04: Task Management'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         '200':
+          description: 'OK.'
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '419':
+          "$ref": '#/components/responses/CsrfError'
+
+  "/task/{task}/change-position/{posDest}/{tableDest}":
+    put:
+      operationId: R409
+      tags:
+        - 'M04: Task Management'
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: posDest
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: tableDest
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'OK.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: string
+                    example: Task position updated successfully.
+                required:
+                  - success
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '500':
           description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Failed to update task position.
+                required:
+                  - error
+        '419':
+          "$ref": '#/components/responses/CsrfError'
+
+  "/project/{project}/task-tables/search":
+    get:
+      operationId: R410
+      tags:
+        - 'M04: Task Management'
+      parameters:
+        - name: project
+          in: path
+          required: true
+          description: Search tasks
+          schema:
+            type: integer
+        - name: search
+          in: query
+          schema:
+            type: string
+            default: ''
+      responses:
+        '200':
+          description: 'OK.'
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    properties:
+                      taskTables:
+                        type: string
+                    required:
+                      - taskTables
+                  - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+
+
+  "/project/{project}/invite":
+    post:
+      operationId: R501
+      summary: Send an invitation to the project
+      tags:
+        - 'M05: Project Member Management'
+      parameters:
+        - name: project
+          in: path
+          required: true
+          description: Project coordinator send invite to user.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+              required:
+                - email
+      responses:
+        '200':
+          description: 'OK.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: Invitation sent successfully.
+                required:
+                  - success
+                  - message
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+        '419':
+          "$ref": '#/components/responses/CsrfError'
+
+  "/admin":
+    get:
+      operationId: R601
+      tags:
+        - 'M06: User Administration'
+      responses:
+        '200':
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -821,10 +978,10 @@ paths:
         '401':
           "$ref": "#/components/responses/AuthenticationException"
     post:
-      operationId: auth.register.register_2
+      operationId: R603
       summary: Register a new user
       tags:
-      - Register
+        - 'M06: User Administration'
       requestBody:
         required: true
         content:
@@ -857,14 +1014,14 @@ paths:
                   type: string
                   minLength: 8
               required:
-              - username
-              - name
-              - email
-              - password
-              - password_confirmation
+                - username
+                - name
+                - email
+                - password
+                - password_confirmation
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -875,20 +1032,49 @@ paths:
           "$ref": "#/components/responses/ValidationException"
         '419':
           "$ref": '#/components/responses/CsrfError'
-  "/admin/block/{id}":
-    patch:
-      operationId: admin.block
+
+  "/admin/search":
+    get:
+      operationId: R602
       tags:
-      - Admin
+        - 'M06: User Administration'
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+            default: ''
       responses:
         '200':
-          description: ''
+          description: 'OK.'
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    properties:
+                      users:
+                        type: string
+                    required:
+                      - users
+                  - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+
+  "/admin/block/{id}":
+    patch:
+      operationId: R604
+      tags:
+        - 'M06: User Administration'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -897,39 +1083,35 @@ paths:
           "$ref": "#/components/responses/AuthenticationException"
         '419':
           "$ref": '#/components/responses/CsrfError'
-  "/admin/search":
+
+  "/account/manage/{id}":
     get:
-      operationId: users.search.ajax
+      operationId: R605
       tags:
-      - Admin
+      - 'M06: User Administration'
       parameters:
-      - name: search
-        in: query
+      - name: id
+        in: path
+        required: true
         schema:
           type: string
-          default: ''
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
-                anyOf:
-                - type: object
-                  properties:
-                    users:
-                      type: string
-                  required:
-                  - users
-                - type: string
+                type: string
         '401':
           "$ref": "#/components/responses/AuthenticationException"
+
+
   "/api/get-cities/{countryId}":
     get:
-      operationId: getCities
+      operationId: R212
       summary: AJAX request for cities
       tags:
-      - City
+      - 'M02: Authentication and Individual Profile Management'
       parameters:
       - name: countryId
         in: path
@@ -938,7 +1120,7 @@ paths:
           type: string
       responses:
         '200':
-          description: ''
+          description: 'OK.'
           content:
             application/json:
               schema:
@@ -956,206 +1138,6 @@ paths:
                 required:
                 - error
 
-
-
-  "/project/{project}/invite":
-    post:
-      operationId: invitation.invite
-      summary: Send an invitation
-      tags:
-      - Invitation
-      parameters:
-      - name: project
-        in: path
-        required: true
-        description: The project ID
-        schema:
-          type: integer
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                email:
-                  type: string
-                  format: email
-              required:
-              - email
-      responses:
-        '200':
-          description: ''
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                    example: Invitation sent successfully.
-                required:
-                - success
-                - message
-        '401':
-          "$ref": "#/components/responses/AuthenticationException"
-        '403':
-          "$ref": "#/components/responses/AuthorizationException"
-        '404':
-          "$ref": "#/components/responses/ModelNotFoundException"
-        '422':
-          "$ref": "#/components/responses/ValidationException"
-        '419':
-          "$ref": '#/components/responses/CsrfError'
-
-
-
-
-
-
-
-  "/task/{id}/complete":
-    patch:
-      operationId: task.complete
-      summary: Mark a task as completed
-      tags:
-      - Task
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '200':
-          description: ''
-          content:
-            application/json:
-              schema:
-                type: string
-        '401':
-          "$ref": "#/components/responses/AuthenticationException"
-        '403':
-          "$ref": "#/components/responses/AuthorizationException"
-        '419':
-          "$ref": '#/components/responses/CsrfError'
-  "/task/{id}/incomplete":
-    patch:
-      operationId: task.incomplete
-      summary: Mark a task as incompleted
-      tags:
-      - Task
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '200':
-          description: ''
-          content:
-            application/json:
-              schema:
-                type: string
-        '401':
-          "$ref": "#/components/responses/AuthenticationException"
-        '403':
-          "$ref": "#/components/responses/AuthorizationException"
-        '419':
-          "$ref": '#/components/responses/CsrfError'
-
-
-  "/task/{taskId}/change-position/{posDest}/{tableDest}":
-    put:
-      operationId: tasks.changePosition
-      tags:
-      - Task
-      parameters:
-      - name: taskId
-        in: path
-        required: true
-        schema:
-          type: string
-      - name: posDest
-        in: path
-        required: true
-        schema:
-          type: string
-      - name: tableDest
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        '200':
-          description: ''
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  success:
-                    type: string
-                    example: Task position updated successfully.
-                required:
-                - success
-        '401':
-          "$ref": "#/components/responses/AuthenticationException"
-        '500':
-          description: ''
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Failed to update task position.
-                required:
-                - error
-        '419':
-          "$ref": '#/components/responses/CsrfError'
-
-  "/project/{project}/task-tables/search":
-    get:
-      operationId: task.search.ajax
-      tags:
-      - TaskTable
-      parameters:
-      - name: project
-        in: path
-        required: true
-        description: The project ID
-        schema:
-          type: integer
-      - name: search
-        in: query
-        schema:
-          type: string
-          default: ''
-      responses:
-        '200':
-          description: ''
-          content:
-            application/json:
-              schema:
-                anyOf:
-                - type: object
-                  properties:
-                    taskTables:
-                      type: string
-                  required:
-                  - taskTables
-                - type: string
-        '401':
-          "$ref": "#/components/responses/AuthenticationException"
-        '403':
-          "$ref": "#/components/responses/AuthorizationException"
-        '404':
-          "$ref": "#/components/responses/ModelNotFoundException"
 components:
   responses:
     ValidationException:
