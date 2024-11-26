@@ -621,22 +621,33 @@ input[type="radio"]:checked.tab+label {
   color: black;
 }
 
-.not-favorite-project:not(.create-project)::after {
+.not-favorite-project:not(.create-project) b {
   content: '★';
   width: fit-content;
   position: absolute;
   top: 10px;
   right: 10px;
-  color: #d1d5db;
-  font-size: 18px;
+  color: var(--tertiary);
+  font-size: medium;
+  z-index: 4;
+  pointer-events: all;
+  transition: all 0.3s ease;
 }
-.favorite-project:not(.create-project)::after {
+
+.not-favorite-project:not(.create-project) b:hover {
+  top: 2px;
+  right: 8px;
+  font-size: x-large;
+  color: #cdab0a;
+}
+
+.favorite-project:not(.create-project) b {
     content: '★';
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 2px;
+    right: 8px;
     color: #facc15;
-    font-size: 18px;
+    font-size: x-large;
 }
 
 

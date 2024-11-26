@@ -195,13 +195,10 @@ class ProjectController extends Controller
         $user->projects()->updateExistingPivot($project->id, [
             'is_favourite' => true,
         ]);
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Project added to favourites successfully.',
-        ]);
 
         return response()->json([
-            'message' => 'Project added to favourites successfully!',
+            'success' => true,
+            'message' => 'Project added to favourites successfully.',
         ], 200);
     }
     /**

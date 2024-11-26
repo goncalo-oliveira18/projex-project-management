@@ -59,7 +59,7 @@
                                     class="project-icon {{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
                                     data-id="{{ $project->id }}"
                             >
-
+                                <b>★</b>
                             </div>
                             <div class="project-info">
                                 <p class="project-name">{{ $project->name }}</p>
@@ -71,7 +71,7 @@
                     <h2>Currently you have no projects.</h2>
                 @endif
                 <div class="pagination">
-                    {{ $projects->links() }}
+                    {{ $projects->appends(request()->query() + ['tab' => 'my'], 'my_projects')->links() }}
                 </div>
             </li>
             <li class="tab-content Fav">
@@ -89,7 +89,7 @@
                     <h2>Currently you have no favourite projects.</h2>
                 @endif
                 <div class="pagination">
-                    {{ $favouriteProjects->links() }}
+                    {{ $favouriteProjects->appends(request()->query() + ['tab' => 'favourite'], 'favourite_projects')->links() }}
                 </div>
             </li>
         </ul>
@@ -130,6 +130,30 @@
             </div>
         </div>
     </div>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tab = urlParams.get('tab') || 'my';
+
+            const pagMyLinks = document.querySelectorAll('.My .pagination a');
+            const pagFavLinks = document.querySelectorAll('.Fav .pagination a');
+            pagMyLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('tab', 'my');
+                link.href = url.toString();
+            });
+
+            pagFavLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('tab', 'favourite');
+                link.href = url.toString();
+            });
+
+            if (tab === 'my') document.getElementById('tabMy').checked = true;
+            if (tab === 'favourite') document.getElementById('tabFav').checked = true;
+        };
+    </script>
 
 
 @endsection

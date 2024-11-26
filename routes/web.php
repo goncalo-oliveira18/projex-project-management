@@ -74,7 +74,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
         Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
-        Route::patch('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
+        Route::put('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
