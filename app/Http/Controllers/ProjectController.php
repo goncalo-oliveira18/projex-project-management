@@ -164,7 +164,7 @@ class ProjectController extends Controller
     }
     public function addToFavourites(Request $request, $projectId)
     {
-        $user = Auth::user(); // Get the currently authenticated user
+        $user = Auth::user();
         try {
             $project = Project::findOrFail($projectId);
         } catch (\Exception $e) {

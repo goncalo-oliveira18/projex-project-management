@@ -60,9 +60,9 @@ Route::middleware('auth')->group(function () {
 
     // Invitations
     Route::controller(InvitationController::class)->group(function () {
-        Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
+        Route::patch('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
-        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
+        Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {
@@ -71,7 +71,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
         Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
-        Route::post('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
+        Route::patch('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
@@ -84,12 +84,12 @@ Route::middleware('auth')->group(function () {
     Route::controller(TaskController::class)->group(function () {
         Route::get('/task/{task}', 'show')->name('task');
         Route::put('/task/{task}', 'update')->where('task', '[0-9]+')->name('task.update');
-        Route::post('/task/{task}/delete', 'delete')->where('task', '[0-9]+')->name('task.delete');
+        Route::put('/task/{task}/delete', 'delete')->where('task', '[0-9]+')->name('task.delete');
         Route::post('/task/{task}/complete', 'complete')->where('task', '[0-9]+')->name('task.complete');
-        Route::post('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
-        Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
+        Route::patch('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
+        Route::patch('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
-        Route::post('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
+        Route::put('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
     });
 });
 
@@ -97,8 +97,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);
     Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
-    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->where('id', '[0-9]+')->name('admin.delete');
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
+    Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->where('id', '[0-9]+')->name('admin.delete');
 });

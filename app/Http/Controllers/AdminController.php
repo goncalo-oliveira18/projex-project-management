@@ -57,27 +57,6 @@ class AdminController extends Controller
         }
     }
 
-
-    public function delete($id)
-    {
-        try {
-            $user = Account::findOrFail($id);
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested user could not be found.',
-            ]);
-            return redirect()->back();
-        }
-        $user->delete();
-
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'User deleted successfully.',
-        ]);
-        return redirect()->back()->with('success', 'User deleted successfully.');
-    }
-
     public function blockAccount($id)
     {
         try {
@@ -109,6 +88,26 @@ class AdminController extends Controller
         $message = $user->blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
         return redirect()->back()->with('success', $message);
+    }
+
+    public function delete($id)
+    {
+        try {
+            $user = Account::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested user could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        $user->delete();
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User deleted successfully.',
+        ]);
+        return redirect()->back()->with('success', 'User deleted successfully.');
     }
 
 }
