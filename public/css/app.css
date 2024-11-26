@@ -819,7 +819,13 @@ input[type="radio"]:checked.tab+label {
   border-radius: 1rem;
   margin-bottom: 1.5rem;
   position: relative;
+  transition: all 0.3s ease;
   box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.task:hover {
+  box-shadow: 0.5rem calc(0.5rem + 2px) calc(1rem + 4px) rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
 }
 
 .table-empty {
@@ -1343,18 +1349,19 @@ input[type='text'].search:focus {
     width: min-content;
     margin: auto;
     height: min-content;
-    color: #e7e7e7;
-    font-size: xxx-large;
+    color: var(--accent-primary);
+    font-size: xx-large;
     line-height: 100%;
     transition: all 0.3s ease;
   }
   > a:hover {
-    color: black;
+    color: var(--background);
   }
 }
 
 .add-task:hover {
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-4px);
 }
 
 .project-header-bar {
