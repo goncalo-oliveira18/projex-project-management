@@ -15,11 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
         createProjectModal.style.display = 'none';
     });
 
-    window.addEventListener('click', (event) => {
-        if (event.target === createProjectModal) {
-            createProjectModal.style.display = 'none';
-        }
-    });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
             createProjectModal.style.display = 'none';
