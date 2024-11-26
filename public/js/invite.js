@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('invite-user-form').addEventListener('submit', function (event) {
-        event.preventDefault(); // Prevent the default form submission
+        event.preventDefault();
 
         const form = event.target;
         const formData = new FormData(form);
@@ -11,21 +11,26 @@ document.addEventListener('DOMContentLoaded', function () {
         xhr.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
 
         xhr.onload = function () {
-            if (!xhr.errors) {
+            const response = JSON.parse(xhr.responseText);
+
+            if (xhr.status === 200) {
                 resetForm(form);
-                const response = JSON.parse(xhr.responseText);
                 createToastNotification(true, response.message);
             } else if (xhr.status === 422) {
-                const response = JSON.parse(xhr.responseText);
                 if (response.errors) {
                     showValidationErrors(form, response.errors);
                 }
             } else {
                 console.error('An unexpected error occurred:', xhr.responseText);
+                createToastNotification(false, 'An unexpected error occurred. Please try again.');
             }
+        };
+
+        xhr.onerror = function () {
+            console.error('Network error occurred.');
+            createToastNotification(false, 'A network error occurred. Please try again.');
         };
 
         xhr.send(formData);
     });
-
 });

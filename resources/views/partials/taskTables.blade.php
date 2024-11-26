@@ -55,6 +55,7 @@
                     </a>
                     <form id="deleteTaskForm" action='' method="POST" class="confirmation" style="display:inline;">
                         @csrf
+                        @method('PUT')
                         <button type="submit" class="icon-button confirm-action">
                             <i class="fa fa-trash"></i>
                         </button>
@@ -74,10 +75,12 @@
 
                 <form id="markCompletedForm" action="" method="POST" style="display:inline;">
                     @csrf
+                    @method('PATCH')
                     <button type="submit" class="btn btn-success">Mark as Completed</button>
                 </form>
                 <form id="markIncompletedForm" action="" method="POST" style="display:inline;">
                     @csrf
+                    @method('PATCH')
                     <button type="submit" class="btn btn-success">Mark as Incompleted</button>
                 </form>
             </div>

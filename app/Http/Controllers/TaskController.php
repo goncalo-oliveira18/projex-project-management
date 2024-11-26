@@ -32,11 +32,14 @@ class TaskController extends Controller
             $this->authorize('view', $task);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         return response()->json($task);
     }
-    
 
     /**
      * Update the task in the database.
@@ -56,7 +59,11 @@ class TaskController extends Controller
             $this->authorize('update', $task);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -104,7 +111,11 @@ class TaskController extends Controller
                 $this->authorize('delete', $task);
             }
             catch (\Exception $e) {
-                return redirect()->route('projects');
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Unauthorized action.',
+                ]);
+                return redirect()->back();
             }
             $oldTaskTableId = $task->task_table;
             $oldPosition = $task->position;
@@ -167,7 +178,11 @@ class TaskController extends Controller
             $this->authorize('complete', $task);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         $task->update(['finish_date' => now()]);
 
@@ -193,6 +208,16 @@ class TaskController extends Controller
             return redirect()->back();
         }
         $task = Task::findOrFail($id);
+        try {
+            $this->authorize('incomplete', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
         $task->update(['finish_date' => null]);
 
         session()->flash('message', [
@@ -205,10 +230,14 @@ class TaskController extends Controller
     public function store(Request $request, TaskTable $taskTable)
     {
         try {
-            $this->authorize('update', $taskTable->getProject);
+            $this->authorize('store', $taskTable->getProject);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -236,8 +265,18 @@ class TaskController extends Controller
         return response()->json(['success' => true, 'message' => 'Task created successfully.']);
     }
 
-    public function removeUser(Task $task, Account $user)
+    public function removeAccount(Task $task, Account $user)
     {
+        try {
+            $this->authorize('complete', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
         $task->accounts()->detach($user->id);
 
         session()->flash('message', [
@@ -248,10 +287,9 @@ class TaskController extends Controller
     }
 
     // TRAN8: change task position
-    public function changeTaskPosition($task, $posDest, $tableDest)
+    public function changeTaskPosition($taskId, $posDest, $tableDest)
     {
         try {
-            $taskId = $task;
             $newPosition = $posDest;
             $newTaskTableName = $tableDest;
 
@@ -264,7 +302,17 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'The requested task could not be found.',
                     ]);
-                    return redirect()->back();
+                    return response()->json(['error' => 'Failed to update task position.'], 500);
+                }
+                try {
+                    $this->authorize('changePosition', $task);
+                }
+                catch (\Exception $e) {
+                    session()->flash('message', [
+                        'type' => 'error',
+                        'text' => 'Unauthorized action.',
+                    ]);
+                    return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
                 $oldTaskTableId = $task->task_table;
                 $oldPosition = $task->position;
@@ -276,7 +324,7 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'The requested task table could not be found.',
                     ]);
-                    return redirect()->back();
+                    return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
                 try {
                     $newTaskTableId = TaskTable::where('name', $newTaskTableName)
@@ -287,7 +335,7 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'The requested task table could not be found.',
                     ]);
-                    return redirect()->back();
+                    return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
 
                 if ($oldTaskTableId === $newTaskTableId) {

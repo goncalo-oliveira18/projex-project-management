@@ -77,7 +77,7 @@ class TaskPolicy
      * Determine if the account can change the position of a task.
      */
     public function changePosition(Account $account, Task $task)
-    {
+    {   Log::info('Change position called:', [['account' => $account], ['task' => $task]]);
         if ($task->taskTable->getProject->members->contains($account->id)) return true;
         session()->flash('message', [
             'type' => 'error',
@@ -98,4 +98,18 @@ class TaskPolicy
         ]);
         return false;
     }
+
+    /**
+     * Determine if the account can remove an account assignment to a task.
+     */
+    public function removeAccount(Account $account, Task $task)
+    {
+        if ($task->taskTable->getProject->members->contains($account->id)) return true;
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
+        return false;
+    }
+
 }

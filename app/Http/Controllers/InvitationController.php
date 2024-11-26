@@ -20,7 +20,11 @@ class InvitationController extends Controller
             $this->authorize('accept', $invitation);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         $invitation->update(['accepted' => true]);
 
@@ -40,7 +44,11 @@ class InvitationController extends Controller
             $this->authorize('decline', $invitation);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         // Delete the invitation
         $invitation->delete();
@@ -61,7 +69,15 @@ class InvitationController extends Controller
             $this->authorize('sendInvite', $project);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json([
+                'errors' => [
+                    'email' => ['Unauthorized action.'],
+                ]
+            ], 422);
         }
 
         $request->validate([
