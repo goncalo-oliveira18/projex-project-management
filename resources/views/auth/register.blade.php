@@ -2,7 +2,11 @@
 
 @section('content')
 <div class="register-box">
-    <h2 class="register-title">Register Your ProjeX Account</h2>
+    @if ($isAdmin)
+        <h2 class="register-title">Register a new ProjeX Account</h2>
+    @else
+        <h2 class="register-title">Register Your ProjeX Account</h2>
+    @endif
     <form method="POST" action="{{ Auth::check() && Auth::user()->admin ? route('admin.users') : route('register') }}">
         {{ csrf_field() }}
 

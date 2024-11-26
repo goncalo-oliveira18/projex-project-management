@@ -19,6 +19,10 @@ class IsAdmin
         if (Auth::check() && Auth::user()->admin) {
             return $next($request);
         }
-        return redirect('/')->with('error', 'Access denied.');
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
+        return redirect()->back()->with('error', 'Access denied.');
     }
 }

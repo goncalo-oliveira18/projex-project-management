@@ -23,7 +23,11 @@ class RegisterController extends Controller
     public function showRegistrationForm(): View
     {   
         $countries = Country::all();
-        return view('auth.register', compact('countries'));
+        $isAdmin = false;
+        if(Auth::check() && Auth::user()->admin){
+            $isAdmin = true;
+        }
+        return view('auth.register', compact('countries', 'isAdmin'));
     }
 
     /**

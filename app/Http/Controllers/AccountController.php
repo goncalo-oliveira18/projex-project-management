@@ -43,7 +43,7 @@ class AccountController extends Controller
 
             $isAdminViewingFromAdmin = false;
 
-            return view('pages.accountedit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
+            return view('pages.accountEdit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
         }
 
         session()->flash('message', [
@@ -89,7 +89,7 @@ class AccountController extends Controller
                 });
             }])
             ->get();
-            return view('pages.accountedit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
+            return view('pages.accountEdit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
         }
 
         session()->flash('message', [

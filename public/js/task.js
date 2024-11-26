@@ -306,7 +306,7 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
         after = true;
     }
 
-    sendAjaxRequest('post', `/task/${idSrc}/change-position/${posDest}/${encodeURIComponent(table)}`, {}, function () {
+    sendAjaxRequest('put', `/task/${idSrc}/change-position/${posDest}/${encodeURIComponent(table)}`, {}, function () {
         const data = JSON.parse(this.responseText);
         swapHandler(data, dragSrcEl, dragDestEl, after)
     });

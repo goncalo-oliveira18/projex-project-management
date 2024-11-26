@@ -112,7 +112,11 @@ class ProjectController extends Controller
             $this->authorize('view', $project);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
 
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
@@ -131,8 +135,18 @@ class ProjectController extends Controller
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator]);
     }
 
-    public function removeUserFromProject(Project $project, Account $user)
+    public function removeAccountFromProject(Project $project, Account $user)
     {
+        try {
+            $this->authorize('removeAccount', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
         $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
             $query->where('project', $project->id);
         })->get();
@@ -147,7 +161,7 @@ class ProjectController extends Controller
             'type' => 'success',
             'text' => 'User removed from the project.',
         ]);
-        return redirect()->back()->with('success', 'User removed from the project.');
+        return redirect()->back()->with('success', 'Account removed from the project.');
     }
     /**
      * Show the project members page
@@ -157,7 +171,11 @@ class ProjectController extends Controller
             $this->authorize('view', $project);
         }
         catch (\Exception $e) {
-            return redirect()->route('projects');
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
         }
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
