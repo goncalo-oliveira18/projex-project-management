@@ -75,4 +75,12 @@ class ProjectPolicy
     {
         return $this->coordinatorAccess($account, $project);
     }
+
+    /**
+     * Determine whether the user can remove another from the project
+     */
+    public function removeAccount(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project);
+    }
 }
