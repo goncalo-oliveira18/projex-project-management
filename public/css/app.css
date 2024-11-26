@@ -1452,10 +1452,10 @@ input[type='text'].search:focus {
   right: 0;
   bottom: 24px;
   z-index: 10;
+  pointer-events: none;
   p {
     margin: 0;
     padding: 0;
-
   }
 }
 
