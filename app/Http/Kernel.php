@@ -68,6 +68,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'is_admin' => \App\Http\Middleware\IsAdmin::class,
         'allow-public-access' => \App\Http\Middleware\AllowPublicAccess::class,
+        'admin_or_guest' => \App\Http\Middleware\AdminOrGuest::class,
 
     ];
 }
