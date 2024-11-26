@@ -9,7 +9,7 @@
         </div>
         <section class ="searchBox">
             <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
-                <div class="search-box-input">
+                <div class="search-container">
                     <input
                             type="text"
                             id="search-input"
@@ -27,14 +27,6 @@
                     </i>
                 </div>
             </form>
-        </section>
-    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
-
-
-</div>
-    <div class="project-details">
-
-            
             <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
                 @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
                     <p>No results found for "{{ $search }}".</p>
@@ -51,6 +43,12 @@
                     @endforeach
                 @endif
             </ol>
+        </section>
+    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
+
+
+</div>
+    <div class="project-details">
 
 
 
