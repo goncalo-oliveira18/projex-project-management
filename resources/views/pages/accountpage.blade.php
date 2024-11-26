@@ -5,8 +5,7 @@
 @section('content')
 <section id="account-info" class="profile-page">
     <div class="header-bar">
-        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-        <h1>Projects</h1>
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
     </div>
     <div class="profile-container">
         <!-- Left Section: Profile Photo and Edit Button -->

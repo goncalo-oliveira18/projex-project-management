@@ -4,8 +4,7 @@
 
 <div class="project-header-bar header-bar">
         <div class="left-section">
-            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i></a>
-            <h1>Projects</h1>
+            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
         <section class ="searchBox">
             <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
