@@ -17,12 +17,6 @@ document.addEventListener('DOMContentLoaded', function () {
         createTaskTableModal.style.display = 'none';
     });
 
-    // Close modal when clicking outside the content
-    window.addEventListener('click', (event) => {
-        if (event.target === createTaskTableModal) {
-            createTaskTableModal.style.display = 'none';
-        }
-    });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
             createTaskTableModal.style.display = 'none';
@@ -49,14 +43,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(createTaskTableForm, data.errors);
                 } else {
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(createTaskTableForm);
                 }
             })
             .catch(err => console.error('Error:', err));
     });
-    
-    
 });

@@ -46,4 +46,21 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    const clearInput = document.getElementById('clear-input');
+    const searchForm = document.getElementById('search-form');
+
+    // Show or hide the clear button based on input value
+    searchInput.addEventListener('input', () => {
+        clearInput.style.display = searchInput.value ? 'block' : 'none';
+    });
+
+    // Clear the input and trigger a search when the clear button is clicked
+    clearInput.addEventListener('click', () => {
+        searchInput.value = '';
+        clearInput.style.display = 'none';
+
+        // Trigger search with empty input
+        searchForm.submit();
+    });
 });

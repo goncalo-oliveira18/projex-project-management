@@ -206,6 +206,3 @@
     @endif
 
 </section>
-<script>
-    const id_by_posUrl = "{{ route('taskTable.id_by_pos', ['project' => $project->id, 'pos' => ':pos']) }}";
-</script>

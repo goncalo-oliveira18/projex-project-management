@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeEditModal = document.getElementById('closeEditModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const editTaskForm = document.getElementById('editTaskForm');
+    const createTaskForm = document.getElementById('createTaskForm');
 
     const createModal = document.getElementById('createModal');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
@@ -90,12 +91,6 @@ document.addEventListener('DOMContentLoaded', function () {
     
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
-            closeAllModals();
-        }
-    });
-    // Close modal when clicking outside the content
-    window.addEventListener('click', (event) => {
-        if (event.target === modal || event.target === editModal || event.target === createModal) {
             closeAllModals();
         }
     });
@@ -143,9 +138,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 } else {
                     //Refresh the page
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(createTaskForm);
                 }
             })
@@ -172,9 +164,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(editTaskForm, data.errors);
                 } else {
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(editTaskForm);
                 }
             })
@@ -282,20 +271,14 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     const idSrc = data.id;
 
     if (dragDestEl.classList.contains('table-empty')) {
-        const posTable = [...document.getElementById('taskTables').children].indexOf(dragDestEl.parentElement.parentElement) + 2;
-        console.log(posTable)
-        const url = id_by_posUrl.replace(':pos', posTable);
+        const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
 
-        sendAjaxRequest('get', `${url}`, {}, function () {
+        sendAjaxRequest('post', `/task/${idSrc}/change-position/${0}/${encodeURIComponent(table)}`, {}, function () {
             const data = JSON.parse(this.responseText);
-
-            sendAjaxRequest('post', `/task/${idSrc}/change-position/${1}/${data.table_id}`, {}, function () {
-                const data = JSON.parse(this.responseText);
-                swapHandler(data, dragSrcEl, dragDestEl, false)
-            });
-
-            taskPositions[0].remove();
+            swapHandler(data, dragSrcEl, dragDestEl, false)
         });
+
+        taskPositions[0].remove();
 
     }
     else {
@@ -310,7 +293,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
 
 function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
     let posDest = data.position;
-    const posTable = data.task_table;
+    const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
 
     let after = false;
     if (taskPositions[1].classList.contains('over')) {
@@ -318,7 +301,7 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
         after = true;
     }
 
-    sendAjaxRequest('post', `/task/${idSrc}/change-position/${posDest}/${posTable}`, {}, function () {
+    sendAjaxRequest('post', `/task/${idSrc}/change-position/${posDest}/${encodeURIComponent(table)}`, {}, function () {
         const data = JSON.parse(this.responseText);
         swapHandler(data, dragSrcEl, dragDestEl, after)
     });
@@ -329,8 +312,6 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
 
 function swapHandler(data, dragSrcEl, dragDestEl, after) {
     if (data.success) {
-        console.log(dragSrcEl);
-        console.log(dragDestEl);
         if (dragSrcEl.parentElement.childElementCount === 1) {
             let taskEmpty = document.createElement("li");
             let text = document.createElement("p");
@@ -349,6 +330,8 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
         else dragDestEl.parentElement.insertBefore(dragSrcEl, dragDestEl);
         if (dragDestEl.classList.contains('table-empty')) dragDestEl.remove();
     }
-    console.log(data);
+    else {
+        location.reload();
+    }
 }
 

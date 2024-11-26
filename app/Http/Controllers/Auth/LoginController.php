@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
 
@@ -24,6 +25,10 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Logged in successfully.',
+            ]);
             return redirect('/projects');
         } else {
             return view('auth.login');
@@ -52,12 +57,18 @@ class LoginController extends Controller
 
         if (Auth::attempt([$loginField => $credentials['username/email'], 'password' => $credentials['password']], $request->filled('remember'))) {
             $request->session()->regenerate();
- 
-            //return redirect()->intended('/cards');
-            //return redirect()->route('projects.list');
+
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Logged in successfully.',
+            ]);
             return redirect()->intended('/projects');
         }
- 
+
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'The provided credentials do not match our records.',
+        ]);
         return back()->withErrors([
             'username/email' => 'The provided credentials do not match our records.',
         ])->onlyInput('username/email');
@@ -71,6 +82,11 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Logged out successfully!',
+        ]);
         return redirect()->route('main.page')
             ->withSuccess('You have logged out successfully!');
     } 

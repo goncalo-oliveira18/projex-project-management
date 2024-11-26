@@ -15,15 +15,24 @@
           
             <section class="searchBox searchUsers">
                 <form id="search-form" action="{{ route('admin.users') }}" method="GET">
-                    <input
-                        type="text"
-                        id="search-input"
-                        class="search"
-                        name="search"
-                        value="{{ $search ?? '' }}"
-                        placeholder="Search accounts..."
-                        autocomplete="off"
-                    >
+                    <div class="search-box-input">
+                        <input
+                            type="text"
+                            id="search-input"
+                            class="search"
+                            name="search"
+                            value="{{ $search ?? '' }}"
+                            placeholder="Search accounts..."
+                            autocomplete="off"
+                            style="padding-right: 30px;"
+                        >
+                        <i
+                                class="fa fa-times-circle clear-icon"
+                                id="clear-input"
+                                style="display: {{ $search ? 'block' : 'none' }};">
+                        </i>
+                    </div>
+
                 </form>
                 <div class="filter-dropdown">
                     <button id="filter-btn" class="filter-btn">

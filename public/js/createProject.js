@@ -15,13 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
         createProjectModal.style.display = 'none';
     });
 
-    // Close modal when clicking outside the content
-    window.addEventListener('click', (event) => {
-        if (event.target === createProjectModal) {
-            createProjectModal.style.display = 'none';
-        }
-    });
-
     window.addEventListener('click', (event) => {
         if (event.target === createProjectModal) {
             createProjectModal.style.display = 'none';
@@ -53,9 +46,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(createProjectForm, data.errors);
                 } else {
                     location.reload();
-                    setTimeout(() => {
-                        alert(data.message);
-                    },1000)
                     resetForm(createProjectForm);
                 }
             })

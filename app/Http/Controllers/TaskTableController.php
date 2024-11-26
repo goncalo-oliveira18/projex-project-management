@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\TaskTable;
 use App\Models\Project;
 use App\Models\Account;
-
+use Illuminate\Support\Facades\Validator;
 
 
 class TaskTableController extends Controller{
@@ -15,6 +15,12 @@ class TaskTableController extends Controller{
 
     public function show(Project $project, Request $request)
     {
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $user = Auth::user();
         $search = $request->input('search', '');
         $taskTables = $project->taskTables()
@@ -27,26 +33,26 @@ class TaskTableController extends Controller{
 
     public function searchAjax(Project $project, Request $request)
     {
-        if (!Auth::check()){
-            return redirect('/login');
+        try {
+            $this->authorize('view', $project);
         }
-
-        else {
-            $search = $request->input('search', '');
-            $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
-                if ($search) {
-                    $query->selectraw(
-                        "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
-                        [$search]
-                    )->whereRaw(
-                        "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
-                        [$search]
-                    )->orderByDesc('rank')->get();
-                }
-            }])->where('position', '>', 0)->orderBy('position')->get();
-
-            return response()->json(['taskTables' => $tasks]);
+        catch (\Exception $e) {
+            return redirect()->route('projects');
         }
+        $search = $request->input('search', '');
+        $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
+            if ($search) {
+                $query->selectraw(
+                    "*, ts_rank(tsvectors, to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')) as rank",
+                    [$search]
+                )->whereRaw(
+                    "tsvectors @@ to_tsquery('simple', websearch_to_tsquery('simple', ?)::text || ':*')",
+                    [$search]
+                )->orderByDesc('rank')->get();
+            }
+        }])->where('position', '>', 0)->orderBy('position')->get();
+
+        return response()->json(['taskTables' => $tasks]);
     }
 
 
@@ -56,6 +62,12 @@ class TaskTableController extends Controller{
             'name' => 'required|string|max:255',
         ]);
 
+        try {
+            $this->authorize('createTaskTable', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         // Check if the task table name already exists within the given project
         $existingTaskTable = $project->taskTables()->where('name', $request->name)->first();
 
@@ -77,18 +89,11 @@ class TaskTableController extends Controller{
         $taskTable->position = $pos;
 
         $taskTable->save();
-        
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task Table created successfully.',
+        ]);
         return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
-    }
-
-    public function id_by_pos(Project $project, $pos)
-    {
-        if (!Auth::check()) {
-            return redirect('/login');
-        }
-        $taskTable = $project->taskTables()->where('position', $pos)->first();
-
-        if ($taskTable) return response()->json(['table_id' => $taskTable->id]);
-        return response()->json(['error' => 'Task table not found'], 404);
     }
 }

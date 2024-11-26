@@ -19,16 +19,16 @@ class TaskTable extends Model
      */
     protected $fillable = [
         'name',
-        'project_id',
+        'project',
         'position',
     ];
 
     /**
      * Get the project that owns the task_table.
      */
-    public function project()
+    public function getProject()
     {
-        return $this->belongsTo(Project::class, 'project_id');
+        return $this->belongsTo(Project::class, 'project');
     }
 
     /**

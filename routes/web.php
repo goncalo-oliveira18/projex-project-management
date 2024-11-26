@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ProjectController;
@@ -61,29 +62,24 @@ Route::middleware('auth')->group(function () {
     Route::controller(InvitationController::class)->group(function () {
         Route::post('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
-        Route::get('/invite/account/{account}/project/{project}/show', 'show')->where('account', '[0-9]+')->where('project', '[0-9]+')->name('invitation.show'); //ToDo
+        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
-    });
-});
-//Routes that require authentication and being a project member
-Route::middleware(['auth', 'project.member'])->group(function () {
-    //Projects
-    Route::controller(ProjectController::class)->group(function () {
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
+        Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
+        Route::post('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
     });
-
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
         Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
         Route::get('/project/{project}/task-tables/{pos}', 'id_by_pos')->name('taskTable.id_by_pos');
+        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
-
     //Tasks
     Route::controller(TaskController::class)->group(function () {
         Route::get('/task/{task}', 'show')->name('task');
@@ -93,25 +89,10 @@ Route::middleware(['auth', 'project.member'])->group(function () {
         Route::post('/task/{task}/incomplete', 'incomplete')->where('task', '[0-9]+')->name('task.incomplete');
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
-        Route::post('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->where('tableDest', '[0-9]+')->name('tasks.changePosition');
+        Route::post('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
     });
-
 });
 
-//Routes that require authentication and being a project member
-Route::middleware(['auth', 'project.coordinator'])->group(function () {
-    //Project
-    Route::controller(ProjectController::class)->group(function () {
-        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
-    });
-    // TaskTables
-    Route::controller(TaskTableController::class)->group(function () {
-        Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
-    });
-    Route::controller(InvitationController::class)->group(function () {
-        Route::post('/project/{project}/invite',  'invite')->name('invitation.invite');
-    });
-})->where(['project' => '[0-9]+']);
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);

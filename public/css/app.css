@@ -4,7 +4,9 @@
 /* COLORS */
 :root {
   --error-primary: #5a1410;
+  --error-background: rgba(232, 133, 127, 0.66);
   --success-primary: #105a11;
+  --success-background: rgba(169, 232, 127, 0.66);
   --background: #ffffff;
   --primary: #002256;
   /*--secondary: #e3e3e3;*/
@@ -35,7 +37,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: white;  
+  background-color: white;
   min-width: 100%;
   height: 7rem;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -62,10 +64,10 @@ body {
 }
 
 .intro-image img {
-  max-width: 400px; 
-  height: auto; 
-  border-radius: 10px; 
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .intro-text h1{
@@ -82,8 +84,8 @@ body {
 }
 
 .button-container {
-  text-align: center; 
-  margin-top: 20px; 
+  text-align: center;
+  margin-top: 20px;
 }
 
 .button-container .btn {
@@ -137,6 +139,11 @@ body {
 
 /* Invitations Dropdown */
 .header-icons{
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
   .invitations-dropdown {
     position: absolute;
     background-color: white;
@@ -147,9 +154,10 @@ body {
     width: 300px;
     display: none;
     z-index: 10;
+    top: 100%;
   }
 
-  .dropdown:hover .invitations-dropdown {
+  .dropdown:hover .invitations-dropdown{
     display: block;
   }
 
@@ -241,7 +249,7 @@ header .round-photo {
 .dropdown-content {
   display: none;
   position: absolute;
-  top: 50px;
+  top: 100%;
   right: 0;
   background-color: var(--background);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -298,8 +306,10 @@ header .round-photo {
 }
 
 form .error {
-  font-weight: bold;
-  color: #ff3333;
+  display: block;
+  color: red;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
 form .success {
@@ -587,13 +597,22 @@ input[type="radio"]:checked.tab+label {
   color: color;
 }
 
-.project-icon:not(.create-project)::after {
+.not-favorite-project:not(.create-project)::after {
   content: '★';
+  width: fit-content;
   position: absolute;
   top: 10px;
   right: 10px;
   color: #d1d5db;
   font-size: 18px;
+}
+.favorite-project:not(.create-project)::after {
+    content: '★';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #facc15;
+    font-size: 18px;
 }
 
 
@@ -723,9 +742,9 @@ input[type="radio"]:checked.tab+label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
-  border-top-left-radius: 12px; 
-  border-top-right-radius: 12px; 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
   overflow: hidden;
 }
 
@@ -909,14 +928,34 @@ input[type="radio"]:checked.tab+label {
 .searchBox {
   position: relative;
   width: 30%;
-  justify-self: center;
-  margin: 2rem 0;
+  margin: 2rem auto;
 
   form {
     margin: 0;
   }
 }
+.search-box-input{
+  width: 90%;
+  position: absolute;
+}
+.clear-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #aaa;
+  display: none;
+}
 
+.clear-icon:hover {
+  color: #333;
+}
+
+.search:focus ~ .clear-icon,
+.search:not(:placeholder-shown) ~ .clear-icon {
+  display: block;
+}
 .project-details > .searchBox {
   margin: 2rem auto 2rem auto;
 }
@@ -984,6 +1023,36 @@ input[type='text'].search:focus {
   -webkit-box-orient: vertical;
 }
 
+
+/* Header Bar */
+.header-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+.header-bar h1 {
+  font-size: 2rem;
+  margin: 0;
+  padding-left: 10px;
+}
+
+.header-bar .back-arrow {
+  color: #333;
+  font-size: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.header-bar .back-arrow:hover {
+  color: #007bff;
+}
+/*Project Members Page */
+#project-members{
+  height: 100%;
+}
 /*Login page*/
 #login-page {
   position: relative;
@@ -1352,7 +1421,7 @@ input[type='text'].search:focus {
   border-radius: 8px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   flex: 1;
-} 
+}
 
 .full-page-link a {
   color: var(--primary);

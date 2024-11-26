@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
 
@@ -50,13 +51,21 @@ class RegisterController extends Controller
         ]);
 
          if (Auth::check()) {
+             session()->flash('message', [
+                 'type' => 'success',
+                 'text' => 'User created successfully.',
+             ]);
             return redirect('/admin');
         } else {
             $credentials = $request->only('email', 'password');
             Auth::attempt($credentials);
             $request->session()->regenerate();
-            
-            return redirect()->route('/projects')
+
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Successfully registered and logged in.',
+            ]);
+            return redirect()->route('projects')
                 ->withSuccess('You have successfully registered & logged in!');
         }
         

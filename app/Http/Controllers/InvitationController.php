@@ -7,6 +7,7 @@ use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use Illuminate\Support\Facades\Validator;
 
 class InvitationController extends Controller
 {
@@ -15,13 +16,18 @@ class InvitationController extends Controller
      */
     public function accept(Invitation $invitation)
     {
-        // Ensure the logged-in user owns the invitation
-        if (Auth::user()->id != $invitation->account){
-            abort(403, 'Unauthorized action.');
+        try {
+            $this->authorize('accept', $invitation);
         }
-
+        catch (\Exception $e) {
+            return redirect()->route('projects');
+        }
         $invitation->update(['accepted' => true]);
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation accepted.',
+        ]);
         return redirect()->back()->with('success', 'Invitation accepted.');
     }
 
@@ -30,40 +36,57 @@ class InvitationController extends Controller
      */
     public function decline(Invitation $invitation)
     {
-        // Ensure the logged-in user owns the invitation
-        if (Auth::user()->id != $invitation->account){
-            abort(403, 'Unauthorized action.');
+        try {
+            $this->authorize('decline', $invitation);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
         }
         // Delete the invitation
         $invitation->delete();
 
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Invitation declined.',
+        ]);
         return redirect()->back()->with('success', 'Invitation declined.');
     }
 
     /**
     * Send an invitation.
     */
-    public function invite(Request $request, Project $project){
-        if($project->project_coordinator_id !== Auth::id()){
-            return redirect()->back();
+    public function invite(Request $request, Project $project)
+    {
+        try {
+            $this->authorize('sendInvite', $project);
+        }
+        catch (\Exception $e) {
+            return redirect()->route('projects');
         }
 
         $request->validate([
-            'email' => 'required|string',
+            'email' => 'required|string|email',
         ]);
 
         $email = $request->input('email');
-        //$project_members = $project-> members()->get();
         $project_members = $project->members()->pluck('id')->toArray();
 
         $user = Account::where('email', $email)->first();
 
         if (!$user) {
-            return redirect()->back()->with('error', 'No user found.');
+            return response()->json([
+                'errors' => [
+                    'email' => ['No user found with this email.'],
+                ]
+            ], 422);
         }
 
         if (in_array($user->id, $project_members)) {
-            return redirect()->back()->with('error', 'This user is already a member.');
+            return response()->json([
+                'errors' => [
+                    'email' => ['This user is already a member.'],
+                ]
+            ], 422);
         }
 
         $existingInvitation = Invitation::where('project', $project->id)
@@ -71,7 +94,11 @@ class InvitationController extends Controller
             ->first();
 
         if ($existingInvitation) {
-            return redirect()->back()->with('error', 'User has already been invited.');
+            return response()->json([
+                'errors' => [
+                    'email' => ['User has already been invited.'],
+                ]
+            ], 422);
         }
 
         $newInvite = New Invitation();
@@ -80,12 +107,6 @@ class InvitationController extends Controller
         $newInvite ->accepted = False;
 
         $newInvite -> save();
-        return redirect()->back()->with('success', 'Invitation sent.');
+        return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
     }
-
-    public function show(Account $account, Project $project){
-
-        return view('pages.invite', compact('account', 'project'));
-    }
-
 }
