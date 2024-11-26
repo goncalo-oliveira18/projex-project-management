@@ -9,12 +9,13 @@
   --success-background: rgba(169, 232, 127, 0.66);
   --confirm-background: rgba(95, 219, 255, 0.66);
   --background: #ffffff;
-  --primary: #002256;
+  --primary: #4a6cf7;
   /*--secondary: #e3e3e3;*/
-  --secondary: #DBDBDB;
+  --secondary: #3b5ad8;
   --tertiary: #EEEEEE;
-  --accent-primary: #ADADAD;
+  --accent-primary: #f4f7ff;
   --accent-secondary: #ffffff;
+  --border: #dee2e6;
   --scroll-background-secondary: #19191933;
   --disabled-color: #212529BF;
   --disabled-background: #e9ecef;
@@ -728,25 +729,23 @@ input[type="radio"]:checked.tab+label {
   min-width: 24rem;
   width: min-content;
   height: 100%;
-  box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
 }
 
 .taskTable>h4 {
   position: relative;
-  background-color: white;
+  background-color: var(--primary);
   margin: 0;
   text-align: center;
   align-content: center;
   height: 6rem;
   padding: 0 1.5rem;
-  color: black;
+  color: white;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border-top-left-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+  border-top-left-radius: 12px; 
   border-top-right-radius: 12px;
-  overflow: hidden;
 }
 
 .taskList {
@@ -754,10 +753,12 @@ input[type="radio"]:checked.tab+label {
   overflow-x: clip;
   height: calc(100% - 7rem);
   margin: 1rem 0 0 0;
-  background-color: var(--accent-secondary);
+  background-color: var(--background);
+  border: 1px solid var(--border);
   padding: 1rem;
-  border-radius: 0 0 2rem 2rem;
+  border-radius: 0 0 1rem 1rem;
   list-style: none;
+  box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
   > li > p {
     color: black;
     width: 100%;
@@ -792,7 +793,7 @@ input[type="radio"]:checked.tab+label {
   top: 15%;
   width: 1rem;
   height: 70%;
-  background-color: var(--primary);
+  background-color: var(--secondary);
   z-index: 1;
 }
 
@@ -813,8 +814,9 @@ input[type="radio"]:checked.tab+label {
 }
 
 .task {
-  background-color: var(--tertiary);
-  border-radius: 2rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
   margin-bottom: 1.5rem;
   position: relative;
   box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
@@ -875,16 +877,17 @@ input[type="radio"]:checked.tab+label {
 
 .taskHead {
   position: relative;
-  background-color: var(--primary);
+  background-color: var(--accent-primary);
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-areas: 'name nothing priority';
   justify-content: space-between;
   padding: 1rem;
-  border-radius: 2rem 2rem 0 0;
+  border-radius: 1rem 1rem 0 0;
 
   p {
-    color: white;
+    color: black;
+    font-weight: bold;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -903,9 +906,9 @@ input[type="radio"]:checked.tab+label {
   overflow-wrap: break-word;
   max-width: 100%;
   position: absolute;
-  background-color: var(--tertiary);
+  background-color: var(--accent-primary);
   border-radius: 1rem;
-  border: 2px solid var(--accent-primary);
+  border: 2px solid var(--border);
   padding: 0.5rem 1rem;
   color: black;
 
@@ -923,7 +926,6 @@ input[type="radio"]:checked.tab+label {
   margin: 0;
   padding: 0.5rem 1rem;
   font-size: small;
-  background-color: white;
 }
 
 .searchBox {
