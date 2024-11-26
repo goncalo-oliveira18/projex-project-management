@@ -977,7 +977,7 @@ input[type='text'].search {
 }
 
 input[type='text'].search:focus {
-  border-color: var(--accent-primary);
+  border-color: var(--border);
 }
 
 #results-container {
