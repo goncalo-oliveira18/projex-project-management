@@ -35,9 +35,6 @@
 
                 </form>
                 <div class="filter-dropdown">
-                    <button id="filter-btn" class="filter-btn">
-                        <i class="fas fa-filter"></i>
-                    </button>
                     <div class="filter-options">
                         <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
                             All Users
@@ -46,6 +43,9 @@
                             Blocked Users
                         </a>
                     </div>
+                    <button id="filter-btn" class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                    </button>
                 </div>
 
 

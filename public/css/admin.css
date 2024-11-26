@@ -55,15 +55,16 @@ h1 {
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #fff;
-    border: 1px solid #ddd;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 table th, table td {
-    padding: 10px;
+    padding: 1rem;
     text-align: left;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
 }
 
 .d-flex{
@@ -81,7 +82,7 @@ table th, table td {
 }
 
 table th {
-    background-color: var(--primary);
+    background-color: var(--accent-secondary);
     color: #fff;
     font-weight: bold;
     padding-left: 10px;
@@ -92,7 +93,7 @@ table tr:nth-child(even) {
 }
 
 table tr:hover {
-    background-color: #e9ecef;
+    background-color: var(--quaternary);
 }
 
 .searchUsers {
@@ -124,7 +125,8 @@ table tr:hover {
 }
 
 .filter-btn:hover {
-    background-color: #e3e8ee;
+    background-color: var(--accent-tertiary);
+    color: black;
 }
 
 .filter-btn i {
@@ -134,10 +136,9 @@ table tr:hover {
 .filter-options {
     display: none;
     position: absolute;
-    top: 40px;
     left: 95%;
     background-color: white;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 5px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     z-index: 10;
@@ -158,6 +159,10 @@ table tr:hover {
     color: #0056b3;
 }
 
+.filter-dropdown {
+    position: relative;
+}
+
 .filter-dropdown:hover .filter-options {
     display: block;
 }
@@ -168,24 +173,25 @@ button.iconB {
     align-items: center; 
     gap: 0.4rem; 
     font-size: 1.25rem; 
-    color: #333; 
+    color: var(--text-secondary);
     border: 1px solid #ccc; 
     background: transparent; 
     padding: 0.3rem 0.6rem; 
     border-radius: 4px;
     cursor: pointer;
+    margin: 0;
     transition: all 0.2s ease; 
 }
 
 button.iconB i {
     font-size: 1rem; 
-    color: #666;
+    color: var(--text-secondary);
 }
 
 button.iconB:hover {
-    background-color: #999;
-    border-color: #eaedf0;
-    color: #333; 
+    background-color: var(--accent-primary);
+    border-color: var(--accent-quaternary);
+    color: black;
 }
 
 button.iconB:hover i {
