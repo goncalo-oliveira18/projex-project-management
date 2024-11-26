@@ -16,7 +16,7 @@
   --accent-primary: #f4f7ff;
   --accent-secondary: #ffffff;
   --border: #dee2e6;
-  --scroll-background-secondary: #19191933;
+  --scroll-background-secondary: #cfd4e4;
   --disabled-color: #212529BF;
   --disabled-background: #e9ecef;
 }
@@ -641,16 +641,17 @@ input[type="radio"]:checked.tab+label {
 
 
 #taskTables {
-  background-color: var(--background);
+  background-color: var(--accent-primary);
   display: flex;
   flex-direction: row;
-  border: var(--primary) solid 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
   overflow-x: auto;
   height: 100%;
   width: 100%;
   max-height: 100dvh;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
+  border-radius: 1rem;
 }
 
 #project-middle > p {
