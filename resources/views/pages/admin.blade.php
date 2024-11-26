@@ -6,13 +6,13 @@
 
     <div class="d-flex">
         <div class = "add-user">
-            <h1>Manage Users</h1>  
+            <h1>Manage Users</h1>
             <form method="GET" action="{{ route('register') }}">
                 <button type="submit" class="addUser">Add User</button>
             </form>
         </div>
 
-          
+
             <section class="searchBox searchUsers">
                 <form id="search-form" action="{{ route('admin.users') }}" method="GET">
                     <div class="search-box-input">
@@ -122,7 +122,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                    @if($blocked_users->isEmpty()) 
+                    @if($blocked_users->isEmpty())
                         <tr>
                             <td colspan="4" style="text-align: center;">No blocked users</td>
                         </tr>
@@ -144,7 +144,7 @@
                                     @csrf
                                     @method('PATCH')
                                         <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
-          
+
                                 @endif
                                 </form>
 
@@ -157,12 +157,12 @@
                             </td>
                         </tr>
                     @endforeach
-                    @endif  
+                    @endif
                 </tbody>
             </table>
         </div>
 
-    
+
     </div>
 
 
