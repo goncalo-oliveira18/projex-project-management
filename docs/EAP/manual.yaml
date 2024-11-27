@@ -594,7 +594,8 @@ paths:
   "/task/{id}":
     get:
       operationId: R403
-      summary: Show the task details
+      summary: 'R403: Show the task details.'
+      description: 'Retrieves the details of a specific task using its unique identifier. Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -616,7 +617,8 @@ paths:
           "$ref": "#/components/responses/AuthorizationException"
     put:
       operationId: R405
-      summary: Update task details
+      summary: 'R405: Update task details'
+      description: 'Updates the details of an existing task. Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -681,6 +683,8 @@ paths:
   "/taskTable/{taskTable}/storeTask":
     post:
       operationId: R404
+      summary: 'R404: Adds new tasktable'
+      description: 'Creates a new task table in the project where tasks can be stored and managed. Access: COORD'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -748,7 +752,8 @@ paths:
   "/task/{task}/delete":
     put:
       operationId: R406
-      summary: Delete the task (deactivate it)
+      summary: 'R406: Delete the task (deactivate it)'
+      description: 'Moves a task to a specific task table (deleted task table) to mark it as deleted (deactivated). Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -772,7 +777,8 @@ paths:
   "/task/{task}/complete":
     patch:
       operationId: R407
-      summary: Mark a task as completed
+      summary: 'Mark a task as completed'
+      description: 'Marks a specific task as incomplete. Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -798,7 +804,8 @@ paths:
   "/task/{task}/incomplete":
     patch:
       operationId: R408
-      summary: Mark a task as incompleted
+      summary: 'R408: Mark a task as incompleted'
+      description: 'Marks a specific task as incomplete. Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -824,6 +831,8 @@ paths:
   "/task/{task}/change-position/{posDest}/{tableDest}":
     put:
       operationId: R409
+      summary: 'R409: Change task position.'
+      description: 'Changes the position of a task in the same task table or moves it to another task table.'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -858,7 +867,7 @@ paths:
         '401':
           "$ref": "#/components/responses/AuthenticationException"
         '500':
-          description: ''
+          description: 'Internal Server Error.'
           content:
             application/json:
               schema:
@@ -875,13 +884,15 @@ paths:
   "/project/{project}/task-tables/search":
     get:
       operationId: R410
+      summary: 'R410: Search for tasks.'
+      description: 'Searches for tasks within a specific project. Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
         - name: project
           in: path
           required: true
-          description: Search tasks
+          description: ''
           schema:
             type: integer
         - name: search
@@ -914,14 +925,15 @@ paths:
   "/project/{project}/invite":
     post:
       operationId: R501
-      summary: Send an invitation to the project
+      summary: 'Send an invitation to the project.'
+      description: 'Project coordinator send invite to user. Access: COORD'
       tags:
         - 'M05: Project Member Management'
       parameters:
         - name: project
           in: path
           required: true
-          description: Project coordinator send invite to user.
+          description: '' 
           schema:
             type: integer
       requestBody:
@@ -966,6 +978,8 @@ paths:
   "/admin":
     get:
       operationId: R601
+      summary: 'R601: Go to admin page.'
+      description: 'Navigates to the admin page. Access: ADM'
       tags:
         - 'M06: User Administration'
       responses:
@@ -979,7 +993,8 @@ paths:
           "$ref": "#/components/responses/AuthenticationException"
     post:
       operationId: R603
-      summary: Register a new user
+      summary: 'R603: Register a new user'
+      description: 'Registers a new user in the system. Access: ADM'
       tags:
         - 'M06: User Administration'
       requestBody:
@@ -1036,6 +1051,8 @@ paths:
   "/admin/search":
     get:
       operationId: R602
+      summary: 'R602: Search bar to search users'
+      description: 'Allows administrators to search for users based on the provided query string. Access: ADM'
       tags:
         - 'M06: User Administration'
       parameters:
@@ -1064,6 +1081,8 @@ paths:
   "/admin/block/{id}":
     patch:
       operationId: R604
+      summary: 
+      description: 'Blocks the user specified by the provided ID. Access: ADM.'
       tags:
         - 'M06: User Administration'
       parameters:
@@ -1087,6 +1106,8 @@ paths:
   "/account/manage/{id}":
     get:
       operationId: R605
+      summary: 'R605: Go to edit account page'
+      description: 'Provides edit account form. Access: ADM'
       tags:
       - 'M06: User Administration'
       parameters:
@@ -1109,7 +1130,8 @@ paths:
   "/api/get-cities/{countryId}":
     get:
       operationId: R212
-      summary: AJAX request for cities
+      summary: 'R212: Request to get all cities'
+      description: 'AJAX request to get all cities. Access: PUB'
       tags:
       - 'M02: Authentication and Individual Profile Management'
       parameters:
@@ -1126,7 +1148,7 @@ paths:
               schema:
                 type: string
         '500':
-          description: ''
+          description: 'Internal Server Error.'
           content:
             application/json:
               schema:
@@ -1141,7 +1163,7 @@ paths:
 components:
   responses:
     ValidationException:
-      description: Validation error
+      description: 'Validation error'
       content:
         application/json:
           schema:
@@ -1149,10 +1171,10 @@ components:
             properties:
               message:
                 type: string
-                description: Errors overview.
+                description: 'Errors overview.'
               errors:
                 type: object
-                description: A detailed description of each field that failed validation.
+                description: 'A detailed description of each field that failed validation.'
                 additionalProperties:
                   type: array
                   items:
@@ -1161,7 +1183,7 @@ components:
             - message
             - errors
     AuthorizationException:
-      description: Authorization error
+      description: 'Authorization error'
       content:
         application/json:
           schema:
@@ -1169,7 +1191,7 @@ components:
             properties:
               message:
                 type: string
-                description: Error overview.
+                description: 'Error overview.'
             required:
             - message
     AuthenticationException:
@@ -1181,7 +1203,7 @@ components:
             properties:
               message:
                 type: string
-                description: Error overview.
+                description: 'Error overview.'
             required:
             - message
     ModelNotFoundException:
@@ -1193,11 +1215,11 @@ components:
             properties:
               message:
                 type: string
-                description: Error overview.
+                description: 'Error overview.'
             required:
             - message
     CsrfError:
-      description: CSRF token missing or invalid
+      description: 'CSRF token missing or invalid'
       content:
         application/json:
           schema:

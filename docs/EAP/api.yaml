@@ -1,0 +1,1265 @@
+---
+openapi: 3.1.0
+info:
+  title: ProjeX
+  version: 0.0.1
+servers:
+- url: http://127.0.0.1:8001/api
+paths:
+  "/account":
+    get:
+      operationId: account.show
+      tags:
+      - Account
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/account/edit":
+    get:
+      operationId: account.edit
+      tags:
+      - Account
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/account/update/{id}":
+    put:
+      operationId: account.update
+      description: "⚠️Cannot generate request documentation: Undefined variable $account"
+      tags:
+      - Account
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: "**Optional**"
+        schema:
+          type: string
+        x-optional: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/account/updatePassword/{id}":
+    put:
+      operationId: account.update.password
+      tags:
+      - Account
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: "**Optional**"
+        schema:
+          type: string
+        x-optional: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                current_password:
+                  type: string
+                  minLength: 8
+                password:
+                  type: string
+                  minLength: 8
+                password_confirmation:
+                  type: string
+                  minLength: 8
+              required:
+              - current_password
+              - password
+              - password_confirmation
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/account/manage/{id}":
+    get:
+      operationId: manageAccount.show
+      tags:
+      - Account
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/admin":
+    get:
+      operationId: admin.users
+      tags:
+      - Admin
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+    post:
+      operationId: auth.register.register_2
+      summary: Register a new user
+      tags:
+      - Register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  minLength: 8
+                  maxLength: 250
+                name:
+                  type: string
+                  maxLength: 250
+                email:
+                  type: string
+                  format: email
+                  maxLength: 250
+                password:
+                  type: string
+                  minLength: 8
+                workfield:
+                  type:
+                  - string
+                  - 'null'
+                  maxLength: 250
+                city:
+                  type:
+                  - integer
+                  - 'null'
+                password_confirmation:
+                  type: string
+                  minLength: 8
+              required:
+              - username
+              - name
+              - email
+              - password
+              - password_confirmation
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/admin/block/{id}":
+    patch:
+      operationId: admin.block
+      tags:
+      - Admin
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/admin/search":
+    get:
+      operationId: users.search.ajax
+      tags:
+      - Admin
+      parameters:
+      - name: search
+        in: query
+        schema:
+          type: string
+          default: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    users:
+                      type: string
+                  required:
+                  - users
+                - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/admin/delete/{id}":
+    delete:
+      operationId: admin.delete
+      tags:
+      - Admin
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  "/get-cities/{countryId}":
+    get:
+      operationId: getCities
+      summary: AJAX request for cities
+      tags:
+      - City
+      parameters:
+      - name: countryId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Unable to fetch cities
+                required:
+                - error
+  "/sanctum/csrf-cookie":
+    get:
+      operationId: sanctum.csrf-cookie
+      summary: Return an empty response simply to trigger the storage of the CSRF
+        cookie in the browser
+      tags:
+      - CsrfCookie
+      responses:
+        '204':
+          description: No content
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: string
+                - type: array
+                  items: {}
+  "/_ignition/execute-solution":
+    post:
+      operationId: ignition.executeSolution
+      tags:
+      - ExecuteSolution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/ExecuteSolutionRequest"
+      responses:
+        '204':
+          description: No content
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/_ignition/health-check":
+    get:
+      operationId: ignition.healthCheck
+      tags:
+      - HealthCheck
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  can_execute_commands:
+                    type: boolean
+                required:
+                - can_execute_commands
+  "/invitations/{invitation}/accept":
+    patch:
+      operationId: invitation.accept
+      summary: Accept an invitation
+      tags:
+      - Invitation
+      parameters:
+      - name: invitation
+        in: path
+        required: true
+        description: The invitation ID
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+  "/invitations/{invitation}/decline":
+    delete:
+      operationId: invitation.decline
+      summary: Decline an invitation
+      tags:
+      - Invitation
+      parameters:
+      - name: invitation
+        in: path
+        required: true
+        description: The invitation ID
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+  "/project/{project}/invite":
+    post:
+      operationId: invitation.invite
+      summary: Send an invitation
+      tags:
+      - Invitation
+      parameters:
+      - name: project
+        in: path
+        required: true
+        description: The project ID
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+              required:
+              - email
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: Invitation sent successfully.
+                required:
+                - success
+                - message
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/mainPage":
+    get:
+      operationId: main.page
+      summary: Display the main page for unauthenticated users
+      tags:
+      - Login
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: integer
+                example: 200
+  "/login":
+    get:
+      operationId: login
+      summary: Display a login form
+      tags:
+      - Login
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: integer
+                example: 200
+    post:
+      operationId: login.authenticate
+      summary: Handle an authentication attempt
+      tags:
+      - Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username/email:
+                  type: string
+                password:
+                  type: string
+              required:
+              - username/email
+              - password
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: integer
+                example: 302
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/logout":
+    get:
+      operationId: logout
+      summary: Log out the user from the application
+      tags:
+      - Login
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: integer
+                example: 302
+  "/project/{id}":
+    get:
+      operationId: project.show_1
+      summary: Display the specified resource
+      tags:
+      - Project
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+  "/projects":
+    get:
+      operationId: projects
+      summary: Display a listing of the resource
+      tags:
+      - 'M03: Project Management'
+      parameters:
+      - name: search
+        in: query
+        schema:
+          type: string
+          default: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+    post:
+      operationId: projects.store
+      summary: Store a newly created resource in storage
+      tags:
+      - Project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                description:
+                  type:
+                  - string
+                  - 'null'
+                  maxLength: 500
+                isPublic:
+                  type: boolean
+                finishDate:
+                  type:
+                  - string
+                  - 'null'
+              required:
+              - name
+              - isPublic
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: Project created successfully.
+                required:
+                - success
+                - message
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/projects/search":
+    get:
+      operationId: projects.search.ajax
+      tags:
+      - Project
+      parameters:
+      - name: search
+        in: query
+        schema:
+          type: string
+          default: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  projects:
+                    type: string
+                required:
+                - projects
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/project/{project}/projectMembers":
+    get:
+      operationId: projectMembers.show
+      summary: Show the project members page
+      tags:
+      - Project
+      parameters:
+      - name: project
+        in: path
+        required: true
+        description: The project ID
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+  "/project/{projectId}/addToFavorites":
+    patch:
+      operationId: project.addToFavorites
+      tags:
+      - Project
+      parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    message:
+                      type: string
+                      example: Project added to favourites successfully!
+                  required:
+                  - message
+                - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/register":
+    get:
+      operationId: register
+      summary: Display a register form
+      tags:
+      - Register
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      operationId: auth.register.register_1
+      summary: Register a new user
+      tags:
+      - Register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  minLength: 8
+                  maxLength: 250
+                name:
+                  type: string
+                  maxLength: 250
+                email:
+                  type: string
+                  format: email
+                  maxLength: 250
+                password:
+                  type: string
+                  minLength: 8
+                workfield:
+                  type:
+                  - string
+                  - 'null'
+                  maxLength: 250
+                city:
+                  type:
+                  - integer
+                  - 'null'
+                password_confirmation:
+                  type: string
+                  minLength: 8
+              required:
+              - username
+              - name
+              - email
+              - password
+              - password_confirmation
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/task/{id}":
+    get:
+      operationId: task
+      summary: Show the task details page
+      tags:
+      - Task
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+    put:
+      operationId: task.update
+      summary: Update the task in the database
+      tags:
+      - Task
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                description:
+                  type:
+                  - string
+                  - 'null'
+                  maxLength: 255
+                delivery_date:
+                  type:
+                  - string
+                  - 'null'
+                priority:
+                  type: string
+                  enum:
+                  - High
+                  - Medium
+                  - Low
+              required:
+              - name
+              - priority
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    success:
+                      type: boolean
+                    message:
+                      type: string
+                      example: Task updated successfully.
+                  required:
+                  - success
+                  - message
+                - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/task/{id}/delete":
+    put:
+      operationId: task.delete
+      summary: Delete the task (deactivate it)
+      tags:
+      - Task
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+  "/task/{id}/complete":
+    patch:
+      operationId: task.complete
+      summary: Mark a task as completed
+      tags:
+      - Task
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+  "/task/{id}/incomplete":
+    patch:
+      operationId: task.incomplete
+      summary: Mark a task as incompleted
+      tags:
+      - Task
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+  "/taskTable/{taskTable}/storeTask":
+    post:
+      operationId: task.store
+      tags:
+      - Task
+      parameters:
+      - name: taskTable
+        in: path
+        required: true
+        description: The task table ID
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                description:
+                  type:
+                  - string
+                  - 'null'
+                  maxLength: 255
+                delivery_date:
+                  type:
+                  - string
+                  - 'null'
+                priority:
+                  type: string
+                  enum:
+                  - High
+                  - Medium
+                  - Low
+              required:
+              - name
+              - priority
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    success:
+                      type: boolean
+                    message:
+                      type: string
+                      example: Task created successfully.
+                  required:
+                  - success
+                  - message
+                - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/tasks/{task}/remove-user/{user}":
+    delete:
+      operationId: tasks.removeUser
+      tags:
+      - Task
+      parameters:
+      - name: task
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: user
+        in: path
+        required: true
+        schema:
+          type: string
+  "/task/{taskId}/change-position/{posDest}/{tableDest}":
+    put:
+      operationId: tasks.changePosition
+      tags:
+      - Task
+      parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: posDest
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: tableDest
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: string
+                    example: Task position updated successfully.
+                required:
+                - success
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '500':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Failed to update task position.
+                required:
+                - error
+  "/project/{project}/task-tables":
+    get:
+      operationId: taskTables.show
+      tags:
+      - TaskTable
+      parameters:
+      - name: project
+        in: path
+        required: true
+        description: The project ID
+        schema:
+          type: integer
+      - name: search
+        in: query
+        schema:
+          type: string
+          default: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+    post:
+      operationId: taskTable.store
+      tags:
+      - TaskTable
+      parameters:
+      - name: project
+        in: path
+        required: true
+        description: The project ID
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+              required:
+              - name
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    success:
+                      type: boolean
+                    message:
+                      type: string
+                      example: Task Table created successfully.
+                  required:
+                  - success
+                  - message
+                - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+  "/project/{project}/task-tables/search":
+    get:
+      operationId: task.search.ajax
+      tags:
+      - TaskTable
+      parameters:
+      - name: project
+        in: path
+        required: true
+        description: The project ID
+        schema:
+          type: integer
+      - name: search
+        in: query
+        schema:
+          type: string
+          default: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - type: object
+                  properties:
+                    taskTables:
+                      type: string
+                  required:
+                  - taskTables
+                - type: string
+        '401':
+          "$ref": "#/components/responses/AuthenticationException"
+        '403':
+          "$ref": "#/components/responses/AuthorizationException"
+        '404':
+          "$ref": "#/components/responses/ModelNotFoundException"
+  "/project/{project}/task-tables/{pos}":
+    get:
+      operationId: taskTable.id_by_pos
+      tags:
+      - TaskTable
+      parameters:
+      - name: project
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: pos
+        in: path
+        required: true
+        schema:
+          type: string
+  "/_ignition/update-config":
+    post:
+      operationId: ignition.updateConfig
+      tags:
+      - UpdateConfig
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/UpdateConfigRequest"
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: string
+        '422':
+          "$ref": "#/components/responses/ValidationException"
+components:
+  schemas:
+    ExecuteSolutionRequest:
+      type: object
+      properties:
+        solution:
+          type: string
+        parameters:
+          type: array
+          items:
+            type: string
+      required:
+      - solution
+      title: ExecuteSolutionRequest
+    UpdateConfigRequest:
+      type: object
+      properties:
+        theme:
+          type: string
+          enum:
+          - light
+          - dark
+          - auto
+        editor:
+          type: string
+        hide_solutions:
+          type: boolean
+      required:
+      - theme
+      - editor
+      - hide_solutions
+      title: UpdateConfigRequest
+  responses:
+    ValidationException:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Errors overview.
+              errors:
+                type: object
+                description: A detailed description of each field that failed validation.
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+            required:
+            - message
+            - errors
+    AuthorizationException:
+      description: Authorization error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Error overview.
+            required:
+            - message
+    AuthenticationException:
+      description: Unauthenticated
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Error overview.
+            required:
+            - message
+    ModelNotFoundException:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Error overview.
+            required:
+            - message
