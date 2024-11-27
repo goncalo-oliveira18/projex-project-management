@@ -28,7 +28,8 @@ paths:
   "/mainPage":
     get:
       operationId: R101
-      summary: Display the main page for unauthenticated users
+      summary: 'R101: Display the main page for unauthenticated users'
+      description: 'Main Page with information about the application. Access: PUB'
       tags:
         - 'M01: Main page and Navigation'
       responses:
@@ -43,9 +44,10 @@ paths:
   "/login":
     get:
       operationId: R202
-      summary: Display a login form
+      summary: 'R202: Display a login form'
+      description: 'Provide login form. Access: PUB'
       tags:
-        - 'M02: Authentication and Individual Profile Management'
+        - 'M02: Authentication and Individual Profile Management.'
       responses:
         '200':
           description: 'OK.'
@@ -56,7 +58,8 @@ paths:
                 example: 200
     post:
       operationId: R203
-      summary: Handle an authentication attempt
+      summary: 'Handle an authentication attempt'
+      description: 'Processes the login form submission. Access: PUB'
       tags:
         - 'M02: Authentication and Individual Profile Management'
       requestBody:
@@ -89,7 +92,8 @@ paths:
   "/register":
     get:
       operationId: R203
-      summary: Display a register form
+      summary: 'R203: Display a register form.'
+      description: 'Registration form. Access: PUB'
       tags:
         - 'M02: Authentication and Individual Profile Management'
       responses:
@@ -101,7 +105,8 @@ paths:
                 type: object
     post:
       operationId: R204
-      summary: Register a new user
+      summary: 'R204: Register a new user'
+      description: 'Processes registration. Access: PUB'
       tags:
         - 'M02: Authentication and Individual Profile Management'
       requestBody:
@@ -156,7 +161,8 @@ paths:
   "/logout":
     get:
       operationId: R205
-      summary: Log out the user from the application
+      summary: 'R205: Log out the user from the application'
+      description: 'Processes logout. Access: USR'
       tags:
         - 'M02: Authentication and Individual Profile Management'
       responses:
@@ -171,6 +177,8 @@ paths:
   "/account":
     get:
       operationId: R206
+      summary: 'R206: View user profile page'
+      description: 'Display individual user profile. Access: PUB'
       tags:
       - 'M02: Authentication and Individual Profile Management'
       responses:
@@ -186,6 +194,8 @@ paths:
   "/account/edit":
     get:
       operationId: R207
+      summary: 'R207: Edit Profile Form'
+      description: 'Provide edit profile form. Access: USR, ADM'
       tags:
       - 'M02: Authentication and Individual Profile Management'
       responses:
@@ -201,7 +211,8 @@ paths:
   "/account/update/{id}":
     put:
       operationId: R208
-      description: "Cannot generate request documentation: Undefined variable $account"
+      summary: 'Handles update of profile information'
+      description: "Processes account edit. Access: PUB, ADM"
       tags:
       - 'M02: Authentication and Individual Profile Management'
       parameters:
@@ -229,6 +240,8 @@ paths:
   "/account/updatePassword/{id}":
     put:
       operationId: R209
+      summary: 'R209: Update user password'
+      description: 'Processes password change. Access: PUB'
       tags:
       - 'M02: Authentication and Individual Profile Management'
       parameters:
@@ -274,7 +287,8 @@ paths:
   "/invitations/{invitation}/accept":
     patch:
       operationId: R210
-      summary: Accept an invitation
+      summary: 'R210: Accept an invitation'
+      description: 'Processes invitation acceptance. Access: USR'
       tags:
         - 'M02: Authentication and Individual Profile Management'
       parameters:
@@ -303,7 +317,8 @@ paths:
   "/invitations/{invitation}/decline":
     delete:
       operationId: R211
-      summary: Decline an invitation
+      summary: 'R211: Decline an invitation'
+      description: 'Processes invitation rejection. Access: USR'
       tags:
         - 'M02: Authentication and Individual Profile Management'
       parameters:
@@ -331,8 +346,9 @@ paths:
 
   "/projects":
     get:
-      operationId: projects
-      summary: Display listing of projects
+      operationId: R301
+      summary: 'R301: Display listing of projects'
+      description: 'List of user projects. Access: USR'
       tags:
         - 'M03: Project Management'
       parameters:
@@ -352,7 +368,8 @@ paths:
           "$ref": "#/components/responses/AuthenticationException"
     post:
       operationId: R302
-      summary: Store a newly created project in storage
+      summary: 'R302: Create new project'
+      description: 'Form to create new Project. Access: USR'
       tags:
         - 'M03: Project Management'
       requestBody:
@@ -404,6 +421,8 @@ paths:
   "/projects/search":
     get:
       operationId: R303
+      summary: 'R303: Search project'
+      description: 'Search project by name or description. Access: USR'
       tags:
         - 'M03: Project Management'
       parameters:
@@ -430,7 +449,8 @@ paths:
   "/project/{id}":
     get:
       operationId: R304
-      summary: Display the specified resource
+      summary: 'R304: Project page'
+      description: 'Display project Page Access: MEM'
       tags:
         - 'M03: Project Management'
       parameters:
@@ -454,7 +474,8 @@ paths:
   "/project/{project}/projectMembers":
     get:
       operationId: R305
-      summary: Show the project members page
+      summary: 'R305: Project members page'
+      description: 'Show all project members. Access: MEM, COORD'
       tags:
         - 'M03: Project Management'
       parameters:
@@ -481,6 +502,8 @@ paths:
   "/project/{projectId}/addToFavorites":
     put:
       operationId: R306
+      summary: 'R306: Add Favourite Project'
+      description: 'Add project to Favourites. Access: MEM'
       tags:
         - 'M03: Project Management'
       parameters:
@@ -512,6 +535,8 @@ paths:
   "/project/{project}/task-tables":
     get:
       operationId: R401
+      summary: 'R:401: Project Task Tables'
+      description: 'Display projects Task Tables. Access: MEM'
       tags:
         - 'M04: Task Management'
       parameters:
@@ -541,6 +566,8 @@ paths:
           "$ref": "#/components/responses/ModelNotFoundException"
     post:
       operationId: R402
+      summary: 'R402: Create Task Table'
+      description: 'Processes task table creation. Access: COORD'
       tags:
         - 'M04: Task Management'
       parameters:
