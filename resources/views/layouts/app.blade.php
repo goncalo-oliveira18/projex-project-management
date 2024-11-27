@@ -112,7 +112,7 @@
                                 @endif
                             </div>
                         </div>
-                        <a href="/notifications"><i class="fas fa-bell"></i></a>
+                        <a href=""><i class="fas fa-bell"></i></a>
                         <div class="profile-menu">
                             <nav class="profile-dropdown">
                             @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))
