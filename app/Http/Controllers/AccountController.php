@@ -39,11 +39,27 @@ class AccountController extends Controller
     {
         if (Auth::check()) {
             $countries = Country::all();
-            $account = Auth::user(); 
 
+            $account = Auth::user();
+            $account_city = $account->city;
+            $account_country = null;
+            try {
+                if ($account_city !== null) {
+                    $account_country = City::findOrFail($account_city)->country;
+                }
+            } catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => "The Account's country could not be found.",
+                ]);
+                return redirect()->back();
+            }
+            $cities = null;
+            if ($account_country !== null) {
+                $cities = City::where('country', $account_country)->get();
+            }
             $isAdminViewingFromAdmin = false;
-
-            return view('pages.accountEdit', compact('account', 'countries', 'isAdminViewingFromAdmin'));
+            return view('pages.accountEdit', compact('account', 'countries', 'cities', 'isAdminViewingFromAdmin', "account_city", "account_country"));
         }
 
         session()->flash('message', [

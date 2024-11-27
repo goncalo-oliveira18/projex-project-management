@@ -61,9 +61,10 @@
         @endif
 
         <label for="city" class="form-label">City</label>
-        <select id="city" name="city" disabled>
+        <select id="city" name="city" disabled onchange="updateCityId()">
             <option value="">Select a city</option>
         </select>
+        <input type="hidden" id="cityId" name="cityId" value="{{ old('cityId') }}">
         @if ($errors->has('city'))
           <span class="form-error">
               {{ $errors->first('city') }}

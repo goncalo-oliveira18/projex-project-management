@@ -75,17 +75,20 @@
             <select id="country" name="country">
                 <option value="">Select a country</option>
                 @foreach ($countries as $country)
-                    <option value="{{ $country->id }}" {{ old('country', $account->country ?? null) == $country->id ? 'selected' : '' }}>
+                    <option value="{{ $country->id }}" {{ (string) old('country', $account_country ?? null) === (string) $country->id ? 'selected' : '' }}>
                         {{ $country->name }}
                     </option>
-                @endforeach
-            </select>
 
-            <label for="city">City</label>
-            <select id="city" name="city" disabled>
+                @endforeach
+
+            </select>
+            <label for="city" class="form-label">City</label>
+            <select id="city" name="city" disabled onchange="updateCityId()">
                 <option value="">Select a city</option>
             </select>
-            @if ($errors->has('city'))
+            <input type="hidden" id="cityId" name="cityId" value="{{ $account_city}}">
+
+        @if ($errors->has('city'))
                 <span class="error" >{{ $errors->first('city') }}</span>
             @endif
 
