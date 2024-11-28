@@ -16,8 +16,11 @@ document.addEventListener('DOMContentLoaded', function () {
     function favouritesHandler(data, favourite, listener) {
         if (data.success) {
             favourite.removeEventListener('click', listener);
-            favourite.parentElement.classList.add('favorite-project');
             favourite.parentElement.classList.remove('not-favorite-project');
+            const copy = favourite.parentElement.parentElement.cloneNode(true);
+            favourite.parentElement.classList.add('favorite-project');
+            copy.firstElementChild.firstElementChild.remove();
+            document.querySelector('.tab-content.Fav').appendChild(copy);
         }
         createToastNotification(data.success, data.message);
     }
