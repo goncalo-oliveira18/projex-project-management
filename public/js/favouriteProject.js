@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const notFavouriteButtons = document.querySelectorAll('.not-favorite-project');
+    const notFavouriteButtons = document.querySelectorAll('.not-favorite-project > b');
 
 
     notFavouriteButtons.forEach(favourite => {
         const handleFavouriteClick = function (e) {
             e.preventDefault();
-            sendAjaxRequest('put', `/project/${favourite.getAttribute('data-id')}/addToFavorites`, {}, function () {
+            sendAjaxRequest('put', `/project/${favourite.parentElement.getAttribute('data-id')}/addToFavorites`, {}, function () {
                 const data = JSON.parse(this.responseText);
                 favouritesHandler(data, favourite, handleFavouriteClick);
             });
@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function favouritesHandler(data, favourite, listener) {
         if (data.success) {
             favourite.removeEventListener('click', listener);
-            favourite.classList.add('favorite-project');
-            favourite.classList.remove('not-favorite-project');
+            favourite.parentElement.classList.add('favorite-project');
+            favourite.parentElement.classList.remove('not-favorite-project');
         }
         createToastNotification(data.success, data.message);
     }
