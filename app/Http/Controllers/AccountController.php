@@ -232,19 +232,35 @@ class AccountController extends Controller
 
         $user = \App\Models\Account::where($loginField, $credentials['username/email'])->first();
 
-        if ($user && $user->blocked) {
-            return back()->withErrors([
-                'username/email' => 'Your account has been blocked.',
-            ])->onlyInput('username/email');
+        if ($user) {
+            if ($user->blocked) {
+                return back()->withErrors([
+                    'username/email' => 'Your account has been blocked.',
+                ])->onlyInput('username/email');
+            }
+
+            $status = Password::sendResetLink(
+                ['email' => $user->email]
+            );
+
+            if ($status === Password::RESET_LINK_SENT) {
+                session()->flash('message', [
+                    'type' => 'success',
+                    'text' => 'Reset password email sent successfully.',
+                ]);
+                return redirect()->route('login')->with('success', 'Reset password email sent successfully.');
+            } else {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => __($status),
+                ]);
+                return back()->withErrors(['username/email' => [__($status)]]);
+            }
         }
 
-        $status = Password::sendResetLink(
-            ['email' => $user->email]
-        );
-
-        return $status === Password::RESET_LINK_SENT
-            ? redirect()->intended('/login')->with(['status' => __($status)])
-            : back()->withErrors(['username/email' => __($status)]);
+        return back()->withErrors([
+            'username/email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('username/email');
     }
 
     public function resetPassword(Request $request)

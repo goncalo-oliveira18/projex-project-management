@@ -65,10 +65,6 @@ class LoginController extends Controller
             return redirect()->intended('/projects');
         }
 
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'The provided credentials do not match our records.',
-        ]);
         return back()->withErrors([
             'username/email' => 'The provided credentials do not match our records.',
         ])->onlyInput('username/email');
