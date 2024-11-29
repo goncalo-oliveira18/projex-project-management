@@ -182,6 +182,13 @@ CREATE TABLE notification (
     project_event INT REFERENCES project_event(id) CHECK ((type IN('Task_Completed', 'Assigned_Task') AND project_event != NULL) OR project_event IS NULL)
 );
 
+-- R15: recover password
+CREATE TABLE password_reset_tokens (
+    email VARCHAR(255) PRIMARY KEY,
+    token VARCHAR(255) UNIQUE NOT NULL,
+    created_at TIMESTAMP WITHOUT TIME ZONE
+);
+
 
 -----------------------------------------
 -- INDEXES
