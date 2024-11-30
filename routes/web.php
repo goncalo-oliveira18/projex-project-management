@@ -36,15 +36,11 @@ Route::get('/', function () {
 //Route that require not being authenticated
 Route::middleware('guest')->group(function () {
     Route::get('/mainPage', [LoginController::class,'mainPage'])->name('main.page');
-    Route::get('/forgot-password', [AccountController::class,'showForgotPasswordForm'])->name('forgot.password.show');
-    Route::post('/forgot-password', [AccountController::class,'sendRecoverPasswordMail']);
-    Route::get('/reset-password/{token}', [AccountController::class,'showResetPasswordForm'])->name('password.reset');
-    Route::post('/reset-password', [AccountController::class,'resetPassword'])->name('password.update');
 });
 //Routes that require not being authenticated or being an admin
 Route::controller(RegisterController::class)->middleware('admin_or_guest')->group(function () {
-        Route::get('/register', 'showRegistrationForm')->name('register');
-        Route::post('/register', 'register');
+    Route::get('/register', 'showRegistrationForm')->name('register');
+    Route::post('/register', 'register');
 });
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -52,7 +48,13 @@ Route::controller(LoginController::class)->group(function () {
     Route::post('/login', 'authenticate');
     Route::get('/logout', 'logout')->name('logout');
 });
-
+// Forgot password
+Route::controller(AccountController::class)->group(function () {
+    Route::get('/forgot-password', 'showForgotPasswordForm')->name('forgot.password.show');
+    Route::post('/forgot-password', 'sendRecoverPasswordMail');
+    Route::get('/reset-password/{token}', 'showResetPasswordForm')->name('password.reset');
+    Route::post('/reset-password', 'resetPassword')->name('password.update');
+});
 
 //Routes that require authentication
 Route::middleware('auth')->group(function () {

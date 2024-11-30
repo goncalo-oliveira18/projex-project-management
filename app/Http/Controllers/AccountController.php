@@ -212,9 +212,10 @@ class AccountController extends Controller
     }
 
     // Show the forgot password with all related data
-    public function showForgotPasswordForm()
+    public function showForgotPasswordForm(Request $request)
     {
-        return view('auth.forgotPassword');
+        $email = $request->email;
+        return ($email)? view('auth.forgotPassword', compact('email')): view('auth.forgotPassword');
     }
 
     public function showResetPasswordForm(string $token)

@@ -6,16 +6,24 @@
     <form method="POST" action="{{ url('/forgot-password') }}">
         {{ csrf_field() }}
 
-        <div class="form-group">
-            <label for="username_email">Username or E-mail</label>
-            <input id="username_email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
-            @if ($errors->has('username/email'))
-                <span class="form-error">{{ $errors->first('username/email') }}</span>
-            @endif
-        </div>
+        <label for="username/email">Username or E-mail</label>
+        @if(old('username/email'))
+            <input id="username/email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
+        @elseif(!empty($email))
+            <input id="username/email" type="text" name="username/email" value="{{ $email }}" required autofocus>
+        @else
+            <input id="username/email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
+        @endif
+        @if ($errors->has('username/email'))
+            <span class="form-error">{{ $errors->first('username/email') }}</span>
+        @endif
 
         <button type="submit">Send email</button>
-        <a class="btn" href="{{ route('login') }}">Go back</a>
+        @if(Auth::user())
+            <a class="btn" href="{{ route('account.edit') }}">Go back</a>
+        @else
+            <a class="btn" href="{{ route('login') }}">Go back</a>
+        @endif
 
         @if (session('success'))
             <p class="form-success">{{ session('success') }}</p>
