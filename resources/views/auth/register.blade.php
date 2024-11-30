@@ -7,6 +7,7 @@
     @else
         <h2 class="register-title">Register Your ProjeX Account</h2>
     @endif
+    <input type="hidden" id="user_country" value="">
     <form method="POST" action="{{ Auth::check() && Auth::user()->admin ? route('admin.users') : route('register') }}">
         {{ csrf_field() }}
 

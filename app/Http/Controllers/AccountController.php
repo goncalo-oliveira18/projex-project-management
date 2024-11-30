@@ -105,9 +105,26 @@ class AccountController extends Controller
                 });
             }])
             ->get();
-            return view('pages.accountEdit', compact('account', 'projects', 'countries', 'isAdminViewingFromAdmin'));
-        }
 
+            $account_city = $account->city;
+            $account_country = null;
+            try {
+                if ($account_city !== null) {
+                    $account_country = City::findOrFail($account_city)->country;
+                }
+            } catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => "The Account's country could not be found.",
+                ]);
+                return redirect()->back();
+            }
+            $cities = null;
+            if ($account_country !== null) {
+                $cities = City::where('country', $account_country)->get();
+            }
+            return view('pages.accountEdit', compact('account', 'projects', 'countries', 'cities', 'account_city', 'account_country','isAdminViewingFromAdmin'));
+        }
         session()->flash('message', [
             'type' => 'error',
             'text' => 'Unauthorized action.',

@@ -40,6 +40,9 @@
             <script src={{ asset('js/register.js') }} defer></script>
             <script src={{ asset('js/accountEdit.js') }} defer></script>
         @endif
+        @if (Request::is('account/manage/*'))
+            <script src={{ asset('js/register.js') }} defer></script>
+        @endif
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>

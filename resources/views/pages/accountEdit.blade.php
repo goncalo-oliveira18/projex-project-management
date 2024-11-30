@@ -33,7 +33,7 @@
             @if(Auth::user()->admin)
                 <input type="hidden" name="user_id" value="{{ $account->id }}">
             @endif
-
+            <input type="hidden" id="user_country" value="{{ $account_country }}">
             <div class="profile-photo-container">
                 <div class="profile-photo">
                     @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
