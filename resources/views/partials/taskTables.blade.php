@@ -106,6 +106,12 @@
                 <ul id="usersList">
                     <!-- Assigned Users -->
                 </ul>
+                <form id="assignNewUserForm" action="" method="POST">
+                    @csrf
+                    <label for="userEmail" class="form-label">Email</label>
+                    <input type="text" id="userEmail" class="form-control" name="email" name="user" required>
+                    <button type="submit" class="btn btn-success">Assign User</button>
+                </form>
             </div>
         </div>
     </div>

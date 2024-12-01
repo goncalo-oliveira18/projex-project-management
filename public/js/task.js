@@ -84,6 +84,10 @@ function openTaskModal(task, taskId) {
                 }
             })
             .catch(err => console.error('Error fetching users:', err));
+
+        //update taskId
+        const assignForm = document.getElementById('assignNewUserForm');
+        assignForm.action = `/task/${taskId}/assign-user`;
     });
 }
 
