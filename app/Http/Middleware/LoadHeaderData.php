@@ -27,6 +27,7 @@ class LoadHeaderData
             $notifications = Notification::where('emitted_to', Auth::id())
                 ->where('checked',false)
                 ->take(3) // Limit to the latest 3 notifications
+                ->orderBy('create_date', 'desc')
                 ->get();
             View::share(['headerInvitations' => $invitations, 'headerNotifications' => $notifications]);
         }

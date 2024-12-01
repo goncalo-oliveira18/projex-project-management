@@ -74,9 +74,9 @@ class Notification extends Model
                     : "A new member joined a project.";
 
             case NotificationType::Task_Completed:
-                $task = $this->projectEvent?->task()->first();
+                $task = $this->projectEvent->getTask;
                 return $task
-                    ? "The task '{$task->name}' has been completed in project '{$task->project->name}'."
+                    ? "The task '{$task->name}' has been completed in project '{$this->getProject->name}'."
                     : "A task has been completed.";
 
             case NotificationType::Assigned_Task:
