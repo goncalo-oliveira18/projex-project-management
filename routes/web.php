@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -66,6 +67,10 @@ Route::middleware('auth')->group(function () {
         Route::patch('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
+    });
+    // Notifications
+    Route::controller(NotificationController::class)->group(function () {
+        Route::patch('/notifications/{notification}/check', 'check')->where('notification', '[0-9]+')->name('notification.check');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {

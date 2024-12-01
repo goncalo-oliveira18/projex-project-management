@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Task;
+use App\Models\TaskTable;
+use App\Models\Project;
 
 enum EventType: string {
     case Task_Created = 'Task_Created';
@@ -52,4 +55,15 @@ class ProjectEvent extends Model
             'id',
         );
     }
+
+    public function project()
+    {
+        $task = $this->task()->first();
+        if ($task && $task->taskTable) {
+            return $task->taskTable->getProject();
+        }
+
+        return null;
+    }
+
 }

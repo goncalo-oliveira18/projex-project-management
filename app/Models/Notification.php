@@ -26,17 +26,30 @@ class Notification extends Model
         'emmited_to',
         'project',
         'project_event',
+        'checked',
     ];
 
     protected $casts = [
         'create_date' => 'date',
         'type' => NotificationType::class,
+        'checked' => 'boolean',
     ];
 
-    public function project()
+    public function getProject()
     {
-        return $this->belongsTo(Project::class, 'project');
+        if ($this->project) {
+            return $this->belongsTo(Project::class, 'project')->first();
+        }
+
+        if ($this->project_event) {
+            $projectEvent = $this->projectEvent()->first();
+
+            return $projectEvent ? $projectEvent->project() : null;
+        }
+
+        return null;
     }
+
 
     public function projectEvent()
     {

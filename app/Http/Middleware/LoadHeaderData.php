@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Notification;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,7 +24,11 @@ class LoadHeaderData
                 ->where('accepted',false)
                 ->take(3) // Limit to the latest 3 invitations
                 ->get();
-            View::share('headerInvitations', $invitations);
+            $notifications = Notification::where('emitted_to', Auth::id())
+                ->where('checked',false)
+                ->take(3) // Limit to the latest 3 notifications
+                ->get();
+            View::share(['headerInvitations' => $invitations, 'headerNotifications' => $notifications]);
         }
 
         return $next($request);

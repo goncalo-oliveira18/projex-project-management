@@ -177,7 +177,8 @@ CREATE TABLE notification (
     type NotificationType NOT NULL,
     create_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (create_date <= CURRENT_TIMESTAMP),
     viewed BOOLEAN NOT NULL DEFAULT FALSE,
-    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+    emitted_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+    checked BOOLEAN NOT NULL DEFAULT FALSE,
     project INT REFERENCES project(id) CHECK ((type IN('Coordinator_Change', 'Accepted_Invite') AND project != NULL) OR project IS NULL),
     project_event INT REFERENCES project_event(id) CHECK ((type IN('Task_Completed', 'Assigned_Task') AND project_event != NULL) OR project_event IS NULL)
 );
@@ -188,7 +189,7 @@ CREATE TABLE notification (
 -----------------------------------------
 
 
-CREATE INDEX notification_user ON notification USING btree(emmited_to);
+CREATE INDEX notification_user ON notification USING btree(emitted_to);
 
 
 CREATE INDEX comments_task ON comment USING btree(task);
@@ -535,7 +536,7 @@ BEGIN
             VALUES (rec, NEW.id, 'Task_Completed')
                 RETURNING id INTO event;
 
-            INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+            INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
             VALUES ('Task_Completed', CURRENT_DATE, FALSE, rec, event);
 
         END LOOP;
@@ -587,7 +588,7 @@ BEGIN
     FOR rec IN
     SELECT project_member.account FROM project_member WHERE project = NEW.id
         LOOP
-            INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+            INSERT INTO notification (type, create_date, viewed, emitted_to, project)
             VALUES ('Coordinator_Change', CURRENT_DATE, FALSE, rec, NEW.id);
 
         END LOOP;
@@ -623,7 +624,7 @@ BEGIN
     VALUES (NEW.account, NEW.task, 'Task_Assigned')
     RETURNING id INTO event;
 
-INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
 VALUES ('Assigned_Task', CURRENT_DATE, FALSE, NEW.account, event);
 
 END IF;
@@ -649,7 +650,7 @@ INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
 FOR rec IN
 SELECT project_member.account FROM project_member WHERE project = NEW.project
     LOOP
-INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+INSERT INTO notification (type, create_date, viewed, emitted_to, project)
 VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, NEW.account, NEW.project);
 END LOOP;
 RETURN NEW;

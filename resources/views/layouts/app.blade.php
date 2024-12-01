@@ -115,7 +115,31 @@
                                 @endif
                             </div>
                         </div>
-                        <a href=""><i class="fas fa-bell"></i></a>
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-toggle">
+                                <i class="fas fa-bell"></i>
+                            </a>
+                            <div class="dropdown-content notifications-dropdown">
+                                @if ($headerNotifications->isEmpty())
+                                    <p>No new Notifications.</p>
+                                @else
+                                    @foreach ($headerNotifications as $notification)
+                                        <div class="notification-item">
+                                            <p>{{ $notification->type}}</p>
+                                            <p>{{ $notification->getProject->name }}</p>
+                                            <div class="notification-actions">
+                                                <form action="{{ route('notification.check', $notification->id) }}" method="POST" class="decline-form">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all Notifications...</a>
+                                @endif
+                            </div>
+                        </div>
                         <div class="profile-menu">
                             <nav class="profile-dropdown">
                             @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))

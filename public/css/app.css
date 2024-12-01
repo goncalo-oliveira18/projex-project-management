@@ -153,7 +153,7 @@ body {
     display: inline-block;
   }
 
-  .invitations-dropdown {
+  .invitations-dropdown, .notifications-dropdown {
     position: absolute;
     background-color: white;
     border: 1px solid var(--border);
@@ -169,23 +169,23 @@ body {
     }
   }
 
-  .dropdown:hover .invitations-dropdown{
+  .dropdown:hover .invitations-dropdown, .dropdown:hover .notifications-dropdown{
     display: block;
   }
 
-  .invitation-item {
+  .invitation-item, .notification-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
   }
 
-  .invitation-item p {
+  .invitation-item p, .notification-item p {
     margin: 0;
     font-size: 14px;
   }
 
-  .invitation-actions {
+  .invitation-actions, .notification-actions {
     display: flex;
     gap: 10px;
     * {
