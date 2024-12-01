@@ -50,6 +50,9 @@
             <div class="modal-header">
                 <h2 id="taskTitleModal"></h2>
                 <div class="modal-actions">
+                    <button class="icon-button" id="viewUsersButton">
+                        <i class="fa fa-users"></i>
+                    </button>
                     <a href="#" id="editTaskLink" class="icon-button">
                         <i class="fa fa-pencil"></i>
                     </a>
@@ -87,6 +90,25 @@
         </div>
     </div>
 
+
+    <!-- Assigned Users Modal -->
+    <div id="viewUsersModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Assigned Users</h2>
+                <div class="modal-actions">
+                    <button class="icon-button close-modal" id="closeViewUsersModal">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <ul id="usersList">
+                    <!-- Assigned Users -->
+                </ul>
+            </div>
+        </div>
+    </div>
 
     <!-- Edit Task Modal -->
     <div id="editTaskModal" class="modal">

@@ -22,6 +22,10 @@ function openTaskModal(task, taskId) {
     const editModal = document.getElementById('editTaskModal');
     const editTaskForm = document.getElementById('editTaskForm');
 
+    const viewUsersButton = document.getElementById('viewUsersButton');
+    const viewUsersModal = document.getElementById('viewUsersModal');
+    const usersList = document.getElementById('usersList');
+
     taskTitle.textContent = task.name;
     taskDescription.textContent = task.description;
     taskStartDate.textContent = task.start_date;
@@ -55,6 +59,32 @@ function openTaskModal(task, taskId) {
         modal.style.display = 'none';
         editModal.style.display = 'block';
     });
+
+    viewUsersButton.replaceWith(viewUsersButton.cloneNode(true));
+    const newViewUsersButton = document.getElementById('viewUsersButton');
+    newViewUsersButton.addEventListener('click', function () {
+        modal.style.display = 'none';
+        viewUsersModal.style.display = 'block';
+
+        usersList.innerHTML = '';
+
+        fetch(`/task/${taskId}/users`)
+            .then(response => response.json())
+            .then(users => {
+                if (users.length === 0) {
+                    const noUsersItem = document.createElement('li');
+                    noUsersItem.textContent = 'No users assigned to this task.';
+                    usersList.appendChild(noUsersItem);
+                } else {
+                    users.forEach(user => {
+                        const userItem = document.createElement('li');
+                        userItem.textContent = `${user.name} - ${user.email}`;
+                        usersList.appendChild(userItem);
+                    });
+                }
+            })
+            .catch(err => console.error('Error fetching users:', err));
+    });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -70,6 +100,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
     const closeCreateModal = document.getElementById('closeCreateModal');
 
+    //const viewUsersButton = document.getElementById('viewUsersButton');
+    const viewUsersModal = document.getElementById('viewUsersModal');
+    //const usersList = document.getElementById('usersList');
+    const closeUsersModal = document.getElementById('closeViewUsersModal');
+
     closeModal.addEventListener('click', () => {
         modal.style.display = 'none';
     });
@@ -81,12 +116,16 @@ document.addEventListener('DOMContentLoaded', function () {
     closeCreateModal.addEventListener('click', () => {
         createModal.style.display = 'none';
     });
+    closeUsersModal.addEventListener('click', () =>{
+        viewUsersModal.style.display ='none';
+    });
 
 
     function closeAllModals() {
         modal.style.display = 'none';
         editModal.style.display = 'none';
         createModal.style.display = 'none';
+        viewUsersModal.style.display = 'none';
     }
     
     document.addEventListener('keydown', function (e) {

@@ -413,4 +413,13 @@ class TaskController extends Controller
 
         return response()->json(['success' => 'Task position updated successfully.']);
     }
+
+    public function usersAssigned($taskId){
+
+        $task = Task::findOrFail($taskId);
+        $users = $task->accounts()->get();
+        return response()->json($users);
+
+    }
+
 }
