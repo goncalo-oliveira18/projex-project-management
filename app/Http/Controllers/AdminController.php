@@ -31,7 +31,7 @@ class AdminController extends Controller
                                 })
                                 ->with('accountImage')
                                 ->paginate(10, ['*'], 'blocked_users');
-            $projects = Project::where('title', 'ILIKE', '%' . $search . '%')
+            $projects = Project::where('name', 'ILIKE', '%' . $search . '%')
             ->orWhere('description', 'ILIKE', '%' . $search . '%')
             ->paginate(10);
         } else {
@@ -39,22 +39,24 @@ class AdminController extends Controller
             $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
             $projects = Project::orderBy('id', 'asc')->paginate(10);
         }
+
+        $users = $users ?? collect();
+        $blocked_users = $blocked_users ?? collect();
+        $projects = $projects ?? collect();
     
         return view('pages.admin', compact('users', 'search', 'projects', 'blocked_users'));
     }
 
-    public function listProjects(Request $request)
+    public function searchProjects(Request $request)
     {
         $search = $request->input('search', '');
-        if ($search) {
-            $projects = Project::where('title', 'ILIKE', '%' . $search . '%')
-                ->orWhere('description', 'ILIKE', '%' . $search . '%')
-                ->paginate(10);
-        } else {
-            $projects = Project::orderBy('id', 'asc')->paginate(10);
-        }
+        $projects = Project::where('name', 'ILIKE', '%' . $search . '%')
+            ->orWhere('description', 'ILIKE', '%' . $search . '%')
+            ->paginate(10);
+            $users = $users ?? collect();
+            $blocked_users = $blocked_users ?? collect();
 
-        return view('pages.admin', compact('projects', 'search'));
+        return view('pages.admin', compact('projects', 'users', 'blocked_users', 'search'));
     }
 
     public function searchAjax(Request $request)
@@ -77,6 +79,17 @@ class AdminController extends Controller
                 ->get();
             return response()->json(['users' => $users]);
         }
+    }
+
+    public function searchProjectsAjax(Request $request)
+    {
+        $search = $request->input('search', '');
+        $projects = Project::where('name', 'ILIKE', '%' . $search . '%')
+                        ->orWhere('description', 'ILIKE', '%' . $search . '%')
+                        ->orderBy('id', 'asc')
+                        ->get();
+
+        return response()->json(['projects' => $projects]);
     }
 
 
@@ -113,10 +126,21 @@ class AdminController extends Controller
         return redirect()->back()->with('success', $message);
     }
 
-    public function projectDetails($id)
+    public function listProjects(Request $request)
     {
-        $project = Project::findOrFail($id);
-        return view('pages.project', compact('project'));
+        $search = $request->input('search', '');
+        $projects = Project::query();
+
+        if ($search) {
+            $projects = $projects->where('name', 'ILIKE', '%' . $search . '%')
+                                ->orWhere('description', 'ILIKE', '%' . $search . '%');
+        }
+
+        $projects = $projects->orderBy('id', 'asc')->paginate(10);
+
+        return view('pages.admin', compact('projects', 'search'));
     }
+
+    
 
 }
