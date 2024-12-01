@@ -40,22 +40,6 @@
     margin: 0;
 }
 
-.modal-actions .icon-button {
-    background: none;
-    border: none;
-    line-height: normal;
-    i {
-        font-size: 18px;
-    }
-    color: var(--primary);
-    cursor: pointer;
-    margin-left: 10px;
-}
-
-.modal-actions .icon-button:hover {
-    color: #0056b3; 
-}
-
 .modal-body {
     margin-top: 20px;
     font-size: 14px; 

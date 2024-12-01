@@ -1069,6 +1069,21 @@ input[type='text'].search:focus {
   }
 }
 
+.modal-actions .icon-button, #coordinatorChangeButton {
+  background: none;
+  border: none;
+  line-height: normal;
+  i {
+    font-size: 18px;
+  }
+  color: var(--primary);
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.modal-actions .icon-button:hover, #coordinatorChangeButton:hover {
+  color: #0056b3;
+}
 /*Project Members Page */
 #project-members{
   height: 100%;

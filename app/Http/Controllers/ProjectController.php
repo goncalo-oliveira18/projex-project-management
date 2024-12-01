@@ -195,7 +195,10 @@ class ProjectController extends Controller
         $user->projects()->updateExistingPivot($project->id, [
             'is_favourite' => true,
         ]);
-
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project added to favourites successfully.',
+        ]);
         return response()->json([
             'success' => true,
             'message' => 'Project added to favourites successfully.',
@@ -223,5 +226,42 @@ class ProjectController extends Controller
     public function destroy(Project $project)
     {
         //
+    }
+    public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back()->with('success', 'The requested project could not be found');
+        }
+        try {
+            $newCoordinator = Account::findOrFail($newCoordinatorId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested account could not be found.',
+            ]);
+            return redirect()->back()->with('success', 'The requested account could not be found');
+        }
+        try {
+            $this->authorize('changeCoordinator', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back()->with('success', 'Failed changing project coordinator');
+        }
+        $project->update(['project_coordinator_id' => $newCoordinator->id]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project coordinator changed successfully.',
+        ]);
+        return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 }
