@@ -166,6 +166,71 @@
 
     </div>
 
+    <div class="management-section">
+            <div class="add-project">
+                <h1>Manage Projects</h1>
+                
+            </div>
+
+            <section class="searchBox searchProjects">
+                <form id="search-form" action="{{ route('admin.projects') }}" method="GET">
+                    <div class="search-box-input">
+                        <input
+                            type="text"
+                            id="search-input-projects"
+                            class="search"
+                            name="search"
+                            value="{{ $search ?? '' }}"
+                            placeholder="Search projects..."
+                            autocomplete="off"
+                            style="padding-right: 30px;"
+                        >
+                        <i
+                            class="fa fa-times-circle clear-icon"
+                            id="clear-input-projects"
+                            style="display: {{ $search ? 'block' : 'none' }};">
+                        </i>
+                    </div>
+                </form>
+            </section>
+
+            <div class="dynamic-content">
+                <table id="all_projects">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($projects as $key => $project)
+                            <tr>
+                                <td>{{ $projects->firstItem() + $key }}</td>
+                                <td>{{ $project->name }}</td>
+                                <td>{{ Str::limit($project->description, 50) }}</td>
+                                <td>
+                                    
+                                <form action="{{ route('project.show', $project->id) }}" method="GET" style="display:inline;">
+                                <button type="submit" class="btn btn-info">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                    
+
+                                    
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="pag_projects" class="pagination">
+                {{ $projects->appends(request()->query())->links() }}
+            </div>
+        </div>
+    </div>
 
 
     <div id="pag_all" class="pagination">

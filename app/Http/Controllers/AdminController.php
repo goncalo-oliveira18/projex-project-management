@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Account;
+use App\Models\Project;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -30,12 +31,30 @@ class AdminController extends Controller
                                 })
                                 ->with('accountImage')
                                 ->paginate(10, ['*'], 'blocked_users');
+            $projects = Project::where('title', 'ILIKE', '%' . $search . '%')
+            ->orWhere('description', 'ILIKE', '%' . $search . '%')
+            ->paginate(10);
         } else {
             $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'all_users');
             $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
+            $projects = Project::orderBy('id', 'asc')->paginate(10);
         }
     
-        return view('pages.admin', compact('users', 'search', 'blocked_users'));
+        return view('pages.admin', compact('users', 'search', 'projects', 'blocked_users'));
+    }
+
+    public function listProjects(Request $request)
+    {
+        $search = $request->input('search', '');
+        if ($search) {
+            $projects = Project::where('title', 'ILIKE', '%' . $search . '%')
+                ->orWhere('description', 'ILIKE', '%' . $search . '%')
+                ->paginate(10);
+        } else {
+            $projects = Project::orderBy('id', 'asc')->paginate(10);
+        }
+
+        return view('pages.admin', compact('projects', 'search'));
     }
 
     public function searchAjax(Request $request)
@@ -59,6 +78,7 @@ class AdminController extends Controller
             return response()->json(['users' => $users]);
         }
     }
+
 
     public function blockAccount($id)
     {
@@ -93,6 +113,10 @@ class AdminController extends Controller
         return redirect()->back()->with('success', $message);
     }
 
-    
+    public function projectDetails($id)
+    {
+        $project = Project::findOrFail($id);
+        return view('pages.project', compact('project'));
+    }
 
 }
