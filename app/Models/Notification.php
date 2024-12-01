@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 enum NotificationType: string {
     case Coordinator_Change = 'Coordinator_Change';
@@ -23,7 +24,7 @@ class Notification extends Model
         'type',
         'create_date',
         'viewed',
-        'emmited_to',
+        'emitted_to',
         'project',
         'project_event',
         'checked',
@@ -58,7 +59,37 @@ class Notification extends Model
 
     public function emittedTo()
     {
-        return $this->belongsTo(Account::class, 'emmited_to');
+        return $this->belongsTo(Account::class, 'emitted_to');
     }
+
+    public function description(): string
+    {
+        switch ($this->type) {
+            case NotificationType::Coordinator_Change:
+                return "The project coordinator has been changed.";
+
+            case NotificationType::Accepted_Invite:
+                $project = $this->getProject();
+                return $project
+                    ? "A new member joined the project '{$project->name}'."
+                    : "A new member joined a project.";
+
+            case NotificationType::Task_Completed:
+                $task = $this->projectEvent?->task()->first();
+                return $task
+                    ? "The task '{$task->name}' has been completed in project '{$task->project->name}'."
+                    : "A task has been completed.";
+
+            case NotificationType::Assigned_Task:
+                $task = $this->projectEvent->getTask;
+                return $task
+                    ? "You were assigned to task '{$task->name}' in project '{$this->getProject->name}'."
+                    : "A task has been assigned.";
+
+            default:
+                return "Notification received.";
+        }
+    }
+
 }
 

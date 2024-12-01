@@ -26,7 +26,6 @@ class NotificationController extends Controller
             ]);
             return redirect()->back();
         }
-        // Mark the notification as checked
         $notification->update(['checked' => true]);
 
         session()->flash('message', [

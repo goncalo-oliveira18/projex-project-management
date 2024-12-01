@@ -125,8 +125,7 @@
                                 @else
                                     @foreach ($headerNotifications as $notification)
                                         <div class="notification-item">
-                                            <p>{{ $notification->type}}</p>
-                                            <p>{{ $notification->getProject->name }}</p>
+                                            <p>{{ $notification->description() }}</p>
                                             <div class="notification-actions">
                                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST" class="decline-form">
                                                     @csrf
@@ -136,7 +135,7 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all Notifications...</a>
+                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all notifications...</a>
                                 @endif
                             </div>
                         </div>

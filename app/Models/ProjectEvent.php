@@ -41,7 +41,7 @@ class ProjectEvent extends Model
         return $this->belongsTo(Account::class, 'account');
     }
 
-    public function task()
+    public function getTask()
     {
         return $this->belongsTo(Task::class, 'task');
     }
@@ -58,7 +58,7 @@ class ProjectEvent extends Model
 
     public function project()
     {
-        $task = $this->task()->first();
+        $task = $this->getTask()->first();
         if ($task && $task->taskTable) {
             return $task->taskTable->getProject();
         }
