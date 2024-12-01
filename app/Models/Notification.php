@@ -38,8 +38,8 @@ class Notification extends Model
 
     public function getProject()
     {
-        if ($this->project) {
-            return $this->belongsTo(Project::class, 'project')->first();
+        if (!is_null($this->project)) {
+            return $this->belongsTo(Project::class, 'project');
         }
 
         if ($this->project_event) {
@@ -47,7 +47,6 @@ class Notification extends Model
 
             return $projectEvent ? $projectEvent->project() : null;
         }
-
         return null;
     }
 
@@ -69,7 +68,7 @@ class Notification extends Model
                 return "The project coordinator has been changed.";
 
             case NotificationType::Accepted_Invite:
-                $project = $this->getProject();
+                $project = $this->getProject;
                 return $project
                     ? "A new member joined the project '{$project->name}'."
                     : "A new member joined a project.";

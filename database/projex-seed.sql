@@ -646,13 +646,13 @@ DECLARE
 notification_id INT;
     rec INT;
 BEGIN
-INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
 FOR rec IN
 SELECT project_member.account FROM project_member WHERE project = NEW.project
     LOOP
 INSERT INTO notification (type, create_date, viewed, emitted_to, project)
-VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, NEW.account, NEW.project);
+VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, rec, NEW.project);
 END LOOP;
+INSERT INTO project_member (account, project) VALUES (NEW.account, NEW.project);
 RETURN NEW;
 END
 $$ LANGUAGE plpgsql;

@@ -59,6 +59,27 @@
                 @endforeach
             </ul>
         @endif
+    </div>
+    <div class="notifications-section">
+        <h2>Pending Notifications</h2>
+        @if($notifications->isEmpty())
+            <p class="no-invitations">You have no pending notifications.</p>
+        @else
+            <ul class="notifications-list">
+                @foreach($notifications as $notification)
+                    <li class="notification-item">
+                        <p class="notification-description">{{ $notification->description()}}</p>
+                        <div class="notification-actions">
+                            <form action="{{ route('notification.check', $notification->id) }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                            </form>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
 
     </div>
 </section>
