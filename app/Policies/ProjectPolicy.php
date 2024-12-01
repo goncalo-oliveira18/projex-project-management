@@ -73,4 +73,12 @@ class ProjectPolicy
         return $this->coordinatorAccess($account, $project) && ($project->members->contains('id', request()->account));
     }
 
+    /**
+     * Determine whether the user can change the project description
+     */
+    public function changeDescription(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project);
+    }
+
 }

@@ -264,4 +264,36 @@ class ProjectController extends Controller
         ]);
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
+
+    public function changeDescription(Request $request, $projectId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back()->with('success', 'The requested project could not be found');
+        }
+        try {
+            $this->authorize('changeDescription', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back()->with('success', 'Failed changing project description');
+        }
+        $request->validate([
+            'description' => 'nullable|string|max:500',
+        ]);
+        $project->update(['description' => $request->description]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project description changed successfully.',
+        ]);
+        return redirect()->back()->with('success', 'Project description changed successfully');
+    }
 }

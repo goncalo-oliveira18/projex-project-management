@@ -8,11 +8,31 @@
     </div>
     <div class="project-details-container">
         <h2 class="project-title">{{ $project->name }}</h2>
+        <div id="project-description-container">
+            <strong>Description:</strong>
+            @if($isCoordinator)
+                <a href="#" id="edit-description-icon" class="projectMembersIcon icon-button">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+            <div id="description-display" style="display: block;">
+                <p>{{ $project->description }}</p>
+            </div>
+
+            @if($isCoordinator)
+                <form id="description-form" style="display: none;" action="{{ route('project.changeDescription', ['project' => $project->id]) }}" method="POST">
+                    @csrf
+                    <textarea id="description-input" name="description" rows="4" style="width: 100%;" required>{{ $project->description }}</textarea>
+                    <button type="submit" id="save-description">Save</button>
+                    <button type="button" id="cancel-edit-description">Cancel</button>
+                </form>
+            @endif
+        </div>
         <p class="project-coordinator">
             <strong>Coordinator:</strong>
             <span id="current-coordinator">{{ $project->coordinator->name }}</span>
             @if($isCoordinator)
-                <a href="#" id="editCoordinatorIcon" class="icon-button">
+                <a href="#" id="editCoordinatorIcon"  class="projectMembersIcon icon-button">
                     <i class="fa fa-pencil"></i>
                 </a>
             @endif
@@ -35,7 +55,7 @@
                         <form id="change-coordinator-form" method="POST" class="confirmation">
                             @csrf
                             @method('PUT')
-                            <button type="submit" id="coordinatorChangeButton" class="icon-button icon-button confirm-action">
+                            <button type="submit" id="coordinatorChangeButton"  class="projectMembersIcon icon-button confirm-action">
                                 <i class="fa fa-exchange"></i>
                             </button>
                         </form>
