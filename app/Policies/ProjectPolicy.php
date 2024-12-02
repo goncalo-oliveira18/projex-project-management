@@ -104,7 +104,6 @@ class ProjectPolicy
      */
     public function postMessage(Account $account, Project $project): bool
     {
-        Log::info("Authorized to post message? " . $this->memberAccess($account, $project));
         return $this->memberAccess($account, $project);
     }
 }

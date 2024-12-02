@@ -94,6 +94,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (xhr.status === 200) {
                 resetForm(form);
                 createToastNotification(true, response.message);
+                cancelEditDescriptionButton.click();
+
             } else if (xhr.status === 422) {
                 if (response.errors) {
                     showValidationErrors(form, response.errors);

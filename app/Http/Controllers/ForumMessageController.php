@@ -25,7 +25,6 @@ class ForumMessageController extends Controller
             return redirect()->back();
         }
         $messages = $project->forumMessages()->get();
-        Log::info("Messages: " . $messages);
         $messagesWithAccount = $messages->map(function ($message) {
             return [
                 'id' => $message->id,
@@ -48,7 +47,7 @@ class ForumMessageController extends Controller
                 'type' => 'error',
                 'text' => 'The requested project could not be found.',
             ]);
-            return response()->json(['error' => 'The requested project could not be found.'], 500);
+            return response()->json(['error' => 'The requested project could not be found.'], 404);
         }
         try {
             $this->authorize('postMessage', $project);
@@ -69,7 +68,6 @@ class ForumMessageController extends Controller
             'content' => $request->messageContent,
             'create_date' => now(),
         ]);
-        Log::info("Successfully created message");
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Message posted successfully.',

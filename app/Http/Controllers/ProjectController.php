@@ -334,7 +334,8 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'The requested project could not be found.',
             ]);
-            return redirect()->back()->with('success', 'The requested project could not be found');
+            return response()->json(['error' => 'The requested project could not be found.'], 404);
+
         }
         try {
             $this->authorize('changeDescription', $project);
@@ -344,17 +345,13 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
-            return redirect()->back()->with('success', 'Failed changing project description');
+            return response()->json(['error' => 'Failed changing project description.'], 403);
         }
         $request->validate([
             'description' => 'nullable|string|max:500',
         ]);
         $project->update(['description' => $request->description]);
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Project description changed successfully.',
-        ]);
-        return redirect()->back()->with('success', 'Project description changed successfully');
+        return response()->json(['success' => true, 'message' => 'Project description changed successfully']);
     }
 
     public function showForumPage(Request $request, $projectId)
