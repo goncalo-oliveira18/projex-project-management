@@ -85,6 +85,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/project/{project}/changeCoordinator/{account}', 'changeCoordinator')->where('project', '[0-9]+')->where('account', '[0-9]+')->name('project.changeCoordinator');
         Route::post('/project/{project}/changeDescription', 'changeDescription')->where('project', '[0-9]+')->name('project.changeDescription');
         Route::get('/project/{project}/forum', 'showForumPage')->where('project', '[0-9]+')->name('project.forum');
+        Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
+
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {

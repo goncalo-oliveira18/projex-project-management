@@ -67,7 +67,7 @@
 
     <div class="project-members">
         <h3>Project Members</h3>
-        <table class="project-members-table">
+        <table id="project-members-table">
             <thead>
             <tr>
                 <th>Name</th>
@@ -76,9 +76,24 @@
             </thead>
             <tbody>
             @foreach ($project->members as $member)
-                <tr onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">
-                    <td>{{ $member->name }}</td>
-                    <td>{{ $member->email }}</td>
+                <tr>
+                    <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
+                    <td>
+                        {{ $member->email }}
+                        @if($isCoordinator)
+                            <form class="remove-member-form confirmation"
+                                  method="POST"
+                                  action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $member->id]) }}"
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="projectMembersIcon icon-button confirm-action"
+                                        title="Remove Member">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+                            </form>
+
+                        @endif
+                    </td>
                 </tr>
             @endforeach
             </tbody>

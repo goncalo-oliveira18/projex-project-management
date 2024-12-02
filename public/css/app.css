@@ -1098,6 +1098,16 @@ input[type='text'].search:focus {
   cursor: pointer;
   transition: background-color 0.3s;
 }
+.remove-member-form{
+  display: inline-block;
+  float: right;
+}
+.project-members > #project-members-table .remove-member-form > button{
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--error-primary);
+}
 
 #save-description:hover, #cancel-edit-description:hover  {
   background-color: var(--secondary);
