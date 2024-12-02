@@ -7,9 +7,11 @@
     </div>
 
     <!-- Tabs para Users e Projects -->
-    <div class="tabs">
-        <button class="tab-button" onclick="showTab('users')" id="default-tab">Users</button>
-        <button class="tab-button" onclick="showTab('projects')">Projects</button>
+    <div id="admin-tabs-container">
+        <div class="admin-tabs">
+            <button class="admin-tab-button active" data-tab="admin-details-form" onclick="showTab('users')" id="default-tab">Users</button>
+            <button class="admin-tab-button" data-tab="password-form" onclick="showTab('projects')">Projects</button>
+        </div>
     </div>
 
     <!-- Conteúdo das Tabs -->
@@ -243,8 +245,8 @@
         function showTab(tab) {
             var usersTab = document.getElementById("users-tab");
             var projectsTab = document.getElementById("projects-tab");
-            var usersButton = document.querySelector('.tab-button:nth-child(1)');
-            var projectsButton = document.querySelector('.tab-button:nth-child(2)');
+            var usersButton = document.querySelector('.admin-tab-button:nth-child(1)');
+            var projectsButton = document.querySelector('.admin-tab-button:nth-child(2)');
 
             if (tab === 'users') {
                 usersTab.style.display = "block";
