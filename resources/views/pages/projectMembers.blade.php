@@ -76,7 +76,7 @@
             </thead>
             <tbody>
             @foreach ($project->members as $member)
-                <tr>
+                <tr onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">
                     <td>{{ $member->name }}</td>
                     <td>{{ $member->email }}</td>
                 </tr>

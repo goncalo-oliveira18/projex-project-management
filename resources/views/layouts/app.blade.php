@@ -18,7 +18,7 @@
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
-        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*'))
+        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -55,7 +55,7 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
@@ -64,9 +64,9 @@
         @endif
         @if (Request::is('project/*/projectMembers') && $isCoordinator )
             <script src="{{ asset('js/utils.js') }}" defer></script>
-            <script src="{{ asset('js/projectMembers.js') }}" defer></script>
+            <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && $isCoordinator && !Request::is('project/*/projectMembers'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
 

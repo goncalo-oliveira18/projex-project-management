@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
+use App\Models\Country;
 use App\Models\Project;
 use App\Models\TaskTable;
 use Illuminate\Http\Request;
@@ -180,6 +182,42 @@ class ProjectController extends Controller
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
     }
+
+    public function showMemberPage(Project $project, Account $member)
+    {
+        if(Auth::check()) {
+            try {
+                $this->authorize('view', $project);
+            } catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Unauthorized action.',
+                ]);
+                return redirect()->back();
+            }
+            if ($project->members->contains($member)) {
+                $city = $member->city ? City::find($member->city) : null;
+                $country = $city ? Country::find($city->country) : null;
+                $accountImage = $member->accountImage ?? null;
+                $account = $member;
+                return view('pages.accountpage', compact('project','account', 'accountImage', 'city', 'country'));
+            }
+            else {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'The requested user could not be found.',
+                ]);
+                return redirect()->back();
+            }
+        }
+
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Not logged-in.',
+        ]);
+        return view('pages.mainPage');
+    }
+
     public function addToFavourites(Request $request, $projectId)
     {
         $user = Auth::user();
