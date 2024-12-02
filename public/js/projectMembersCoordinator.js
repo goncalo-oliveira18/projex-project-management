@@ -35,8 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const updateFormAction = () => {
         const selectedCoordinatorId = newCoordinatorSelect.value;
 
-        const newAction = `/project/${projectId}/changeCoordinator/${selectedCoordinatorId}`;
-        changeCoordinatorForm.action = newAction;
+        changeCoordinatorForm.action = `/project/${projectId}/changeCoordinator/${selectedCoordinatorId}`;
     };
 
     updateFormAction();
