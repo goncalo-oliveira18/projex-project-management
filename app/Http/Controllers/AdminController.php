@@ -15,7 +15,8 @@ class AdminController extends Controller
     public function listUsers(Request $request, $search = '')
     {
         $search = $request->input('search', '');
-        if ($search) {
+        $activeTab = $request->input('tab', 'users');
+        if ($search) {  
             $users =  Account::where('id', '!=', 0)->where(function ($query) use ($search) {
                                 $query->where('name', 'ILIKE', '%' . $search . '%');
                                     //->orWhere('email', 'ILIKE', '%' . $search . '%')
@@ -44,7 +45,7 @@ class AdminController extends Controller
         $blocked_users = $blocked_users ?? collect();
         $projects = $projects ?? collect();
     
-        return view('pages.admin', compact('users', 'search', 'projects', 'blocked_users'));
+        return view('pages.admin', compact('users', 'search', 'projects', 'blocked_users', 'activeTab'));
     }
 
 

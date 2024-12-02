@@ -26,6 +26,7 @@
 
             <section class="searchBox searchUsers">
                 <form id="search-form" action="{{ route('admin.users') }}" method="GET">
+                    <input type="hidden" name="tab" value="users">
                     <div class="search-box-input">
                         <input
                             type="text"
@@ -185,6 +186,7 @@
 
             <section class="searchBox searchUsers">
                 <form id="search-form" action="{{ route('admin.users') }}" method="GET">
+                    <input type="hidden" name="tab" value="projects">
                     <div class="search-box-input">
                         <input
                             type="text"
@@ -275,6 +277,10 @@
                 projectsButton.classList.add('active');
                 usersButton.classList.remove('active');
             }
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('tab', tab);
+            window.history.replaceState({}, '', url);
         }
 
         function showTable(type) {
@@ -301,13 +307,15 @@
 
 
         window.onload = function() {
-            var defaultTab = document.getElementById("default-tab");
-            if (defaultTab) {
-                showTab('users');
-            }
-
             const urlParams = new URLSearchParams(window.location.search);
+            const activeTab = urlParams.get('tab') || 'users'; // Define 'users' como padrão
+
+            showTab(activeTab);
+
+
             const type = urlParams.get('filter') || 'all';
+            showTable(type);
+
             const pagAllLinks = document.querySelectorAll('#pag_all a');
             const pagBlockedLinks = document.querySelectorAll('#pag_blocked a');
             pagAllLinks.forEach(link => {
@@ -321,8 +329,18 @@
                 url.searchParams.set('filter', 'blocked');
                 link.href = url.toString();
             });
-            showTable(type);
+            
         };
+
+        function loadTabContent(tabName) {
+            const tabContent = document.getElementById('tab-content');
+            fetch(`/admin?tab=${tabName}`)
+                .then(response => response.text())
+                .then(html => {
+                    tabContent.innerHTML = html;
+                })
+                .catch(error => console.error('Error loading tab:', error));
+        }
 
     </script>
 
