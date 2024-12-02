@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ForumMessageController;
 use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -83,6 +84,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
         Route::put('/project/{project}/changeCoordinator/{account}', 'changeCoordinator')->where('project', '[0-9]+')->where('account', '[0-9]+')->name('project.changeCoordinator');
         Route::post('/project/{project}/changeDescription', 'changeDescription')->where('project', '[0-9]+')->name('project.changeDescription');
+        Route::get('/project/{project}/forum', 'showForumPage')->where('project', '[0-9]+')->name('project.forum');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
@@ -104,6 +106,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/task/{taskId}/assign-user',  'assignUser');
         Route::delete('task/{taskId}/removeAccount/{user}', 'removeAccount');
 
+    });
+    Route::controller(ForumMessageController::class)->group(function(){
+        Route::post('/project/{project}/forum', 'store')->where('project', '[0-9]+')->name('forum.store');
+        Route::get('/project/{project}/forum/messages', 'getMessages')->where('project', '[0-9]+')->name('forum.messages');
     });
 });
 

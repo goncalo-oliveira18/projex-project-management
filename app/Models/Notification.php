@@ -65,7 +65,10 @@ class Notification extends Model
     {
         switch ($this->type) {
             case NotificationType::Coordinator_Change:
-                return "The project coordinator has been changed.";
+                $project = $this->getProject;
+                return $project
+                    ? "Coordinator has changed in project '{$project->name}'."
+                    :  "The project coordinator has been changed.";
 
             case NotificationType::Accepted_Invite:
                 $project = $this->getProject;

@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\City;
 use App\Models\Country;
+use App\Models\ForumMessage;
 use App\Models\Project;
 use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
@@ -274,7 +276,7 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'The requested project could not be found.',
             ]);
-            return redirect()->back()->with('success', 'The requested project could not be found');
+            return redirect()->back()->with('error', 'The requested project could not be found');
         }
         try {
             $newCoordinator = Account::findOrFail($newCoordinatorId);
@@ -283,7 +285,7 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'The requested account could not be found.',
             ]);
-            return redirect()->back()->with('success', 'The requested account could not be found');
+            return redirect()->back()->with('error', 'The requested account could not be found');
         }
         try {
             $this->authorize('changeCoordinator', $project);
@@ -293,7 +295,7 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
-            return redirect()->back()->with('success', 'Failed changing project coordinator');
+            return redirect()->back()->with('error', 'Failed changing project coordinator');
         }
         $project->update(['project_coordinator_id' => $newCoordinator->id]);
         session()->flash('message', [
@@ -333,5 +335,31 @@ class ProjectController extends Controller
             'text' => 'Project description changed successfully.',
         ]);
         return redirect()->back()->with('success', 'Project description changed successfully');
+    }
+
+    public function showForumPage(Request $request, $projectId)
+    {
+        $user = Auth::user();
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $forumMessages = $project->forumMessages()->get();
+        return view('pages.forum', compact('project','forumMessages'));
     }
 }
