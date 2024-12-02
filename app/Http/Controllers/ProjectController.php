@@ -8,6 +8,7 @@ use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
@@ -320,7 +321,7 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
-        $forumMessages = $project->forumMessages()->with('account')->get();
+        $forumMessages = $project->forumMessages()->get();
         return view('pages.forum', compact('project','forumMessages'));
     }
 }

@@ -24,7 +24,7 @@ class ForumMessage extends Model
         'content' => 'string',
     ];
 
-    public function account()
+    public function getAccount()
     {
         return $this->belongsTo(Account::class, 'account');
     }

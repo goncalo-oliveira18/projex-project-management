@@ -12,8 +12,26 @@ class ForumMessageController extends Controller
 {
     public function getMessages(Project $project)
     {
-        $messages = $project->forumMessages()->latest()->get();
-        return response()->json($messages);
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $messages = $project->forumMessages()->with('account')->latest()->get();
+        $messagesWithAccount = $messages->map(function ($message) {
+            return [
+                'id' => $message->id,
+                'content' => $message->content,
+                'create_date' => $message->create_date,
+                'account_name' => $message->account->name,
+            ];
+        });
+        return response()->json($messagesWithAccount);
     }
     /**
      * Store a newly created resource in storage.
