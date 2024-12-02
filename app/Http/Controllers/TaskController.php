@@ -267,8 +267,9 @@ class TaskController extends Controller
         return response()->json(['success' => true, 'message' => 'Task created successfully.']);
     }
 
-    public function removeAccount(Task $task, Account $user)
+    public function removeAccount($taskId, Account $user)
     {
+        $task = Task::findOrFail($taskId);
         try {
             $this->authorize('complete', $task);
         }
@@ -281,11 +282,12 @@ class TaskController extends Controller
         }
         $task->accounts()->detach($user->id);
 
-        session()->flash('message', [
+        /*session()->flash('message', [
             'type' => 'success',
             'text' => 'User removed from the task successfully.',
-        ]);
-        return redirect()->back()->with('success', 'User removed from the task successfully.');
+        ]);*/
+        return response()->json(['success' => true, 'message' => 'User removed from the task successfully.']);
+        //return redirect()->back()->with('success', 'User removed from the task successfully.');
     }
 
     // TRAN8: change task position
@@ -453,7 +455,7 @@ class TaskController extends Controller
 
         if (!in_array($user->id, $project_members)) {
             /*return response()->json([
-                'errors' => [
+                'error' => [
                     'text' => ['This user is not a project member.'],
                 ]
             ], 422);*/
@@ -463,7 +465,7 @@ class TaskController extends Controller
         $accountTask = AccountTask::where('account', $user->id)->where( 'task', $task->id)->first();
         if($accountTask){
             /*return response()->json([
-                'errors' => [
+                'error' => [
                     'text' => ['This user is already assigned.'],
                 ]
             ], 422);*/

@@ -94,6 +94,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
         Route::get('/task/{taskId}/users',  'usersAssigned');
         Route::post('/task/{taskId}/assign-user',  'assignUser');
+        Route::delete('task/{taskId}/removeAccount/{user}', 'removeAccount');
+
     });
 });
 

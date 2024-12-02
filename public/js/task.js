@@ -79,8 +79,40 @@ function openTaskModal(task, taskId) {
                     users.forEach(user => {
                         const userItem = document.createElement('li');
                         userItem.textContent = `${user.name} - ${user.email}`;
+
+                        //button to remove assigned user
+                        const removeAssigned = document.createElement('button');
+                        removeAssigned.textContent = 'Remove';
+
+                        removeAssigned.addEventListener('click', function (){
+                            fetch(`/task/${taskId}/removeAccount/${user.id}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                                },
+                            //body: formData,
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        userItem.remove();
+
+                                        if (!usersList.hasChildNodes()) {
+                                            const noUsersItem = document.createElement('li');
+                                            noUsersItem.textContent = 'No users assigned to this task.';
+                                            usersList.appendChild(noUsersItem);
+                                        }
+                                    } else {
+                                        alert('Failed to remove user.');
+                                }
+                                })
+                                .catch(err => console.error('Error:', err));
+
+                        });
+                        userItem.appendChild(removeAssigned);
                         usersList.appendChild(userItem);
-                    });
+                    })
                 }
             })
             .catch(err => console.error('Error fetching users:', err));
