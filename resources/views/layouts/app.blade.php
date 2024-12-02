@@ -55,7 +55,7 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
@@ -64,9 +64,8 @@
         @if (Request::is('project/*/projectMembers') && $isCoordinator )
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
-            <script src="{{ asset('js/projectMembers.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum') && $isCoordinator)
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/forum') )

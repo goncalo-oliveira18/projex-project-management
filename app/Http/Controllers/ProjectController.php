@@ -43,11 +43,19 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
+            $publicProjects = DB::table('project')->where('ispublic', true)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
         } else {
+            $publicProjects = DB::table('project')->where('ispublic', true)->orderBy('id')->paginate(10, ['*'], 'public_projects');
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
             $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
-        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
+        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects,'search' => $search]);
     }
 
     public function searchAjax(Request $request)
@@ -81,6 +89,7 @@ class ProjectController extends Controller
             $project->name = $request->name;
             $project->description = $request->description;
             $project->project_coordinator_id = Auth::user()->id;
+            $project->ispublic = $request->isPublic;
             $project->save();
 
             $user = Auth::user();
@@ -92,8 +101,6 @@ class ProjectController extends Controller
             $deletedTasksTable->project = $project->id;
             $deletedTasksTable->position = 0;
             $deletedTasksTable->save();
-
-            $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
         });
 
         session()->flash('message', [
@@ -136,7 +143,20 @@ class ProjectController extends Controller
         }])->where('position', '>', 0)->orderBy('position')->get();
 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator]);
+
+        try {
+            $this->authorize('interact', $project);
+            $isMember = true;
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'You can only view this project, not edit.',
+            ]);
+            $isMember = false;
+        }
+
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)

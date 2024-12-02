@@ -18,6 +18,10 @@ class ProjectPolicy
         return ($project->members->contains('id', $account->id));
     }
 
+    public function publicAccess(Account $account, Project $project){
+        return ($project->archived || $project->ispublic || $this->memberAccess($account, $project));
+    }
+    
 
     public function coordinatorAccess(Account $account, Project $project){
         if ($project->archived) {
@@ -30,6 +34,14 @@ class ProjectPolicy
      * Determine whether the user can view the model.
      */
     public function view(Account $account, Project $project): bool
+    {
+        return $this->publicAccess($account, $project);
+    }
+
+    /**
+     * Determine whether the user can interact the model.
+     */
+    public function interact(Account $account, Project $project): bool
     {
         return $this->memberAccess($account, $project);
     }

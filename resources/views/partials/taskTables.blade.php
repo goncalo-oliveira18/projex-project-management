@@ -3,7 +3,7 @@
         @forelse ($taskTables as $taskTable)
             <div class="taskTable">
                 <h4>{{ $taskTable->name }}</h4>
-                <ol class="taskList">
+                <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
                     @forelse ($taskTable->tasks as $task)
                         <li class="task">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
@@ -22,9 +22,11 @@
                         </li>
                     @endforelse
                 </ol>
-                <div class="add-task">
-                    <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
-                </div>
+                @if($isMember)
+                    <div class="add-task">
+                        <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
+                    </div>
+                @endif
             </div>
         @empty
         @endforelse
@@ -53,16 +55,18 @@
                     <button class="icon-button" id="viewUsersButton">
                         <i class="fa fa-users"></i>
                     </button>
-                    <a href="#" id="editTaskLink" class="icon-button">
-                        <i class="fa fa-pencil"></i>
-                    </a>
-                    <form id="deleteTaskForm" action="" method="POST" class="confirmation" style="display:inline;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        @method('PUT')
-                        <button type="submit" class="icon-button confirm-action">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
+                    @if($isMember)
+                        <a href="#" id="editTaskLink" class="icon-button">
+                            <i class="fa fa-pencil"></i>
+                        </a>
+                        <form id="deleteTaskForm" action="" method="POST" class="confirmation" style="display:inline;">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            @method('PUT')
+                            <button type="submit" class="icon-button confirm-action">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    @endif
                     <button class="icon-button close-modal" id="closeModal">
                         <i class="fa fa-times"></i>
                     </button>
@@ -75,17 +79,18 @@
                 <p><strong>Finish Date:</strong> <span id="taskFinishDateModal"></span></p>
                 <p><strong>Priority:</strong> <span id="taskPriorityModal"></span></p>
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
-
-                <form id="markCompletedForm" action="" method="POST" style="display:inline;">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                    @method('PATCH')
-                    <button type="submit" class="btn btn-success">Mark as Completed</button>
-                </form>
-                <form id="markIncompletedForm" action="" method="POST" style="display:inline;">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                    @method('PATCH')
-                    <button type="submit" class="btn btn-success">Mark as Incompleted</button>
-                </form>
+                @if($isMember)
+                    <form id="markCompletedForm" action="" method="POST" style="display:inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @method('PATCH')
+                        <button type="submit" class="btn btn-success">Mark as Completed</button>
+                    </form>
+                    <form id="markIncompletedForm" action="" method="POST" style="display:inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @method('PATCH')
+                        <button type="submit" class="btn btn-success">Mark as Incompleted</button>
+                    </form>
+                @endif
             </div>
         </div>
     </div>
@@ -116,100 +121,102 @@
         </div>
     </div>
 
-    <!-- Edit Task Modal -->
-    <div id="editTaskModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Edit Task</h2>
-                <div class="modal-actions">
-                    <button class="icon-button close-modal" id="closeEditModal">
-                        <i class="fa fa-times"></i>
-                    </button>
+    @if($isMember)
+        <!-- Edit Task Modal -->
+        <div id="editTaskModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Task</h2>
+                    <div class="modal-actions">
+                        <button class="icon-button close-modal" id="closeEditModal">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <form id="editTaskForm" action="" method="POST">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @method('PUT')
+
+                        <div class="task-attribute">
+                            <label for="editTaskName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="editTaskName" name="name" required>
+                        </div>
+
+                        <div class="task-attribute">
+                            <label for="editTaskDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="editTaskDescription" name="description"
+                                      style="resize:none"></textarea>
+                        </div>
+
+                        <div class="task-attribute">
+                            <label for="editTaskDeliveryDate" class="form-label">Delivery Date</label>
+                            <input type="date" class="form-control" id="editTaskDeliveryDate" name="delivery_date">
+                        </div>
+
+                        <div class="task-attribute">
+                            <label for="editTaskPriority" class="form-label">Priority</label>
+                            <select class="form-select" id="editTaskPriority" name="priority" required>
+                                <option value="" selected>Select an Option</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Update Task</button>
+                    </form>
                 </div>
             </div>
-            <div class="modal-body">
-                <form id="editTaskForm" action="" method="POST">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                    @method('PUT')
-
-                    <div class="task-attribute">
-                        <label for="editTaskName" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="editTaskName" name="name" required>
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="editTaskDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="editTaskDescription" name="description"
-                                  style="resize:none"></textarea>
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="editTaskDeliveryDate" class="form-label">Delivery Date</label>
-                        <input type="date" class="form-control" id="editTaskDeliveryDate" name="delivery_date">
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="editTaskPriority" class="form-label">Priority</label>
-                        <select class="form-select" id="editTaskPriority" name="priority" required>
-                            <option value="" selected>Select an Option</option>
-                            <option value="High">High</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Low">Low</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Update Task</button>
-                </form>
-            </div>
         </div>
-    </div>
 
-    <!-- Create Task Modal -->
-    <div id="createModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Create New Task</h2>
-                <div class="modal-actions">
-                    <button class="icon-button close-modal" id="closeCreateModal">
-                        <i class="fa fa-times"></i>
-                    </button>
+        <!-- Create Task Modal -->
+        <div id="createModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Create New Task</h2>
+                    <div class="modal-actions">
+                        <button class="icon-button close-modal" id="closeCreateModal">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <form id="createTaskForm" action="" method="POST">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @method('POST')
+                        <div class="task-attribute">
+                            <label for="createTaskName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="createTaskName" name="name" required>
+                        </div>
+
+                        <div class="task-attribute">
+                            <label for="createTaskDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="createTaskDescription" name="description"
+                                      style="resize:none"></textarea>
+                        </div>
+
+                        <div class="task-attribute">
+                            <label for="createTaskDeliveryDate" class="form-label">Delivery Date</label>
+                            <input type="date" class="form-control" id="createTaskDeliveryDate" name="delivery_date">
+                        </div>
+
+                        <div class="task-attribute">
+                            <label for="createTaskPriority" class="form-label">Priority</label>
+                            <select class="form-select" id="createTaskPriority" name="priority" required>
+                                <option value="" selected>Select an Option</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Task</button>
+                    </form>
                 </div>
             </div>
-            <div class="modal-body">
-                <form id="createTaskForm" action="" method="POST">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                    @method('POST')
-                    <div class="task-attribute">
-                        <label for="createTaskName" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="createTaskName" name="name" required>
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="createTaskDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="createTaskDescription" name="description"
-                                  style="resize:none"></textarea>
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="createTaskDeliveryDate" class="form-label">Delivery Date</label>
-                        <input type="date" class="form-control" id="createTaskDeliveryDate" name="delivery_date">
-                    </div>
-
-                    <div class="task-attribute">
-                        <label for="createTaskPriority" class="form-label">Priority</label>
-                        <select class="form-select" id="createTaskPriority" name="priority" required>
-                            <option value="" selected>Select an Option</option>
-                            <option value="High">High</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Low">Low</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Create Task</button>
-                </form>
-            </div>
         </div>
-    </div>
+    @endif
 
 
     @if($isCoordinator)

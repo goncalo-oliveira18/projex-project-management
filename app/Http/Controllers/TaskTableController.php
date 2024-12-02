@@ -28,7 +28,20 @@ class TaskTableController extends Controller{
                 $query->orderBy('position')->get();
             }])->where('position', '>', 0)->orderBy('position')->get();
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator'=>$isCoordinator]);
+
+        try {
+            $this->authorize('interact', $project);
+            $isMember = true;
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'You can only view this project, not edit.',
+            ]);
+            $isMember = false;
+        }
+
+        return view('pages.projectTaskTables', ['user' => $user,'project' => $project, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator'=>$isCoordinator, 'isMember' => $isMember]);
     }
 
     public function searchAjax(Project $project, Request $request)

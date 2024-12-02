@@ -502,6 +502,7 @@ input[type="radio"]:checked.tab+label {
 }
 
 .btn-project {
+  z-index: 1;
   text-decoration: none;
   color: black;
   display: block;
@@ -755,7 +756,7 @@ input[type="radio"]:checked.tab+label {
   border-top-right-radius: 12px;
 }
 
-.taskList {
+.taskList, .taskListView {
   overflow-y: auto;
   overflow-x: clip;
   height: calc(100% - 7rem);

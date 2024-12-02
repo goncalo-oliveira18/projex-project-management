@@ -25,6 +25,7 @@ class Project extends Model
     ];
 
     protected $casts = [
+        'isPublic' => 'boolean',
         'createDate' => 'date',
         'finishDate' => 'date',
     ];

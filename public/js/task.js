@@ -34,30 +34,30 @@ function openTaskModal(task, taskId) {
     taskPriority.textContent = task.priority;
     taskPosition.textContent = task.position;
     if (task.finish_date) {
-        markCompletedForm.style.display = 'none';
-        markIncompletedForm.style.display = 'block';
+        if(markCompletedForm) markCompletedForm.style.display = 'none';
+        if(markIncompletedForm) markIncompletedForm.style.display = 'block';
     } else {
         const taskFinishDateWrapper = taskFinishDate.parentElement;
         taskFinishDateWrapper.style.display = 'none';
-        markIncompletedForm.style.display = 'none';
-        markCompletedForm.style.display = 'block';
+        if(markIncompletedForm) markIncompletedForm.style.display = 'none';
+        if(markCompletedForm) markCompletedForm.style.display = 'block';
     }
-    markCompletedForm.action = `/task/${taskId}/complete`;
-    markIncompletedForm.action = `/task/${taskId}/incomplete`;
-    deleteTaskForm.action = `/task/${taskId}/delete`;
-    editName.value = task.name;
-    editDescription.value = task.description;
-    editDeliveryDate.value = task.delivery_date;
-    editPriority.value = task.priority;
+    if(markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
+    if(markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
+    if(deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
+    if(editName) editName.value = task.name;
+    if(editDescription) editDescription.value = task.description;
+    if(editDeliveryDate) editDeliveryDate.value = task.delivery_date;
+    if(editPriority) editPriority.value = task.priority;
 
-    editTaskForm.action = `/task/${taskId}`;
+    if(editTaskForm) editTaskForm.action = `/task/${taskId}`;
 
     modal.style.display = 'block';
     resultsContainer.style.display = 'none';
 
-    editTaskLink.addEventListener('click', function () {
+    if(editTaskLink) editTaskLink.addEventListener('click', function () {
         modal.style.display = 'none';
-        editModal.style.display = 'block';
+        if(editModal) editModal.style.display = 'block';
     });
 
     viewUsersButton.replaceWith(viewUsersButton.cloneNode(true));
@@ -145,13 +145,17 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.style.display = 'none';
     });
 
-    closeEditModal.addEventListener('click', () => {
-        editModal.style.display = 'none';
-    });
+    if (closeEditModal) {
+        closeEditModal.addEventListener('click', () => {
+            editModal.style.display = 'none';
+        });
+    }
 
-    closeCreateModal.addEventListener('click', () => {
-        createModal.style.display = 'none';
-    });
+    if (closeCreateModal) {
+        closeCreateModal.addEventListener('click', () => {
+            createModal.style.display = 'none';
+        });
+    }
     closeUsersModal.addEventListener('click', () =>{
         viewUsersModal.style.display ='none';
     });
@@ -159,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function closeAllModals() {
         modal.style.display = 'none';
-        editModal.style.display = 'none';
-        createModal.style.display = 'none';
+        if (closeEditModal) editModal.style.display = 'none';
+        if (closeCreateModal) createModal.style.display = 'none';
         viewUsersModal.style.display = 'none';
     }
     
@@ -193,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
     // Handle form submission for Create Task
-    createTaskForm.addEventListener('submit', function (e) {
+    if (createTaskForm) createTaskForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const formData = new FormData(this);
         const actionUrl = this.action;
@@ -220,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Handle form submission for Edit Task
-    editTaskForm.addEventListener('submit', function (e) {
+    if (editTaskForm) editTaskForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const formData = new FormData(this);
         const actionUrl = this.action;
