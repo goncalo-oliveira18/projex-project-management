@@ -14,4 +14,5 @@ function showValidationErrors(form, errors) {
             input.parentNode.appendChild(error);
         }
     }
+    console.log(errors);
 }

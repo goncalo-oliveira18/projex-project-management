@@ -72,7 +72,7 @@ class ForumMessageController extends Controller
         Log::info("Successfully created message");
         session()->flash('message', [
             'type' => 'success',
-            'text' => 'Task created successfully.',
+            'text' => 'Message posted successfully.',
         ]);
         return response()->json(['success' => 'Message posted successfully'], 200);
     }

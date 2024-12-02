@@ -32,6 +32,7 @@
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        <script src="{{ asset('js/utils.js') }}" defer></script>
         @if (Request::is('register'))
             <script type="text/javascript" src={{ url('js/register.js') }} defer>
             </script>
@@ -47,7 +48,6 @@
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/utils.js') }} defer></script>
             <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
@@ -57,13 +57,11 @@
         @endif
         @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/forum'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-            <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/projectMembers') && $isCoordinator )
-            <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/projectMembers.js') }}" defer></script>
         @endif
         @if (Request::is('project/*') && !Request::is('project/*/projectMembers')  && !Request::is('project/*/forum') && $isCoordinator)
