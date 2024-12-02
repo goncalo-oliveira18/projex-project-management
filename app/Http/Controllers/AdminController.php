@@ -47,17 +47,7 @@ class AdminController extends Controller
         return view('pages.admin', compact('users', 'search', 'projects', 'blocked_users'));
     }
 
-    public function searchProjects(Request $request)
-    {
-        $search = $request->input('search', '');
-        $projects = Project::where('name', 'ILIKE', '%' . $search . '%')
-            ->orWhere('description', 'ILIKE', '%' . $search . '%')
-            ->paginate(10);
-            $users = $users ?? collect();
-            $blocked_users = $blocked_users ?? collect();
 
-        return view('pages.admin', compact('projects', 'users', 'blocked_users', 'search'));
-    }
 
     public function searchAjax(Request $request)
     {
@@ -83,13 +73,23 @@ class AdminController extends Controller
 
     public function searchProjectsAjax(Request $request)
     {
-        $search = $request->input('search', '');
-        $projects = Project::where('name', 'ILIKE', '%' . $search . '%')
-                        ->orWhere('description', 'ILIKE', '%' . $search . '%')
-                        ->orderBy('id', 'asc')
-                        ->get();
-
-        return response()->json(['projects' => $projects]);
+        if (!Auth::check()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Not logged-in.',
+            ]);
+            return redirect('/login');
+        }
+        else{
+            $search = $request->input('search', '');
+            $projects = Project::where(function ($query) use ($search) {
+                    $query->where('name', 'ILIKE', '%' . $search . '%')
+                        ->orWhere('descriprion', 'ILIKE', '%' . $search . '%');
+                })
+                ->orderBy('name', 'asc')
+                ->get();
+            return response()->json(['projects' => $projects]);
+        }
     }
 
 
@@ -124,23 +124,6 @@ class AdminController extends Controller
         $message = $user->blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
         return redirect()->back()->with('success', $message);
-    }
-
-    public function listProjects(Request $request)
-    {
-        $search = $request->input('search', '');
-        $projects = Project::query();
-
-        if ($search) {
-            $projects = $projects->where('name', 'ILIKE', '%' . $search . '%')
-                                ->orWhere('description', 'ILIKE', '%' . $search . '%');
-        }
-
-        $projects = $projects->orderBy('id', 'asc')->paginate(10);
-
-        return view('pages.admin', compact('projects', 'search'));
-    }
-
-    
+    }    
 
 }

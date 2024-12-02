@@ -183,26 +183,42 @@
                 <h1>Manage Projects</h1>
             </div>
 
-            <section class="searchBox searchProjects">
-                <form id="search-form" action="{{ route('projects.search.ajax') }}" method="GET">
+            <section class="searchBox searchUsers">
+                <form id="search-form" action="{{ route('admin.users') }}" method="GET">
                     <div class="search-box-input">
                         <input
                             type="text"
-                            id="search-input-projects"
+                            id="search-input"
                             class="search"
                             name="search"
                             value="{{ $search ?? '' }}"
-                            placeholder="Search projects..."
+                            placeholder="Search accounts..."
                             autocomplete="off"
                             style="padding-right: 30px;"
                         >
                         <i
-                            class="fa fa-times-circle clear-icon"
-                            id="clear-input-projects"
-                            style="display: {{ $search ? 'block' : 'none' }};">
+                                class="fa fa-times-circle clear-icon"
+                                id="clear-input"
+                                style="display: {{ $search ? 'block' : 'none' }};">
                         </i>
                     </div>
                 </form>
+
+                
+                <ol id="results-container" data-url="{{ route('search.projects.ajax') }}">
+                    @if ($search && $projects->isEmpty())
+                        <p>No results found for "{{ $search }}".</p>
+                    @elseif ($search)
+                        @foreach ($projects as $project)
+                            <li class="search-result">
+                                
+                                    <p class="result-name">{{ $project->name }}</p>
+                                    <p class="result-email">{{ $project->description }}</p>
+                                
+                            </li>
+                        @endforeach
+                    @endif
+                </ol>
             </section>
 
             <div class="dynamic-content">
