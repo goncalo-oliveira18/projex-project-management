@@ -80,7 +80,7 @@
                     <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
                     <td>
                         {{ $member->email }}
-                        @if($isCoordinator)
+                        @if($isCoordinator && $member->id != Auth::user()->id)
                             <form class="remove-member-form confirmation"
                                   method="POST"
                                   action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $member->id]) }}"
