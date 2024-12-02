@@ -81,4 +81,11 @@ class ProjectPolicy
         return $this->coordinatorAccess($account, $project);
     }
 
+    /**
+     * Determine whether the user can post a message in the forum
+     */
+    public function postMessage(Account $account, Project $project): bool
+    {
+        return $this->memberAccess($account, $project);
+    }
 }

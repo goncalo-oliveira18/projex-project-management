@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ForumMessage;
 use App\Models\Project;
 use App\Models\TaskTable;
 use Illuminate\Http\Request;
@@ -295,5 +296,31 @@ class ProjectController extends Controller
             'text' => 'Project description changed successfully.',
         ]);
         return redirect()->back()->with('success', 'Project description changed successfully');
+    }
+
+    public function showForumPage(Request $request, $projectId)
+    {
+        $user = Auth::user();
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $forumMessages = $project->forumMessages()->with('account')->get();
+        return view('pages.forum', compact('project','forumMessages'));
     }
 }

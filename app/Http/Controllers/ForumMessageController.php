@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Project;
+use Illuminate\Http\Request;
+use App\Models\ForumMessage;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
+class ForumMessageController extends Controller
+{
+    public function getMessages(Project $project)
+    {
+        $messages = $project->forumMessages()->latest()->get();
+        return response()->json($messages);
+    }
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request, int $projectId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('postMessage', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $request->validate([
+            'messageContent' => 'required|string|max:255'
+        ]);
+        ForumMessage::create([
+            'account' => Auth::user()->id,
+            'project' => $project->id,
+            'content' => $request->messageContent,
+            'date' => now(),
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task created successfully.',
+        ]);
+        return redirect()->back()->with('Message posted successfully.');
+    }
+
+
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
