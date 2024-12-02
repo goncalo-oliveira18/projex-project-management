@@ -25,8 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
     }
 
-    // Polling interval
-    //setInterval(fetchMessages, 5000);
+    setInterval(fetchMessages, 5000);
 
     const form = document.getElementById('forumMessageForm');
     form.addEventListener('submit', event => {

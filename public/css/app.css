@@ -1602,7 +1602,7 @@ input[type='text'].search:focus {
 
 /* Forum Page*/
 .forum-container {
-  max-width: 800px;
+  max-width: 80vw;
   margin: 0 auto;
   padding: 20px;
   background-color: #f9f9f9;
@@ -1616,12 +1616,14 @@ input[type='text'].search:focus {
 .forum-messages {
   margin-bottom: 20px;
   max-height: 500px;
+  max-width: 80vw;
   overflow-y: auto;
 }
 .forum-message {
   border-bottom: 1px solid #ddd;
   padding: 10px 0;
 }
+
 .message-header {
   display: flex;
   justify-content: space-between;
