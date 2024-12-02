@@ -113,6 +113,56 @@
                     @endif
                     </tbody>
                 </table>
+
+                <table id="blocked_users">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                    @if($blocked_users->isEmpty())
+                        <tr>
+                            <td colspan="4" style="text-align: center;">No blocked users</td>
+                        </tr>
+                    @else
+                    @foreach ($blocked_users as $key => $blocked_user)
+                        <tr>
+                            <td>{{ $users->firstItem() + $key }}</td>
+                            <td>{{ $blocked_user->name }}</td>
+                            <td>{{ $blocked_user->email }}</td>
+                            <td>
+                                @if (!$user->admin)
+                                <form action="{{ url('/account/manage', $blocked_user->id) }}" method="GET" style="display:inline;">
+                                    @csrf
+                                    <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
+                                </form>
+                                @endif
+                                @if (!$user->admin)
+                                <form action="{{ url('/admin/block', $blocked_user->id) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    @method('PATCH')
+                                        <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
+
+                                @endif
+                                </form>
+
+                                <!-- Botão para Deletar Usuário -->
+                            <!--  <form action="{{ url('/admin/delete', $user->id) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
+                                </form> -->
+                            </td>
+                        </tr>
+                    @endforeach
+                    @endif
+                </tbody>
+            </table>
+
             </div>
 
             <div id="pag_all" class="pagination">
@@ -209,13 +259,53 @@
             }
         }
 
-        // Define a aba padrão ao carregar a página
+        function showTable(type) {
+            var allUsers = document.getElementById("all_users");
+            var blockedUsers = document.getElementById("blocked_users");
+            var pagAll = document.getElementById("pag_all");
+            var pagBlocked = document.getElementById("pag_blocked");
+
+            if (type === 'all') {
+                allUsers.style.display = "table";
+                pagAll.style.display = "block";
+                blockedUsers.style.display = "none";
+                pagBlocked.style.display = "none";
+            } else if (type === 'blocked') {
+                allUsers.style.display = "none";
+                pagAll.style.display = "none";
+                blockedUsers.style.display = "table";
+                pagBlocked.style.display = "block";
+            }
+            const url = new URL(window.location.href);
+            url.searchParams.set('filter', type);
+            window.history.replaceState({}, '', url);
+        }
+
+
         window.onload = function() {
             var defaultTab = document.getElementById("default-tab");
             if (defaultTab) {
                 showTab('users');
             }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('filter') || 'all';
+            const pagAllLinks = document.querySelectorAll('#pag_all a');
+            const pagBlockedLinks = document.querySelectorAll('#pag_blocked a');
+            pagAllLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('filter', 'all');
+                link.href = url.toString();
+            });
+
+            pagBlockedLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('filter', 'blocked');
+                link.href = url.toString();
+            });
+            showTable(type);
         };
+
     </script>
 
     <style>
