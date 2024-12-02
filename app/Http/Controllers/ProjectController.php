@@ -238,7 +238,7 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'The requested project could not be found.',
             ]);
-            return redirect()->back()->with('success', 'The requested project could not be found');
+            return redirect()->back()->with('error', 'The requested project could not be found');
         }
         try {
             $newCoordinator = Account::findOrFail($newCoordinatorId);
@@ -247,7 +247,7 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'The requested account could not be found.',
             ]);
-            return redirect()->back()->with('success', 'The requested account could not be found');
+            return redirect()->back()->with('error', 'The requested account could not be found');
         }
         try {
             $this->authorize('changeCoordinator', $project);
@@ -257,7 +257,7 @@ class ProjectController extends Controller
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
-            return redirect()->back()->with('success', 'Failed changing project coordinator');
+            return redirect()->back()->with('error', 'Failed changing project coordinator');
         }
         $project->update(['project_coordinator_id' => $newCoordinator->id]);
         session()->flash('message', [

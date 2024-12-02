@@ -69,6 +69,9 @@
         @if (Request::is('project/*') && !Request::is('project/*/projectMembers')  && !Request::is('project/*/forum') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
+        @if (Request::is('project/*/forum') )
+            <script src="{{ asset('js/forum.js') }}" defer></script>
+        @endif
 
     </head>
     <body>

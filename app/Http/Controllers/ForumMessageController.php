@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use App\Models\ForumMessage;
+
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class ForumMessageController extends Controller
@@ -22,13 +24,14 @@ class ForumMessageController extends Controller
             ]);
             return redirect()->back();
         }
-        $messages = $project->forumMessages()->with('account')->latest()->get();
+        $messages = $project->forumMessages()->get();
+        Log::info("Messages: " . $messages);
         $messagesWithAccount = $messages->map(function ($message) {
             return [
                 'id' => $message->id,
                 'content' => $message->content,
                 'create_date' => $message->create_date,
-                'account_name' => $message->account->name,
+                'account_name' => $message->getAccount->name,
             ];
         });
         return response()->json($messagesWithAccount);
@@ -45,7 +48,7 @@ class ForumMessageController extends Controller
                 'type' => 'error',
                 'text' => 'The requested project could not be found.',
             ]);
-            return redirect()->back();
+            return response()->json(['error' => 'The requested project could not be found.'], 500);
         }
         try {
             $this->authorize('postMessage', $project);
@@ -55,7 +58,7 @@ class ForumMessageController extends Controller
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
-            return redirect()->back();
+            return redirect()->back()->with('error', 'Unauthorized action.');
         }
         $request->validate([
             'messageContent' => 'required|string|max:255'
@@ -64,13 +67,14 @@ class ForumMessageController extends Controller
             'account' => Auth::user()->id,
             'project' => $project->id,
             'content' => $request->messageContent,
-            'date' => now(),
+            'create_date' => now(),
         ]);
+        Log::info("Successfully created message");
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Task created successfully.',
         ]);
-        return redirect()->back()->with('Message posted successfully.');
+        return response()->json(['success' => 'Message posted successfully'], 200);
     }
 
 

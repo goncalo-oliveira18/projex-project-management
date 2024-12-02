@@ -5,7 +5,7 @@
         <div class="forum-header">
             <h2>Forum Messages</h2>
         </div>
-
+        <div id="project-container" data-project-id="{{ $project->id }}">
         <div class="forum-messages" id="forumMessages">
             @foreach($forumMessages as $message)
                 <section class="forum-message">
@@ -30,7 +30,7 @@
         <div class="forum-form">
             <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
                 @csrf
-                <textarea name="content" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
+                <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
                 <button type="submit">Send</button>
             </form>
         </div>
