@@ -21,17 +21,31 @@ class LoadHeaderData
     {
         if (Auth::check()) {
             $invitations = Invitation::where('account', Auth::id())
-                ->where('accepted',false)
+                ->where('accepted', false)
                 ->take(3) // Limit to the latest 3 invitations
                 ->get();
+
             $notifications = Notification::where('emitted_to', Auth::id())
-                ->where('checked',false)
+                ->where('checked', false)
                 ->take(3) // Limit to the latest 3 notifications
                 ->orderBy('create_date', 'desc')
                 ->get();
-            View::share(['headerInvitations' => $invitations, 'headerNotifications' => $notifications]);
-        }
 
+            $invitationCount = Invitation::where('account', Auth::id())
+                ->where('accepted', false)
+                ->count();
+
+            $notificationCount = Notification::where('emitted_to', Auth::id())
+                ->where('checked', false)
+                ->count();
+            View::share([
+                'headerInvitations' => $invitations,
+                'headerNotifications' => $notifications,
+                'invitationCount' => $invitationCount,
+                'notificationCount' => $notificationCount,
+            ]);
+        }
         return $next($request);
     }
+
 }

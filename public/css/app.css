@@ -152,6 +152,21 @@ body {
     position: relative;
     display: inline-block;
   }
+  .badge {
+    position: absolute;
+    top: 0;
+    right: 0.8rem;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    width: 1em;
+    height: 1em;
+    font-weight: bold;
+    line-height: 1;
+    display: inline-block;
+    text-align: center;
+  }
 
   .invitations-dropdown, .notifications-dropdown {
     position: absolute;

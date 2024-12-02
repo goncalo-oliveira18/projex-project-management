@@ -91,6 +91,9 @@
                         <div class="dropdown">
                             <a href="#" class="dropdown-toggle">
                                 <i class="fas fa-envelope"></i>
+                                @if($invitationCount > 0)
+                                    <span class="badge">{{ $invitationCount }}</span>
+                                @endif
                             </a>
                             <div class="dropdown-content invitations-dropdown">
                                 @if ($headerInvitations->isEmpty())
@@ -120,6 +123,9 @@
                         <div class="dropdown">
                             <a href="#" class="dropdown-toggle">
                                 <i class="fas fa-bell"></i>
+                                @if($notificationCount > 0)
+                                    <span class="badge">{{ $notificationCount }}</span>
+                                @endif
                             </a>
                             <div class="dropdown-content notifications-dropdown">
                                 @if ($headerNotifications->isEmpty())
