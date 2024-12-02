@@ -179,7 +179,7 @@
     <!-- Conteúdo para Projects -->
     <div id="projects-tab" class="tab-content" style="display:none;">
         <div class="management-section">
-            <div class="add-project">
+            <div class="manage-project">
                 <h1>Manage Projects</h1>
             </div>
 
