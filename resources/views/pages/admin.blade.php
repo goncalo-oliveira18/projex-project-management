@@ -30,18 +30,18 @@
                     <div class="search-box-input">
                         <input
                             type="text"
-                            id="search-input"
+                            id="search-input-users"
                             class="search"
-                            name="search"
-                            value="{{ $search ?? '' }}"
+                            name="search_users"
+                            value="{{ request()->input('search_users') ?? '' }}"
                             placeholder="Search accounts..."
                             autocomplete="off"
                             style="padding-right: 30px;"
                         >
                         <i
                                 class="fa fa-times-circle clear-icon"
-                                id="clear-input"
-                                style="display: {{ $search ? 'block' : 'none' }};">
+                                id="clear-input-users"
+                                style="display: {{ request()->input('search_users') ? 'block' : 'none' }};">
                         </i>
                     </div>
                 </form>
@@ -190,18 +190,18 @@
                     <div class="search-box-input">
                         <input
                             type="text"
-                            id="search-input"
+                            id="search-input-projects"
                             class="search"
-                            name="search"
-                            value="{{ $search ?? '' }}"
-                            placeholder="Search accounts..."
+                            name="search_projects"
+                            value="{{ request()->input('search_projects') ?? '' }}"
+                            placeholder="Search projects..."
                             autocomplete="off"
                             style="padding-right: 30px;"
                         >
                         <i
                                 class="fa fa-times-circle clear-icon"
-                                id="clear-input"
-                                style="display: {{ $search ? 'block' : 'none' }};">
+                                id="clear-input-projects"
+                                style="display: {{ request()->input('search_projects') ? 'block' : 'none' }};">
                         </i>
                     </div>
                 </form>
@@ -250,10 +250,6 @@
                         @endforeach
                     </tbody>
                 </table>
-            </div>
-
-            <div id="pag_projects" class="pagination">
-                {{ $projects->appends(request()->query())->links() }}
             </div>
         </div>
     </div>

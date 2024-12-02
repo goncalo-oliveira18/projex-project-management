@@ -12,41 +12,55 @@ use Illuminate\Support\Facades\DB;
 class AdminController extends Controller
 {
     //para admin
-    public function listUsers(Request $request, $search = '')
+    public function listUsers(Request $request)
     {
-        $search = $request->input('search', '');
-        $activeTab = $request->input('tab', 'users');
-        if ($search) {  
-            $users =  Account::where('id', '!=', 0)->where(function ($query) use ($search) {
-                                $query->where('name', 'ILIKE', '%' . $search . '%');
-                                    //->orWhere('email', 'ILIKE', '%' . $search . '%')
-                                    //->orWhere('username', 'ILIKE', '%' . $search . '%');
-                            })
-                            ->with('accountImage')
-                            ->paginate(10, ['*'], 'all_users');
-            $blocked_users =  Account::where('id', '!=', 0)->where('blocked', true)
-                                ->where(function ($query) use ($search) {
-                                    $query->where('name', 'ILIKE', '%' . $search . '%');
-                                        //->orWhere('email', 'ILIKE', '%' . $search . '%')
-                                        //->orWhere('username', 'ILIKE', '%' . $search . '%');
-                                })
-                                ->with('accountImage')
-                                ->paginate(10, ['*'], 'blocked_users');
-            $projects = Project::where('name', 'ILIKE', '%' . $search . '%')
-            ->orWhere('description', 'ILIKE', '%' . $search . '%')
-            ->paginate(10);
-        } else {
+        $search_users = $request->input('search_users', '');
+        $search_projects = $request->input('search_projects', '');
+        $tab = $request->input('tab', 'users');
+
+        $users = collect();
+        $blocked_users = collect();
+        $projects = collect();
+        $search = '';
+    
+        if ($tab === 'users') {
+            $projects = Project::orderBy('id', 'asc')->paginate(10);
+            $search = $search_users; 
+            $users = Account::where('id', '!=', 0)
+                ->where(function ($query) use ($search_users) {
+                    if ($search_users) {
+                        $query->where('name', 'ILIKE', '%' . $search_users . '%');
+                    }
+                })
+                ->with('accountImage')
+                ->paginate(10, ['*'], 'all_users');
+    
+            $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)
+                ->where(function ($query) use ($search_users) {
+                    if ($search_users) {
+                        $query->where('name', 'ILIKE', '%' . $search_users . '%');
+                    }
+                })
+                ->with('accountImage')
+                ->paginate(10, ['*'], 'blocked_users');
+        } elseif ($tab === 'projects') {
             $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'all_users');
             $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
-            $projects = Project::orderBy('id', 'asc')->paginate(10);
-        }
 
-        $users = $users ?? collect();
-        $blocked_users = $blocked_users ?? collect();
-        $projects = $projects ?? collect();
+
+            $search = $search_projects;
+            $projects = Project::where(function ($query) use ($search_projects) {
+                if ($search_projects) {
+                    $query->where('name', 'ILIKE', '%' . $search_projects . '%')
+                          ->orWhere('description', 'ILIKE', '%' . $search_projects . '%');
+                }
+            })
+            ->paginate(10);
+        }
     
-        return view('pages.admin', compact('users', 'search', 'projects', 'blocked_users', 'activeTab'));
+        return view('pages.admin', compact('users', 'blocked_users', 'projects', 'tab', 'search_users', 'search_projects', 'search'));
     }
+    
 
 
 
