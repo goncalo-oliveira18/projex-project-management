@@ -34,6 +34,12 @@ class ProjectPolicy
         return $this->memberAccess($account, $project);
     }
 
+    public function assignToTask(Account $account, Project $project): bool
+    {
+        return $this->memberAccess($account, $project);
+    }
+
+
     /**
      * Determine whether the user can create Task Table models.
      */

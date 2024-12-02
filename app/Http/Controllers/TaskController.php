@@ -7,6 +7,7 @@ use App\Models\Task;
 use App\Models\Account;
 use App\Models\TaskTable;
 use App\Models\ProjectEvent;
+use App\Models\AccountTask;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -266,8 +267,9 @@ class TaskController extends Controller
         return response()->json(['success' => true, 'message' => 'Task created successfully.']);
     }
 
-    public function removeAccount(Task $task, Account $user)
+    public function removeAccount($taskId, Account $user)
     {
+        $task = Task::findOrFail($taskId);
         try {
             $this->authorize('complete', $task);
         }
@@ -280,11 +282,12 @@ class TaskController extends Controller
         }
         $task->accounts()->detach($user->id);
 
-        session()->flash('message', [
+        /*session()->flash('message', [
             'type' => 'success',
             'text' => 'User removed from the task successfully.',
-        ]);
-        return redirect()->back()->with('success', 'User removed from the task successfully.');
+        ]);*/
+        return response()->json(['success' => true, 'message' => 'User removed from the task successfully.']);
+        //return redirect()->back()->with('success', 'User removed from the task successfully.');
     }
 
     // TRAN8: change task position
@@ -412,5 +415,74 @@ class TaskController extends Controller
         }
 
         return response()->json(['success' => 'Task position updated successfully.']);
+    }
+
+    public function usersAssigned($taskId){
+
+        $task = Task::findOrFail($taskId);
+        $users = $task->accounts()->get();
+        return response()->json($users);
+
+    }
+
+    public function assignUser(Request $request,$taskId){
+
+        $task = Task::findOrFail($taskId);
+
+        try {
+            $this->authorize('complete', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+
+        $task = Task::findOrFail($taskId);
+
+        $request->validate([
+            'email' => 'required|string|email',
+        ]);
+        $email = $request->input('email');
+
+        $user = Account::where ('email', $email)->first();
+
+        $taskTable = $task->taskTable;
+        $project=$taskTable->getProject;
+        $project_members= $project->members()->pluck('id')->toArray();
+
+        if (!in_array($user->id, $project_members)) {
+            /*return response()->json([
+                'error' => [
+                    'text' => ['This user is not a project member.'],
+                ]
+            ], 422);*/
+            return redirect()->back()->with('error', 'User is not a project member.');
+        }
+
+        $accountTask = AccountTask::where('account', $user->id)->where( 'task', $task->id)->first();
+        if($accountTask){
+            /*return response()->json([
+                'error' => [
+                    'text' => ['This user is already assigned.'],
+                ]
+            ], 422);*/
+            return redirect()->back()->with('error', 'User already assigned to the task.');
+        }
+
+
+        DB::table('account_task')->insert([
+            'account' => $user->id,
+            'task' => $task->id,
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User assigned to task successfully.',
+        ]);
+
+        return redirect()->back()->with('success', 'User assigned to the task successfully.');
+
     }
 }
