@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-const form = document.getElementById('forumMessageForm');
+    const form = document.getElementById('forumMessageForm');
     form.addEventListener('submit', event => {
         event.preventDefault();
         const formData = new FormData(form);
@@ -74,4 +74,15 @@ const form = document.getElementById('forumMessageForm');
 
         xhr.send(formData);
     });
+
+
+    // Scroll to the bottom on load
+    forumMessagesContainer.scrollTop = forumMessagesContainer.scrollHeight;
+
+    // Handle dynamic updates by scrolling to the bottom when new messages are added
+    const observer = new MutationObserver(() => {
+        forumMessagesContainer.scrollTop = forumMessagesContainer.scrollHeight;
+    });
+    observer.observe(forumMessagesContainer, { childList: true });
+
 });

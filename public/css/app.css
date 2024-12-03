@@ -1644,11 +1644,13 @@ input[type='text'].search:focus {
   max-height: 500px;
   max-width: 80vw;
   overflow-y: auto;
+  display: block; /* Maintain natural order */
 }
 .forum-message {
   border-bottom: 1px solid #ddd;
   padding: 10px 0;
 }
+
 
 .message-header {
   display: flex;
