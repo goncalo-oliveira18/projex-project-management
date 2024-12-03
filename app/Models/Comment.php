@@ -15,7 +15,6 @@ class Comment extends Model
 
     protected $fillable = [
         'account',
-        'project',
         'content',
         'create_date',
         'task'
@@ -26,19 +25,19 @@ class Comment extends Model
         'content' => 'string',
     ];
 
-    public function account()
+    public function getAccount()
     {
         return $this->belongsTo(Account::class, 'account');
     }
-
-    public function project()
-    {
-        return $this->belongsTo(Project::class, 'project');
-    }
-
-    public function task()
+    public function getTask()
     {
         return $this->belongsTo(Task::class, 'task');
     }
+
+    public function getProject()
+    {
+        return $this->getTask()->taskTable->getProject()->first();
+    }
+
 
 }
