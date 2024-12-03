@@ -76,8 +76,6 @@ class TaskPolicy
      */
     public function postComment(Account $account, Task $task)
     {
-        Log::info("BOAS");
-        Log::info($task->taskTable->getProject->members->contains($account->id));
         return ($task->taskTable->getProject->members->contains($account->id));
     }
 

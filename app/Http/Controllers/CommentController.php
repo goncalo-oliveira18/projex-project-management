@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\PostedTaskComment;
 use App\Models\Comment;
 use App\Models\Project;
 use App\Models\Task;
@@ -52,26 +53,10 @@ class CommentController extends Controller
             'type' => 'success',
             'text' => 'Message posted successfully.',
         ]);
-        $user = Auth::user();
-        if ($user->account_image_id) {
-            $accountImage = $user->accountImage;
-            if ($accountImage && file_exists(public_path($accountImage->image))) {
-                $imagePath = $accountImage->image;
-            } else {
-                $imagePath = '/assets/account/defaultUser.png';
-            }
-        } else {
-            $imagePath = '/assets/account/defaultUser.png';
-        }
-
+        // Trigger the PostedTaskComment event
+        event(new PostedTaskComment($comment->id));
         return response()->json([
             'success' => 'Comment posted successfully',
-            'comment' => [
-                'account_image' => $imagePath, // Replace with actual field
-                'account_name' => $user->name,
-                'message_date' => now()->format('Y-m-d H:i:s'), // Adjust format as needed
-                'message_content' => $comment->content,
-            ],
         ], 200);
     }
 

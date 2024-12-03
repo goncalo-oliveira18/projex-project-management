@@ -104,8 +104,8 @@ function openTaskModal(data, taskId) {
         commentsContainer.scrollTop = commentsContainer.scrollHeight;
 
     });
-    const pusherAppKey = '17c409875705a77f352c'; // Replace with your actual Pusher key
-    const pusherCluster = 'eu'; // Replace with your Pusher cluster
+    const pusherAppKey = '17c409875705a77f352c';
+    const pusherCluster = 'eu';
 
     // Initialize Pusher
     const pusher = new Pusher(pusherAppKey, {
@@ -114,24 +114,23 @@ function openTaskModal(data, taskId) {
     });
 
     // Subscribe to the channel for task comments
-    const channel = pusher.subscribe(`task-comments.${taskId}`);
+    const channel = pusher.subscribe(`projeX`);
 
     // Listen for the `new-comment` event
-    channel.bind('new-comment', function (data) {
-        console.log('New comment:', data);
+    channel.bind('posted-comment', function (data) {
         if (data.task_id == taskId) {
             // Add the new comment to the DOM
             const newCommentHtml = `
-            <section class="forum-message">
+            <section class="message-item">
                 <div class="message-header">
                     <div class="account-info">
                         <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
                         <p class="account-name">${data.account_name}</p>
                     </div>
-                    <p class="message-date">${data.message_date}</p>
+                    <p class="message-date">${data.comment_date}</p>
                 </div>
                 <div class="message-content">
-                    <p>${data.message_content}</p>
+                    <p>${data.comment_content}</p>
                 </div>
             </section>
         `;
@@ -300,21 +299,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (response.errors) {
                         showValidationErrors(commentForm, response.errors);
                     } else {
-                        const newCommentHtml = `
-                        <section class="forum-message">
-                            <div class="message-header">
-                                <div class="account-info">
-                                    <img src="${response.comment.account_image}" alt="Profile Picture" class="round-photo">
-                                    <p class="account-name">${response.comment.account_name}</p>
-                                </div>
-                                <p class="message-date">${response.comment.message_date}</p>
-                            </div>
-                            <div class="message-content">
-                                <p>${response.comment.message_content}</p>
-                            </div>
-                        </section>
-                        `;
-                        commentsContainer.innerHTML += newCommentHtml;
                         commentForm.reset();
 
                     }
@@ -641,8 +625,6 @@ function populateCommentsModal(comments) {
         commentsContainer.appendChild(placeholder);
     }
     // Scroll to the bottom of the comments container
-    console.log(commentsContainer.scrollHeight);
-    console.log(commentsContainer.scrollTop);
     commentsContainer.scrollTop = commentsContainer.scrollHeight;
 
 
