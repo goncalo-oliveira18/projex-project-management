@@ -55,6 +55,19 @@
     color: #000;
 }
 
+.assignees-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.assignees-list img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
 /* Buttons in Modals */
 button[type="submit"], .icon-button {
     background-color: var(--primary);

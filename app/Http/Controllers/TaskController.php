@@ -22,7 +22,7 @@ class TaskController extends Controller
     public function show($id)
     {
         try {
-            $task = Task::findOrFail($id);
+            $task = Task::with(['accounts.accountImage'])->findOrFail($id);
         } catch (\Exception $e) {
             session()->flash('message', [
                 'type' => 'error',
@@ -40,6 +40,12 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //Handle the case when the account doesn't have an image
+        $task->accounts->each(function ($account) {
+            $account->image_path = $account->accountImage && file_exists(public_path($account->accountImage->image))
+                ? $account->accountImage->image
+                : '/assets/account/defaultUser.png';
+        });
         return response()->json($task);
     }
 
@@ -415,14 +421,6 @@ class TaskController extends Controller
         }
 
         return response()->json(['success' => 'Task position updated successfully.']);
-    }
-
-    public function usersAssigned($taskId){
-
-        $task = Task::findOrFail($taskId);
-        $users = $task->accounts()->get();
-        return response()->json($users);
-
     }
 
     public function assignUser(Request $request,$taskId){

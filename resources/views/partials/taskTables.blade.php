@@ -79,7 +79,10 @@
                 <p><strong>Finish Date:</strong> <span id="taskFinishDateModal"></span></p>
                 <p><strong>Priority:</strong> <span id="taskPriorityModal"></span></p>
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
-                @if($isMember)
+                <p><strong>Assignees:</strong></p>
+                <div id="taskAssigneesModal" class="assignees-list">
+                </div>
+            @if($isMember)
                     <form id="markCompletedForm" action="" method="POST" style="display:inline;">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('PATCH')

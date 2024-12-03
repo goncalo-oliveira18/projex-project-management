@@ -8,6 +8,7 @@ function openTaskModal(task, taskId) {
     const taskFinishDate = document.getElementById('taskFinishDateModal');
     const taskPriority = document.getElementById('taskPriorityModal');
     const taskPosition = document.getElementById('taskPositionModal');
+    const taskAssignees = document.getElementById('taskAssigneesModal');
 
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markIncompletedForm = document.getElementById('markIncompletedForm');
@@ -26,6 +27,7 @@ function openTaskModal(task, taskId) {
     const viewUsersModal = document.getElementById('viewUsersModal');
     const usersList = document.getElementById('usersList');
 
+    // Update basic task details
     taskTitle.textContent = task.name;
     taskDescription.textContent = task.description;
     taskStartDate.textContent = task.start_date;
@@ -33,6 +35,27 @@ function openTaskModal(task, taskId) {
     taskFinishDate.textContent = task.finish_date || 'N/A';
     taskPriority.textContent = task.priority;
     taskPosition.textContent = task.position;
+
+    // Handle assignees
+
+    taskAssignees.innerHTML = '';
+    console.log(task);
+    if (task.accounts && task.accounts.length > 0) {
+        task.accounts.forEach(account => {
+            const img = document.createElement('img');
+            img.src = account.image_path;
+            img.alt = account.name;
+            img.className = "round-photo";
+            img.title = account.name;
+            taskAssignees.appendChild(img);
+        });
+    }else{
+        const placeholder = document.createElement('p');
+        placeholder.textContent = 'No assignees for this task.';
+        placeholder.style.fontStyle = 'italic';
+        taskAssignees.appendChild(placeholder);
+    }
+    // Handle finish/incomplete buttons visibility
     if (task.finish_date) {
         if(markCompletedForm) markCompletedForm.style.display = 'none';
         if(markIncompletedForm) markIncompletedForm.style.display = 'block';
