@@ -46,7 +46,16 @@ class TaskController extends Controller
                 ? $account->accountImage->image
                 : '/assets/account/defaultUser.png';
         });
-        return response()->json($task);
+        $members = $task->getProject()->members()->get();
+        $members->each(function ($member) {
+            $member->image_path = $member->accountImage && file_exists(public_path($member->accountImage->image))
+                ? $member->accountImage->image
+                : '/assets/account/defaultUser.png';
+        });
+        return response()->json([
+            'task' => $task,
+            'project_members' => $members,
+        ]);
     }
 
     /**
@@ -215,7 +224,6 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $task = Task::findOrFail($id);
         try {
             $this->authorize('incomplete', $task);
         }
@@ -275,9 +283,17 @@ class TaskController extends Controller
 
     public function removeAccount($taskId, Account $user)
     {
-        $task = Task::findOrFail($taskId);
         try {
-            $this->authorize('complete', $task);
+            $task = Task::findOrFail($taskId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('changeAccountAssignment', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -288,12 +304,7 @@ class TaskController extends Controller
         }
         $task->accounts()->detach($user->id);
 
-        /*session()->flash('message', [
-            'type' => 'success',
-            'text' => 'User removed from the task successfully.',
-        ]);*/
-        return response()->json(['success' => true, 'message' => 'User removed from the task successfully.']);
-        //return redirect()->back()->with('success', 'User removed from the task successfully.');
+        return response()->json(['success' => true, 'message' => 'Account removed from the task successfully.']);
     }
 
     // TRAN8: change task position
@@ -425,8 +436,15 @@ class TaskController extends Controller
 
     public function assignUser(Request $request,$taskId){
 
-        $task = Task::findOrFail($taskId);
-
+        try {
+            $task = Task::findOrFail($taskId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
         try {
             $this->authorize('complete', $task);
         }
@@ -437,37 +455,34 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-
-        $task = Task::findOrFail($taskId);
-
-        $request->validate([
-            'email' => 'required|string|email',
-        ]);
-        $email = $request->input('email');
-
-        $user = Account::where ('email', $email)->first();
-
+        try {
+            $user = Account::findOrFail($request->userId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested account could not be found.',
+            ]);
+            return redirect()->back();
+        }
         $taskTable = $task->taskTable;
         $project=$taskTable->getProject;
         $project_members= $project->members()->pluck('id')->toArray();
 
         if (!in_array($user->id, $project_members)) {
-            /*return response()->json([
+            return response()->json([
                 'error' => [
                     'text' => ['This user is not a project member.'],
                 ]
-            ], 422);*/
-            return redirect()->back()->with('error', 'User is not a project member.');
+            ], 422);
         }
 
         $accountTask = AccountTask::where('account', $user->id)->where( 'task', $task->id)->first();
         if($accountTask){
-            /*return response()->json([
+            return response()->json([
                 'error' => [
                     'text' => ['This user is already assigned.'],
                 ]
-            ], 422);*/
-            return redirect()->back()->with('error', 'User already assigned to the task.');
+            ], 422);
         }
 
 
@@ -479,8 +494,7 @@ class TaskController extends Controller
             'type' => 'success',
             'text' => 'User assigned to task successfully.',
         ]);
-
-        return redirect()->back()->with('success', 'User assigned to the task successfully.');
+        return response()->json(['success' => true, 'message' => 'Account assigned to the task successfully.']);
 
     }
 }

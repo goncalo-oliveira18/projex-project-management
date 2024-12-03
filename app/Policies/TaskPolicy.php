@@ -65,9 +65,9 @@ class TaskPolicy
     }
 
     /**
-     * Determine if the account can remove an account assignment to a task.
+     * Determine if the account can change a task's accounts assignment
      */
-    public function removeAccount(Account $account, Task $task)
+    public function changeAccountAssignment(Account $account, Task $task)
     {
         return ($task->taskTable->getProject->members->contains($account->id));
     }

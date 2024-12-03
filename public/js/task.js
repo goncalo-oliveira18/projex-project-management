@@ -1,4 +1,4 @@
-function openTaskModal(task, taskId) {
+function openTaskModal(data, taskId) {
     const resultsContainer = document.getElementById('results-container');
 
     const taskTitle = document.getElementById('taskTitleModal');
@@ -13,6 +13,7 @@ function openTaskModal(task, taskId) {
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markIncompletedForm = document.getElementById('markIncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
+    const viewUsersLink = document.getElementById('viewUsersLink');
     const editTaskLink = document.getElementById('editTaskLink');
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
@@ -22,26 +23,21 @@ function openTaskModal(task, taskId) {
     const modal = document.getElementById('taskDetailsModal');
     const editModal = document.getElementById('editTaskModal');
     const editTaskForm = document.getElementById('editTaskForm');
-
-    const viewUsersButton = document.getElementById('viewUsersButton');
     const viewUsersModal = document.getElementById('viewUsersModal');
-    const usersList = document.getElementById('usersList');
-
     // Update basic task details
-    taskTitle.textContent = task.name;
-    taskDescription.textContent = task.description;
-    taskStartDate.textContent = task.start_date;
-    taskDeliveryDate.textContent = task.delivery_date || 'N/A';
-    taskFinishDate.textContent = task.finish_date || 'N/A';
-    taskPriority.textContent = task.priority;
-    taskPosition.textContent = task.position;
+    taskTitle.textContent =  data.task.name;
+    taskDescription.textContent =  data.task.description;
+    taskStartDate.textContent =  data.task.start_date;
+    taskDeliveryDate.textContent =  data.task.delivery_date || 'N/A';
+    taskFinishDate.textContent =  data.task.finish_date || 'N/A';
+    taskPriority.textContent = data.task.priority;
+    taskPosition.textContent = data.task.position;
 
     // Handle assignees
 
     taskAssignees.innerHTML = '';
-    console.log(task);
-    if (task.accounts && task.accounts.length > 0) {
-        task.accounts.forEach(account => {
+    if (data.task.accounts && data.task.accounts.length > 0) {
+        data.task.accounts.forEach(account => {
             const img = document.createElement('img');
             img.src = account.image_path;
             img.alt = account.name;
@@ -56,7 +52,7 @@ function openTaskModal(task, taskId) {
         taskAssignees.appendChild(placeholder);
     }
     // Handle finish/incomplete buttons visibility
-    if (task.finish_date) {
+    if (data.task.finish_date) {
         if(markCompletedForm) markCompletedForm.style.display = 'none';
         if(markIncompletedForm) markIncompletedForm.style.display = 'block';
     } else {
@@ -65,91 +61,38 @@ function openTaskModal(task, taskId) {
         if(markIncompletedForm) markIncompletedForm.style.display = 'none';
         if(markCompletedForm) markCompletedForm.style.display = 'block';
     }
+
+    //Populate the View Users Modal
+    populateUsersModal(taskId, data.project_members, data.task.accounts);
     if(markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
     if(markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
     if(deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
-    if(editName) editName.value = task.name;
-    if(editDescription) editDescription.value = task.description;
-    if(editDeliveryDate) editDeliveryDate.value = task.delivery_date;
-    if(editPriority) editPriority.value = task.priority;
+    if(editName) editName.value = data.task.name;
+    if(editDescription) editDescription.value = data.task.description;
+    if(editDeliveryDate) editDeliveryDate.value = data.taskdelivery_date;
+    if(editPriority) editPriority.value = data.taskpriority;
 
     if(editTaskForm) editTaskForm.action = `/task/${taskId}`;
 
     modal.style.display = 'block';
     resultsContainer.style.display = 'none';
 
+    if(viewUsersLink) viewUsersLink.addEventListener('click', function () {
+        modal.style.display = 'none';
+        if(viewUsersModal) viewUsersModal.style.display = 'block';
+    });
     if(editTaskLink) editTaskLink.addEventListener('click', function () {
         modal.style.display = 'none';
         if(editModal) editModal.style.display = 'block';
     });
 
-    viewUsersButton.replaceWith(viewUsersButton.cloneNode(true));
-    const newViewUsersButton = document.getElementById('viewUsersButton');
-    newViewUsersButton.addEventListener('click', function () {
-        modal.style.display = 'none';
-        viewUsersModal.style.display = 'block';
-
-        usersList.innerHTML = '';
-
-        fetch(`/task/${taskId}/users`)
-            .then(response => response.json())
-            .then(users => {
-                if (users.length === 0) {
-                    const noUsersItem = document.createElement('li');
-                    noUsersItem.textContent = 'No users assigned to this task.';
-                    usersList.appendChild(noUsersItem);
-                } else {
-                    users.forEach(user => {
-                        const userItem = document.createElement('li');
-                        userItem.textContent = `${user.name} - ${user.email}`;
-
-                        //button to remove assigned user
-                        const removeAssigned = document.createElement('button');
-                        removeAssigned.textContent = 'Remove';
-
-                        removeAssigned.addEventListener('click', function (){
-                            fetch(`/task/${taskId}/removeAccount/${user.id}`, {
-                                method: 'DELETE',
-                                headers: {
-                                    'X-Requested-With': 'XMLHttpRequest',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                                },
-                            //body: formData,
-                            })
-                                .then(response => response.json())
-                                .then(data => {
-                                    if (data.success) {
-                                        userItem.remove();
-
-                                        if (!usersList.hasChildNodes()) {
-                                            const noUsersItem = document.createElement('li');
-                                            noUsersItem.textContent = 'No users assigned to this task.';
-                                            usersList.appendChild(noUsersItem);
-                                        }
-                                    } else {
-                                        alert('Failed to remove user.');
-                                }
-                                })
-                                .catch(err => console.error('Error:', err));
-
-                        });
-                        userItem.appendChild(removeAssigned);
-                        usersList.appendChild(userItem);
-                    })
-                }
-            })
-            .catch(err => console.error('Error fetching users:', err));
-
-        //update taskId
-        const assignForm = document.getElementById('assignNewUserForm');
-        assignForm.action = `/task/${taskId}/assign-user`;
-    });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('taskDetailsModal');
     const editModal = document.getElementById('editTaskModal');
     const closeModal = document.getElementById('closeModal');
+    const closeViewUsersModal = document.getElementById('closeViewUsersModal');
     const closeEditModal = document.getElementById('closeEditModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const editTaskForm = document.getElementById('editTaskForm');
@@ -159,7 +102,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
     const closeCreateModal = document.getElementById('closeCreateModal');
 
-    //const viewUsersButton = document.getElementById('viewUsersButton');
     const viewUsersModal = document.getElementById('viewUsersModal');
     //const usersList = document.getElementById('usersList');
     const closeUsersModal = document.getElementById('closeViewUsersModal');
@@ -168,6 +110,11 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.style.display = 'none';
     });
 
+    if (closeViewUsersModal) {
+        closeViewUsersModal.addEventListener('click', () => {
+            viewUsersModal.style.display = 'none';
+        });
+    }
     if (closeEditModal) {
         closeEditModal.addEventListener('click', () => {
             editModal.style.display = 'none';
@@ -186,9 +133,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function closeAllModals() {
         modal.style.display = 'none';
+        if (closeViewUsersModal) viewUsersModal.style.display = 'none';
         if (closeEditModal) editModal.style.display = 'none';
         if (closeCreateModal) createModal.style.display = 'none';
-        viewUsersModal.style.display = 'none';
     }
     
     document.addEventListener('keydown', function (e) {
@@ -203,8 +150,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const taskId = this.dataset.id;
 
             sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-                const task = JSON.parse(this.responseText);
-                openTaskModal(task, taskId);
+                const data = JSON.parse(this.responseText);
+                openTaskModal(data, taskId);
             });
         });
     });
@@ -442,3 +389,80 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
     }
 }
 
+function populateUsersModal(taskId, allUsers, assignedUsers) {
+    const usersList = document.getElementById('usersList');
+    usersList.innerHTML = ''; // Clear previous content
+
+    allUsers.forEach(user => {
+        const listItem = document.createElement('li');
+        listItem.className = 'user-item';
+
+        // Account Image
+        const avatar = document.createElement('img');
+        avatar.src = user.image_path || '/assets/account/defaultUser.png';
+        avatar.alt = user.name;
+        avatar.className = "round-photo";
+
+        // User name
+        const label = document.createElement('label');
+        label.textContent = user.name;
+
+        // Checkbox
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = assignedUsers.some(assigned => assigned.id === user.id);
+
+        // Toggle assignment
+        checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+                assignUserToTask(taskId, user.id);
+            } else {
+                removeUserFromTask(taskId, user.id);
+            }
+        });
+
+        // Append elements
+        listItem.appendChild(avatar);
+        listItem.appendChild(label);
+        listItem.appendChild(checkbox);
+        usersList.appendChild(listItem);
+    });
+}
+
+function handleTaskAction(endpoint, method, payload, successMessage, errorMessage) {
+    fetch(endpoint, {
+        method,
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        },
+        body: payload ? JSON.stringify(payload) : null
+    })
+        .then(response => {
+            console.log(response);
+            if (!response.ok) throw new Error(errorMessage);
+            return response.json();
+        })
+        .then(data => {
+            createToastNotification(true, successMessage);
+        })
+        .catch(error => {
+            console.error(error);
+            createToastNotification(false, errorMessage);
+        });
+}
+
+function assignUserToTask(taskId, userId) {
+    const endpoint = `/task/${taskId}/assign-user`;
+    const payload = { userId };
+    const successMessage = 'User assigned successfully.';
+    const errorMessage = 'Failed to assign user.';
+    handleTaskAction(endpoint, 'POST', payload, successMessage, errorMessage);
+}
+
+function removeUserFromTask(taskId, userId) {
+    const endpoint = `/task/${taskId}/removeAccount/${userId}`;
+    const successMessage = 'User removed successfully.';
+    const errorMessage = 'Failed to remove user.';
+    handleTaskAction(endpoint, 'DELETE', null, successMessage, errorMessage);
+}

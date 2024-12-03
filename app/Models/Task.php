@@ -55,4 +55,8 @@ class Task extends Model
     {
         return $this->hasMany(Comment::class, 'project'); 
     }
+    public function getProject()
+    {
+        return $this->taskTable->getProject()->first();
+    }
 }

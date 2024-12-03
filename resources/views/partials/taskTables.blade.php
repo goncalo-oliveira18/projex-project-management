@@ -52,9 +52,9 @@
             <div class="modal-header">
                 <h2 id="taskTitleModal"></h2>
                 <div class="modal-actions">
-                    <button class="icon-button" id="viewUsersButton">
+                    <a href="#" id="viewUsersLink" class="icon-button">
                         <i class="fa fa-users"></i>
-                    </button>
+                    </a>
                     @if($isMember)
                         <a href="#" id="editTaskLink" class="icon-button">
                             <i class="fa fa-pencil"></i>
@@ -100,7 +100,7 @@
 
 
     <!-- Assigned Users Modal -->
-    <div id="viewUsersModal" class="modal">
+    <<div id="viewUsersModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Assigned Users</h2>
@@ -111,20 +111,15 @@
                 </div>
             </div>
             <div class="modal-body">
-                <ul id="usersList">
-                    <!-- Assigned Users -->
+                <ul id="usersList" class="user-list">
+                    <!-- Dynamically populated users with checklists -->
                 </ul>
-                <form id="assignNewUserForm" action="" method="POST">
-                    @csrf
-                    <label for="userEmail" class="form-label">Email</label>
-                    <input type="text" id="userEmail" class="form-control" name="email" name="user" required>
-                    <button type="submit" class="btn btn-success">Assign User</button>
-                </form>
             </div>
         </div>
     </div>
 
-    @if($isMember)
+
+@if($isMember)
         <!-- Edit Task Modal -->
         <div id="editTaskModal" class="modal">
             <div class="modal-content">
