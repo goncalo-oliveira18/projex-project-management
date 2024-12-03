@@ -14,29 +14,6 @@ use Illuminate\Validation\Rule;
 
 class CommentController extends Controller
 {
-    public function getComments(Task $task)
-    {
-        try {
-            $this->authorize('view', $task);
-        }
-        catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Unauthorized action.',
-            ]);
-            return redirect()->back();
-        }
-        $comments = $task->comments->get();
-        $commentsWithAccount = $comments->map(function ($comment) {
-            return [
-                'id' => $comment->id,
-                'content' => $comment->content,
-                'create_date' => $comment->create_date,
-                'account_name' => $comment->getAccount->name,
-            ];
-        });
-        return response()->json($commentsWithAccount);
-    }
     /**
      * Store a newly created resource in storage.
      */

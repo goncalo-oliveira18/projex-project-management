@@ -52,9 +52,16 @@ class TaskController extends Controller
                 ? $member->accountImage->image
                 : '/assets/account/defaultUser.png';
         });
+        $comments = $task->comments()->with('getAccount')->get();
+        $comments->each(function ($comment) {
+            $comment->image_path = $comment->getAccount->accountImage && file_exists(public_path($comment->getAccount->accountImage->image))
+                ? $comment->getAccount->accountImage->image
+                : '/assets/account/defaultUser.png';
+        });
         return response()->json([
             'task' => $task,
             'project_members' => $members,
+            'comments' => $comments,
         ]);
     }
 

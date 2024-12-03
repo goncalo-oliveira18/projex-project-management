@@ -1,6 +1,6 @@
 <section class="forum-messages" id="forumMessages">
     <div id="project-container" data-project-id="{{ $project->id }}"></div>
-    @foreach($forumMessages as $message)
+    @foreach($messages as $message)
         <section class="forum-message">
             <div class="message-header">
                 <div class="account-info">

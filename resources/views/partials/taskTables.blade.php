@@ -52,6 +52,9 @@
             <div class="modal-header">
                 <h2 class="taskTitleModal"></h2>
                 <div class="modal-actions">
+                    <a href="#" id="commentsLink" class="icon-button">
+                        <i class="fa fa-comments"></i>
+                    </a>
                     <a href="#" id="viewUsersLink" class="icon-button">
                         <i class="fa fa-users"></i>
                     </a>
@@ -105,7 +108,7 @@
             <div class="modal-header">
                 <h2 class="taskTitleModal"></h2>
                 <div class="modal-actions">
-                    <a href="#" id="viewDetailsLink" class="icon-button">
+                    <a href="#" class="viewDetailsLink icon-button">
                         <i class="fa-regular fa-file-lines"></i>
                     </a>
                     <button class="icon-button close-modal" id="closeViewUsersModal">
@@ -247,4 +250,22 @@
         </div>
     @endif
 
+    <div id="commentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="taskTitleModal"></h2>
+                <div class="modal-actions">
+                    <a href="#" class="viewDetailsLink icon-button">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </a>
+                    <button class="icon-button close-modal" id="closeCommentsModal">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="commentsContainer"></div>
+            </div>
+        </div>
+    </div>
 </section>

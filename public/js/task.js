@@ -12,9 +12,10 @@ function openTaskModal(data, taskId) {
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markIncompletedForm = document.getElementById('markIncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
-    const viewDetailsLink = document.getElementById('viewDetailsLink');
+    const viewDetailsLinks = document.querySelectorAll('.viewDetailsLink');
     const viewUsersLink = document.getElementById('viewUsersLink');
     const editTaskLink = document.getElementById('editTaskLink');
+    const commentsLink = document.getElementById('commentsLink');
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
     const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
@@ -24,6 +25,7 @@ function openTaskModal(data, taskId) {
     const editModal = document.getElementById('editTaskModal');
     const editTaskForm = document.getElementById('editTaskForm');
     const viewUsersModal = document.getElementById('viewUsersModal');
+    const commentsModal = document.getElementById('commentsModal');
     // Update basic task details
     taskTitles.forEach(taskTitle => {
         taskTitle.textContent = data.task.name;
@@ -79,9 +81,12 @@ function openTaskModal(data, taskId) {
     modal.style.display = 'block';
     resultsContainer.style.display = 'none';
 
-    if(viewDetailsLink) viewDetailsLink.addEventListener('click', function () {
-        modal.style.display = 'block';
-        if(viewUsersModal) viewUsersModal.style.display = 'none';
+    viewDetailsLinks.forEach(function(viewDetailsLink) {
+        viewDetailsLink.addEventListener('click', function () {
+            modal.style.display = 'block'; // Show the modal
+            if(viewUsersModal) viewUsersModal.style.display = 'none'; // Hide the users modal if it exists
+            if(commentsModal) commentsModal.style.display = 'none'; // Hide the comments modal if it exists
+        });
     });
     if(viewUsersLink) viewUsersLink.addEventListener('click', function () {
         modal.style.display = 'none';
@@ -90,6 +95,10 @@ function openTaskModal(data, taskId) {
     if(editTaskLink) editTaskLink.addEventListener('click', function () {
         modal.style.display = 'none';
         if(editModal) editModal.style.display = 'block';
+    });
+    if(commentsLink) commentsLink.addEventListener('click', function () {
+        modal.style.display = 'none';
+        if(commentsModal) commentsModal.style.display = 'block';
     });
 
 }
@@ -109,8 +118,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeCreateModal = document.getElementById('closeCreateModal');
 
     const viewUsersModal = document.getElementById('viewUsersModal');
-    //const usersList = document.getElementById('usersList');
     const closeUsersModal = document.getElementById('closeViewUsersModal');
+
+    const commentsModal = document.getElementById('commentsModal');
+    const closeCommentsModal = document.getElementById('closeCommentsModal');
 
     closeModal.addEventListener('click', () => {
         modal.style.display = 'none';
@@ -132,14 +143,22 @@ document.addEventListener('DOMContentLoaded', function () {
             createModal.style.display = 'none';
         });
     }
-    closeUsersModal.addEventListener('click', () =>{
-        viewUsersModal.style.display ='none';
-    });
+    if(closeUsersModal){
+        closeUsersModal.addEventListener('click', () =>{
+            viewUsersModal.style.display ='none';
+        });
+    }
+    if(closeCommentsModal){
+        closeCommentsModal.addEventListener('click', () =>{
+            commentsModal.style.display ='none';
+        });
+    }
 
 
     function closeAllModals() {
         modal.style.display = 'none';
         if (closeViewUsersModal) viewUsersModal.style.display = 'none';
+        if (closeCommentsModal) commentsModal.style.display = 'none';
         if (closeEditModal) editModal.style.display = 'none';
         if (closeCreateModal) createModal.style.display = 'none';
     }
@@ -158,6 +177,7 @@ document.addEventListener('DOMContentLoaded', function () {
             sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
                 const data = JSON.parse(this.responseText);
                 openTaskModal(data, taskId);
+                populateCommentsModal(data.comments);
             });
         });
     });
@@ -471,3 +491,61 @@ function removeUserFromTask(taskId, userId) {
     const errorMessage = 'Failed to remove user.';
     handleTaskAction(endpoint, 'DELETE', null, successMessage, errorMessage);
 }
+
+function populateCommentsModal(comments) {
+    const commentsContainer = document.getElementById('commentsContainer');
+    commentsContainer.innerHTML = '';
+
+    if (comments.length > 0) {
+        comments.forEach(comment => {
+            const commentSection = document.createElement('section');
+            commentSection.className = 'forum-message';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'message-header';
+
+            const accountInfoDiv = document.createElement('div');
+            accountInfoDiv.className = 'account-info';
+
+            const img = document.createElement('img');
+            img.src = comment.image_path;
+            img.alt = 'Profile Picture';
+            img.className = 'round-photo';
+
+            const nameP = document.createElement('p');
+            nameP.className = 'account-name';
+            nameP.textContent = comment.get_account.name;
+
+            accountInfoDiv.appendChild(img);
+            accountInfoDiv.appendChild(nameP);
+
+            const dateP = document.createElement('p');
+            dateP.className = 'message-date';
+            dateP.textContent = new Date(comment.create_date).toLocaleString();
+
+            headerDiv.appendChild(accountInfoDiv);
+            headerDiv.appendChild(dateP);
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+
+            const contentP = document.createElement('p');
+            contentP.textContent = comment.content;
+
+            contentDiv.appendChild(contentP);
+
+            commentSection.appendChild(headerDiv);
+            commentSection.appendChild(contentDiv);
+
+            commentsContainer.appendChild(commentSection);
+        });
+    } else {
+        const placeholder = document.createElement('p');
+        placeholder.textContent = 'No comments available.';
+        placeholder.style.fontStyle = 'italic';
+        commentsContainer.appendChild(placeholder);
+    }
+
+}
+
+
