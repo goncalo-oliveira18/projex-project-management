@@ -2,32 +2,42 @@ document.addEventListener('DOMContentLoaded', function () {
     const forumMessagesContainer = document.getElementById('forumMessages');
     const projectContainer = document.getElementById('project-container');
     const projectId = projectContainer.getAttribute('data-project-id');
+    const pusherAppKey = '17c409875705a77f352c';
+    const pusherCluster = 'eu';
 
-    // Function to poll new messages
-    function fetchMessages() {
-        fetch(`/project/${projectId}/forum/messages`)
-            .then(response => response.json())
-            .then(messages => {
-                forumMessagesContainer.innerHTML = messages.map(message => `
-                    <section class="forum-message">
-                        <div class="message-header">
-                            <div class="account-info">
-                                <img src="${message.account_image ?? '/assets/account/defaultUser.png'}"  class="round-photo" alt="Profile Picture">
-                                <p class="account-name">${message.account_name}</p>
-                            </div>
-                            <p class="message-date">${new Date(message.create_date).toLocaleString()}</p>
+    // Initialize Pusher
+    const pusher = new Pusher(pusherAppKey, {
+        cluster: pusherCluster,
+        encrypted: true,
+    });
+
+    const channel = pusher.subscribe(`projeX`);
+
+    // Listen for the posted-message event
+    channel.bind('posted-message', function (data) {
+        console.log(data);
+        if (data.project_id == projectId) {
+            // Add the new message to the DOM
+            const newMessageHtml = `
+                <section class="forum-message">
+                    <div class="message-header">
+                        <div class="account-info">
+                            <img src="${data.account_image}" alt="Profile Picture">
+                            <p class="account-name">${data.account_name}</p>
                         </div>
-                        <div class="message-content">
-                            <p>${message.content}</p>
-                        </div>
-                    </section>
-            `).join('');
-            });
-    }
+                        <p class="message-date">${data.message_date}</p>
+                    </div>
+                    <div class="message-content">
+                        <p>${data.message_content}</p>
+                    </div>
+                </section>
+            `;
+            forumMessagesContainer.innerHTML += newMessageHtml;
+        }
+    });
 
-    setInterval(fetchMessages, 5000);
 
-    const form = document.getElementById('forumMessageForm');
+const form = document.getElementById('forumMessageForm');
     form.addEventListener('submit', event => {
         event.preventDefault();
         const formData = new FormData(form);

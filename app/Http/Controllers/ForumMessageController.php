@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\PostedMessage;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use App\Models\ForumMessage;
@@ -62,7 +63,7 @@ class ForumMessageController extends Controller
         $request->validate([
             'messageContent' => 'required|string|max:255'
         ]);
-        ForumMessage::create([
+        $message = ForumMessage::create([
             'account' => Auth::user()->id,
             'project' => $project->id,
             'content' => $request->messageContent,
@@ -72,6 +73,9 @@ class ForumMessageController extends Controller
             'type' => 'success',
             'text' => 'Message posted successfully.',
         ]);
+        // Trigger the PostedMessage event
+        event(new PostedMessage($message->id));
+
         return response()->json(['success' => 'Message posted successfully'], 200);
     }
 

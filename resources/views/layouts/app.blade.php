@@ -69,6 +69,7 @@
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/forum') )
+            <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
             <script src="{{ asset('js/forum.js') }}" defer></script>
         @endif
 
