@@ -13,6 +13,7 @@ function openTaskModal(data, taskId) {
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markIncompletedForm = document.getElementById('markIncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
+    const viewDetailsLink = document.getElementById('viewDetailsLink');
     const viewUsersLink = document.getElementById('viewUsersLink');
     const editTaskLink = document.getElementById('editTaskLink');
     const editName = document.getElementById('editTaskName');
@@ -77,6 +78,10 @@ function openTaskModal(data, taskId) {
     modal.style.display = 'block';
     resultsContainer.style.display = 'none';
 
+    if(viewDetailsLink) viewDetailsLink.addEventListener('click', function () {
+        modal.style.display = 'block';
+        if(viewUsersModal) viewUsersModal.style.display = 'none';
+    });
     if(viewUsersLink) viewUsersLink.addEventListener('click', function () {
         modal.style.display = 'none';
         if(viewUsersModal) viewUsersModal.style.display = 'block';
@@ -439,7 +444,6 @@ function handleTaskAction(endpoint, method, payload, successMessage, errorMessag
         body: payload ? JSON.stringify(payload) : null
     })
         .then(response => {
-            console.log(response);
             if (!response.ok) throw new Error(errorMessage);
             return response.json();
         })

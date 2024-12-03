@@ -105,6 +105,9 @@
             <div class="modal-header">
                 <h2>Assigned Users</h2>
                 <div class="modal-actions">
+                    <a href="#" id="viewDetailsLink" class="icon-button">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </a>
                     <button class="icon-button close-modal" id="closeViewUsersModal">
                         <i class="fa fa-times"></i>
                     </button>
