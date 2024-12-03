@@ -71,8 +71,8 @@ function openTaskModal(data, taskId) {
     if(deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
     if(editName) editName.value = data.task.name;
     if(editDescription) editDescription.value = data.task.description;
-    if(editDeliveryDate) editDeliveryDate.value = data.taskdelivery_date;
-    if(editPriority) editPriority.value = data.taskpriority;
+    if(editDeliveryDate) editDeliveryDate.value = data.task.delivery_date;
+    if(editPriority) editPriority.value = data.task.priority;
 
     if(editTaskForm) editTaskForm.action = `/task/${taskId}`;
 
@@ -314,7 +314,7 @@ if (tasks) {
 
             sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
                 const data = JSON.parse(this.responseText);
-                firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl);
+                firstTaskHandler(data.task, taskPositions, dragSrcEl, dragDestEl);
             });
             return true
         }
@@ -346,7 +346,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
 
         sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
             const data = JSON.parse(this.responseText);
-            secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc)
+            secondTaskHandler(data.task, taskPositions, dragSrcEl, dragDestEl, idSrc)
         });
     }
 }
