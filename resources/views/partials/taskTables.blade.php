@@ -50,7 +50,7 @@
     <div id="taskDetailsModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 id="taskTitleModal"></h2>
+                <h2 class="taskTitleModal"></h2>
                 <div class="modal-actions">
                     <a href="#" id="viewUsersLink" class="icon-button">
                         <i class="fa fa-users"></i>
@@ -103,7 +103,7 @@
     <<div id="viewUsersModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Assigned Users</h2>
+                <h2 class="taskTitleModal"></h2>
                 <div class="modal-actions">
                     <a href="#" id="viewDetailsLink" class="icon-button">
                         <i class="fa-regular fa-file-lines"></i>
@@ -114,6 +114,7 @@
                 </div>
             </div>
             <div class="modal-body">
+                <p><strong>Assigned Accounts</strong></p>
                 <ul id="usersList" class="user-list">
                     <!-- Dynamically populated users with checklists -->
                 </ul>

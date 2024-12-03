@@ -1,7 +1,6 @@
 function openTaskModal(data, taskId) {
     const resultsContainer = document.getElementById('results-container');
-
-    const taskTitle = document.getElementById('taskTitleModal');
+    const taskTitles = document.querySelectorAll('.taskTitleModal');
     const taskDescription = document.getElementById('taskDescriptionModal');
     const taskStartDate = document.getElementById('taskStartDateModal');
     const taskDeliveryDate = document.getElementById('taskDeliveryDateModal');
@@ -26,7 +25,9 @@ function openTaskModal(data, taskId) {
     const editTaskForm = document.getElementById('editTaskForm');
     const viewUsersModal = document.getElementById('viewUsersModal');
     // Update basic task details
-    taskTitle.textContent =  data.task.name;
+    taskTitles.forEach(taskTitle => {
+        taskTitle.textContent = data.task.name;
+    });
     taskDescription.textContent =  data.task.description;
     taskStartDate.textContent =  data.task.start_date;
     taskDeliveryDate.textContent =  data.task.delivery_date || 'N/A';
