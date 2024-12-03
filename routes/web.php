@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ForumMessageController;
 use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
@@ -111,7 +112,9 @@ Route::middleware('auth')->group(function () {
     });
     Route::controller(ForumMessageController::class)->group(function(){
         Route::post('/project/{project}/forum', 'store')->where('project', '[0-9]+')->name('forum.store');
-        Route::get('/project/{project}/forum/messages', 'getMessages')->where('project', '[0-9]+')->name('forum.messages');
+    });
+    Route::controller(CommentController::class)->group(function(){
+        Route::post('/task/{taskId}/comment', 'store')->where('taskId', '[0-9]+')->name('comment.store');
     });
 });
 

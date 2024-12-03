@@ -264,7 +264,15 @@
                 </div>
             </div>
             <div class="modal-body">
+                <p><strong>Comments</strong></p>
                 <div id="commentsContainer"></div>
+                <div class="comment-form">
+                    <form id="commentForm" method="POST" action="">
+                        @csrf
+                        <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

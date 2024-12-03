@@ -20,7 +20,7 @@ class CommentController extends Controller
     public function store(Request $request, int $taskId)
     {
         try {
-            $task = Project::findOrFail($taskId);
+            $task = Task::findOrFail($taskId);
         } catch (\Exception $e) {
             session()->flash('message', [
                 'type' => 'error',
@@ -28,6 +28,7 @@ class CommentController extends Controller
             ]);
             return response()->json(['error' => 'The requested task could not be found.'], 404);
         }
+
         try {
             $this->authorize('postComment', $task);
         }
@@ -51,7 +52,27 @@ class CommentController extends Controller
             'type' => 'success',
             'text' => 'Message posted successfully.',
         ]);
-        return response()->json(['success' => 'comment posted successfully'], 200);
+        $user = Auth::user();
+        if ($user->account_image_id) {
+            $accountImage = $user->accountImage;
+            if ($accountImage && file_exists(public_path($accountImage->image))) {
+                $imagePath = $accountImage->image;
+            } else {
+                $imagePath = '/assets/account/defaultUser.png';
+            }
+        } else {
+            $imagePath = '/assets/account/defaultUser.png';
+        }
+
+        return response()->json([
+            'success' => 'Comment posted successfully',
+            'comment' => [
+                'account_image' => $imagePath, // Replace with actual field
+                'account_name' => $user->name,
+                'message_date' => now()->format('Y-m-d H:i:s'), // Adjust format as needed
+                'message_content' => $comment->content,
+            ],
+        ], 200);
     }
 
 

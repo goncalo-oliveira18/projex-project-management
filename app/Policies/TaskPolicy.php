@@ -71,5 +71,14 @@ class TaskPolicy
     {
         return ($task->taskTable->getProject->members->contains($account->id));
     }
+    /**
+     * Determine if the account can post a comment to a task
+     */
+    public function postComment(Account $account, Task $task)
+    {
+        Log::info("BOAS");
+        Log::info($task->taskTable->getProject->members->contains($account->id));
+        return ($task->taskTable->getProject->members->contains($account->id));
+    }
 
 }

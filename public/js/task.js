@@ -24,8 +24,8 @@ function openTaskModal(data, taskId) {
     const modal = document.getElementById('taskDetailsModal');
     const editModal = document.getElementById('editTaskModal');
     const editTaskForm = document.getElementById('editTaskForm');
+    const commentForm = document.getElementById('commentForm');
     const viewUsersModal = document.getElementById('viewUsersModal');
-    const commentsModal = document.getElementById('commentsModal');
     // Update basic task details
     taskTitles.forEach(taskTitle => {
         taskTitle.textContent = data.task.name;
@@ -71,6 +71,7 @@ function openTaskModal(data, taskId) {
     if(markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
     if(markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
     if(deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
+    if(commentForm) commentForm.action = `/task/${taskId}/comment`;
     if(editName) editName.value = data.task.name;
     if(editDescription) editDescription.value = data.task.description;
     if(editDeliveryDate) editDeliveryDate.value = data.task.delivery_date;
@@ -99,8 +100,44 @@ function openTaskModal(data, taskId) {
     if(commentsLink) commentsLink.addEventListener('click', function () {
         modal.style.display = 'none';
         if(commentsModal) commentsModal.style.display = 'block';
+        // Scroll to the bottom of the comments container
+        commentsContainer.scrollTop = commentsContainer.scrollHeight;
+
+    });
+    const pusherAppKey = '17c409875705a77f352c'; // Replace with your actual Pusher key
+    const pusherCluster = 'eu'; // Replace with your Pusher cluster
+
+    // Initialize Pusher
+    const pusher = new Pusher(pusherAppKey, {
+        cluster: pusherCluster,
+        encrypted: true,
     });
 
+    // Subscribe to the channel for task comments
+    const channel = pusher.subscribe(`task-comments.${taskId}`);
+
+    // Listen for the `new-comment` event
+    channel.bind('new-comment', function (data) {
+        console.log('New comment:', data);
+        if (data.task_id == taskId) {
+            // Add the new comment to the DOM
+            const newCommentHtml = `
+            <section class="forum-message">
+                <div class="message-header">
+                    <div class="account-info">
+                        <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
+                        <p class="account-name">${data.account_name}</p>
+                    </div>
+                    <p class="message-date">${data.message_date}</p>
+                </div>
+                <div class="message-content">
+                    <p>${data.message_content}</p>
+                </div>
+            </section>
+        `;
+            commentsContainer.innerHTML += newCommentHtml;
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -123,6 +160,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const commentsModal = document.getElementById('commentsModal');
     const closeCommentsModal = document.getElementById('closeCommentsModal');
 
+    const commentsContainer = document.getElementById('commentsContainer');
     closeModal.addEventListener('click', () => {
         modal.style.display = 'none';
     });
@@ -244,6 +282,64 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(err => console.error('Error:', err));
     });
+
+    // Handle comment form submission
+    commentForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const formData = new FormData(commentForm);
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', commentForm.action, true);
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
+        xhr.setRequestHeader('Accept', 'application/json');
+
+        xhr.onload = () => {
+            try {
+                const response = JSON.parse(xhr.responseText);
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    if (response.errors) {
+                        showValidationErrors(commentForm, response.errors);
+                    } else {
+                        const newCommentHtml = `
+                        <section class="forum-message">
+                            <div class="message-header">
+                                <div class="account-info">
+                                    <img src="${response.comment.account_image}" alt="Profile Picture" class="round-photo">
+                                    <p class="account-name">${response.comment.account_name}</p>
+                                </div>
+                                <p class="message-date">${response.comment.message_date}</p>
+                            </div>
+                            <div class="message-content">
+                                <p>${response.comment.message_content}</p>
+                            </div>
+                        </section>
+                        `;
+                        commentsContainer.innerHTML += newCommentHtml;
+                        commentForm.reset();
+
+                    }
+                } else {
+                    showValidationErrors(commentForm, response.errors);
+                }
+            } catch (e) {
+                console.error('Error parsing server response:', xhr.responseText);
+            }
+        };
+
+        xhr.onerror = () => {
+            console.error('Network error.');
+        };
+
+        xhr.send(formData);
+    });
+    commentsContainer.scrollTop = commentsContainer.scrollHeight;
+
+    // Handle dynamic updates by scrolling to the bottom when new messages are added
+    const observer = new MutationObserver(() => {
+        commentsContainer.scrollTop = commentsContainer.scrollHeight;
+    });
+    observer.observe(commentsContainer, { childList: true });
+
 });
 
 let tasks = document.querySelectorAll('.taskList > *');
@@ -493,13 +589,12 @@ function removeUserFromTask(taskId, userId) {
 }
 
 function populateCommentsModal(comments) {
-    const commentsContainer = document.getElementById('commentsContainer');
     commentsContainer.innerHTML = '';
 
     if (comments.length > 0) {
         comments.forEach(comment => {
             const commentSection = document.createElement('section');
-            commentSection.className = 'forum-message';
+            commentSection.className = 'message-item';
 
             const headerDiv = document.createElement('div');
             headerDiv.className = 'message-header';
@@ -545,6 +640,11 @@ function populateCommentsModal(comments) {
         placeholder.style.fontStyle = 'italic';
         commentsContainer.appendChild(placeholder);
     }
+    // Scroll to the bottom of the comments container
+    console.log(commentsContainer.scrollHeight);
+    console.log(commentsContainer.scrollTop);
+    commentsContainer.scrollTop = commentsContainer.scrollHeight;
+
 
 }
 
