@@ -48,6 +48,9 @@ class ProjectPolicy
 
     public function assignToTask(Account $account, Project $project): bool
     {
+        if ($account->admin) {
+            return true;
+        }
         return $this->memberAccess($account, $project);
     }
 
