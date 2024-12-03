@@ -100,7 +100,7 @@
 
 
     <!-- Assigned Users Modal -->
-    <<div id="viewUsersModal" class="modal">
+    <div id="viewUsersModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2 class="taskTitleModal"></h2>

@@ -310,7 +310,6 @@ class TaskController extends Controller
     // TRAN8: change task position
     public function changeTaskPosition($taskId, $posDest, $tableDest)
     {
-        Log::info("Change Task Position");
         try {
             $newPosition = $posDest;
             $newTaskTableName = $tableDest;
@@ -324,7 +323,6 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'The requested task could not be found.',
                     ]);
-                    Log::info("Error finding task");
                     return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
                 try {
@@ -335,7 +333,6 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'Unauthorized action.',
                     ]);
-                    Log::info("Unauthorized");
                     return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
                 $oldTaskTableId = $task->task_table;
@@ -348,7 +345,6 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'The requested task table could not be found.',
                     ]);
-                    Log::info("Error finding tasktable");
                     return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
                 try {
@@ -360,7 +356,6 @@ class TaskController extends Controller
                         'type' => 'error',
                         'text' => 'The requested task table could not be found.',
                     ]);
-                    Log::info("Error finding task table");
                     return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
 
@@ -433,10 +428,8 @@ class TaskController extends Controller
                 'type' => 'error',
                 'text' => 'Failed to update task position.',
             ]);
-            Log::info("Failed to update task position");
             return response()->json(['error' => 'Failed to update task position.'], 500);
         }
-        Log::info("Success");
         return response()->json(['success' => 'Task position updated successfully.']);
     }
 
