@@ -9,28 +9,9 @@
             <div class="forum-header">
                 <h2>Forum Messages</h2>
             </div>
-            <div id="project-container" data-project-id="{{ $project->id }}"></div>
-            <div class="forum-messages" id="forumMessages">
-                @foreach($forumMessages as $message)
-                    <section class="forum-message">
-                        <div class="message-header">
-                            <div class="account-info">
-                                @if($message->getAccount->accountImage && file_exists(public_path($message->getAccount->accountImage->image)))
-                                    <img src="{{ $message->getAccount->accountImage->image}}" alt="Profile Picture">
-                                @else
-                                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
-                                @endif
-                                <p class="account-name">{{ $message->getAccount->name }}</p>
-                            </div>
-                            <p class="message-date">{{ $message->create_date->format('d M Y, H:i') }}</p>
-                        </div>
-                        <div class="message-content">
-                            <p>{{ $message->content }}</p>
-                        </div>
-                    </section>
-                @endforeach
+            <div class="forum-details">
+                @include('partials.forumMessages', compact('forumMessages'))
             </div>
-
             <div class="forum-form">
                 <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
                     @csrf
