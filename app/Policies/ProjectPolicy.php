@@ -31,6 +31,9 @@ class ProjectPolicy
      */
     public function view(Account $account, Project $project): bool
     {
+        if ($account->admin) {
+            return true;
+        }
         return $this->memberAccess($account, $project);
     }
 
