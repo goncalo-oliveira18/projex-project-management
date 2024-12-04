@@ -91,6 +91,7 @@ body {
 .button-container {
   text-align: center;
   margin-top: 20px;
+  align-items: center;
 }
 
 .button-container .btn {
@@ -1437,7 +1438,7 @@ input[type='text'].search:focus {
 
 .project-header-bar {
   justify-content: space-between;
-  height: 6rem;
+  height: 10rem;
 }
 
 
@@ -1460,12 +1461,12 @@ input[type='text'].search:focus {
   font-size: 22px;
 }
 
-.project-header-bar .btn-manage-members {
+.project-header-bar .button-container .btn-manage-members {
   background-color: var(--primary);
   color: #ffffff;
   border: none;
   padding: 10px 20px;
-  font-size: 10px;
+  font-size: 12px;
   font-family: 'Arial', sans-serif !important;
   border-radius: 20px;
   cursor: pointer;

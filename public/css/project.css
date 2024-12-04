@@ -149,3 +149,53 @@ button[type="submit"]:hover {
     border-color: var(--primary);
     outline: none;
 }
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;   
+}
+
+.btn-manage-members {
+    display: block;
+    text-align: center;
+    padding: 10px 20px;
+    background-color: #007BFF; /* Azul padrão */
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    font-family: inherit; /* Garante a mesma fonte que o container pai */
+    font-size: 16px; /* Tamanho uniforme */
+    font-weight: normal; /* Ajusta o peso da fonte */
+    line-height: 1.5;
+}
+
+button.btn-manage-members {
+    all: unset; /* Remove todos os estilos padrão */
+    display: block;
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    text-align: center;
+    justify-content: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.btn-manage-members:hover {
+    background-color: #0056b3; /* Azul mais escuro para hover */
+}
+
+form {
+    margin: 0; /* Remove margens padrão do formulário */
+}
