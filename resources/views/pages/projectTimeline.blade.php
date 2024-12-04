@@ -12,18 +12,8 @@
             <div class="chart-container">
                 {!! $chart->render() !!}
             </div>
-            <div class="timeline">
-                @if(empty($projectEvents))
-                    <p>No events found for this project.</p>
-                @else
-                    <ul class="list-group">
-                        @foreach($projectEvents as $event)
-                            <li class="list-group-item">
-                                <strong>{{ $event->date->format('F j, Y') }}</strong>  {{ $event->description() }}
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
+            <div class="timeline-details">
+                @include('partials.projectEvents', ['projectEvents' => $projectEvents])
             </div>
         </div>
     </section>
