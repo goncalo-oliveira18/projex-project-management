@@ -18,7 +18,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!isMouseDownInside && !isDraggingOverModal) {
             const modal = event.target.closest('.modal');
             if (modal && modal.style.display !== 'none') {
-                modal.style.display = 'none';
+                const closeButton = modal.querySelector('.close-modal');
+                if (closeButton) {
+                    // Simulate a click on the close button to close the modal
+                    closeButton.click();
+                }
+                else modal.style.display = 'none';
             }
         }
         // Reset flags after mouseup

@@ -216,7 +216,6 @@ class ProjectController extends Controller
             ->get()
             ->pluck('account');
         $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->get();
-        Log::info($invitedAccounts);
         return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts'));
     }
 
