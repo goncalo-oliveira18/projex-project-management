@@ -636,12 +636,22 @@ input[type="radio"]:checked.tab+label {
 }
 
 .favorite-project:not(.create-project) b {
-    content: '★';
-    position: absolute;
-    top: 2px;
-    right: 8px;
-    color: #facc15;
-    font-size: x-large;
+  content: '★';
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  color: #facc15;
+  font-size: x-large;
+  z-index: 4;
+  pointer-events: all;
+  transition: all 0.3s ease;
+}
+
+.favorite-project:not(.create-project) b:hover {
+  top: 2px;
+  right: 8px;
+  font-size: x-large;
+  color: #e15333;
 }
 
 
@@ -1126,6 +1136,7 @@ input[type='text'].search:focus {
 }
 .pending-invitation{
   color: darkgrey;
+  margin: 0;
 }
 .project-members > #project-members-table .remove-member-form > button{
   background: none;

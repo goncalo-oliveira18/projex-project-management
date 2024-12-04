@@ -36,6 +36,7 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
+
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
@@ -43,6 +44,7 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
+
             $publicProjects = DB::table('project')->where('ispublic', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
@@ -50,16 +52,39 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
+
             $archivedProjects = DB::table('project')->where('archived', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
             )->whereRaw(
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
-            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
+            )->orderByDesc('rank')->paginate(10, ['*'], 'archived_projects');
         } else {
-            $publicProjects = DB::table('project')->where('ispublic', true)->orderBy('id')->paginate(10, ['*'], 'public_projects');
-            $archivedProjects = DB::table('project')->where('archived', true)->orderBy('id')->paginate(10, ['*'], 'archived_projects');
+            $publicProjects = DB::table('project')
+                ->leftJoin('project_member', function ($join) {
+                    $join->on('project.id', '=', 'project_member.project')
+                        ->where('project_member.account', '=', Auth::id());
+                })
+                ->select(
+                    'project.*',
+                    DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
+                )
+                ->where('ispublic', true)
+                ->orderBy('project.id')
+                ->paginate(10, ['*'], 'public_projects');
+            $archivedProjects = DB::table('project')
+                ->leftJoin('project_member', function ($join) {
+                    $join->on('project.id', '=', 'project_member.project')
+                        ->where('project_member.account', '=', Auth::id());
+                })
+                ->select(
+                    'project.*',
+                    DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
+                )
+                ->where('archived', true)
+                ->orderBy('id')
+                ->paginate(10, ['*'], 'archived_projects');
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
             $projects = Auth::user()->projects()->where('archived', false)->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
@@ -278,6 +303,32 @@ class ProjectController extends Controller
             'message' => 'Project added to favourites successfully.',
         ], 200);
     }
+
+    public function removeFromFavorites(Request $request, $projectId)
+    {
+        $user = Auth::user();
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        $user->projects()->updateExistingPivot($project->id, [
+            'is_favourite' => false,
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project removed from favourites successfully.',
+        ]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Project removed from favourites successfully.',
+        ], 200);
+    }
+
     /**
      * Show the form for editing the specified resource.
      */
