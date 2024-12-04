@@ -10,14 +10,16 @@ function openTaskModal(data, taskId) {
 }
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
-    console.log(newUrl);
     history.pushState(null, '', newUrl);
+}
+function removeTaskFromUrl(){
+    const baseUrl = window.location.pathname.split('/task/')[0];
+    history.pushState(null, '', baseUrl);
 }
 function closeAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
         modal.style.display = 'none';
-        const baseUrl = window.location.pathname.split('/task/')[0];
-        history.pushState(null, '', baseUrl);
+        removeTaskFromUrl();
     });
 }
 // Update task details in the modal
@@ -191,8 +193,7 @@ function setupCloseModal(buttonId, modalElement) {
         button.addEventListener('click', () => {
             modalElement.style.display = 'none';
             // Revert the URL to the project URL (remove /task/{taskId})
-            const baseUrl = window.location.pathname.split('/task/')[0];
-            history.pushState(null, '', baseUrl);
+            removeTaskFromUrl();
         });
     }
 }
@@ -215,6 +216,7 @@ function handleFormSubmit(form, reset = false) {
                 if (data.errors) {
                     showValidationErrors(form, data.errors);
                 } else {
+                    removeTaskFromUrl();
                     location.reload();
                     if (reset) resetForm(form);
                 }
@@ -327,7 +329,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (response.errors) {
                         showValidationErrors(commentForm, response.errors);
                     } else {
-                        console.log(response);
                         commentForm.reset();
                         createToastNotification(true, response.success);
 
