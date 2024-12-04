@@ -8,12 +8,66 @@
     </div>
     <div class="project-details-container">
         <h2 class="project-title">{{ $project->name }}</h2>
-        <p class="project-coordinator"><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>
+        <div id="project-description-container">
+            <strong>Description:</strong>
+            @if($isCoordinator)
+                <a href="#" id="edit-description-icon" class="projectMembersIcon icon-button">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+            <div id="description-display" style="display: block;">
+                <p>{{ $project->description }}</p>
+            </div>
+
+            @if($isCoordinator)
+                <form id="description-form" style="display: none;" action="{{ route('project.changeDescription', ['project' => $project->id]) }}" method="POST">
+                    @csrf
+                    <textarea id="description-input" name="description" rows="4" style="width: 100%;" required>{{ $project->description }}</textarea>
+                    <button type="submit" id="save-description">Save</button>
+                    <button type="button" id="cancel-edit-description">Cancel</button>
+                </form>
+            @endif
+        </div>
+        <p class="project-coordinator">
+            <strong>Coordinator:</strong>
+            <span id="current-coordinator">{{ $project->coordinator->name }}</span>
+            @if($isCoordinator)
+                <a href="#" id="editCoordinatorIcon"  class="projectMembersIcon icon-button">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+        </p>
+
+        @if($isCoordinator)
+            <div id="change-coordinator-section" style="display:none">
+                <div id="project-container" data-project-id="{{ $project->id }}">
+                    <label for="new-coordinator">Select new coordinator:</label>
+                    <div style="display: flex; align-items: center;">
+                        <select id="new-coordinator" name="new_coordinator" required>
+                            @foreach($project->members as $member)
+                                @if($member->id !== Auth::user()->id)
+                                    <option value="{{ $member->id }}" {{ $member->id == $project->coordinator->id ? 'selected' : '' }}>
+                                        {{ $member->name }}
+                                    </option>
+                                @endif
+                            @endforeach
+                        </select>
+                        <form id="change-coordinator-form" method="POST" class="confirmation">
+                            @csrf
+                            @method('PUT')
+                            <button type="submit" id="coordinatorChangeButton"  class="projectMembersIcon icon-button confirm-action">
+                                <i class="fa fa-exchange"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
 
     <div class="project-members">
         <h3>Project Members</h3>
-        <table class="project-members-table">
+        <table id="project-members-table">
             <thead>
             <tr>
                 <th>Name</th>
@@ -23,8 +77,23 @@
             <tbody>
             @foreach ($project->members as $member)
                 <tr>
-                    <td>{{ $member->name }}</td>
-                    <td>{{ $member->email }}</td>
+                    <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
+                    <td>
+                        {{ $member->email }}
+                        @if($isCoordinator && $member->id != Auth::user()->id)
+                            <form class="remove-member-form confirmation"
+                                  method="POST"
+                                  action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $member->id]) }}"
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="projectMembersIcon icon-button confirm-action"
+                                        title="Remove Member">
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+                            </form>
+
+                        @endif
+                    </td>
                 </tr>
             @endforeach
             </tbody>
@@ -41,8 +110,17 @@
             <button type="submit">Send Invitation</button>
         </form>
     </div>
-</section>
-    @endif
 
+    <div class="invite-user">
+        <h3>Invite User</h3>
+        <form method="POST" action="{{route('invitation.invitemail', ['project'=> $project->id ])}}"  id="invite-user-form">
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            <label for="email">Invite User by email</label>
+            <input type="text" id="email" name="email" placeholder="Enter email" required>
+            <button type="submit">Send Invitation by email</button>
+        </form>
+    </div>
+    @endif
+</section>
 
 @endsection

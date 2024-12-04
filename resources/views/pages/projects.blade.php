@@ -42,7 +42,9 @@
     <div id="all-projects">
         <input type="radio" id="tabMy" name="tab" class="tab" checked="checked"><label for="tabMy">My Projects</label>
         <input type="radio" id="tabFav" name="tab" class="tab"><label for="tabFav">Favourite</label>
-    {{--    <input type="radio" id="tabPub" name="tab" class="tab"><label for="tabPub">Public Projects</label>--}}
+        <input type="radio" id="tabPub" name="tab" class="tab"><label for="tabPub">Public Projects</label>
+        <input type="radio" id="tabArchived" name="tab" class="tab"><label for="tabArchived">Archived Projects</label>
+
 
 
         <ul>
@@ -92,6 +94,43 @@
                     {{ $favouriteProjects->appends(request()->query() + ['tab' => 'favourite'], 'favourite_projects')->links() }}
                 </div>
             </li>
+            <li class="tab-content Pub">
+                @if (count($publicProjects) > 0)
+                    @foreach($publicProjects as $project)
+                        <a href="/project/{{ $project->id }}" class="btn-project">
+                            <div class="project-icon" data-id="{{ $project->id }}"></div>
+                            <div class="project-info">
+                                <p class="project-name">{{ $project->name }}</p>
+                                <p class="project-description">{{ $project->description }}</p>
+                            </div>
+                        </a>
+                    @endforeach
+                @else
+                    <h2>Currently there are no public projects.</h2>
+                @endif
+                <div class="pagination">
+                    {{ $publicProjects->appends(request()->query() + ['tab' => 'public'], 'public_projects')->links() }}
+                </div>
+            </li>
+            <li class="tab-content Archived">
+                @if (count($archivedProjects) > 0)
+                    @foreach($archivedProjects as $project)
+                        <a href="/project/{{ $project->id }}" class="btn-project">
+                            <div class="project-icon" data-id="{{ $project->id }}"></div>
+                            <div class="project-info">
+                                <p class="project-name">{{ $project->name }}</p>
+                                <p class="project-description">{{ $project->description }}</p>
+                            </div>
+                        </a>
+                    @endforeach
+                @else
+                    <h2>Currently you have no archived projects.</h2>
+                @endif
+                <div class="pagination">
+                    {{ $archivedProjects->appends(request()->query() + ['tab' => 'archived'], 'archived_projects')->links() }}
+                </div>
+            </li>
+
         </ul>
     </div>
 
@@ -138,6 +177,8 @@
 
             const pagMyLinks = document.querySelectorAll('.My .pagination a');
             const pagFavLinks = document.querySelectorAll('.Fav .pagination a');
+            const pagPubLinks = document.querySelectorAll('.Pub .pagination a');
+            const pagArchivedLinks = document.querySelectorAll('.Archived .pagination a');
             pagMyLinks.forEach(link => {
                 const url = new URL(link.href);
                 url.searchParams.set('tab', 'my');
@@ -150,8 +191,23 @@
                 link.href = url.toString();
             });
 
+            pagPubLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('tab', 'public');
+                link.href = url.toString();
+            });
+
+            pagArchivedLinks.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('tab', 'archived');
+                link.href = url.toString();
+            });
+
+
             if (tab === 'my') document.getElementById('tabMy').checked = true;
             if (tab === 'favourite') document.getElementById('tabFav').checked = true;
+            if (tab === 'public') document.getElementById('tabPub').checked = true;
+            if (tab === 'archived') document.getElementById('tabArchived').checked = true;
         };
     </script>
 

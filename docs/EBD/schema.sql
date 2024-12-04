@@ -174,7 +174,7 @@ CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
     create_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (create_date <= CURRENT_TIMESTAMP),
     viewed BOOLEAN NOT NULL DEFAULT FALSE,
-    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE
+    emitted_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE
 );
 
 
@@ -215,7 +215,7 @@ CREATE TABLE assigned_task_notification (
 -----------------------------------------
 
 
-CREATE INDEX notification_user ON notification USING btree(emmited_to);
+CREATE INDEX notification_user ON notification USING btree(emitted_to);
 
 
 CREATE INDEX comments_task ON comment USING btree(task);
@@ -549,7 +549,7 @@ BEGIN
 		FROM account_task
 		WHERE task = NEW.id
 	LOOP
-		INSERT INTO notification (create_date, viewed, emmited_to)
+		INSERT INTO notification (create_date, viewed, emitted_to)
       	VALUES (CURRENT_DATE, FALSE, rec)
       	RETURNING id INTO notification_id;
 		
@@ -611,7 +611,7 @@ BEGIN
      FOR rec IN
         SELECT project_member.account FROM project_member WHERE project = NEW.id
      LOOP
-      INSERT INTO notification (create_date, viewed, emmited_to)
+      INSERT INTO notification (create_date, viewed, emitted_to)
       VALUES (CURRENT_DATE, FALSE, rec)
       RETURNING id INTO notification_id;
      
@@ -645,7 +645,7 @@ BEGIN
 	AND task = NEW.task
 	) THEN
      
-      INSERT INTO notification (create_date, viewed, emmited_to)
+      INSERT INTO notification (create_date, viewed, emitted_to)
       VALUES (CURRENT_DATE, FALSE, NEW.account)
      	RETURNING id INTO notification_id;
 		
@@ -687,7 +687,7 @@ BEGIN
    FOR rec IN
        SELECT project_member.account FROM project_member WHERE project = NEW.project
    LOOP
-       INSERT INTO notification (emmited_to) VALUES (rec)
+       INSERT INTO notification (emitted_to) VALUES (rec)
        RETURNING id INTO notification_id;
    INSERT INTO accepted_invite_notification (id, notifies) VALUES (notification_id, NEW.project);
    END LOOP;

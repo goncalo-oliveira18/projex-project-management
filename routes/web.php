@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\ForumMessageController;
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -72,6 +75,12 @@ Route::middleware('auth')->group(function () {
         Route::patch('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
+        Route::post('/projects/{project}/invite', 'sendInviteMail')->name('invitation.invitemail');
+
+    });
+    // Notifications
+    Route::controller(NotificationController::class)->group(function () {
+        Route::patch('/notifications/{notification}/check', 'check')->where('notification', '[0-9]+')->name('notification.check');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {
@@ -80,7 +89,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
         Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
+        Route::get('/project/{project}/projectMembers/{member}', 'showMemberPage')->where('project', '[0-9]+')->where('member', '[0-9]+')->name('memberAccount.show');
         Route::put('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
+        Route::put('/project/{project}/changeCoordinator/{account}', 'changeCoordinator')->where('project', '[0-9]+')->where('account', '[0-9]+')->name('project.changeCoordinator');
+        Route::post('/project/{project}/changeDescription', 'changeDescription')->where('project', '[0-9]+')->name('project.changeDescription');
+        Route::get('/project/{project}/forum', 'showForumPage')->where('project', '[0-9]+')->name('project.forum');
+        Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
+        Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
+
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
@@ -98,6 +114,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/taskTable/{taskTable}/storeTask', 'store')->where('taskTable', '[0-9]+')->name('task.store');
         //Route::delete('/tasks/{task}/remove-user/{user}', 'removeUser')->where('task', '[0-9]+')->where('user', '[0-9]+')->name('tasks.removeUser');
         Route::put('/task/{task}/change-position/{posDest}/{tableDest}', 'changeTaskPosition')->where('task', '[0-9]+')->where('posDest', '[0-9]+')->name('tasks.changePosition');
+        Route::get('/task/{taskId}/users',  'usersAssigned');
+        Route::post('/task/{taskId}/assign-user',  'assignUser');
+        Route::delete('task/{taskId}/removeAccount/{user}', 'removeAccount');
+
+    });
+    Route::controller(ForumMessageController::class)->group(function(){
+        Route::post('/project/{project}/forum', 'store')->where('project', '[0-9]+')->name('forum.store');
+    });
+    Route::controller(CommentController::class)->group(function(){
+        Route::post('/task/{taskId}/comment', 'store')->where('taskId', '[0-9]+')->name('comment.store');
     });
 });
 
@@ -108,5 +134,9 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
+    Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('search.projects.ajax');
+    
+    //Route::get('/admin/projects', [AdminController::class, 'searchProjects'])->name('admin.projects.search');
+
     //Route::delete('/admin/delete/{id}', [AdminController::class, 'delete'])->where('id', '[0-9]+')->name('admin.delete');
 });

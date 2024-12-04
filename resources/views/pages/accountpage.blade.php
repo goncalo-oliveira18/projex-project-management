@@ -5,19 +5,25 @@
 @section('content')
 <section id="account-info" class="profile-page">
     <div class="header-bar">
-        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
+        @if(Request::is('project/*/projectMembers/*'))
+            <a href="{{ route('projectMembers.show', $project->id) }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project</h1></a>
+        @else
+            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
+        @endif
     </div>
     <div class="profile-container">
         <!-- Left Section: Profile Photo and Edit Button -->
         <div class="left-section">
             <div class="profile-photo">
-                @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))
-                    <img src="{{ Auth::user()->accountImage->image }}" alt="Profile Picture">
+                @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
+                    <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
                 @else
                     <img src="/assets/account/defaultUser.png" alt="Profile Picture">
                 @endif
             </div>
-            <a href="{{route('account.edit')}}" class="edit-profile-button">Edit Profile</a>
+            @if($account == Auth::user())
+                <a href="{{route('account.edit')}}" class="edit-profile-button">Edit Profile</a>
+            @endif
         </div>
 
         <!-- Right Section: User Details -->
@@ -33,33 +39,57 @@
             </ul>
         </div>
     </div>
-    <!-- Invitations Section -->
-    <div class="invitations-section">
-        <h2>Pending Invitations</h2>
-        @if($invitations->isEmpty())
-            <p class="no-invitations">You have no pending invitations.</p>
-        @else
-            <ul class="invitations-list">
-                @foreach($invitations as $invitation)
-                    <li class="invitation-item">
-                        <p class="invitation-project">{{ $invitation->getProject->name }}</p>
-                        <div class="invitation-actions">
-                            <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
-                            </form>
-                            <form action="{{ route('invitation.decline', $invitation->id) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
-                            </form>
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
+    @if($account == Auth::user())
+        <!-- Invitations Section -->
+        <div class="invitations-section">
+            <h2>Pending Invitations</h2>
+            @if($invitations->isEmpty())
+                <p class="no-invitations">You have no pending invitations.</p>
+            @else
+                <ul class="invitations-list">
+                    @foreach($invitations as $invitation)
+                        <li class="invitation-item">
+                            <p class="invitation-project">{{ $invitation->getProject->name }}</p>
+                            <div class="invitation-actions">
+                                <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                </form>
+                                <form action="{{ route('invitation.decline', $invitation->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
+                                </form>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+        <div class="notifications-section">
+            <h2>Pending Notifications</h2>
+            @if($notifications->isEmpty())
+                <p class="no-invitations">You have no pending notifications.</p>
+            @else
+                <ul class="notifications-list">
+                    @foreach($notifications as $notification)
+                        <li class="notification-item">
+                            <p class="notification-description">{{ $notification->description()}}</p>
+                            <p class="notification-date">{{ $notification->create_date->format('F j, Y') }}</p>
+                            <div class="notification-actions">
+                                <form action="{{ route('notification.check', $notification->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                </form>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
 
-    </div>
+        </div>
+    @endif
 </section>
 @endsection

@@ -40,22 +40,6 @@
     margin: 0;
 }
 
-.modal-actions .icon-button {
-    background: none;
-    border: none;
-    line-height: normal;
-    i {
-        font-size: 18px;
-    }
-    color: var(--primary);
-    cursor: pointer;
-    margin-left: 10px;
-}
-
-.modal-actions .icon-button:hover {
-    color: #0056b3; 
-}
-
 .modal-body {
     margin-top: 20px;
     font-size: 14px; 
@@ -71,6 +55,68 @@
     color: #000;
 }
 
+.assignees-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.assignees-list img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+#viewUsersModal{
+    .user-list {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .user-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .user-item img {
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+    }
+
+    .user-item label {
+        flex-grow: 1;
+        margin-left: 10px;
+    }
+
+    .user-item input[type="checkbox"] {
+        transform: scale(1.2);
+    }
+
+}
+
+#commentsContainer {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 300px; /* Set a fixed height for the comments area */
+    margin-bottom: 10px;
+    padding-right: 10px; /* Add some padding to avoid content clipping */
+    box-sizing: border-box;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea#messageContent {
+    width: 100%;
+    resize: none;
+}
 /* Buttons in Modals */
 button[type="submit"], .icon-button {
     background-color: var(--primary);

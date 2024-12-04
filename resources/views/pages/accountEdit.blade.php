@@ -21,34 +21,34 @@
         {{ csrf_field() }}
         {{ method_field('PUT') }}
 
-        @if(Auth::user()->admin)
-            <input type="hidden" name="user_id" value="{{ $account->id }}">
-        @endif
+            @if(Auth::user()->admin)
+                <input type="hidden" name="user_id" value="{{ $account->id }}">
+            @endif
 
-        <div class="profile-photo-container">
-            <div class="profile-photo">
-                @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
-                    <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
-                @else
-                    <img src="/assets/account/defaultUser.png" alt="Profile Picture">
+            <div class="profile-photo-container">
+                <div class="profile-photo">
+                    @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
+                        <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
+                    @else
+                        <img src="/assets/account/defaultUser.png" alt="Profile Picture">
+                    @endif
+                </div>
+                @if (!$isAdminViewingFromAdmin)
+                    <label class="edit-profile-upload-button" for="file-input">
+                        <i class="fas fa-pencil-alt"></i>
+                    </label>
+                    <input id="file-input" type="file" name="account_image" accept="image/*" style="display: none;">
+                    @if ($errors->has('account_image'))
+                        <span class="error" >{{ $errors->first('account_image') }}</span>
+                    @endif
+                    <p id="file-name" style="margin-top: 10px; font-size: 1rem; color: #333;">No file selected</p>
                 @endif
             </div>
-            @if (!$isAdminViewingFromAdmin)
-                <label id="edit-profile-upload-button" for="file-input">
-                    <i class="fas fa-pencil-alt"></i>
-                </label>
-                <input id="file-input" type="file" name="account_image" accept="image/*" style="display: none;">
-                @if ($errors->has('account_image'))
-                    <span class="error" >{{ $errors->first('account_image') }}</span>
-                @endif
-                <p id="file-name" style="margin-top: 10px; font-size: 1rem; color: #333;">No file selected</p>
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" value="{{ old('name', $account->name) }}" required>
+            @if ($errors->has('name'))
+                    <span class="error" >{{ $errors->first('name') }}</span>
             @endif
-        </div>
-        <label for="name">Name</label>
-        <input id="name" type="text" name="name" value="{{ old('name', $account->name) }}" required>
-        @if ($errors->has('name'))
-                <span class="error" >{{ $errors->first('name') }}</span>
-        @endif
 
         <label for="username">Username</label>
         <input id="username" type="text" name="username" value="{{ old('username', $account->username) }}" required>

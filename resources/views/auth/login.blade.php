@@ -24,7 +24,7 @@
 
         <button type="submit">Login</button>
         <a class="btn" href="{{ route('register') }}">Sign Up</a>
-        <a href="{{ route('forgot.password.show') }}">Forgot your password?</a>
+       
 
         @if (session('success'))
             <p class="form-success">{{ session('success') }}</p>

@@ -18,6 +18,10 @@ class ProjectPolicy
         return ($project->members->contains('id', $account->id));
     }
 
+    public function publicAccess(Account $account, Project $project){
+        return ($project->archived || $project->ispublic || $this->memberAccess($account, $project) || $account->admin);
+    }
+    
 
     public function coordinatorAccess(Account $account, Project $project){
         if ($project->archived) {
@@ -31,8 +35,25 @@ class ProjectPolicy
      */
     public function view(Account $account, Project $project): bool
     {
+        return $this->publicAccess($account, $project);
+    }
+
+    /**
+     * Determine whether the user can interact the model.
+     */
+    public function interact(Account $account, Project $project): bool
+    {
         return $this->memberAccess($account, $project);
     }
+
+    public function assignToTask(Account $account, Project $project): bool
+    {
+        if ($account->admin) {
+            return true;
+        }
+        return $this->memberAccess($account, $project);
+    }
+
 
     /**
      * Determine whether the user can create Task Table models.
@@ -41,6 +62,11 @@ class ProjectPolicy
     {
         return $this->coordinatorAccess($account, $project);
     }
+
+    public function addDeadline(Account $account, Project $project)
+    {
+        return $this->coordinatorAcess($account, $task->project);
+    } 
 
     /**
      * Determine whether the user can update the model (including update Tasks).
@@ -64,5 +90,28 @@ class ProjectPolicy
     public function removeAccount(Account $account, Project $project): bool
     {
         return $this->coordinatorAccess($account, $project);
+    }
+    /**
+     * Determine whether the user can change the project coordinator
+     */
+    public function changeCoordinator(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project) && ($project->members->contains('id', request()->account));
+    }
+
+    /**
+     * Determine whether the user can change the project description
+     */
+    public function changeDescription(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project);
+    }
+
+    /**
+     * Determine whether the user can post a message in the forum
+     */
+    public function postMessage(Account $account, Project $project): bool
+    {
+        return $this->memberAccess($account, $project);
     }
 }

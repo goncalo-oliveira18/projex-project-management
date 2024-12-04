@@ -7,6 +7,7 @@ use App\Models\Task;
 use App\Models\Account;
 use App\Models\TaskTable;
 use App\Models\ProjectEvent;
+use App\Models\AccountTask;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +22,7 @@ class TaskController extends Controller
     public function show($id)
     {
         try {
-            $task = Task::findOrFail($id);
+            $task = Task::with(['accounts.accountImage'])->findOrFail($id);
         } catch (\Exception $e) {
             session()->flash('message', [
                 'type' => 'error',
@@ -39,7 +40,29 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        return response()->json($task);
+        //Handle the case when the account doesn't have an image
+        $task->accounts->each(function ($account) {
+            $account->image_path = $account->accountImage && file_exists(public_path($account->accountImage->image))
+                ? $account->accountImage->image
+                : '/assets/account/defaultUser.png';
+        });
+        $projectMembers = $task->getProject()->members()->get();
+        $projectMembers->each(function ($member) {
+            $member->image_path = $member->accountImage && file_exists(public_path($member->accountImage->image))
+                ? $member->accountImage->image
+                : '/assets/account/defaultUser.png';
+        });
+        $comments = $task->comments()->with('getAccount')->get();
+        $comments->each(function ($comment) {
+            $comment->image_path = $comment->getAccount->accountImage && file_exists(public_path($comment->getAccount->accountImage->image))
+                ? $comment->getAccount->accountImage->image
+                : '/assets/account/defaultUser.png';
+        });
+        return response()->json([
+            'task' => $task,
+            'project_members' => $projectMembers,
+            'comments' => $comments,
+        ]);
     }
 
     /**
@@ -66,10 +89,12 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'delivery_date' => 'nullable|date',
+            'finish_date' => 'nullable|date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
         if ($request->has('delivery_date') && $request->delivery_date) {
@@ -80,6 +105,26 @@ class TaskController extends Controller
                 return response()->json([
                     'errors' => [
                         'delivery_date' => ['The delivery date must be after or equal to the start date: ' . $formattedStartDate,],
+                    ]
+                ], 422);
+            }
+        }
+
+        if ($request->has('finish_date') && $request->finish_date) {
+            if (!$this->authorize('addDeadline', $task)) {
+                return response()->json([
+                    'errors' => [
+                        'finish_date' => ['Only the project coordinator can update the finish date.']
+                    ]
+                ], 403);
+            }
+            $finishDate = strtotime($request->finish_date);
+            $startDate = strtotime($task->start_date);
+            $formattedStartDate = date('Y-m-d', $startDate);
+            if ($finishDate < $startDate) {
+                return response()->json([
+                    'errors' => [
+                        'finish_date' => ['The deadline date must be after or equal to the start date: ' . $formattedStartDate,],
                     ]
                 ], 422);
             }
@@ -208,7 +253,6 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $task = Task::findOrFail($id);
         try {
             $this->authorize('incomplete', $task);
         }
@@ -266,10 +310,19 @@ class TaskController extends Controller
         return response()->json(['success' => true, 'message' => 'Task created successfully.']);
     }
 
-    public function removeAccount(Task $task, Account $user)
+    public function removeAccount($taskId, Account $user)
     {
         try {
-            $this->authorize('complete', $task);
+            $task = Task::findOrFail($taskId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('changeAccountAssignment', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -280,11 +333,7 @@ class TaskController extends Controller
         }
         $task->accounts()->detach($user->id);
 
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'User removed from the task successfully.',
-        ]);
-        return redirect()->back()->with('success', 'User removed from the task successfully.');
+        return response()->json(['success' => true, 'message' => 'Account removed from the task successfully.']);
     }
 
     // TRAN8: change task position
@@ -410,7 +459,70 @@ class TaskController extends Controller
             ]);
             return response()->json(['error' => 'Failed to update task position.'], 500);
         }
-
         return response()->json(['success' => 'Task position updated successfully.']);
+    }
+
+    public function assignUser(Request $request,$taskId){
+
+        try {
+            $task = Task::findOrFail($taskId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('complete', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $user = Account::findOrFail($request->userId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested account could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        $taskTable = $task->taskTable;
+        $project=$taskTable->getProject;
+        $project_members= $project->members()->pluck('id')->toArray();
+
+        if (!in_array($user->id, $project_members)) {
+            return response()->json([
+                'error' => [
+                    'text' => ['This user is not a project member.'],
+                ]
+            ], 422);
+        }
+
+        $accountTask = AccountTask::where('account', $user->id)->where( 'task', $task->id)->first();
+        if($accountTask){
+            return response()->json([
+                'error' => [
+                    'text' => ['This user is already assigned.'],
+                ]
+            ], 422);
+        }
+
+
+        DB::table('account_task')->insert([
+            'account' => $user->id,
+            'task' => $task->id,
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'User assigned to task successfully.',
+        ]);
+        return response()->json(['success' => true, 'message' => 'Account assigned to the task successfully.']);
+
     }
 }

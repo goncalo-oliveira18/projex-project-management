@@ -43,39 +43,27 @@
                 @endif
             </ol>
         </section>
-    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
+        <div class="button-container">
+        <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
+        
+        @if ($isCoordinator)
+            <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="btn-manage-members"
+                        onclick="return confirm('Are you sure you want to {{ $project->archived ? 'unarchive' : 'archive' }} this project?')">
+                    {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
+                </button>
+            </form>
+
+        @endif
+    </div>
 
 
 </div>
-    <div class="project-details">
+<div class="project-details">
+    @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
+</div>
 
-
-
-        {{--@if ($project->coordinator)
-            <p><strong>Coordinator:</strong> {{ $project->coordinator->name }}</p>
-        @endif
-
-        <h3>Members:</h3>
-        <ul>
-            @foreach ($project->members as $member)
-                <li>
-                    <strong>{{ $member->name }}</strong>
-
-                    @if ($member->id == $user->id)
-                        <ul>
-                            <li><strong>Forum Component:</strong> {{ $member->pivot->forum_component }}</li>
-                            <li><strong>Analytics Component:</strong> {{ $member->pivot->analytics_component }}</li>
-                            <li><strong>Members Component:</strong> {{ $member->pivot->members_component }}</li>
-                            <li><strong>Productivity Component:</strong> {{ $member->pivot->productivity_component }}</li>
-                        </ul>
-                    @endif
-                </li>
-            @endforeach
-        </ul>--}}
-
-
-        @include('partials.taskTables', ['taskTables' => $taskTables])
-
-    </div>
 
 @endsection

@@ -14,7 +14,7 @@ class TaskPolicy
      */
     public function view(Account $account, Task $task)
     {
-        return ($task->taskTable->getProject->members->contains($account->id));
+        return ($task->taskTable->getProject->members->contains($account->id) || $task->taskTable->getProject->ispublic);
     }
 
     /**
@@ -24,6 +24,17 @@ class TaskPolicy
     {
         return ($task->taskTable->getProject->members->contains($account->id));
     }
+
+    public function coordinatorAccess(Account $account, Task $task){
+        $project = $task->taskTable->getProject->coordinator; // Obter o projeto relacionado à tarefa
+        return ($project->id=== $account->id);
+    }
+
+    public function addDeadline(Account $account, Task $task)
+    {
+        return $this->coordinatorAccess($account, $task);
+    }   
+
 
     /**
      * Determine if the account can delete the task.
@@ -65,9 +76,16 @@ class TaskPolicy
     }
 
     /**
-     * Determine if the account can remove an account assignment to a task.
+     * Determine if the account can change a task's accounts assignment
      */
-    public function removeAccount(Account $account, Task $task)
+    public function changeAccountAssignment(Account $account, Task $task)
+    {
+        return ($task->taskTable->getProject->members->contains($account->id));
+    }
+    /**
+     * Determine if the account can post a comment to a task
+     */
+    public function postComment(Account $account, Task $task)
     {
         return ($task->taskTable->getProject->members->contains($account->id));
     }

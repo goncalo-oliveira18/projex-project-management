@@ -154,7 +154,6 @@ CREATE TABLE project_event (
 CREATE TABLE comment (
     id SERIAL PRIMARY KEY,
     account INT NOT NULL REFERENCES account(id),
-    project INT NOT NULL REFERENCES project(id),
     content TEXT NOT NULL,
     create_date DATE NOT NULL DEFAULT CURRENT_DATE CHECK (create_date <= CURRENT_DATE),
     task INT NOT NULL REFERENCES task(id)
@@ -177,7 +176,8 @@ CREATE TABLE notification (
     type NotificationType NOT NULL,
     create_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (create_date <= CURRENT_TIMESTAMP),
     viewed BOOLEAN NOT NULL DEFAULT FALSE,
-    emmited_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+    emitted_to INT NOT NULL REFERENCES account(id) ON DELETE CASCADE,
+    checked BOOLEAN NOT NULL DEFAULT FALSE,
     project INT REFERENCES project(id) CHECK ((type IN('Coordinator_Change', 'Accepted_Invite') AND project != NULL) OR project IS NULL),
     project_event INT REFERENCES project_event(id) CHECK ((type IN('Task_Completed', 'Assigned_Task') AND project_event != NULL) OR project_event IS NULL)
 );
@@ -195,7 +195,7 @@ CREATE TABLE password_reset_tokens (
 -----------------------------------------
 
 
-CREATE INDEX notification_user ON notification USING btree(emmited_to);
+CREATE INDEX notification_user ON notification USING btree(emitted_to);
 
 
 CREATE INDEX comments_task ON comment USING btree(task);
@@ -542,7 +542,7 @@ BEGIN
             VALUES (rec, NEW.id, 'Task_Completed')
                 RETURNING id INTO event;
 
-            INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+            INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
             VALUES ('Task_Completed', CURRENT_DATE, FALSE, rec, event);
 
         END LOOP;
@@ -594,7 +594,7 @@ BEGIN
     FOR rec IN
     SELECT project_member.account FROM project_member WHERE project = NEW.id
         LOOP
-            INSERT INTO notification (type, create_date, viewed, emmited_to, project)
+            INSERT INTO notification (type, create_date, viewed, emitted_to, project)
             VALUES ('Coordinator_Change', CURRENT_DATE, FALSE, rec, NEW.id);
 
         END LOOP;
@@ -630,7 +630,7 @@ BEGIN
     VALUES (NEW.account, NEW.task, 'Task_Assigned')
     RETURNING id INTO event;
 
-INSERT INTO notification (type, create_date, viewed, emmited_to, project_event)
+INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
 VALUES ('Assigned_Task', CURRENT_DATE, FALSE, NEW.account, event);
 
 END IF;
@@ -652,13 +652,13 @@ DECLARE
 notification_id INT;
     rec INT;
 BEGIN
-INSERT INTO project_member(account, project) VALUES (NEW.account, NEW.project);
 FOR rec IN
 SELECT project_member.account FROM project_member WHERE project = NEW.project
     LOOP
-INSERT INTO notification (type, create_date, viewed, emmited_to, project)
-VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, NEW.account, NEW.project);
+INSERT INTO notification (type, create_date, viewed, emitted_to, project)
+VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, rec, NEW.project);
 END LOOP;
+INSERT INTO project_member (account, project) VALUES (NEW.account, NEW.project);
 RETURN NEW;
 END
 $$ LANGUAGE plpgsql;
@@ -908,15 +908,15 @@ VALUES
     (19, 28),  -- Mia Robinson assigned to "Review Task Completion"
     (20, 29);  -- Samuel Harris assigned to "Approval Meeting"
 
-INSERT INTO comment (id, account, project, content, create_date, task)
+INSERT INTO comment (id, account, content, create_date, task)
 VALUES 
-    (0, 1, 0, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
-    (1, 2, 0, 'Setup is complete. Ready for the next steps.', CURRENT_DATE, 1),          -- Adriana Almeida on task 1 in Project 0
-    (2, 4, 0, 'Checklist is being updated as requested.', CURRENT_DATE, 3),              -- Marta Silva on task 3 in Project 0
-    (3, 6, 1, 'Campaign design draft is under review.', CURRENT_DATE, 5),                -- Bob Johnson on task 5 in Project 1
-    (4, 8, 1, 'Content creation is progressing well.', CURRENT_DATE, 6),                 -- Jessica Turner on task 6 in Project 1
-    (5, 11, 2, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
-    (6, 16, 3, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
+    (0, 1, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
+    (1, 2, 'Setup is complete. Ready for the next steps.', CURRENT_DATE, 1),          -- Adriana Almeida on task 1 in Project 0
+    (2, 4, 'Checklist is being updated as requested.', CURRENT_DATE, 3),              -- Marta Silva on task 3 in Project 0
+    (3, 6, 'Campaign design draft is under review.', CURRENT_DATE, 5),                -- Bob Johnson on task 5 in Project 1
+    (4, 8, 'Content creation is progressing well.', CURRENT_DATE, 6),                 -- Jessica Turner on task 6 in Project 1
+    (5, 11, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
+    (6, 16, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
 
 SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
 

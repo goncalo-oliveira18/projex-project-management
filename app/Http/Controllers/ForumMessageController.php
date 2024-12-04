@@ -1,0 +1,107 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Events\PostedMessage;
+use App\Models\Project;
+use Illuminate\Http\Request;
+use App\Models\ForumMessage;
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
+
+class ForumMessageController extends Controller
+{
+    public function getMessages(Project $project)
+    {
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $messages = $project->forumMessages()->get();
+        $messagesWithAccount = $messages->map(function ($message) {
+            return [
+                'id' => $message->id,
+                'content' => $message->content,
+                'create_date' => $message->create_date,
+                'account_name' => $message->getAccount->name,
+            ];
+        });
+        return response()->json($messagesWithAccount);
+    }
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request, int $projectId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return response()->json(['error' => 'The requested project could not be found.'], 404);
+        }
+        try {
+            $this->authorize('postMessage', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back()->with('error', 'Unauthorized action.');
+        }
+        $request->validate([
+            'messageContent' => 'required|string|max:255'
+        ]);
+        $message = ForumMessage::create([
+            'account' => Auth::user()->id,
+            'project' => $project->id,
+            'content' => $request->messageContent,
+            'create_date' => now(),
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Message posted successfully.',
+        ]);
+        // Trigger the PostedMessage event
+        event(new PostedMessage($message->id));
+
+        return response()->json(['success' => 'Message posted successfully'], 200);
+    }
+
+
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

@@ -113,8 +113,8 @@
     font-size: 1.5rem;
 }
 
-/* Invitations Section */
-.invitations-section {
+/* Invitations and Notifications Sections */
+.invitations-section, .notifications-section {
     margin-top: 40px;
     background: #ffffff;
     padding: 20px;
@@ -125,7 +125,7 @@
     margin-right: auto;
     text-align: center;
 }
-.invitations-section{
+.invitations-section, .notifications-section {
     h2 {
         font-size: 2rem;
         font-weight: bold;
@@ -133,19 +133,19 @@
         color: var(--primary);
     }
 
-    .no-invitations {
+    .no-invitations, .no-notifications {
         font-size: 1.2rem;
         color: #555;
         margin: 10px 0;
     }
 
-    .invitations-list {
+    .invitations-list, .notifications-list {
         list-style: none;
         padding: 0;
         margin: 0;
     }
 
-    .invitation-item {
+    .invitation-item, .notification-item {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -157,19 +157,19 @@
         transition: transform 0.2s ease-in-out;
     }
 
-    .invitation-item:hover {
+    .invitation-item:hover, .notification-item:hover {
         transform: scale(1.02);
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
 
-    .invitation-project {
+    .invitation-project, .notification-description {
         font-size: 1.4rem;
         font-weight: 500;
         color: #333;
         margin: 0;
     }
 
-    .invitation-actions {
+    .invitation-actions, .notifications-actions {
         display: flex;
         gap: 10px;
     }
@@ -210,6 +210,11 @@
         transform: scale(1.1);
     }
 }
+.notification-date {
+    color: grey;
+    font-size: 0.9em;
+}
+
 /* Edit Profile page */
 #edit-profile {
     position: relative;

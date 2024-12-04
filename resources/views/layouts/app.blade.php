@@ -18,7 +18,7 @@
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
-        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*'))
+        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -30,41 +30,54 @@
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
         </script>
+        <script type="text/javascript">
+            window.userId = @json(Auth::check() ? Auth::user()->id : null);
+        </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
+        <script src="{{ asset('js/utils.js') }}" defer></script>
+        <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
         @if (Request::is('register'))
             <script type="text/javascript" src={{ url('js/register.js') }} defer>
             </script>
+        @endif
+        @if (Request::is('account'))
+            <script src={{ asset('js/account.js') }} defer></script>
         @endif
         @if (Request::is('account/edit'))
             <script src={{ asset('js/register.js') }} defer></script>
             <script src={{ asset('js/accountEdit.js') }} defer></script>
         @endif
+        @if (Request::is('account/manage/*'))
+            <script src={{ asset('js/register.js') }} defer></script>
+        @endif
         @if (Request::is('projects'))
             <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/utils.js') }} defer></script>
             <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
         @if (Request::is('admin'))
+            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-            <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/projectMembers') && $isCoordinator )
             <script src="{{ asset('js/utils.js') }}" defer></script>
-            <script src="{{ asset('js/invite.js') }}" defer></script>
+            <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && $isCoordinator && !Request::is('project/*/projectMembers'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
+        @endif
+        @if (Request::is('project/*/forum') )
+            <script src="{{ asset('js/forum.js') }}" defer></script>
         @endif
 
     </head>
@@ -86,6 +99,9 @@
                         <div class="dropdown">
                             <a href="#" class="dropdown-toggle">
                                 <i class="fas fa-envelope"></i>
+                                @if($invitationCount > 0)
+                                    <span id="invitationBadge" class="badge">{{ $invitationCount }}</span>
+                                @endif
                             </a>
                             <div class="dropdown-content invitations-dropdown">
                                 @if ($headerInvitations->isEmpty())
@@ -112,7 +128,33 @@
                                 @endif
                             </div>
                         </div>
-                        <a href=""><i class="fas fa-bell"></i></a>
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-toggle">
+                                <i class="fas fa-bell"></i>
+                                @if($notificationCount > 0)
+                                    <span class="badge">{{ $notificationCount }}</span>
+                                @endif
+                            </a>
+                            <div class="dropdown-content notifications-dropdown">
+                                @if ($headerNotifications->isEmpty())
+                                    <p>No new Notifications.</p>
+                                @else
+                                    @foreach ($headerNotifications as $notification)
+                                        <div class="notification-item">
+                                            <p>{{ $notification->description() }}</p>
+                                            <div class="notification-actions">
+                                                <form action="{{ route('notification.check', $notification->id) }}" method="POST" class="decline-form">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all notifications...</a>
+                                @endif
+                            </div>
+                        </div>
                         <div class="profile-menu">
                             <nav class="profile-dropdown">
                             @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))

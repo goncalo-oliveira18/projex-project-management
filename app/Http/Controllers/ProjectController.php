@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
+use App\Models\Country;
+use App\Models\ForumMessage;
 use App\Models\Project;
 use App\Models\TaskTable;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Account;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 use Illuminate\View\View;
@@ -25,7 +29,7 @@ class ProjectController extends Controller
         $search = $request->input('search', '');
         $projects = [];
         if ($search) {
-            $projects = Auth::user()->projects()->selectraw(
+            $projects = Auth::user()->projects()->where('archived', false)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
             )->whereRaw(
@@ -39,11 +43,27 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
+            $publicProjects = DB::table('project')->where('ispublic', true)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
+            $archivedProjects = DB::table('project')->where('archived', true)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
         } else {
+            $publicProjects = DB::table('project')->where('ispublic', true)->orderBy('id')->paginate(10, ['*'], 'public_projects');
+            $archivedProjects = DB::table('project')->where('archived', true)->orderBy('id')->paginate(10, ['*'], 'archived_projects');
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-            $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
+            $projects = Auth::user()->projects()->where('archived', false)->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
-        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects,'search' => $search]);
+        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects, 'archivedProjects' => $archivedProjects,'search' => $search]);
     }
 
     public function searchAjax(Request $request)
@@ -77,6 +97,7 @@ class ProjectController extends Controller
             $project->name = $request->name;
             $project->description = $request->description;
             $project->project_coordinator_id = Auth::user()->id;
+            $project->ispublic = $request->isPublic;
             $project->save();
 
             $user = Auth::user();
@@ -88,8 +109,6 @@ class ProjectController extends Controller
             $deletedTasksTable->project = $project->id;
             $deletedTasksTable->position = 0;
             $deletedTasksTable->save();
-
-            $request->merge(['isPublic' => $request->has('isPublic') ? $request->isPublic : 0]);
         });
 
         session()->flash('message', [
@@ -132,7 +151,20 @@ class ProjectController extends Controller
         }])->where('position', '>', 0)->orderBy('position')->get();
 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator]);
+
+        try {
+            $this->authorize('interact', $project);
+            $isMember = true;
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'You can only view this project, not edit.',
+            ]);
+            $isMember = false;
+        }
+
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)
@@ -180,6 +212,42 @@ class ProjectController extends Controller
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
     }
+
+    public function showMemberPage(Project $project, Account $member)
+    {
+        if(Auth::check()) {
+            try {
+                $this->authorize('view', $project);
+            } catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Unauthorized action.',
+                ]);
+                return redirect()->back();
+            }
+            if ($project->members->contains($member)) {
+                $city = $member->city ? City::find($member->city) : null;
+                $country = $city ? Country::find($city->country) : null;
+                $accountImage = $member->accountImage ?? null;
+                $account = $member;
+                return view('pages.accountpage', compact('project','account', 'accountImage', 'city', 'country'));
+            }
+            else {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'The requested user could not be found.',
+                ]);
+                return redirect()->back();
+            }
+        }
+
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Not logged-in.',
+        ]);
+        return view('pages.mainPage');
+    }
+
     public function addToFavourites(Request $request, $projectId)
     {
         $user = Auth::user();
@@ -195,7 +263,10 @@ class ProjectController extends Controller
         $user->projects()->updateExistingPivot($project->id, [
             'is_favourite' => true,
         ]);
-
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project added to favourites successfully.',
+        ]);
         return response()->json([
             'success' => true,
             'message' => 'Project added to favourites successfully.',
@@ -224,4 +295,125 @@ class ProjectController extends Controller
     {
         //
     }
+    public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back()->with('error', 'The requested project could not be found');
+        }
+        try {
+            $newCoordinator = Account::findOrFail($newCoordinatorId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested account could not be found.',
+            ]);
+            return redirect()->back()->with('error', 'The requested account could not be found');
+        }
+        try {
+            $this->authorize('changeCoordinator', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back()->with('error', 'Failed changing project coordinator');
+        }
+        $project->update(['project_coordinator_id' => $newCoordinator->id]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project coordinator changed successfully.',
+        ]);
+        return redirect()->back()->with('success', 'Project coordinator changed successfully');
+    }
+
+    public function changeDescription(Request $request, $projectId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return response()->json(['error' => 'The requested project could not be found.'], 404);
+
+        }
+        try {
+            $this->authorize('changeDescription', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Failed changing project description.'], 403);
+        }
+        $request->validate([
+            'description' => 'nullable|string|max:500',
+        ]);
+        $project->update(['description' => $request->description]);
+        return response()->json(['success' => true, 'message' => 'Project description changed successfully']);
+    }
+
+    public function showForumPage(Request $request, $projectId)
+    {
+        $user = Auth::user();
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $forumMessages = $project->forumMessages()->get();
+        return view('pages.forum', compact('project','forumMessages'));
+    }
+
+    public function toggleArchive(Project $project)
+    {
+        if (Auth::user()->id !== $project->project_coordinator_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $project->archived = !$project->archived;
+        $project->save();
+
+        if ($project->archived) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Project archived successfully.',
+            ]);
+        } else {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Project unarchived successfully.',
+            ]);
+        }
+
+        $message = $project->archived ? 'Project archived successfully.' : 'Project unarchived successfully.';
+
+
+        return redirect()->route('projects')->with('success', $message);
+    }
+
+
 }

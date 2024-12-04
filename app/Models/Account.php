@@ -26,7 +26,6 @@ class Account extends Authenticatable implements CanResetPassword
      *
      * @var array<int, string>
      */
-    //ToDO admin in fillable?
     protected $fillable = [
         'username',
         'password',
@@ -80,14 +79,12 @@ class Account extends Authenticatable implements CanResetPassword
      * Define the many-to-many relationship between Account and Project via ProjectMember.
      */
 
-     //ToDo is a ProjectMember Model still needed?
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'project_member', 'account', 'project')
                     ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component');
     }
 
-    //duvida:
     public function tasks()
     {
         return $this->belongsToMany(Task::class, 'account_task', 'account', 'task');
@@ -103,7 +100,7 @@ class Account extends Authenticatable implements CanResetPassword
 
     public function notifications()
     {
-        return $this->hasMany(Notification::class, 'emmited_to');
+        return $this->hasMany(Notification::class, 'emitted_to');
     }
 
     public function forumMessages()

@@ -155,8 +155,23 @@ body {
     position: relative;
     display: inline-block;
   }
+  .badge {
+    position: absolute;
+    top: 0;
+    right: 0.8rem;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    width: 1em;
+    height: 1em;
+    font-weight: bold;
+    line-height: 1;
+    display: inline-block;
+    text-align: center;
+  }
 
-  .invitations-dropdown {
+  .invitations-dropdown, .notifications-dropdown {
     position: absolute;
     background-color: white;
     border: 1px solid var(--border);
@@ -172,23 +187,23 @@ body {
     }
   }
 
-  .dropdown:hover .invitations-dropdown{
+  .dropdown:hover .invitations-dropdown, .dropdown:hover .notifications-dropdown{
     display: block;
   }
 
-  .invitation-item {
+  .invitation-item, .notification-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
   }
 
-  .invitation-item p {
+  .invitation-item p, .notification-item p {
     margin: 0;
     font-size: 14px;
   }
 
-  .invitation-actions {
+  .invitation-actions, .notification-actions {
     display: flex;
     gap: 10px;
     * {
@@ -407,9 +422,10 @@ main {
   grid-template-areas: 'My content'
     'Fav content'
     'Pub content'
+    'Archived content'
     'nothing content';
   grid-template-columns: 20rem 1fr;
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
   width: 80%;
   min-height: 80%;
   margin: 0 auto 2rem auto;
@@ -430,13 +446,18 @@ main {
   grid-area: Pub;
 }
 
+#tabArchived,
+#tabArchived+label {
+  grid-area: Archived;
+}
+
 input[type="radio"].tab {
   display: none;
 }
 
 .tab+label {
   display: block;
-  padding: 1.5rem 2rem;
+  padding: 1.5rem 1.9rem;
   cursor: pointer;
   background: var(--accent-primary);
   border: 1px solid var(--border);
@@ -499,12 +520,14 @@ input[type="radio"]:checked.tab+label {
 
 #tabMy:checked~ul .My,
 #tabFav:checked~ul .Fav,
-#tabPub:checked~ul .Pub {
+#tabPub:checked~ul .Pub,
+#tabArchived:checked~ul .Archived {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
 }
 
 .btn-project {
+  z-index: 1;
   text-decoration: none;
   color: black;
   display: block;
@@ -758,7 +781,7 @@ input[type="radio"]:checked.tab+label {
   border-top-right-radius: 12px;
 }
 
-.taskList {
+.taskList, .taskListView {
   overflow-y: auto;
   overflow-x: clip;
   height: calc(100% - 7rem);
@@ -1072,9 +1095,47 @@ input[type='text'].search:focus {
   }
 }
 
+.modal-actions .icon-button, #project-members .projectMembersIcon {
+  background: none;
+  border: none;
+  line-height: normal;
+  i {
+    font-size: 18px;
+  }
+  color: var(--primary);
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.modal-actions .icon-button:hover, #project-members .projectMembersIcon:hover {
+  color: #0056b3;
+}
 /*Project Members Page */
 #project-members{
   height: 100%;
+}
+#save-description, #cancel-edit-description {
+  background-color: var(--primary);
+  border: none;
+  color: white;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.remove-member-form{
+  display: inline-block;
+  float: right;
+}
+.project-members > #project-members-table .remove-member-form > button{
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--error-primary);
+}
+
+#save-description:hover, #cancel-edit-description:hover  {
+  background-color: var(--secondary);
 }
 /*Login page*/
 #login-page {
@@ -1416,7 +1477,8 @@ input[type='text'].search:focus {
   color: #ffffff;
   border: none;
   padding: 10px 20px;
-  font-size: 1.3rem;
+  font-size: 10px;
+  font-family: 'Arial', sans-serif !important;
   border-radius: 20px;
   cursor: pointer;
   text-decoration: none;
@@ -1582,4 +1644,88 @@ input[type='text'].search:focus {
           'GRAD' 0,
           'opsz' 24;
   color: #105a11;
+}
+
+/* Forum Page*/
+.forum-container {
+  max-width: 80vw;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.forum-header h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.forum-messages {
+  margin-bottom: 20px;
+  max-height: 500px;
+  max-width: 80vw;
+  overflow-y: auto;
+  display: block;
+}
+.message-item {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.account-info {
+  display: flex;
+  align-items: center;
+}
+.account-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.account-name {
+  font-weight: bold;
+}
+.message-date {
+  color: #999;
+  font-size: 12px;
+}
+.message-content {
+  margin-top: 10px;
+}
+.forum-form {
+  margin-top: 20px;
+}
+.forum-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: none;
+}
+.forum-form button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.forum-form button:hover {
+  background-color: #0056b3;
+}
+
+form button.btn-manage-members {
+  font-size: 14px;
+}
+
+form button.btn-manage-members{
+  background-color: #28a745;
+  color: #28a745;
+  font-size: 30px;
 }
