@@ -90,7 +90,6 @@ body {
 
 .button-container {
   text-align: center;
-  margin-top: 20px;
   align-items: center;
 }
 
@@ -426,7 +425,7 @@ main {
   grid-template-rows: auto auto auto auto 1fr;
   width: 80%;
   min-height: 80%;
-  margin: 0 auto 2rem auto;
+  margin: 2rem auto;
 }
 
 #tabMy,
@@ -661,7 +660,7 @@ input[type="radio"]:checked.tab+label {
 .project-details {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 7rem - 6rem); /* window - header - header-bar*/
+  height: calc(100dvh - 8rem - 6rem); /* window - header - header-bar*/
   background-color: var(--background);
 }
 
@@ -978,7 +977,7 @@ input[type="radio"]:checked.tab+label {
 .searchBox {
   position: relative;
   width: 30%;
-  margin: 2rem auto;
+  margin: 0 auto;
 
   form {
     position: relative;
@@ -1452,7 +1451,7 @@ input[type='text'].search:focus {
 
 .project-header-bar {
   justify-content: space-between;
-  height: 10rem;
+  margin-top: 1rem;
 }
 
 
