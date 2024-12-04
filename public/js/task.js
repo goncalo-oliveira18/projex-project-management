@@ -1,3 +1,9 @@
+const pusherAppKey = '17c409875705a77f352c';
+const pusherCluster = 'eu';
+const pusher = new Pusher(pusherAppKey, {
+    cluster: pusherCluster,
+    encrypted: true,
+});
 // Main function to open task modal
 function openTaskModal(data, taskId) {
     updateTaskDetails(data);
@@ -7,6 +13,8 @@ function openTaskModal(data, taskId) {
     bindModalActions(taskId, data);
     addTaskToUrl(taskId);
     initializePusher(taskId);
+    populateCommentsModal(data.comments);
+    populateUsersModal(taskId, data.project_members, data.task.accounts)
 }
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
@@ -120,14 +128,8 @@ function bindModalActions(taskId, data) {
 
     document.querySelectorAll('.viewDetailsLink').forEach(link => {
         link.addEventListener('click', () => {
-            modal.style.display = 'block';
-            if (viewUsersModal) viewUsersModal.style.display = 'none';
-            if (commentsModal) commentsModal.style.display = 'none';
+            getTaskInformation(taskId);
 
-            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-                const data = JSON.parse(this.responseText);
-                openTaskModal(data, taskId);
-            });
         });
     });
 
@@ -152,12 +154,6 @@ function bindModalActions(taskId, data) {
 
 // Initialize Pusher for real-time updates
 function initializePusher(taskId) {
-    const pusherAppKey = '17c409875705a77f352c';
-    const pusherCluster = 'eu';
-    const pusher = new Pusher(pusherAppKey, {
-        cluster: pusherCluster,
-        encrypted: true,
-    });
 
     const channel = pusher.subscribe(`projeX`);
     channel.bind('posted-comment', (data) => {
@@ -187,6 +183,12 @@ function initializePusher(taskId) {
         }
     });
 }
+// Function to stop listening to Pusher Notifications
+function stopListening() {
+    const channel = pusher.subscribe(`projeX`);
+    channel.unbind('posted-comment');
+}
+
 function setupCloseModal(buttonId, modalElement) {
     const button = document.getElementById(buttonId);
     if (button) {
@@ -194,6 +196,7 @@ function setupCloseModal(buttonId, modalElement) {
             modalElement.style.display = 'none';
             // Revert the URL to the project URL (remove /task/{taskId})
             removeTaskFromUrl();
+            stopListening();
         });
     }
 }
@@ -224,37 +227,35 @@ function handleFormSubmit(form, reset = false) {
             .catch(err => console.error('Error:', err));
     });
 }
+function getTaskInformation(taskId){
+    sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+        if (this.status >= 200 && this.status < 300) {
+            const data = JSON.parse(this.responseText);
+            openTaskModal(data, taskId);
+        }
+        else{
+            if (this.error) {
+                createToastNotification(false, this.error);
+            } else {
+                createToastNotification(false, "Unknown error");
+            }
+            removeTaskFromUrl();
+        }
+    }, true);
+}
+
 function detectTaskInURL(){
     const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
     const taskId = match ? match[1] : null;
 
     if (taskId) {
         // Open the task modal for the detected taskId
-        sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-            const data = JSON.parse(this.responseText);
-            openTaskModal(data, taskId);
-        });
+        getTaskInformation(taskId);
     }
-    window.addEventListener('popstate', () => {
-        const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
-        const taskId = match ? match[1] : null;
-
-        if (taskId) {
-            // Reopen the modal for the given taskId
-            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-                const data = JSON.parse(this.responseText);
-                openTaskModal(data, taskId);
-                const modal = document.getElementById('taskDetailsModal');
-                modal.style.display = 'block';
-            });
-        } else {
-            // Close all modals if no taskId in the URL
-            closeAllModals();
-        }
-    });
 
 }
 document.addEventListener('DOMContentLoaded', function () {
+
     const modal = document.getElementById('taskDetailsModal');
     const editModal = document.getElementById('editTaskModal');
 
@@ -286,13 +287,7 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskId = this.dataset.id;
-
-            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-                const data = JSON.parse(this.responseText);
-                openTaskModal(data, taskId);
-                populateCommentsModal(data.comments);
-                populateUsersModal(taskId, data.project_members, data.task.accounts)
-            });
+            getTaskInformation(taskId);
         });
     });
 
@@ -452,9 +447,19 @@ if (tasks) {
             const taskId = dragSrcEl.getElementsByClassName('task-link')[0].getAttribute('data-id');
 
             sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-                const data = JSON.parse(this.responseText);
-                firstTaskHandler(data.task, taskPositions, dragSrcEl, dragDestEl);
-            });
+                if (this.status >= 200 && this.status < 300) {
+                    const data = JSON.parse(this.responseText);
+                    firstTaskHandler(data.task, taskPositions, dragSrcEl, dragDestEl);
+                }
+                else{
+                    if (this.error) {
+                        createToastNotification(false, this.error);
+                    } else {
+                        createToastNotification(false, "Unknown error");
+                    }
+                    removeTaskFromUrl();
+                }
+            }, true);
             return true
         }
         else {
@@ -473,10 +478,19 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
         const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
 
         sendAjaxRequest('put', `/task/${idSrc}/change-position/${0}/${encodeURIComponent(table)}`, {}, function () {
-            const data = JSON.parse(this.responseText);
-            swapHandler(data, dragSrcEl, dragDestEl, false)
-        });
-
+            if (this.status >= 200 && this.status < 300) {
+                const data = JSON.parse(this.responseText);
+                swapHandler(data, dragSrcEl, dragDestEl, false)
+            }
+            else{
+                if (this.error) {
+                    createToastNotification(false, this.error);
+                } else {
+                    createToastNotification(false, "Unknown error");
+                }
+                removeTaskFromUrl();
+            }
+        }, true);
         taskPositions[0].remove();
 
     }
@@ -484,9 +498,20 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
         const taskId = dragDestEl.getElementsByClassName('task-link')[0].getAttribute('data-id');
 
         sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-            const data = JSON.parse(this.responseText);
-            secondTaskHandler(data.task, taskPositions, dragSrcEl, dragDestEl, idSrc)
-        });
+            if (this.status >= 200 && this.status < 300) {
+                const data = JSON.parse(this.responseText);
+                secondTaskHandler(data.task, taskPositions, dragSrcEl, dragDestEl, idSrc)
+            }
+            else{
+                if (this.error) {
+                    createToastNotification(false, this.error);
+                } else {
+                    createToastNotification(false, "Unknown error");
+                }
+                removeTaskFromUrl();
+            }
+        }, true);
+
     }
 }
 
@@ -501,9 +526,19 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
     }
 
     sendAjaxRequest('put', `/task/${idSrc}/change-position/${posDest}/${encodeURIComponent(table)}`, {}, function () {
-        const data = JSON.parse(this.responseText);
-        swapHandler(data, dragSrcEl, dragDestEl, after)
-    });
+        if (this.status >= 200 && this.status < 300) {
+            const data = JSON.parse(this.responseText);
+            swapHandler(data, dragSrcEl, dragDestEl, after);
+        }
+        else{
+            if (this.error) {
+                createToastNotification(false, this.error);
+            } else {
+                createToastNotification(false, "Unknown error");
+            }
+            removeTaskFromUrl();
+        }
+    }, true);
 
     taskPositions[1].remove();
     taskPositions[0].remove();

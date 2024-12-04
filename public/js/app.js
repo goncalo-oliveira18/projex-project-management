@@ -5,12 +5,16 @@ function encodeForAjax(data) {
   }).join('&');
 }
 
-function sendAjaxRequest(method, url, data, handler) {
+function sendAjaxRequest(method, url, data, handler, json = false) {
   let request = new XMLHttpRequest();
 
   request.open(method, url, true);
   request.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
-  request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+  if(!json)request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+  else{
+    request.setRequestHeader('Content-Type', 'application/json');
+    request.setRequestHeader('Accept', 'application/json');
+  }
   request.addEventListener('load', handler);
   request.send(encodeForAjax(data));
 }

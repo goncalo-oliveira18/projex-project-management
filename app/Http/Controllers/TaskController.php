@@ -24,6 +24,9 @@ class TaskController extends Controller
         try {
             $task = Task::with(['accounts.accountImage'])->findOrFail($id);
         } catch (\Exception $e) {
+            if (request()->expectsJson()) {
+                return response()->json(['error' => 'Unable to find task'], 404);
+            }
             session()->flash('message', [
                 'type' => 'error',
                 'text' => 'The requested task could not be found.',
@@ -34,6 +37,9 @@ class TaskController extends Controller
             $this->authorize('view', $task);
         }
         catch (\Exception $e) {
+            if (request()->expectsJson()) {
+                return response()->json(['error' => 'Unauthorized action'], 403);
+            }
             session()->flash('message', [
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
