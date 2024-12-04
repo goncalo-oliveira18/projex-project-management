@@ -89,10 +89,12 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'delivery_date' => 'nullable|date',
+            'finish_date' => 'nullable|date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
         if ($request->has('delivery_date') && $request->delivery_date) {
@@ -103,6 +105,26 @@ class TaskController extends Controller
                 return response()->json([
                     'errors' => [
                         'delivery_date' => ['The delivery date must be after or equal to the start date: ' . $formattedStartDate,],
+                    ]
+                ], 422);
+            }
+        }
+
+        if ($request->has('finish_date') && $request->finish_date) {
+            if (!$this->authorize('addDeadline', $task)) {
+                return response()->json([
+                    'errors' => [
+                        'finish_date' => ['Only the project coordinator can update the finish date.']
+                    ]
+                ], 403);
+            }
+            $finishDate = strtotime($request->finish_date);
+            $startDate = strtotime($task->start_date);
+            $formattedStartDate = date('Y-m-d', $startDate);
+            if ($finishDate < $startDate) {
+                return response()->json([
+                    'errors' => [
+                        'finish_date' => ['The deadline date must be after or equal to the start date: ' . $formattedStartDate,],
                     ]
                 ], 422);
             }

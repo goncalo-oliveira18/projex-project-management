@@ -25,6 +25,17 @@ class TaskPolicy
         return ($task->taskTable->getProject->members->contains($account->id));
     }
 
+    public function coordinatorAccess(Account $account, Task $task){
+        $project = $task->taskTable->getProject->coordinator; // Obter o projeto relacionado à tarefa
+        return ($project->id=== $account->id);
+    }
+
+    public function addDeadline(Account $account, Task $task)
+    {
+        return $this->coordinatorAccess($account, $task);
+    }   
+
+
     /**
      * Determine if the account can delete the task.
      */

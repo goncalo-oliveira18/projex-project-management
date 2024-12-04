@@ -1711,3 +1711,9 @@ input[type='text'].search:focus {
 form button.btn-manage-members {
   font-size: 14px;
 }
+
+form button.btn-manage-members{
+  background-color: #28a745;
+  color: #28a745;
+  font-size: 30px;
+}

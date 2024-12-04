@@ -19,6 +19,7 @@ function updateTaskDetails(data) {
     const taskStartDate = document.getElementById('taskStartDateModal');
     const taskDeliveryDate = document.getElementById('taskDeliveryDateModal');
     const taskFinishDate = document.getElementById('taskFinishDateModal');
+    const taskDeadlineDate = document.getElementById('taskFinishDateModal');
     const taskPriority = document.getElementById('taskPriorityModal');
     const taskPosition = document.getElementById('taskPositionModal');
 
@@ -73,11 +74,13 @@ function updateTaskForms(taskId, data) {
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
     const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
+    const editFinishDate = document.getElementById('editTaskFinishDate');
     const editPriority = document.getElementById('editTaskPriority');
 
     if (editName) editName.value = data.task.name;
     if (editDescription) editDescription.value = data.task.description;
     if (editDeliveryDate) editDeliveryDate.value = data.task.delivery_date;
+    if (editFinishDate) editFinishDate.value = data.task.finish_date;
     if (editPriority) editPriority.value = data.task.priority;
 }
 

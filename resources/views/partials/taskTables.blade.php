@@ -79,7 +79,7 @@
                 <p><strong>Description:</strong> <span id="taskDescriptionModal"></span></p>
                 <p><strong>Start Date:</strong> <span id="taskStartDateModal"></span></p>
                 <p><strong>Delivery Date:</strong> <span id="taskDeliveryDateModal"></span></p>
-                <p><strong>Finish Date:</strong> <span id="taskFinishDateModal"></span></p>
+                <p><strong>Dealine Date:</strong> <span id="taskFinishDateModal"></span></p>
                 <p><strong>Priority:</strong> <span id="taskPriorityModal"></span></p>
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
                 <p><strong>Assignees:</strong></p>
@@ -167,6 +167,11 @@
                                 <option value="Medium">Medium</option>
                                 <option value="Low">Low</option>
                             </select>
+                        </div>
+
+                        <div class="task-attribute" @if(!$isCoordinator) style="display: none;" @endif>
+                            <label for="editTaskFinishDate" class="form-label">Deadline Date</label>
+                            <input type="date" class="form-control" id="editTaskFinishDate" name="finish_date">
                         </div>
 
                         <button type="submit" class="btn btn-primary">Update Task</button>

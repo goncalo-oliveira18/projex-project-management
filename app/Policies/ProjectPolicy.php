@@ -63,6 +63,11 @@ class ProjectPolicy
         return $this->coordinatorAccess($account, $project);
     }
 
+    public function addDeadline(Account $account, Project $project)
+    {
+        return $this->coordinatorAcess($account, $task->project);
+    } 
+
     /**
      * Determine whether the user can update the model (including update Tasks).
      */
