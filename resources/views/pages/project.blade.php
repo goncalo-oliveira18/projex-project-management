@@ -43,12 +43,27 @@
                 @endif
             </ol>
         </section>
-    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
+        <div class="button-container">
+        <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="btn-manage-members">Project Members</a>
+        
+        @if ($isCoordinator)
+            <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="btn-manage-members"
+                        onclick="return confirm('Are you sure you want to {{ $project->archived ? 'unarchive' : 'archive' }} this project?')">
+                    {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
+                </button>
+            </form>
+
+        @endif
+    </div>
 
 
 </div>
 <div class="project-details">
     @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
 </div>
+
 
 @endsection

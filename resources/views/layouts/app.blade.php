@@ -59,6 +59,7 @@
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
         @if (Request::is('admin'))
+            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif

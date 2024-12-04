@@ -87,6 +87,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/project/{project}/changeDescription', 'changeDescription')->where('project', '[0-9]+')->name('project.changeDescription');
         Route::get('/project/{project}/forum', 'showForumPage')->where('project', '[0-9]+')->name('project.forum');
         Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
+        Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
 
     });
     // TaskTables

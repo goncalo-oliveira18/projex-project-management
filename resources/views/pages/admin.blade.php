@@ -30,7 +30,7 @@
                     <div class="search-box-input">
                         <input
                             type="text"
-                            id="search-input-users"
+                            id="search-input"
                             class="search"
                             name="search_users"
                             value="{{ request()->input('search_users') ?? '' }}"
@@ -40,7 +40,7 @@
                         >
                         <i
                                 class="fa fa-times-circle clear-icon"
-                                id="clear-input-users"
+                                id="clear-input"
                                 style="display: {{ request()->input('search_users') ? 'block' : 'none' }};">
                         </i>
                     </div>
@@ -190,7 +190,7 @@
                     <div class="search-box-input">
                         <input
                             type="text"
-                            id="search-input-projects"
+                            id="search-input"
                             class="search"
                             name="search_projects"
                             value="{{ request()->input('search_projects') ?? '' }}"
@@ -200,27 +200,27 @@
                         >
                         <i
                                 class="fa fa-times-circle clear-icon"
-                                id="clear-input-projects"
+                                id="clear-input"
                                 style="display: {{ request()->input('search_projects') ? 'block' : 'none' }};">
                         </i>
                     </div>
                 </form>
 
-                
                 <ol id="results-container" data-url="{{ route('search.projects.ajax') }}">
                     @if ($search && $projects->isEmpty())
                         <p>No results found for "{{ $search }}".</p>
                     @elseif ($search)
                         @foreach ($projects as $project)
                             <li class="search-result">
-                                
+                                <a href="{{ route('project.show', ['project' => $project->id]) }}">
                                     <p class="result-name">{{ $project->name }}</p>
-                                    <p class="result-email">{{ $project->description }}</p>
-                                
+                                    <p class="result-description">{{ $project->description }}</p>
+                                </a>
                             </li>
                         @endforeach
                     @endif
                 </ol>
+            
             </section>
 
             <div class="dynamic-content">

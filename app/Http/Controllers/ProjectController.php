@@ -379,4 +379,23 @@ class ProjectController extends Controller
         $forumMessages = $project->forumMessages()->get();
         return view('pages.forum', compact('project','forumMessages'));
     }
+
+    public function toggleArchive(Project $project)
+    {
+        if (Auth::user()->id !== $project->project_coordinator_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $project->archived = !$project->archived;
+        $project->save();
+
+        //mudar isto
+        $message = $project->archived 
+            ? 'Project archived successfully.' 
+            : 'Project unarchived successfully.';
+
+        return redirect()->route('projects')->with('success', $message);
+    }
+
+
 }
