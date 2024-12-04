@@ -69,6 +69,8 @@ Route::middleware('auth')->group(function () {
         Route::patch('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
+        Route::post('/projects/{project}/invite', 'sendInviteMail')->name('invitation.invitemail');
+
     });
     // Notifications
     Route::controller(NotificationController::class)->group(function () {
