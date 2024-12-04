@@ -95,7 +95,6 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -103,6 +102,7 @@ class TaskController extends Controller
             'finish_date' => 'nullable|date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
+        // Check delivery date validation
         if ($request->has('delivery_date') && $request->delivery_date) {
             $deliveryDate = strtotime($request->delivery_date);
             $startDate = strtotime($task->start_date);
@@ -115,15 +115,16 @@ class TaskController extends Controller
                 ], 422);
             }
         }
-
+        // Check finish date validation
         if ($request->has('finish_date') && $request->finish_date) {
-            if (!$this->authorize('addDeadline', $task)) {
+            //ToDo check this
+           /* if (!$this->authorize('addDeadline', $task)) {
                 return response()->json([
                     'errors' => [
                         'finish_date' => ['Only the project coordinator can update the finish date.']
                     ]
                 ], 403);
-            }
+            }*/
             $finishDate = strtotime($request->finish_date);
             $startDate = strtotime($task->start_date);
             $formattedStartDate = date('Y-m-d', $startDate);
@@ -135,14 +136,39 @@ class TaskController extends Controller
                 ], 422);
             }
         }
-        $task->update($validatedData);
+        try {
+            DB::transaction(function () use ($validatedData, $task) {
+                // Detect priority change
+                if ($task->priority->value != $validatedData['priority']) {
+                    Log::info("Before proority: ". $task->priority->value);
+                    Log::info("new proority: ". $validatedData['priority']);
+                    ProjectEvent::create([
+                        'account' => Auth::user()->id,
+                        'task' => $task->id,
+                        'date' => now(),
+                        'event_type' => 'Task_Priority_Changed',
+                    ]);
+                }
+                // Update the task
+                $task->update($validatedData);
 
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Task updated successfully.',
-        ]);
-        return response()->json(['success' => true, 'message' => 'Task updated successfully.']);
+            });
+
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Task updated successfully.',
+            ]);
+
+            return response()->json(['success' => true, 'message' => 'Task updated successfully.']);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Failed to update task.',
+            ]);
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
     }
+
 
     /**
      * Delete the task (deactivate it).
@@ -296,24 +322,44 @@ class TaskController extends Controller
             'delivery_date'=> 'nullable|date|after_or_equal:today',
             'priority' => 'required|in:High,Medium,Low',
         ]);
+        try {
+            DB::transaction(function () use ($validatedData, $taskTable) {
+                // Determine the new position within a serialized transaction
+                $pos = $taskTable->tasks()->max('position') + 1;
 
-        $pos = $taskTable->tasks()->count() + 1;
+                // Create the task
+                $task = Task::create([
+                    'task_table' => $taskTable->id,
+                    'name' => $validatedData['name'],
+                    'description' => $validatedData['description'] ?? null,
+                    'delivery_date' => $validatedData['delivery_date'] ?? null,
+                    'priority' => $validatedData['priority'],
+                    'position' => $pos,
+                ]);
 
-        $task = new Task();
-        $task->task_table = $taskTable->id;
-        $task->name = $validatedData['name'];
-        $task->description = $validatedData['description'];
-        $task->delivery_date = $validatedData['delivery_date'];
-        $task->priority = $validatedData['priority'];
-        $task->position = $pos;
+                // Create a corresponding project event
+                ProjectEvent::create([
+                    'account' => Auth::user()->id,
+                    'task' => $task->id,
+                    'date' => now(),
+                    'event_type' => 'Task_Created',
+                ]);
+            });
 
-        $task->save();
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Task created successfully.',
+            ]);
 
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Task created successfully.',
-        ]);
-        return response()->json(['success' => true, 'message' => 'Task created successfully.']);
+            return response()->json(['success' => true, 'message' => 'Task created successfully.']);
+        } catch (\Exception $e) {
+            // Rollback is automatic if an exception is thrown within the transaction
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Failed to create task.',
+            ]);
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
     }
 
     public function removeAccount($taskId, Account $user)
