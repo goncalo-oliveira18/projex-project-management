@@ -76,5 +76,14 @@ class Project extends Model
             'id',
         );
     }
+
+    public function projectEvents()
+    {
+        return ProjectEvent::whereHas('getTask', function ($query) {
+            $query->whereHas('taskTable', function ($subQuery) {
+                $subQuery->where('project', $this->id);
+            });
+        });
+    }
 }
 

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Task;
 use App\Models\TaskTable;
 use App\Models\Project;
+use Illuminate\Support\Facades\Log;
 
 enum EventType: string {
     case Task_Created = 'Task_Created';
@@ -67,26 +68,27 @@ class ProjectEvent extends Model
     }
     public function description(): string
     {
-        $accountName = $this->account->name ?? 'Unknown Account';
+        $account = $this->account()->first();
+        $accountName = $account->name ?? 'Unknown Account';
         $taskName = $this->getTask->name ?? 'Unknown Task';
 
         switch ($this->event_type) {
-            case EventType::Task_Created->value:
+            case EventType::Task_Created:
                 return "$accountName created the task \"$taskName\".";
 
-            case EventType::Task_Completed->value:
+            case EventType::Task_Completed:
                 return "$accountName marked the task \"$taskName\" as completed.";
 
-            case EventType::Task_Priority_Changed->value:
+            case EventType::Task_Priority_Changed:
                 return "$accountName changed the priority of the task \"$taskName\".";
 
-            case EventType::Task_Deactivated->value:
+            case EventType::Task_Deactivated:
                 return "$accountName deactivated the task \"$taskName\".";
 
-            case EventType::Task_Assigned->value:
+            case EventType::Task_Assigned:
                 return "$accountName was assigned to the task \"$taskName\".";
 
-            case EventType::Task_Unassigned->value:
+            case EventType::Task_Unassigned:
                 return "$accountName was unassigned from the task \"$taskName\".";
 
             default:

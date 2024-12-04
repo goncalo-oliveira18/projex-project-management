@@ -472,5 +472,20 @@ class ProjectController extends Controller
         return redirect()->route('projects')->with('success', $message);
     }
 
-
+    public function showProjectTimelinePage(Request $request, Project $project)
+    {
+        $user = Auth::user();
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $projectEvents = $project->projectEvents()->get();
+        return view('pages.projectTimeline', compact('project', 'projectEvents'));
+    }
 }
