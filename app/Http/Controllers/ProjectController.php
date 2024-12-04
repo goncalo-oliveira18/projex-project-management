@@ -12,9 +12,8 @@ use App\Models\Task;
 use App\Models\Account;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-
-use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use IcehouseVentures\LaravelChartjs\Facades\Chartjs;
 use Illuminate\Support\Facades\DB;
 
 
@@ -485,7 +484,71 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
-        $projectEvents = $project->projectEvents()->get();
-        return view('pages.projectTimeline', compact('project', 'projectEvents'));
+        $projectEvents = $project->projectEvents()->orderBy('date', 'desc')->get();
+
+        // Determine the date range
+        $minDate = $projectEvents->min('date');
+        $maxDate = $projectEvents->max('date');
+
+        $start = $minDate ? new \DateTime($minDate) : new \DateTime();
+        $end = $maxDate ? new \DateTime($maxDate) : new \DateTime();
+
+        // Generate the date range
+        $interval = new \DateInterval('P1D'); // 1 day interval
+        $dateRange = new \DatePeriod($start, $interval, $end->modify('+1 day')); // Include the last date
+
+        // Count events per day
+        $eventsPerDay = [];
+        foreach ($dateRange as $date) {
+            $day = $date->format('Y-m-d');
+            $eventsPerDay[] = [
+                'date' => $day,
+                'count' => $projectEvents->filter(function ($event) use ($day) {
+                    $eventDate = (new \DateTime($event->date))->format('Y-m-d');
+                    return $eventDate === $day;
+                })->count(),
+            ];
+        }
+
+        // Extract data and labels for the chart
+        $data = array_column($eventsPerDay, 'count');
+        $labels = array_column($eventsPerDay, 'date');
+
+        // Build the chart
+        $chart = Chartjs::build()
+            ->name('ProjectEventsChart')
+            ->type('line')
+            ->size(['width' => 400, 'height' => 200])
+            ->labels($labels)
+            ->datasets([
+                [
+                    'label' => 'Events Count',
+                    'backgroundColor' => 'rgba(54, 162, 235, 0.2)',
+                    'borderColor' => 'rgba(54, 162, 235, 1)',
+                    'data' => $data,
+                ]
+            ])
+            ->options([
+                'scales' => [
+                    'x' => [
+                        'type' => 'time',
+                        'time' => [
+                            'unit' => 'day',
+                            'tooltipFormat' => 'YYYY-MM-DD',
+                            'displayFormats' => [
+                                'day' => 'YYYY-MM-DD',
+                            ],
+                        ],
+                    ],
+                ],
+                'plugins' => [
+                    'title' => [
+                        'display' => true,
+                        'text' => 'Daily Project Events',
+                    ],
+                ],
+            ]);
+
+        return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 }

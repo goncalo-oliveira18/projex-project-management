@@ -1831,3 +1831,73 @@ form button.btn-manage-members{
   transform:translateX(-50%);
   border-color: var(--tooltip) transparent transparent transparent;
 }
+
+/* Timeline page */
+#timeline-page {
+  font-family: Arial, sans-serif;
+  margin: 0 auto;
+  padding: 20px;
+  max-width: 1200px;
+  background-color: #f9f9f9;
+}
+
+/* Timeline container */
+.timeline-container {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Timeline header */
+.timeline-header h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Chart container */
+.chart-container {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Timeline */
+.timeline {
+  margin-top: 20px;
+}
+
+.timeline p {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* List styles */
+.list-group {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-group-item {
+  background: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-group-item strong {
+  color: #007bff;
+}
+
+.list-group-item:hover {
+  background-color: #e9ecef;
+  transition: background-color 0.3s;
+}
