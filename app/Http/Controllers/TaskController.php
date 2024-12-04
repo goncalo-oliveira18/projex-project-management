@@ -384,7 +384,13 @@ class TaskController extends Controller
             return redirect()->back();
         }
         $task->accounts()->detach($user->id);
-
+        // Create a corresponding project event
+        ProjectEvent::create([
+            'account' => $user->id,
+            'task' => $task->id,
+            'date' => now(),
+            'event_type' => 'Task_Unassigned',
+        ]);
         return response()->json(['success' => true, 'message' => 'Account removed from the task successfully.']);
     }
 
