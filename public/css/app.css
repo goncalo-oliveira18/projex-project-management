@@ -20,6 +20,7 @@
   --accent-quaternary: #cedaf3;
   --border: #dee2e6;
   --text-secondary: rgba(33, 37, 41, 0.75);
+  --tooltip: rgb(61, 68, 74);
   --scroll-background-secondary: #cfd4e4;
   --disabled-color: #212529BF;
   --disabled-background: #e9ecef;
@@ -1730,4 +1731,103 @@ form button.btn-manage-members{
   background-color: #28a745;
   color: #28a745;
   font-size: 30px;
+}
+
+/* Toll tips */
+.tooltip:before {
+  content: attr(data-text);
+  position:absolute;
+
+  width: 100px;
+  padding: 5px;
+  border-radius: 0.5rem;
+  background: var(--tooltip);
+  color: white;
+  font-size: x-small;
+  text-align:center;
+  z-index: 20;
+
+  pointer-events: none;
+  visibility: hidden;
+  opacity:0;
+  transition: all 0.3s 0s ease;
+}
+
+.tooltip:after {
+  content: "";
+  position:absolute;
+
+  border:10px solid;
+  z-index: 20;
+
+  pointer-events: none;
+  visibility: hidden;
+  opacity:0;
+  transition: all 0.3s 0s ease;
+}
+
+.tooltip:hover:before, .tooltip:hover:after {
+  visibility: visible;
+  opacity: 1;
+  transition: all 0.3s 3s ease;
+}
+
+.tooltip.left:before {
+  top: 50%;
+  transform: translateY(-50%);
+  right: 100%;
+  margin: 0 15px 0 0;
+}
+
+.tooltip.left:after {
+  top: 50%;
+  transform: translateY(-50%);
+  right: 100%;
+  margin-right: -4px;
+  border-color: transparent transparent transparent var(--tooltip);
+}
+
+.tooltip.right:before {
+  top:50%;
+  transform:translateY(-50%);
+  left:100%;
+  margin: 0 0 0 15px;
+}
+
+.tooltip.right:after {
+  top:50%;
+  transform:translateY(-50%);
+  left:100%;
+  margin-left:-4px;
+  border-color: transparent var(--tooltip) transparent transparent;
+}
+
+.tooltip.bottom:before {
+  top:100%;
+  margin: 15px 0 0 0;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.tooltip.bottom:after {
+  top:100%;
+  margin-top:-4px;
+  left:50%;
+  transform:translateX(-50%);
+  border-color: transparent transparent var(--tooltip) transparent;
+}
+
+.tooltip.top:before {
+  bottom:100%;
+  margin: 0 0 15px 0;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.tooltip.top:after {
+  bottom:100%;
+  margin-bottom:-4px;
+  left:50%;
+  transform:translateX(-50%);
+  border-color: var(--tooltip) transparent transparent transparent;
 }
