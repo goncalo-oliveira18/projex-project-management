@@ -19,7 +19,7 @@ class ProjectPolicy
     }
 
     public function publicAccess(Account $account, Project $project){
-        return ($project->archived || $project->ispublic || $this->memberAccess($account, $project));
+        return ($project->archived || $project->ispublic || $this->memberAccess($account, $project) || $account->admin);
     }
     
 
