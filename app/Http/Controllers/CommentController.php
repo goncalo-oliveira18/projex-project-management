@@ -49,10 +49,6 @@ class CommentController extends Controller
             'create_date' => now(),
             'task' => $task->id,
         ]);
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Message posted successfully.',
-        ]);
         // Trigger the PostedTaskComment event
         event(new PostedTaskComment($comment->id));
         return response()->json([

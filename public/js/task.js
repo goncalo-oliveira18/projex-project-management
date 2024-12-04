@@ -1,5 +1,19 @@
+// Main function to open task modal
 function openTaskModal(data, taskId) {
-    const resultsContainer = document.getElementById('results-container');
+    updateTaskDetails(data);
+    handleTaskAssignees(data.task.accounts);
+    updateTaskForms(taskId, data);
+    handleModalVisibility(data.task.finish_date);
+    bindModalActions(taskId, data);
+    initializePusher(taskId);
+}
+function closeAllModals() {
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.style.display = 'none';
+    });
+}
+// Update task details in the modal
+function updateTaskDetails(data) {
     const taskTitles = document.querySelectorAll('.taskTitleModal');
     const taskDescription = document.getElementById('taskDescriptionModal');
     const taskStartDate = document.getElementById('taskStartDateModal');
@@ -7,41 +21,26 @@ function openTaskModal(data, taskId) {
     const taskFinishDate = document.getElementById('taskFinishDateModal');
     const taskPriority = document.getElementById('taskPriorityModal');
     const taskPosition = document.getElementById('taskPositionModal');
-    const taskAssignees = document.getElementById('taskAssigneesModal');
 
-    const markCompletedForm = document.getElementById('markCompletedForm');
-    const markIncompletedForm = document.getElementById('markIncompletedForm');
-    const deleteTaskForm = document.getElementById('deleteTaskForm');
-    const viewDetailsLinks = document.querySelectorAll('.viewDetailsLink');
-    const viewUsersLink = document.getElementById('viewUsersLink');
-    const editTaskLink = document.getElementById('editTaskLink');
-    const commentsLink = document.getElementById('commentsLink');
-    const editName = document.getElementById('editTaskName');
-    const editDescription = document.getElementById('editTaskDescription');
-    const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
-    const editPriority = document.getElementById('editTaskPriority');
-
-    const modal = document.getElementById('taskDetailsModal');
-    const editModal = document.getElementById('editTaskModal');
-    const editTaskForm = document.getElementById('editTaskForm');
-    const commentForm = document.getElementById('commentForm');
-    const viewUsersModal = document.getElementById('viewUsersModal');
-    // Update basic task details
     taskTitles.forEach(taskTitle => {
         taskTitle.textContent = data.task.name;
     });
-    taskDescription.textContent =  data.task.description;
-    taskStartDate.textContent =  data.task.start_date;
-    taskDeliveryDate.textContent =  data.task.delivery_date || 'N/A';
-    taskFinishDate.textContent =  data.task.finish_date || 'N/A';
+
+    taskDescription.textContent = data.task.description;
+    taskStartDate.textContent = data.task.start_date;
+    taskDeliveryDate.textContent = data.task.delivery_date || 'N/A';
+    taskFinishDate.textContent = data.task.finish_date || 'N/A';
     taskPriority.textContent = data.task.priority;
     taskPosition.textContent = data.task.position;
+}
 
-    // Handle assignees
-
+// Handle assignees section
+function handleTaskAssignees(accounts) {
+    const taskAssignees = document.getElementById('taskAssigneesModal');
     taskAssignees.innerHTML = '';
-    if (data.task.accounts && data.task.accounts.length > 0) {
-        data.task.accounts.forEach(account => {
+
+    if (accounts && accounts.length > 0) {
+        accounts.forEach(account => {
             const img = document.createElement('img');
             img.src = account.image_path;
             img.alt = account.name;
@@ -49,77 +48,113 @@ function openTaskModal(data, taskId) {
             img.title = account.name;
             taskAssignees.appendChild(img);
         });
-    }else{
+    } else {
         const placeholder = document.createElement('p');
         placeholder.textContent = 'No assignees for this task.';
         placeholder.style.fontStyle = 'italic';
         taskAssignees.appendChild(placeholder);
     }
-    // Handle finish/incomplete buttons visibility
-    if (data.task.finish_date) {
-        if(markCompletedForm) markCompletedForm.style.display = 'none';
-        if(markIncompletedForm) markIncompletedForm.style.display = 'block';
+}
+
+// Update task-related form actions
+function updateTaskForms(taskId, data) {
+    const markCompletedForm = document.getElementById('markCompletedForm');
+    const markIncompletedForm = document.getElementById('markIncompletedForm');
+    const deleteTaskForm = document.getElementById('deleteTaskForm');
+    const editTaskForm = document.getElementById('editTaskForm');
+    const commentForm = document.getElementById('commentForm');
+
+    if (markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
+    if (markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
+    if (deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
+    if (commentForm) commentForm.action = `/task/${taskId}/comment`;
+    if (editTaskForm) editTaskForm.action = `/task/${taskId}`;
+
+    const editName = document.getElementById('editTaskName');
+    const editDescription = document.getElementById('editTaskDescription');
+    const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
+    const editPriority = document.getElementById('editTaskPriority');
+
+    if (editName) editName.value = data.task.name;
+    if (editDescription) editDescription.value = data.task.description;
+    if (editDeliveryDate) editDeliveryDate.value = data.task.delivery_date;
+    if (editPriority) editPriority.value = data.task.priority;
+}
+
+// Handle modal visibility based on task completion
+function handleModalVisibility(finishDate) {
+    const markCompletedForm = document.getElementById('markCompletedForm');
+    const markIncompletedForm = document.getElementById('markIncompletedForm');
+    const taskFinishDateWrapper = document.getElementById('taskFinishDateModal').parentElement;
+
+    if (finishDate) {
+        if (markCompletedForm) markCompletedForm.style.display = 'none';
+        if (markIncompletedForm) markIncompletedForm.style.display = 'block';
     } else {
-        const taskFinishDateWrapper = taskFinishDate.parentElement;
         taskFinishDateWrapper.style.display = 'none';
-        if(markIncompletedForm) markIncompletedForm.style.display = 'none';
-        if(markCompletedForm) markCompletedForm.style.display = 'block';
+        if (markIncompletedForm) markIncompletedForm.style.display = 'none';
+        if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
+}
 
-    //Populate the View Users Modal
-    populateUsersModal(taskId, data.project_members, data.task.accounts);
-    if(markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
-    if(markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
-    if(deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
-    if(commentForm) commentForm.action = `/task/${taskId}/comment`;
-    if(editName) editName.value = data.task.name;
-    if(editDescription) editDescription.value = data.task.description;
-    if(editDeliveryDate) editDeliveryDate.value = data.task.delivery_date;
-    if(editPriority) editPriority.value = data.task.priority;
+// Bind modal actions (view details, users, edit, comments)
+function bindModalActions(taskId, data) {
+    const modal = document.getElementById('taskDetailsModal');
+    const viewUsersModal = document.getElementById('viewUsersModal');
+    const editModal = document.getElementById('editTaskModal');
+    const commentsModal = document.getElementById('commentsModal');
+    const commentsContainer = document.getElementById('commentsContainer');
 
-    if(editTaskForm) editTaskForm.action = `/task/${taskId}`;
-
-    modal.style.display = 'block';
-    resultsContainer.style.display = 'none';
-
-    viewDetailsLinks.forEach(function(viewDetailsLink) {
-        viewDetailsLink.addEventListener('click', function () {
-            modal.style.display = 'block'; // Show the modal
-            if(viewUsersModal) viewUsersModal.style.display = 'none'; // Hide the users modal if it exists
-            if(commentsModal) commentsModal.style.display = 'none'; // Hide the comments modal if it exists
+    document.querySelectorAll('.viewDetailsLink').forEach(link => {
+        link.addEventListener('click', () => {
+            modal.style.display = 'block';
+            if (viewUsersModal) viewUsersModal.style.display = 'none';
+            if (commentsModal) commentsModal.style.display = 'none';
+            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                const data = JSON.parse(this.responseText);
+                openTaskModal(data, taskId);
+            });
         });
     });
-    if(viewUsersLink) viewUsersLink.addEventListener('click', function () {
-        modal.style.display = 'none';
-        if(viewUsersModal) viewUsersModal.style.display = 'block';
-    });
-    if(editTaskLink) editTaskLink.addEventListener('click', function () {
-        modal.style.display = 'none';
-        if(editModal) editModal.style.display = 'block';
-    });
-    if(commentsLink) commentsLink.addEventListener('click', function () {
-        modal.style.display = 'none';
-        if(commentsModal) commentsModal.style.display = 'block';
-        // Scroll to the bottom of the comments container
-        commentsContainer.scrollTop = commentsContainer.scrollHeight;
 
+    document.getElementById('viewUsersLink').addEventListener('click', () => {
+        modal.style.display = 'none';
+        if (viewUsersModal) viewUsersModal.style.display = 'block';
     });
+
+    document.getElementById('editTaskLink').addEventListener('click', () => {
+        modal.style.display = 'none';
+        if (editModal) editModal.style.display = 'block';
+    });
+
+    document.getElementById('commentsLink').addEventListener('click', () => {
+        modal.style.display = 'none';
+        if (commentsModal) commentsModal.style.display = 'block';
+        commentsContainer.scrollTop = commentsContainer.scrollHeight;
+    });
+    closeAllModals();
+    modal.style.display = 'block';
+}
+
+// Initialize Pusher for real-time updates
+function initializePusher(taskId) {
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
-
-    // Initialize Pusher
     const pusher = new Pusher(pusherAppKey, {
         cluster: pusherCluster,
         encrypted: true,
     });
 
-    // Subscribe to the channel for task comments
     const channel = pusher.subscribe(`projeX`);
-
-    // Listen for the `new-comment` event
-    channel.bind('posted-comment', function (data) {
+    channel.bind('posted-comment', (data) => {
         if (data.task_id == taskId) {
-            // Add the new comment to the DOM
+            const commentsContainer = document.getElementById('commentsContainer');
+            // Remove placeholder if it exists
+            const placeholder = commentsContainer.querySelector('p');
+            if (placeholder && placeholder.textContent === 'No comments available.') {
+                placeholder.remove();
+            }
+            // Add new comment
             const newCommentHtml = `
             <section class="message-item">
                 <div class="message-header">
@@ -138,7 +173,40 @@ function openTaskModal(data, taskId) {
         }
     });
 }
+function setupCloseModal(buttonId, modalElement) {
+    const button = document.getElementById(buttonId);
+    if (button) {
+        button.addEventListener('click', () => {
+            modalElement.style.display = 'none';
+        });
+    }
+}
+function handleFormSubmit(form, reset = false) {
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const actionUrl = this.action;
 
+        fetch(actionUrl, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            },
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.errors) {
+                    showValidationErrors(form, data.errors);
+                } else {
+                    location.reload();
+                    if (reset) resetForm(form);
+                }
+            })
+            .catch(err => console.error('Error:', err));
+    });
+}
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('taskDetailsModal');
     const editModal = document.getElementById('editTaskModal');
@@ -160,45 +228,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeCommentsModal = document.getElementById('closeCommentsModal');
 
     const commentsContainer = document.getElementById('commentsContainer');
-    closeModal.addEventListener('click', () => {
-        modal.style.display = 'none';
-    });
 
-    if (closeViewUsersModal) {
-        closeViewUsersModal.addEventListener('click', () => {
-            viewUsersModal.style.display = 'none';
-        });
-    }
-    if (closeEditModal) {
-        closeEditModal.addEventListener('click', () => {
-            editModal.style.display = 'none';
-        });
-    }
+    setupCloseModal('closeModal', modal);
+    setupCloseModal('closeEditModal', editModal);
+    setupCloseModal('closeViewUsersModal', modal);
+    setupCloseModal('closeCreateModal', createModal);
+    setupCloseModal('closeUsersModal', viewUsersModal);
+    setupCloseModal('closeCommentsModal', commentsModal);
 
-    if (closeCreateModal) {
-        closeCreateModal.addEventListener('click', () => {
-            createModal.style.display = 'none';
-        });
-    }
-    if(closeUsersModal){
-        closeUsersModal.addEventListener('click', () =>{
-            viewUsersModal.style.display ='none';
-        });
-    }
-    if(closeCommentsModal){
-        closeCommentsModal.addEventListener('click', () =>{
-            commentsModal.style.display ='none';
-        });
-    }
-
-
-    function closeAllModals() {
-        modal.style.display = 'none';
-        if (closeViewUsersModal) viewUsersModal.style.display = 'none';
-        if (closeCommentsModal) commentsModal.style.display = 'none';
-        if (closeEditModal) editModal.style.display = 'none';
-        if (closeCreateModal) createModal.style.display = 'none';
-    }
     
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
@@ -215,6 +252,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const data = JSON.parse(this.responseText);
                 openTaskModal(data, taskId);
                 populateCommentsModal(data.comments);
+                populateUsersModal(taskId, data.project_members, data.task.accounts)
             });
         });
     });
@@ -230,57 +268,10 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
     // Handle form submission for Create Task
-    if (createTaskForm) createTaskForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-        const actionUrl = this.action;
-
-        fetch(actionUrl, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-            },
-            body: formData,
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.errors) {
-                    showValidationErrors(createTaskForm, data.errors);
-                } else {
-                    //Refresh the page
-                    location.reload();
-                    resetForm(createTaskForm);
-                }
-            })
-            .catch(err => console.error('Error:', err));
-    });
+    if (createTaskForm) handleFormSubmit(createTaskForm, true);
 
     // Handle form submission for Edit Task
-    if (editTaskForm) editTaskForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-        const actionUrl = this.action;
-
-        fetch(actionUrl, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-            },
-            body: formData,
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.errors) {
-                    showValidationErrors(editTaskForm, data.errors);
-                } else {
-                    location.reload();
-                    resetForm(editTaskForm);
-                }
-            })
-            .catch(err => console.error('Error:', err));
-    });
+    if (editTaskForm) handleFormSubmit(editTaskForm, true);
 
     // Handle comment form submission
     commentForm.addEventListener('submit', event => {
@@ -299,7 +290,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (response.errors) {
                         showValidationErrors(commentForm, response.errors);
                     } else {
+                        console.log(response);
                         commentForm.reset();
+                        createToastNotification(true, response.success);
 
                     }
                 } else {
@@ -323,6 +316,14 @@ document.addEventListener('DOMContentLoaded', function () {
         commentsContainer.scrollTop = commentsContainer.scrollHeight;
     });
     observer.observe(commentsContainer, { childList: true });
+
+    commentsModal.addEventListener('show', () => {
+        observer.observe(commentsContainer, { childList: true });
+    });
+
+    commentsModal.addEventListener('hide', () => {
+        observer.disconnect();
+    });
 
 });
 
