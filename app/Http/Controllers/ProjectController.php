@@ -29,7 +29,7 @@ class ProjectController extends Controller
         $search = $request->input('search', '');
         $projects = [];
         if ($search) {
-            $projects = Auth::user()->projects()->selectraw(
+            $projects = Auth::user()->projects()->where('archived', false)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
             )->whereRaw(
@@ -50,12 +50,20 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
+            $archivedProjects = DB::table('project')->where('archived', true)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                [$search]
+            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
         } else {
             $publicProjects = DB::table('project')->where('ispublic', true)->orderBy('id')->paginate(10, ['*'], 'public_projects');
+            $archivedProjects = DB::table('project')->where('archived', true)->orderBy('id')->paginate(10, ['*'], 'archived_projects');
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-            $projects = Auth::user()->projects()->orderBy('id')->paginate(10, ['*'], 'my_projects');
+            $projects = Auth::user()->projects()->where('archived', false)->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
-        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects,'search' => $search]);
+        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects, 'archivedProjects' => $archivedProjects,'search' => $search]);
     }
 
     public function searchAjax(Request $request)
@@ -389,10 +397,20 @@ class ProjectController extends Controller
         $project->archived = !$project->archived;
         $project->save();
 
-        //mudar isto
-        $message = $project->archived 
-            ? 'Project archived successfully.' 
-            : 'Project unarchived successfully.';
+        if ($project->archived) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Project archived successfully.',
+            ]);
+        } else {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Project unarchived successfully.',
+            ]);
+        }
+
+        $message = $project->archived ? 'Project archived successfully.' : 'Project unarchived successfully.';
+
 
         return redirect()->route('projects')->with('success', $message);
     }

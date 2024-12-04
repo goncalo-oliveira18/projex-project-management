@@ -419,9 +419,10 @@ main {
   grid-template-areas: 'My content'
     'Fav content'
     'Pub content'
+    'Archived content'
     'nothing content';
   grid-template-columns: 20rem 1fr;
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
   width: 80%;
   min-height: 80%;
   margin: 0 auto 2rem auto;
@@ -442,13 +443,18 @@ main {
   grid-area: Pub;
 }
 
+#tabArchived,
+#tabArchived+label {
+  grid-area: Archived;
+}
+
 input[type="radio"].tab {
   display: none;
 }
 
 .tab+label {
   display: block;
-  padding: 1.5rem 2rem;
+  padding: 1.5rem 1.9rem;
   cursor: pointer;
   background: var(--accent-primary);
   border: 1px solid var(--border);
@@ -511,7 +517,8 @@ input[type="radio"]:checked.tab+label {
 
 #tabMy:checked~ul .My,
 #tabFav:checked~ul .Fav,
-#tabPub:checked~ul .Pub {
+#tabPub:checked~ul .Pub,
+#tabArchived:checked~ul .Archived {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
 }
