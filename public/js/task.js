@@ -5,11 +5,19 @@ function openTaskModal(data, taskId) {
     updateTaskForms(taskId, data);
     handleModalVisibility(data.task.finish_date);
     bindModalActions(taskId, data);
+    addTaskToUrl(taskId);
     initializePusher(taskId);
+}
+function addTaskToUrl(taskId){
+    const newUrl = `${window.location.pathname}/task/${taskId}`;
+    console.log(newUrl);
+    history.pushState(null, '', newUrl);
 }
 function closeAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
         modal.style.display = 'none';
+        const baseUrl = window.location.pathname.split('/task/')[0];
+        history.pushState(null, '', baseUrl);
     });
 }
 // Update task details in the modal
@@ -113,6 +121,7 @@ function bindModalActions(taskId, data) {
             modal.style.display = 'block';
             if (viewUsersModal) viewUsersModal.style.display = 'none';
             if (commentsModal) commentsModal.style.display = 'none';
+
             sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
                 const data = JSON.parse(this.responseText);
                 openTaskModal(data, taskId);
@@ -181,6 +190,9 @@ function setupCloseModal(buttonId, modalElement) {
     if (button) {
         button.addEventListener('click', () => {
             modalElement.style.display = 'none';
+            // Revert the URL to the project URL (remove /task/{taskId})
+            const baseUrl = window.location.pathname.split('/task/')[0];
+            history.pushState(null, '', baseUrl);
         });
     }
 }
@@ -210,33 +222,55 @@ function handleFormSubmit(form, reset = false) {
             .catch(err => console.error('Error:', err));
     });
 }
+function detectTaskInURL(){
+    const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
+    const taskId = match ? match[1] : null;
+
+    if (taskId) {
+        // Open the task modal for the detected taskId
+        sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+            const data = JSON.parse(this.responseText);
+            openTaskModal(data, taskId);
+        });
+    }
+    window.addEventListener('popstate', () => {
+        const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
+        const taskId = match ? match[1] : null;
+
+        if (taskId) {
+            // Reopen the modal for the given taskId
+            sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                const data = JSON.parse(this.responseText);
+                openTaskModal(data, taskId);
+                const modal = document.getElementById('taskDetailsModal');
+                modal.style.display = 'block';
+            });
+        } else {
+            // Close all modals if no taskId in the URL
+            closeAllModals();
+        }
+    });
+
+}
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('taskDetailsModal');
     const editModal = document.getElementById('editTaskModal');
-    const closeModal = document.getElementById('closeModal');
-    const closeViewUsersModal = document.getElementById('closeViewUsersModal');
-    const closeEditModal = document.getElementById('closeEditModal');
+
     const taskLinks = document.querySelectorAll('.task-link');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
 
     const createModal = document.getElementById('createModal');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
-    const closeCreateModal = document.getElementById('closeCreateModal');
-
     const viewUsersModal = document.getElementById('viewUsersModal');
-    const closeUsersModal = document.getElementById('closeViewUsersModal');
-
     const commentsModal = document.getElementById('commentsModal');
-    const closeCommentsModal = document.getElementById('closeCommentsModal');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
     setupCloseModal('closeModal', modal);
     setupCloseModal('closeEditModal', editModal);
-    setupCloseModal('closeViewUsersModal', modal);
+    setupCloseModal('closeViewUsersModal', viewUsersModal);
     setupCloseModal('closeCreateModal', createModal);
-    setupCloseModal('closeUsersModal', viewUsersModal);
     setupCloseModal('closeCommentsModal', commentsModal);
 
     
@@ -245,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
             closeAllModals();
         }
     });
-    
+    detectTaskInURL();
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {
             e.preventDefault();

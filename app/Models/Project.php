@@ -67,7 +67,6 @@ class Project extends Model
         return $this->hasMany(ForumMessage::class, 'project'); 
     }
 
-    //duvida
 
     public function notifications()
     {

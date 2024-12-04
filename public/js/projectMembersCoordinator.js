@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-
     const descriptionDisplay = document.getElementById('description-display');
     const descriptionForm = document.getElementById('description-form');
     const descriptionInput = document.getElementById('description-input');
@@ -31,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const changeCoordinatorForm = document.getElementById('change-coordinator-form');
     const projectContainer = document.getElementById('project-container');
     const projectId = projectContainer.getAttribute('data-project-id');
+    initializePusher(projectId);
 
     const updateFormAction = () => {
         const selectedCoordinatorId = newCoordinatorSelect.value;
@@ -113,6 +113,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
         xhr.send(formData);
     });
+
+
 });
 
-
+function initializePusher(projectId){
+    const pusherAppKey = '17c409875705a77f352c';
+    const pusherCluster = 'eu';
+    const pusher = new Pusher(pusherAppKey, {
+        cluster: pusherCluster,
+        encrypted: true,
+    });
+    const channel = pusher.subscribe('projeX');
+    channel.bind('invited-to-project', function (data) {
+        // Ensure the event belongs to the correct project
+        if (projectId == data.project_id) {
+            const name = data.account_name;
+            const email = data.account_email;
+            // Find the table body
+            const tableBody = document.querySelector('.invited-accounts-rows');
+            const newRow = document.createElement('tr');
+            // Populate the row with data
+            newRow.innerHTML = `
+            <td>${name}</td>
+            <td>
+                ${email}
+                <p class="pending-invitation">Invitation Pending</p>
+            </td>
+        `;
+            // Append the new row to the table
+            tableBody.appendChild(newRow);
+        }
+    });
+}
