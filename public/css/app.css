@@ -1120,9 +1120,12 @@ input[type='text'].search:focus {
   cursor: pointer;
   transition: background-color 0.3s;
 }
-.remove-member-form{
+.remove-member-form, .pending-invitation{
   display: inline-block;
   float: right;
+}
+.pending-invitation{
+  color: darkgrey;
 }
 .project-members > #project-members-table .remove-member-form > button{
   background: none;

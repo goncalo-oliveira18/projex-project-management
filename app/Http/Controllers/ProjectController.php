@@ -210,7 +210,14 @@ class ProjectController extends Controller
             return redirect()->back();
         }
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        return view('pages.projectMembers', compact( 'project', 'isCoordinator'));
+        $invitedAccountsIds = $project->invitations()
+            ->where('accepted', false)  // Filter invitations where accepted is false
+            ->with('account')  // Eager load the 'account' relationship
+            ->get()
+            ->pluck('account');
+        $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->get();
+        Log::info($invitedAccounts);
+        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts'));
     }
 
     public function showMemberPage(Project $project, Account $member)

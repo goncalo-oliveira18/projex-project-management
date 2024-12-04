@@ -74,28 +74,38 @@
                 <th>Email</th>
             </tr>
             </thead>
-            <tbody>
-            @foreach ($project->members as $member)
-                <tr>
-                    <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
-                    <td>
-                        {{ $member->email }}
-                        @if($isCoordinator && $member->id != Auth::user()->id)
-                            <form class="remove-member-form confirmation"
-                                  method="POST"
-                                  action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $member->id]) }}"
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="projectMembersIcon icon-button confirm-action"
-                                        title="Remove Member">
-                                    <i class="fa-solid fa-user-slash"></i>
-                                </button>
-                            </form>
-
-                        @endif
-                    </td>
-                </tr>
-            @endforeach
+            <tbody class = "project-members-rows">
+                @foreach ($project->members as $member)
+                    <tr>
+                        <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
+                        <td>
+                            {{ $member->email }}
+                            @if($isCoordinator && $member->id != Auth::user()->id)
+                                <form class="remove-member-form confirmation"
+                                      method="POST"
+                                      action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $member->id]) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="projectMembersIcon icon-button confirm-action"
+                                            title="Remove Member">
+                                        <i class="fa-solid fa-user-slash"></i>
+                                    </button>
+                                </form>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+            <tbody class="invited-accounts-rows">
+                @foreach ($invitedAccounts as $invited)
+                    <tr>
+                        <td>{{ $invited->name }}</td>
+                        <td>
+                            {{ $invited->email }}
+                            <p class="pending-invitation">Invitation Pending</p>
+                        </td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>
