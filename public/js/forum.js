@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (data.project_id == projectId) {
             // Add the new message to the DOM
             const newMessageHtml = `
-                <section class="forum-message">
+                <section class="message-item">
                     <div class="message-header">
                         <div class="account-info">
                             <img src="${data.account_image}" alt="Profile Picture">

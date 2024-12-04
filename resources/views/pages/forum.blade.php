@@ -10,7 +10,7 @@
                 <h2>Forum Messages</h2>
             </div>
             <div class="forum-details">
-                @include('partials.forumMessages', compact('forumMessages'))
+                @include('partials.forumMessages', ['messages' => $forumMessages])
             </div>
             <div class="forum-form">
                 <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">

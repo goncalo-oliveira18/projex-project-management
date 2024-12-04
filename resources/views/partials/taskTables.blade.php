@@ -52,6 +52,9 @@
             <div class="modal-header">
                 <h2 class="taskTitleModal"></h2>
                 <div class="modal-actions">
+                    <a href="#" id="commentsLink" class="icon-button">
+                        <i class="fa fa-comments"></i>
+                    </a>
                     <a href="#" id="viewUsersLink" class="icon-button">
                         <i class="fa fa-users"></i>
                     </a>
@@ -100,12 +103,12 @@
 
 
     <!-- Assigned Users Modal -->
-    <<div id="viewUsersModal" class="modal">
+    <div id="viewUsersModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2 class="taskTitleModal"></h2>
                 <div class="modal-actions">
-                    <a href="#" id="viewDetailsLink" class="icon-button">
+                    <a href="#" class="viewDetailsLink icon-button">
                         <i class="fa-regular fa-file-lines"></i>
                     </a>
                     <button class="icon-button close-modal" id="closeViewUsersModal">
@@ -247,4 +250,30 @@
         </div>
     @endif
 
+    <div id="commentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="taskTitleModal"></h2>
+                <div class="modal-actions">
+                    <a href="#" class="viewDetailsLink icon-button">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </a>
+                    <button class="icon-button close-modal" id="closeCommentsModal">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p><strong>Comments</strong></p>
+                <div id="commentsContainer"></div>
+                <div class="comment-form">
+                    <form id="commentForm" method="POST" action="">
+                        @csrf
+                        <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>

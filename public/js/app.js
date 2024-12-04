@@ -41,6 +41,8 @@ function createToastNotification(success, msg) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  const pusherAppKey = '17c409875705a77f352c';
+  const pusherCluster = 'eu';
   const actions = document.querySelectorAll('.confirm-action ')
 
   let interval
@@ -84,5 +86,60 @@ document.addEventListener('DOMContentLoaded', function () {
       currAction.style.width = "auto"
     }
   }
+
+  // dropdown-invitations.js
+
+  const pusher = new Pusher(pusherAppKey, {
+    cluster: pusherCluster,
+    encrypted: true,
+  });
+
+  const channel = pusher.subscribe(`projeX`);
+
+  channel.bind('invited-to-project', function (data) {
+    // Check if the invitation is for the logged-in user
+    if (data.account_id === window.userId) {
+      // Create new invitation item
+      const invitationItem = `
+          <div class="invitation-item">
+              <p>${data.project_name}</p>
+              <div class="invitation-actions">
+                  <form action="/invitation/accept/${data.invitation_id}" method="POST" class="accept-form">
+                      <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                  </form>
+                  <form action="/invitation/decline/${data.invitation_id}" method="POST" class="decline-form">
+                      <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
+                  </form>
+              </div>
+          </div>
+      `;
+
+      // Update the dropdown
+      const invitationsDropdown = document.querySelector('.invitations-dropdown');
+
+      // If there are already 3 invitations, remove the last one
+      const existingInvitations = invitationsDropdown.querySelectorAll('.invitation-item');
+      if (existingInvitations.length >= 3) {
+        existingInvitations[existingInvitations.length - 1].remove();
+      }
+
+      // Add the new invitation to the top of the dropdown
+      invitationsDropdown.insertAdjacentHTML('afterbegin', invitationItem);
+
+      const invitationCountBadge = document.getElementById('invitationBadge');
+      if (invitationCountBadge) {
+        let currentCount = parseInt(invitationCountBadge.textContent) || 0;
+        invitationCountBadge.textContent = currentCount + 1;
+      } else {
+        // If no badge exists, create it
+        const badge = document.createElement('span');
+        badge.classList.add('badge');
+        badge.id = 'invitationBadge';
+        badge.textContent = '1';
+        document.querySelector('.header-icons .dropdown-toggle').appendChild(badge);
+      }
+    }
+  });
+
 });
   

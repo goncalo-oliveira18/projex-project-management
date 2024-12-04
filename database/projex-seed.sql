@@ -154,7 +154,6 @@ CREATE TABLE project_event (
 CREATE TABLE comment (
     id SERIAL PRIMARY KEY,
     account INT NOT NULL REFERENCES account(id),
-    project INT NOT NULL REFERENCES project(id),
     content TEXT NOT NULL,
     create_date DATE NOT NULL DEFAULT CURRENT_DATE CHECK (create_date <= CURRENT_DATE),
     task INT NOT NULL REFERENCES task(id)
@@ -902,15 +901,15 @@ VALUES
     (19, 28),  -- Mia Robinson assigned to "Review Task Completion"
     (20, 29);  -- Samuel Harris assigned to "Approval Meeting"
 
-INSERT INTO comment (id, account, project, content, create_date, task)
+INSERT INTO comment (id, account, content, create_date, task)
 VALUES 
-    (0, 1, 0, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
-    (1, 2, 0, 'Setup is complete. Ready for the next steps.', CURRENT_DATE, 1),          -- Adriana Almeida on task 1 in Project 0
-    (2, 4, 0, 'Checklist is being updated as requested.', CURRENT_DATE, 3),              -- Marta Silva on task 3 in Project 0
-    (3, 6, 1, 'Campaign design draft is under review.', CURRENT_DATE, 5),                -- Bob Johnson on task 5 in Project 1
-    (4, 8, 1, 'Content creation is progressing well.', CURRENT_DATE, 6),                 -- Jessica Turner on task 6 in Project 1
-    (5, 11, 2, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
-    (6, 16, 3, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
+    (0, 1, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
+    (1, 2, 'Setup is complete. Ready for the next steps.', CURRENT_DATE, 1),          -- Adriana Almeida on task 1 in Project 0
+    (2, 4, 'Checklist is being updated as requested.', CURRENT_DATE, 3),              -- Marta Silva on task 3 in Project 0
+    (3, 6, 'Campaign design draft is under review.', CURRENT_DATE, 5),                -- Bob Johnson on task 5 in Project 1
+    (4, 8, 'Content creation is progressing well.', CURRENT_DATE, 6),                 -- Jessica Turner on task 6 in Project 1
+    (5, 11, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
+    (6, 16, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
 
 SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
 

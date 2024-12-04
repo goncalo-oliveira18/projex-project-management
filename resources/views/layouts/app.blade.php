@@ -30,12 +30,19 @@
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
         </script>
+        <script type="text/javascript">
+            window.userId = @json(Auth::check() ? Auth::user()->id : null);
+        </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>
         <script src="{{ asset('js/utils.js') }}" defer></script>
+        <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
         @if (Request::is('register'))
             <script type="text/javascript" src={{ url('js/register.js') }} defer>
             </script>
+        @endif
+        @if (Request::is('account'))
+            <script src={{ asset('js/account.js') }} defer></script>
         @endif
         @if (Request::is('account/edit'))
             <script src={{ asset('js/register.js') }} defer></script>
@@ -69,7 +76,6 @@
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/forum') )
-            <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
             <script src="{{ asset('js/forum.js') }}" defer></script>
         @endif
 
@@ -93,7 +99,7 @@
                             <a href="#" class="dropdown-toggle">
                                 <i class="fas fa-envelope"></i>
                                 @if($invitationCount > 0)
-                                    <span class="badge">{{ $invitationCount }}</span>
+                                    <span id="invitationBadge" class="badge">{{ $invitationCount }}</span>
                                 @endif
                             </a>
                             <div class="dropdown-content invitations-dropdown">

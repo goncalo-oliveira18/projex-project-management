@@ -1,7 +1,7 @@
 <section class="forum-messages" id="forumMessages">
     <div id="project-container" data-project-id="{{ $project->id }}"></div>
-    @foreach($forumMessages as $message)
-        <section class="forum-message">
+    @foreach($messages as $message)
+        <section class="message-item">
             <div class="message-header">
                 <div class="account-info">
                     @if($message->getAccount->accountImage && file_exists(public_path($message->getAccount->accountImage->image)))

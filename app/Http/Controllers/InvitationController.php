@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\InvitedToProject;
 use App\Models\Account;
 use App\Models\Invitation;
 use Illuminate\Http\Request;
@@ -123,6 +124,8 @@ class InvitationController extends Controller
         $newInvite ->accepted = False;
 
         $newInvite -> save();
+        // Dispatch the event after saving the invitation
+        event(new InvitedToProject($newInvite->id));
         return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
     }
 }

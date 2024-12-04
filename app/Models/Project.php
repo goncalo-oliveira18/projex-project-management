@@ -61,10 +61,6 @@ class Project extends Model
         return $this->hasMany(TaskTable::class, 'project');
     }
 
-    public function comments()
-    {
-        return $this->hasMany(Comment::class, 'project'); 
-    }
 
     public function forumMessages()
     {
