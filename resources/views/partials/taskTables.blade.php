@@ -9,7 +9,7 @@
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
                                 <section class="taskHead">
                                     <p class="taskName">{{ $task->name }}</p>
-                                    <p class="taskPriority">{{ $task->priority }}</p>
+                                    <p class="taskPriority {{ $task->priority }}">{{ $task->priority }}</p>
                                 </section>
                                 <section class="taskBody">
                                     <p>{{ $task->description }}</p>

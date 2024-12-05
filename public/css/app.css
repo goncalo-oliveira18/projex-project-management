@@ -21,6 +21,9 @@
   --border: #dee2e6;
   --text-secondary: rgba(33, 37, 41, 0.75);
   --tooltip: rgb(61, 68, 74);
+  --priority-low: #2ecc71;
+  --priority-medium: #f39c12;
+  --priority-high: #e74c3c;
   --scroll-background-secondary: #cfd4e4;
   --disabled-color: #212529BF;
   --disabled-background: #e9ecef;
@@ -935,7 +938,6 @@ input[type="radio"]:checked.tab+label {
   border-radius: 1rem 1rem 0 0;
 
   p {
-    color: black;
     font-weight: bold;
     margin: 0;
     white-space: nowrap;
@@ -945,6 +947,7 @@ input[type="radio"]:checked.tab+label {
 }
 
 .taskName {
+  color: black;
   grid-area: name;
 }
 
@@ -968,6 +971,21 @@ input[type="radio"]:checked.tab+label {
   margin-left: 1rem;
   text-align: right;
   flex-grow: 1;
+  border-radius: 0.5rem;
+  color: white;
+  padding: 0 0.5rem;
+}
+
+.taskPriority.High {
+  background-color: var(--priority-high);
+}
+
+.taskPriority.Medium {
+  background-color: var(--priority-medium);
+}
+
+.taskPriority.Low {
+  background-color: var(--priority-low);
 }
 
 .taskBody>p {
