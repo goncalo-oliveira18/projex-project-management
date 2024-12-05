@@ -229,13 +229,13 @@ function handleFormSubmit(form, reset = false) {
 }
 function getTaskInformation(taskId){
     sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+        const data = JSON.parse(this.responseText);
         if (this.status >= 200 && this.status < 300) {
-            const data = JSON.parse(this.responseText);
             openTaskModal(data, taskId);
         }
         else{
-            if (this.error) {
-                createToastNotification(false, this.error);
+            if (data.error) {
+                createToastNotification(false, data.error);
             } else {
                 createToastNotification(false, "Unknown error");
             }
