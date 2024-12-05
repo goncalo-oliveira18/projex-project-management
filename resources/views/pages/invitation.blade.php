@@ -98,6 +98,20 @@
             font-size: 12px;
             color: #b0adc5;
         }
+
+        .subcopy {
+            border-top: 1px solid #e8e5ef;
+            margin-top: 25px;
+            padding-top: 25px;
+            font-size: 14px;
+            line-height: 1.5em;
+            color: #718096;
+        }
+
+        .subcopy a {
+            color: #3869d4;
+            word-wrap: break-word;
+        }
     </style>
 </head>
 <body>
@@ -124,6 +138,13 @@
                                                 </td>
                                             </tr>
                                         </table>
+                                        <div class="subcopy">
+                                            <p>If you're having trouble clicking the "Accept Invitation" button, copy and paste the URL below into your web browser:</p>
+                                            <a href="{{ route('invitation.accept', ['invitation' => $invitation->id]) }}">
+                                                {{ route('invitation.accept', ['invitation' => $invitation->id]) }}
+                                            </a>
+                                        </div>
+                                        <p>If you do not recognize this invitation, you can safely ignore this email.</p>
                                         <p>Regards,<br>ProjeX</p>
                                     </td>
                                 </tr>
