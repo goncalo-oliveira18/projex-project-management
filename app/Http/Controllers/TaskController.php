@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Notification;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\Account;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+
 
 class TaskController extends Controller
 {
@@ -252,6 +254,25 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        DB::transaction(function () use($id) {
+
+            $user = Auth::user();
+            $project_event = new ProjectEvent();
+            $project_event->account = $user->id;
+            $project_event->task = $id;
+            $project_event->event_type = 'Task_Completed';
+            $project_event->save();
+
+            $accountTask = AccountTask::where('task', $id)->get();
+            foreach ($accountTask as $account){
+                $notification =new Notification();
+                $notification->type= 'Task_Completed';
+                $notification->emitted_to= $account->account;
+                $notification->project_event= $project_event->id;
+                $notification->save();
+            }
+    });
+
         try {
             $this->authorize('complete', $task);
         }
