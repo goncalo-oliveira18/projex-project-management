@@ -395,8 +395,10 @@ class ProjectController extends Controller
             ->where('type', 'Coordinator_Change')
             ->latest('id')
             ->first();
-        // Dispatch the event after saving the invitation
-        event(new NotificationEvent($notification->id));
+        $projectMembers = $project->members;
+        foreach ($projectMembers as $member) {
+            broadcast(new NotificationEvent($notification->id, $member->id));
+        }
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Project coordinator changed successfully.',

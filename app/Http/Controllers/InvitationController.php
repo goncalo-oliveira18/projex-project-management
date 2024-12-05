@@ -36,6 +36,14 @@ class InvitationController extends Controller
             ->where('type', 'Accepted_Invite')
             ->latest('id')
             ->first();
+        $project = $invitation->getProject()->first();
+        if ($project) {
+            $members = $project->members;
+            foreach ($members as $member) {
+                if($member->id != Auth::user()->id)
+                    broadcast(new NotificationEvent($notification->id, $member->id));
+            }
+        }
         // Dispatch the event after saving the invitation
         event(new NotificationEvent($notification->id));
         session()->flash('message', [

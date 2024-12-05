@@ -18,16 +18,18 @@ class NotificationEvent implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $notification;
+    private $accountId;
+
     /**
      * Create a new event instance.
      */
 
-    public function __construct($notificationId)
+    public function __construct($notificationId, $accountId = null)
     {
         try {
             // Attempt to find the notification, or fail if it doesn't exist
-
             $this->notification = Notification::find($notificationId);
+            $this->accountId = $accountId; // Custom account ID for specific notifications
             Log::info($this->notification->type->value);
         } catch (\Exception $e) {
             $this->notification = null;
@@ -52,21 +54,19 @@ class NotificationEvent implements ShouldBroadcast
 
     public function broadcastWith()
     {
-        if($this->notification->type->value == 'Task_Completed' || $this->notification->type->value == 'Assigned_Task') {
-            Log::info($this->notification->emmited_to);
+        if ($this->notification->type->value == 'Assigned_Task') {
             return [
                 'notification_id' => $this->notification->id,
                 'notification_description' => $this->notification->description(),
-                'account_id' => $this->notification->emitted_to,
+                'account_id' => $this->notification->emmited_to,
             ];
         }
         else{
             return [
                 'notification_id' => $this->notification->id,
                 'notification_description' => $this->notification->description(),
-                'project_id' => $this->notification->getProject()->first()->id,
+                'account_id' => $this->accountId,
             ];
         }
     }
 }
-

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Events\NotificationEvent;
-use App\Models\Notification;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\Account;
@@ -264,15 +263,16 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
-        $existingNotifications = Notification::where('type', 'Task_Completed')->pluck('id')->toArray(); // Get all current notification ID
         $task->update(['finish_date' => now()]);
-        $newNotifications = Notification::where('type', 'Task_Completed')->pluck('id')->toArray();
-        $newNotificationIds = array_diff($newNotifications, $existingNotifications);
-        // Retrieve the actual notification objects if needed
-        $newlyCreatedNotifications = Notification::whereIn('id', $newNotificationIds)->get();
-        foreach ($newlyCreatedNotifications as $notification) {
-            // Dispatch the event after saving the invitation
-            event(new NotificationEvent($notification->id));
+        $notification = DB::table('notification')
+            ->where('type', 'Task_Completed')
+            ->latest('id')
+            ->first();
+        $assignees = $task->accounts()->get();
+        if ($assignees) {
+            foreach ($assignees as $assignee) {
+                broadcast(new NotificationEvent($notification->id, $assignee->id));
+            }
         }
         session()->flash('message', [
             'type' => 'success',
