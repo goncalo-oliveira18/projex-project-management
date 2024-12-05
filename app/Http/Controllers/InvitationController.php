@@ -38,6 +38,24 @@ class InvitationController extends Controller
         return redirect()->back()->with('success', 'Invitation accepted.');
     }
 
+    public function acceptByLink(Invitation $invitation)
+    {
+        try {
+            $this->authorize('accept', $invitation);
+
+            if ($invitation->accepted) {
+                return redirect()->route('projects')->with('info', 'Invitation has already been accepted.');
+            }
+
+            $invitation->update(['accepted' => true]);
+
+            return redirect()->route('projects')->with('success', 'Invitation accepted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('projects')->with('error', 'Unauthorized or invalid invitation.');
+        }
+    }
+
+
     /**
      * Decline an invitation.
      */

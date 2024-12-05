@@ -12,7 +12,10 @@
 
     <p>To acess this invitation and access the project, click on the following link:</p>
 
-    <a href="{{ $inviteLink }}" style="color: #fff; background-color: #3498db; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Aceitar Convite</a>
+    <a href="{{ route('invitation.accept', ['invitation' => $invitation->id]) }}" 
+    style="color: #fff; background-color: #3498db; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+    Accept Invitation
+    </a>
 
     <p>If you do not recognize this invitation, ignore this email.</p>
 
