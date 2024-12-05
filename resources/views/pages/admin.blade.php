@@ -17,7 +17,7 @@
     <!-- Conteúdo das Tabs -->
     <div id="users-tab" class="tab-content">
         <div class="d-flex">
-            <div class="add-user">
+            <div class="admin-title add-user">
                 <h1>Manage Users</h1>
                 <form method="GET" action="{{ route('register') }}">
                     <button type="submit" class="addUser">Add User</button>
@@ -179,8 +179,8 @@
 
     <!-- Conteúdo para Projects -->
     <div id="projects-tab" class="tab-content" style="display:none;">
-        <div class="management-section">
-            <div class="manage-project">
+        <div class="d-flex">
+            <div class="admin-title">
                 <h1>Manage Projects</h1>
             </div>
 

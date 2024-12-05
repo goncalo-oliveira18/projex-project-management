@@ -100,24 +100,31 @@ class InvitationController extends Controller
             ]);
             return response()->json([
                 'errors' => [
-                    'email' => ['Unauthorized action.'],
+                    'username/email' => ['Unauthorized action.'],
                 ]
             ], 422);
         }
 
         $request->validate([
-            'email' => 'required|string|email',
+            'username/email' => 'required|string',
         ]);
 
-        $email = $request->input('email');
+        $input = $request->input('username/email');
         $project_members = $project->members()->pluck('id')->toArray();
 
-        $user = Account::where('email', $email)->first();
-
+        //Get account from email or username
+        $user = null;
+        if (filter_var($input, FILTER_VALIDATE_EMAIL)) {
+            // Input is an email
+            $user = Account::where('email', $input)->first();
+        } else {
+            // Input is a username
+            $user = Account::where('username', $input)->first();
+        }
         if (!$user) {
             return response()->json([
                 'errors' => [
-                    'email' => ['No user found with this email.'],
+                    'username/email' => ['No user found.'],
                 ]
             ], 422);
         }
@@ -125,7 +132,7 @@ class InvitationController extends Controller
         if (in_array($user->id, $project_members)) {
             return response()->json([
                 'errors' => [
-                    'email' => ['This user is already a member.'],
+                    'username/email' => ['This user is already a member.'],
                 ]
             ], 422);
         }
@@ -137,7 +144,7 @@ class InvitationController extends Controller
         if ($existingInvitation) {
             return response()->json([
                 'errors' => [
-                    'email' => ['User has already been invited.'],
+                    'username/email' => ['User has already been invited.'],
                 ]
             ], 422);
         }

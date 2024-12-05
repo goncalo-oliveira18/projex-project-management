@@ -522,42 +522,6 @@ CREATE TRIGGER check_account_assigned_once
    EXECUTE PROCEDURE check_account_assigned_once();
 
 
-
-
---TRIGGER08: Notifications must be sent when a task is completed -> BR18
-CREATE OR REPLACE FUNCTION notify_task_update() RETURNS TRIGGER AS $$
-DECLARE
-   notification_id INT;
-   account INT;
-   rec INT;
-   event INT;
-BEGIN
-    IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
-    FOR rec IN
-    SELECT account_task.account
-    FROM account_task
-    WHERE task = NEW.id
-        LOOP
-            INSERT INTO project_event(account, task, event_type)
-            VALUES (rec, NEW.id, 'Task_Completed')
-                RETURNING id INTO event;
-
-            INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
-            VALUES ('Task_Completed', CURRENT_DATE, FALSE, rec, event);
-
-        END LOOP;
-    END IF;
-RETURN NEW;
-END
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER notify_task_update
-    AFTER UPDATE ON task
-    FOR EACH ROW
-    EXECUTE PROCEDURE notify_task_update();
-
-
-
 --TRIGGER09: Invitations can only be sent to users that currently are not project members ->BR19
 CREATE OR REPLACE FUNCTION check_proj_member() RETURNS TRIGGER AS $BODY$
 BEGIN
@@ -839,39 +803,39 @@ SELECT SETVAL('task_table_id_seq', (SELECT MAX(id) FROM task_table) + 1);
 INSERT INTO task (id, task_table, name, description, start_date, finish_date, priority, position)
 VALUES
     -- Tasks for Project 0
-    (0, 1, 'Implement High-Priority User Stories', 'Work on all user stories with high priority', CURRENT_DATE, NULL, 'High', 0), --Project 0
-    (1, 1, 'Project Setup and Initialization', 'Initialize the project with necessary tables, roles, and initial data', CURRENT_DATE,NULL, 'High', 1),
-    (2, 2, 'Deliver EBD Artifact', 'Prepare and submit the EBD artifact as required', CURRENT_DATE, CURRENT_DATE, 'High', 0),
-    (3, 2, 'Complete Artifact Checklist', 'Review and complete all required items on the artifact checklist.', CURRENT_DATE, NULL, 'High', 1),
-    (4, 3, 'Creating SQL', 'Developing SQL statements for project database schema and data population', CURRENT_DATE, NULL, 'High', 1),
-    (5, 3, 'Writing SQL Population Script', 'Develop SQL to populate tables with initial data', CURRENT_DATE, NULL, 'High', 0),
-    (6, 3, 'Implementing Triggers', 'Define and create triggers to enforce business rules', CURRENT_DATE, NULL, 'High', 3),
-    (7, 3, 'Review Business Requirements', 'Analyze requirements and confirm they match implementation goals', CURRENT_DATE, NULL, 'High', 2),
-    (8, 3, 'Configuring Transactions', 'Setting up transactions with appropriate isolation levels', CURRENT_DATE, NULL, 'High', 4),
-    (9, 4, 'User Story Implementation', 'Complete implementation of high-priority user stories', CURRENT_DATE, NULL, 'High', 0),
-    (10, 4, 'Design Wireframes', 'Develop wireframes for application UI based on requirements', CURRENT_DATE, CURRENT_DATE, 'High', 1),
-    (11, 4, 'UML Class Model', 'Design and document the UML class model', CURRENT_DATE, NULL, 'High', 2),
-    (12, 4, 'Relational Model', 'Design and document the relational model', CURRENT_DATE, NULL, 'High', 3),
+    (0, 1, 'Implement High-Priority User Stories', 'Work on all user stories with high priority', '2024-11-25', NULL, 'High', 0), -- Project 0
+    (1, 1, 'Project Setup and Initialization', 'Initialize the project with necessary tables, roles, and initial data', '2024-11-20', NULL, 'High', 1), -- Past start date
+    (2, 2, 'Deliver EBD Artifact', 'Prepare and submit the EBD artifact as required', '2024-12-02', '2024-12-02', 'High', 0),
+    (3, 2, 'Complete Artifact Checklist', 'Review and complete all required items on the artifact checklist.', '2024-11-28', NULL, 'High', 1), -- Past start date
+    (4, 3, 'Creating SQL', 'Developing SQL statements for project database schema and data population', '2024-12-01', NULL, 'High', 1),
+    (5, 3, 'Writing SQL Population Script', 'Develop SQL to populate tables with initial data', '2024-11-25', NULL, 'High', 0),
+    (6, 3, 'Implementing Triggers', 'Define and create triggers to enforce business rules', '2024-11-29', NULL, 'High', 3),
+    (7, 3, 'Review Business Requirements', 'Analyze requirements and confirm they match implementation goals', '2024-12-02', NULL, 'High', 2), -- Past start date
+    (8, 3, 'Configuring Transactions', 'Setting up transactions with appropriate isolation levels', '2024-11-05', NULL, 'High', 4),
+    (9, 4, 'User Story Implementation', 'Complete implementation of high-priority user stories', '2024-12-01', NULL, 'High', 0),
+    (10, 4, 'Design Wireframes', 'Develop wireframes for application UI based on requirements', '2024-12-01', '2024-12-01', 'High', 1), -- Past start date
+    (11, 4, 'UML Class Model', 'Design and document the UML class model', '2024-12-03', NULL, 'High', 2),
+    (12, 4, 'Relational Model', 'Design and document the relational model', '2024-12-04', NULL, 'High', 3),
     -- Tasks for Project 1
-    (13, 6, 'Conduct Initial Market Research', 'Research market trends and competitor analysis.', CURRENT_DATE, NULL, 'Medium', 0),
-    (14, 7, 'Design Campaign Assets', 'Create visual and text assets for the campaign.', CURRENT_DATE, NULL, 'High', 0),
-    (15, 8, 'Produce Content for Ads', 'Develop engaging content for ad placements.', CURRENT_DATE, NULL, 'High', 0),
-    (16, 9, 'Secure Ad Placement Deals', 'Negotiate ad placements across platforms.', CURRENT_DATE, NULL, 'High', 0),
-    (17, 10, 'Execute Social Media Campaign', 'Launch and monitor social media push.', CURRENT_DATE, NULL, 'High', 0),
-    (18, 11, 'Analyze Campaign Performance', 'Track and report campaign analytics.', CURRENT_DATE, NULL, 'High', 0),
+    (13, 6, 'Conduct Initial Market Research', 'Research market trends and competitor analysis.', '2024-11-22', '2024-12-03', 'Medium', 0), -- Past start date
+    (14, 7, 'Design Campaign Assets', 'Create visual and text assets for the campaign.', '2024-12-02', NULL, 'High', 0),
+    (15, 8, 'Produce Content for Ads', 'Develop engaging content for ad placements.', '2024-12-03', NULL, 'High', 0),
+    (16, 9, 'Secure Ad Placement Deals', 'Negotiate ad placements across platforms.', '2024-12-01', NULL, 'High', 0),
+    (17, 10, 'Execute Social Media Campaign', 'Launch and monitor social media push.', '2024-12-02', NULL, 'High', 0),
+    (18, 11, 'Analyze Campaign Performance', 'Track and report campaign analytics.', '2024-12-04', NULL, 'High', 0),
     -- Tasks for Project 2
-    (19, 14, 'Define Project Scope', 'Outline project objectives and deliverables.', CURRENT_DATE, NULL, 'High', 0),
-    (20, 15, 'Create Initial Design Mockups', 'Develop early design mockups for feedback.', CURRENT_DATE, NULL, 'Medium', 0),
-    (21, 16, 'Develop Core Features', 'Implement core functionalities.', CURRENT_DATE, NULL, 'High', 0),
-    (22, 17, 'Perform Unit Testing', 'Test individual components for errors.', CURRENT_DATE, NULL, 'High', 0),
-    (23, 18, 'Deploy to Staging Environment', 'Prepare project for staging deployment.', CURRENT_DATE, NULL, 'High', 0),
-    (24, 19, 'Gather Stakeholder Feedback', 'Review project with stakeholders for adjustments.', CURRENT_DATE, NULL, 'Medium', 0),
+    (19, 14, 'Define Project Scope', 'Outline project objectives and deliverables.', '2024-11-20', '2024-11-28', 'High', 0), -- Past start date
+    (20, 15, 'Create Initial Design Mockups', 'Develop early design mockups for feedback.', '2024-12-02', NULL, 'Medium', 0),
+    (21, 16, 'Develop Core Features', 'Implement core functionalities.', '2024-12-01', NULL, 'High', 0),
+    (22, 17, 'Perform Unit Testing', 'Test individual components for errors.', '2024-12-03', NULL, 'High', 0),
+    (23, 18, 'Deploy to Staging Environment', 'Prepare project for staging deployment.', '2024-12-04', NULL, 'High', 0),
+    (24, 19, 'Gather Stakeholder Feedback', 'Review project with stakeholders for adjustments.', '2024-12-04', NULL, 'Medium', 0),
     -- Tasks for Project 3
-    (25, 22, 'Gather Initial Requirements', 'Collect requirements from key stakeholders.', CURRENT_DATE, NULL, 'High', 0),
-    (26, 23, 'Assign Development Tasks', 'Distribute tasks to development team.', CURRENT_DATE, NULL, 'Medium', 0),
-    (27, 24, 'Track Progress', 'Monitor progress on assigned tasks.', CURRENT_DATE, NULL, 'Medium', 0),
-    (28, 25, 'Review Task Completion', 'Ensure tasks meet quality standards.', CURRENT_DATE, NULL, 'High', 0),
-    (29, 26, 'Approval Meeting', 'Hold a meeting to approve project milestones.', CURRENT_DATE, NULL, 'High', 0);
+    (25, 22, 'Gather Initial Requirements', 'Collect requirements from key stakeholders.', '2024-11-21', '2024-11-29', 'High', 0), -- Past start date
+    (26, 23, 'Assign Development Tasks', 'Distribute tasks to development team.', '2024-12-02', NULL, 'Medium', 0),
+    (27, 24, 'Track Progress', 'Monitor progress on assigned tasks.', '2024-12-03', NULL, 'Medium', 0),
+    (28, 25, 'Review Task Completion', 'Ensure tasks meet quality standards.', '2024-12-04', NULL, 'High', 0),
+    (29, 26, 'Approval Meeting', 'Hold a meeting to approve project milestones.', '2024-11-28', '2024-11-28', 'High', 0); -- Past finish date
 
 SELECT SETVAL('task_id_seq', (SELECT MAX(id) FROM task) + 1);
 
@@ -930,6 +894,21 @@ VALUES
     (5, 16, 3, 'Architecture design phase is almost complete.', CURRENT_TIMESTAMP);                -- Eve White in Project 3
 
 SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
+
+INSERT INTO project_event (account, task, date, event_type)
+VALUES
+    -- Project 0
+    (2, 1, '2024-11-20', 'Task_Completed'),  -- Task: Project Setup and Initialization
+    (3, 3, '2024-11-28', 'Task_Completed'),  -- Task: Complete Artifact Checklist
+    (5, 7, '2024-12-02', 'Task_Completed'),  -- Task: Review Business Requirements
+    (4, 10, '2024-12-01', 'Task_Completed'), -- Task: Design Wireframes
+    -- Project 1
+    (7, 13, '2024-12-03', 'Task_Completed'), -- Task: Conduct Initial Market Research
+    -- Project 2
+    (14, 19, '2024-11-28', 'Task_Completed'), -- Task: Define Project Scope
+    -- Project 3
+    (18, 25, '2024-11-29', 'Task_Completed'), -- Task: Gather Initial Requirements
+    (20, 29, '2024-11-28', 'Task_Completed'); -- Task: Approval Meeting
 
 -----------------------------------------
 -- end

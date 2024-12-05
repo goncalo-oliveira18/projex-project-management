@@ -9,7 +9,7 @@
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
                                 <section class="taskHead">
                                     <p class="taskName">{{ $task->name }}</p>
-                                    <p class="taskPriority">{{ $task->priority }}</p>
+                                    <p class="taskPriority {{ $task->priority }}">{{ $task->priority }}</p>
                                 </section>
                                 <section class="taskBody">
                                     <p>{{ $task->description }}</p>
@@ -23,7 +23,7 @@
                     @endforelse
                 </ol>
                 @if($isMember)
-                    <div class="add-task">
+                    <div class="add-task tooltip left" data-text="Create a new task">
                         <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
                     </div>
                 @endif

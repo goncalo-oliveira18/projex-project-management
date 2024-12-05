@@ -30,6 +30,10 @@
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
         </script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.0"></script>
+
         <script type="text/javascript">
             window.userId = @json(Auth::check() ? Auth::user()->id : null);
         </script>
@@ -63,17 +67,18 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
+            <script src="{{ asset('js/sideBar.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/projectMembers') && $isCoordinator )
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum') && $isCoordinator)
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum')&& !Request::is('project/*/timeline') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/forum') )
@@ -204,7 +209,7 @@
                 </article>
             </section>
         @endif
-        <section id="content">
+        <section id="content" {{Request::is('project/*') ? "class=project-page" : ""}}>
             @yield('content') 
         </section>
     </main>

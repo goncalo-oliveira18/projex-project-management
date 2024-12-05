@@ -12,9 +12,8 @@ use App\Models\Task;
 use App\Models\Account;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-
-use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use IcehouseVentures\LaravelChartjs\Facades\Chartjs;
 use Illuminate\Support\Facades\DB;
 
 
@@ -36,6 +35,7 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
+
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
@@ -43,6 +43,7 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
+
             $publicProjects = DB::table('project')->where('ispublic', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
@@ -50,16 +51,39 @@ class ProjectController extends Controller
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
+
             $archivedProjects = DB::table('project')->where('archived', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
                 [$search]
             )->whereRaw(
                 "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
                 [$search]
-            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
+            )->orderByDesc('rank')->paginate(10, ['*'], 'archived_projects');
         } else {
-            $publicProjects = DB::table('project')->where('ispublic', true)->orderBy('id')->paginate(10, ['*'], 'public_projects');
-            $archivedProjects = DB::table('project')->where('archived', true)->orderBy('id')->paginate(10, ['*'], 'archived_projects');
+            $publicProjects = DB::table('project')
+                ->leftJoin('project_member', function ($join) {
+                    $join->on('project.id', '=', 'project_member.project')
+                        ->where('project_member.account', '=', Auth::id());
+                })
+                ->select(
+                    'project.*',
+                    DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
+                )
+                ->where('ispublic', true)
+                ->orderBy('project.id')
+                ->paginate(10, ['*'], 'public_projects');
+            $archivedProjects = DB::table('project')
+                ->leftJoin('project_member', function ($join) {
+                    $join->on('project.id', '=', 'project_member.project')
+                        ->where('project_member.account', '=', Auth::id());
+                })
+                ->select(
+                    'project.*',
+                    DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
+                )
+                ->where('archived', true)
+                ->orderBy('id')
+                ->paginate(10, ['*'], 'archived_projects');
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
             $projects = Auth::user()->projects()->where('archived', false)->orderBy('id')->paginate(10, ['*'], 'my_projects');
         }
@@ -278,6 +302,32 @@ class ProjectController extends Controller
             'message' => 'Project added to favourites successfully.',
         ], 200);
     }
+
+    public function removeFromFavorites(Request $request, $projectId)
+    {
+        $user = Auth::user();
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        $user->projects()->updateExistingPivot($project->id, [
+            'is_favourite' => false,
+        ]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project removed from favourites successfully.',
+        ]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Project removed from favourites successfully.',
+        ], 200);
+    }
+
     /**
      * Show the form for editing the specified resource.
      */
@@ -421,5 +471,84 @@ class ProjectController extends Controller
         return redirect()->route('projects')->with('success', $message);
     }
 
+    public function showProjectTimelinePage(Request $request, Project $project)
+    {
+        $user = Auth::user();
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $projectEvents = $project->projectEvents()->orderBy('date', 'desc')->get();
 
+        // Determine the date range
+        $minDate = $projectEvents->min('date');
+        $maxDate = $projectEvents->max('date');
+
+        $start = $minDate ? new \DateTime($minDate) : new \DateTime();
+        $end = $maxDate ? new \DateTime($maxDate) : new \DateTime();
+
+        // Generate the date range
+        $interval = new \DateInterval('P1D'); // 1 day interval
+        $dateRange = new \DatePeriod($start, $interval, $end->modify('+1 day')); // Include the last date
+
+        // Count events per day
+        $eventsPerDay = [];
+        foreach ($dateRange as $date) {
+            $day = $date->format('Y-m-d');
+            $eventsPerDay[] = [
+                'date' => $day,
+                'count' => $projectEvents->filter(function ($event) use ($day) {
+                    $eventDate = (new \DateTime($event->date))->format('Y-m-d');
+                    return $eventDate === $day;
+                })->count(),
+            ];
+        }
+
+        // Extract data and labels for the chart
+        $data = array_column($eventsPerDay, 'count');
+        $labels = array_column($eventsPerDay, 'date');
+
+        // Build the chart
+        $chart = Chartjs::build()
+            ->name('ProjectEventsChart')
+            ->type('line')
+            ->size(['width' => 400, 'height' => 200])
+            ->labels($labels)
+            ->datasets([
+                [
+                    'label' => 'Events Count',
+                    'backgroundColor' => 'rgba(54, 162, 235, 0.2)',
+                    'borderColor' => 'rgba(54, 162, 235, 1)',
+                    'data' => $data,
+                ]
+            ])
+            ->options([
+                'scales' => [
+                    'x' => [
+                        'type' => 'time',
+                        'time' => [
+                            'unit' => 'day',
+                            'tooltipFormat' => 'YYYY-MM-DD',
+                            'displayFormats' => [
+                                'day' => 'YYYY-MM-DD',
+                            ],
+                        ],
+                    ],
+                ],
+                'plugins' => [
+                    'title' => [
+                        'display' => true,
+                        'text' => 'Daily Project Events',
+                    ],
+                ],
+            ]);
+
+        return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
+    }
 }
