@@ -17,9 +17,8 @@ function updateTaskDetails(data) {
     const taskTitles = document.querySelectorAll('.taskTitleModal');
     const taskDescription = document.getElementById('taskDescriptionModal');
     const taskStartDate = document.getElementById('taskStartDateModal');
-    const taskDeliveryDate = document.getElementById('taskDeliveryDateModal');
+    const taskDeadlineDate = document.getElementById('taskDeadlineDateModal');
     const taskFinishDate = document.getElementById('taskFinishDateModal');
-    const taskDeadlineDate = document.getElementById('taskFinishDateModal');
     const taskPriority = document.getElementById('taskPriorityModal');
     const taskPosition = document.getElementById('taskPositionModal');
 
@@ -29,7 +28,7 @@ function updateTaskDetails(data) {
 
     taskDescription.textContent = data.task.description;
     taskStartDate.textContent = data.task.start_date;
-    taskDeliveryDate.textContent = data.task.delivery_date || 'N/A';
+    taskDeadlineDate.textContent = data.task.deadline_date || 'N/A';
     taskFinishDate.textContent = data.task.finish_date || 'N/A';
     taskPriority.textContent = data.task.priority;
     taskPosition.textContent = data.task.position;
@@ -73,13 +72,13 @@ function updateTaskForms(taskId, data) {
 
     const editName = document.getElementById('editTaskName');
     const editDescription = document.getElementById('editTaskDescription');
-    const editDeliveryDate = document.getElementById('editTaskDeliveryDate');
+    const editDeadlineDate = document.getElementById('editTaskDeadlineDate');
     const editFinishDate = document.getElementById('editTaskFinishDate');
     const editPriority = document.getElementById('editTaskPriority');
 
     if (editName) editName.value = data.task.name;
     if (editDescription) editDescription.value = data.task.description;
-    if (editDeliveryDate) editDeliveryDate.value = data.task.delivery_date;
+    if (editDeadlineDate) editDeadlineDate.value = data.task.deadline_date;
     if (editFinishDate) editFinishDate.value = data.task.finish_date;
     if (editPriority) editPriority.value = data.task.priority;
 }

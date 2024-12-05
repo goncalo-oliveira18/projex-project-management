@@ -124,7 +124,7 @@ CREATE TABLE task (
     name VARCHAR(255) NOT NULL,
     description TEXT,
     start_date DATE NOT NULL DEFAULT CURRENT_DATE CHECK (start_date <= CURRENT_DATE),
-    delivery_date DATE CHECK (delivery_date IS NULL OR start_date <= delivery_date),
+    deadline_date DATE CHECK (deadline_date IS NULL OR start_date <= deadline_date),
     finish_date DATE CHECK (finish_date IS NULL OR start_date <= finish_date),
     priority Priority NOT NULL,
     position INT NOT NULL,
