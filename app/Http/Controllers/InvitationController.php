@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ProjectInviteMail;
 
 class InvitationController extends Controller
 {
@@ -29,12 +31,34 @@ class InvitationController extends Controller
         }
         $invitation->update(['accepted' => true]);
 
+        $user = $user = Account::find($invitation->account);
+        Auth::login($user);
+
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Invitation accepted.',
         ]);
-        return redirect()->back()->with('success', 'Invitation accepted.');
+        return redirect()->route('project.show', ['project' => $invitation->project])
+        ->with('success', 'Invitation accepted. Welcome to the project!');
     }
+
+    public function acceptByLink(Invitation $invitation)
+    {
+        try {
+            $this->authorize('accept', $invitation);
+
+            if ($invitation->accepted) {
+                return redirect()->route('projects')->with('info', 'Invitation has already been accepted.');
+            }
+
+            $invitation->update(['accepted' => true]);
+
+            return redirect()->route('projects')->with('success', 'Invitation accepted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('projects')->with('error', 'Unauthorized or invalid invitation.');
+        }
+    }
+
 
     /**
      * Decline an invitation.
@@ -126,6 +150,9 @@ class InvitationController extends Controller
         $newInvite -> save();
         // Dispatch the event after saving the invitation
         event(new InvitedToProject($newInvite->id));
+        Mail::to($email)->send(new ProjectInviteMail($newInvite));
         return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
     }
+
+
 }

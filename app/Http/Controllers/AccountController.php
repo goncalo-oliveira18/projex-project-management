@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
 use App\Models\Account;
 use App\Models\Invitation;
@@ -10,9 +11,12 @@ use App\Models\Country;
 use App\Models\AccountImage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
+use Illuminate\Auth\Events\PasswordReset;
 
 class AccountController extends Controller
 {
@@ -226,6 +230,96 @@ class AccountController extends Controller
             'text' => 'Not logged-in.',
         ]);
         return view('pages.mainPage');
+    }
+
+    // Show the forgot password with all related data
+    public function showForgotPasswordForm(Request $request)
+    {
+        $email = $request->email;
+        return ($email)? view('auth.forgotPassword', compact('email')): view('auth.forgotPassword');
+    }
+
+    public function showResetPasswordForm(string $token)
+    {
+        return view('auth.resetPassword', ['token' => $token]);
+    }
+
+    public function sendRecoverPasswordMail(Request $request): RedirectResponse
+    {
+        $credentials = $request->validate([
+            'username/email' => ['required', 'string'],
+        ]);
+
+        $loginField = filter_var($credentials['username/email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        $user = \App\Models\Account::where($loginField, $credentials['username/email'])->first();
+
+        if ($user) {
+            if ($user->blocked) {
+                return back()->withErrors([
+                    'username/email' => 'Your account has been blocked.',
+                ])->onlyInput('username/email');
+            }
+
+            $status = Password::sendResetLink(
+                ['email' => $user->email]
+            );
+
+            if ($status === Password::RESET_LINK_SENT) {
+                session()->flash('message', [
+                    'type' => 'success',
+                    'text' => 'Reset password email sent successfully.',
+                ]);
+                return redirect()->route('login')->with('success', 'Reset password email sent successfully.');
+            } else {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => __($status),
+                ]);
+                return back()->withErrors(['username/email' => [__($status)]]);
+            }
+        }
+
+        return back()->withErrors([
+            'username/email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('username/email');
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (Account $user, string $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password)
+                ])->setRememberToken(Str::random(60));
+
+                $user->save();
+
+                event(new PasswordReset($user));
+            }
+        );
+
+        if ($status === Password::PASSWORD_RESET) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Account password updated successfully.',
+            ]);
+            return redirect()->route('login')->with('success', 'Account password updated successfully!');
+        }
+        else {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => __($status),
+            ]);
+            return back()->withErrors(['email' => [__($status)]]);
+        }
     }
     
     public function updatePassword(Request $request)

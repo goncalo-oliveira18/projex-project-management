@@ -15,7 +15,7 @@ return [
 
     'defaults' => [
         'guard' => 'web',
-        'passwords' => 'users',
+        'passwords' => 'accounts',
     ],
 
     /*
@@ -38,7 +38,7 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'accounts',
         ],
     ],
 
@@ -60,7 +60,7 @@ return [
     */
 
     'providers' => [
-        'users' => [
+        'accounts' => [
             'driver' => 'eloquent',
             'model' => App\Models\Account::class,
         ],
@@ -91,7 +91,7 @@ return [
     */
 
     'passwords' => [
-        'account' => [
+        'accounts' => [
             'provider' => 'accounts',
             'table' => 'password_reset_tokens',
             'expire' => 60,

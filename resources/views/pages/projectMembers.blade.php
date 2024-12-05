@@ -65,6 +65,18 @@
         @endif
     </div>
 
+    @if($isCoordinator)
+    <div class="invite-user">
+        <h3>Invite User</h3>
+        <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            <label for="email">Invite User</label>
+            <input type="text" id="email" name="email" placeholder="Enter email" required>
+            <button type="submit">Send Invitation</button>
+        </form>
+    </div>
+    @endif
+
     <div class="project-members">
         <h3>Project Members</h3>
         <table id="project-members-table">
@@ -110,17 +122,7 @@
         </table>
     </div>
 
-    @if($isCoordinator)
-    <div class="invite-user">
-        <h3>Invite User</h3>
-        <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
-            <input type="hidden" name="_token" value="{{ csrf_token() }}">
-            <label for="email">Invite User</label>
-            <input type="text" id="email" name="email" placeholder="Enter email" required>
-            <button type="submit">Send Invitation</button>
-        </form>
-    </div>
-    @endif
+    
 </section>
 
 @endsection

@@ -42,8 +42,8 @@ Route::middleware('guest')->group(function () {
 });
 //Routes that require not being authenticated or being an admin
 Route::controller(RegisterController::class)->middleware('admin_or_guest')->group(function () {
-        Route::get('/register', 'showRegistrationForm')->name('register');
-        Route::post('/register', 'register');
+    Route::get('/register', 'showRegistrationForm')->name('register');
+    Route::post('/register', 'register');
 });
 // Authentication
 Route::controller(LoginController::class)->group(function () {
@@ -51,7 +51,13 @@ Route::controller(LoginController::class)->group(function () {
     Route::post('/login', 'authenticate');
     Route::get('/logout', 'logout')->name('logout');
 });
-
+// Forgot password
+Route::controller(AccountController::class)->group(function () {
+    Route::get('/forgot-password', 'showForgotPasswordForm')->name('forgot.password.show');
+    Route::post('/forgot-password', 'sendRecoverPasswordMail');
+    Route::get('/reset-password/{token}', 'showResetPasswordForm')->name('password.reset');
+    Route::post('/reset-password', 'resetPassword')->name('password.update');
+});
 
 //Routes that require authentication
 Route::middleware('auth')->group(function () {
@@ -66,7 +72,7 @@ Route::middleware('auth')->group(function () {
 
     // Invitations
     Route::controller(InvitationController::class)->group(function () {
-        Route::patch('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
+        Route::get('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
     });
