@@ -36,6 +36,9 @@
 
         <script type="text/javascript">
             window.userId = @json(Auth::check() ? Auth::user()->id : null);
+            window.Laravel = {
+                csrfToken: document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            };
         </script>
         <script type="text/javascript" src={{ url('js/app.js') }} defer>
         </script>

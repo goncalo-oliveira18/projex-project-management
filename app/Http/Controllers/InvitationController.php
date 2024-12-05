@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Events\InvitedToProject;
+use App\Events\NotificationEvent;
 use App\Models\Account;
 use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class InvitationController extends Controller
@@ -28,11 +31,18 @@ class InvitationController extends Controller
             return redirect()->back()->with('error', 'Unauthorized action.');
         }
         $invitation->update(['accepted' => true]);
-
+        $notification = DB::table('notification')
+            ->where('project', $invitation->project)
+            ->where('type', 'Accepted_Invite')
+            ->latest('id')
+            ->first();
+        // Dispatch the event after saving the invitation
+        event(new NotificationEvent($notification->id));
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Invitation accepted.',
         ]);
+
         return redirect()->back()->with('success', 'Invitation accepted.');
     }
 

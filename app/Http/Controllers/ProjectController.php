@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NotificationEvent;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\ForumMessage;
+use App\Models\Invitation;
 use App\Models\Project;
 use App\Models\TaskTable;
 use Illuminate\Http\Request;
@@ -213,6 +215,12 @@ class ProjectController extends Controller
 
         $project->members()->detach($user->id);
 
+        // Delete all invitations where accepted = true for the given user and project
+        Invitation::where('project', $project->id)
+            ->where('account', $user->id)
+            ->where('accepted', true)
+            ->delete();
+
         session()->flash('message', [
             'type' => 'success',
             'text' => 'User removed from the project.',
@@ -382,6 +390,13 @@ class ProjectController extends Controller
             return redirect()->back()->with('error', 'Failed changing project coordinator');
         }
         $project->update(['project_coordinator_id' => $newCoordinator->id]);
+        $notification = DB::table('notification')
+            ->where('project', $projectId)
+            ->where('type', 'Coordinator_Change')
+            ->latest('id')
+            ->first();
+        // Dispatch the event after saving the invitation
+        event(new NotificationEvent($notification->id));
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Project coordinator changed successfully.',

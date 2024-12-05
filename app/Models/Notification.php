@@ -36,6 +36,7 @@ class Notification extends Model
         'checked' => 'boolean',
     ];
 
+
     public function getProject()
     {
         if (!is_null($this->project)) {

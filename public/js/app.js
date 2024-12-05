@@ -108,11 +108,15 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="invitation-item">
               <p>${data.project_name}</p>
               <div class="invitation-actions">
-                  <form action="/invitation/accept/${data.invitation_id}" method="POST" class="accept-form">
+                  <form action="/invitation/${data.invitation_id}/accept" method="POST" class="accept-form">
+                      <input type="hidden" name="_method" value="PATCH"> 
+                      <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
                       <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
                   </form>
-                  <form action="/invitation/decline/${data.invitation_id}" method="POST" class="decline-form">
-                      <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
+                  <form action="/invitation/${data.invitation_id}/decline" method="POST" class="decline-form">
+                    <input type="hidden" name="_method" value="DELETE"> 
+                    <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
+                    <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
                   </form>
               </div>
           </div>

@@ -536,7 +536,7 @@ BEGIN
                 RETURNING id INTO event;
 
             INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
-            VALUES ('Task_Completed', task.finish_date, FALSE, rec, event);
+            VALUES ('Task_Completed', NEW.finish_date, FALSE, rec, event);
 
         END LOOP;
     END IF;
