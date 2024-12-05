@@ -78,8 +78,8 @@
             <div class="modal-body">
                 <p><strong>Description:</strong> <span id="taskDescriptionModal"></span></p>
                 <p><strong>Start Date:</strong> <span id="taskStartDateModal"></span></p>
-                <p><strong>Delivery Date:</strong> <span id="taskDeliveryDateModal"></span></p>
-                <p><strong>Dealine Date:</strong> <span id="taskFinishDateModal"></span></p>
+                <p><strong>Deadline Date:</strong> <span id="taskDeadlineDateModal"></span></p>
+                <p><strong>Finish Date:</strong> <span id="taskFinishDateModal"></span></p>
                 <p><strong>Priority:</strong> <span id="taskPriorityModal"></span></p>
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
                 <p><strong>Assignees:</strong></p>
@@ -154,9 +154,9 @@
                                       style="resize:none"></textarea>
                         </div>
 
-                        <div class="task-attribute">
-                            <label for="editTaskDeliveryDate" class="form-label">Delivery Date</label>
-                            <input type="date" class="form-control" id="editTaskDeliveryDate" name="delivery_date">
+                        <div class="task-attribute">@if(!$isCoordinator) style="display: none;" @endif>
+                            <label for="editTaskDeadlineDate" class="form-label">Deadline</label>
+                            <input type="date" class="form-control" id="editTaskDeadlineDate" name="deadline_date">
                         </div>
 
                         <div class="task-attribute">
@@ -167,11 +167,6 @@
                                 <option value="Medium">Medium</option>
                                 <option value="Low">Low</option>
                             </select>
-                        </div>
-
-                        <div class="task-attribute" @if(!$isCoordinator) style="display: none;" @endif>
-                            <label for="editTaskFinishDate" class="form-label">Deadline Date</label>
-                            <input type="date" class="form-control" id="editTaskFinishDate" name="finish_date">
                         </div>
 
                         <button type="submit" class="btn btn-primary">Update Task</button>
@@ -207,8 +202,8 @@
                         </div>
 
                         <div class="task-attribute">
-                            <label for="createTaskDeliveryDate" class="form-label">Delivery Date</label>
-                            <input type="date" class="form-control" id="createTaskDeliveryDate" name="delivery_date">
+                            <label for="createTaskDealineDate" class="form-label">Deadline</label>
+                            <input type="date" class="form-control" id="createTaskDeadlineDate" name="deadline_date">
                         </div>
 
                         <div class="task-attribute">

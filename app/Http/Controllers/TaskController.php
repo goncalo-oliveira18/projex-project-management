@@ -100,12 +100,11 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'delivery_date' => 'nullable|date',
+            'deadline_date' => 'nullable|date',
             'finish_date' => 'nullable|date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
-        // Check delivery date validation
-        if ($request->has('delivery_date') && $request->delivery_date) {
+        /*if ($request->has('delivery_date') && $request->delivery_date) {
             $deliveryDate = strtotime($request->delivery_date);
             $startDate = strtotime($task->start_date);
             $formattedStartDate = date('Y-m-d', $startDate);
@@ -116,24 +115,23 @@ class TaskController extends Controller
                     ]
                 ], 422);
             }
-        }
-        // Check finish date validation
-        if ($request->has('finish_date') && $request->finish_date) {
-            //ToDo check this
-           /* if (!$this->authorize('addDeadline', $task)) {
+        }*/
+
+        if ($request->has('deadline_date') && $request->deadline_date) {
+            if (!$this->authorize('addDeadline', $task)) {
                 return response()->json([
                     'errors' => [
-                        'finish_date' => ['Only the project coordinator can update the finish date.']
+                        'dealivery_date' => ['Only the project coordinator can update the deadline.']
                     ]
                 ], 403);
-            }*/
-            $finishDate = strtotime($request->finish_date);
+            }
+            $deadlineDate = strtotime($request->deadline_date);
             $startDate = strtotime($task->start_date);
             $formattedStartDate = date('Y-m-d', $startDate);
-            if ($finishDate < $startDate) {
+            if ($deadlineDate < $startDate) {
                 return response()->json([
                     'errors' => [
-                        'finish_date' => ['The deadline date must be after or equal to the start date: ' . $formattedStartDate,],
+                        'deadline_date' => ['The deadline date must be after or equal to the start date: ' . $formattedStartDate,],
                     ]
                 ], 422);
             }
@@ -340,7 +338,7 @@ class TaskController extends Controller
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'delivery_date'=> 'nullable|date|after_or_equal:today',
+            'deadline_date'=> 'nullable|date|after_or_equal:today',
             'priority' => 'required|in:High,Medium,Low',
         ]);
         try {
@@ -348,15 +346,13 @@ class TaskController extends Controller
                 // Determine the new position within a serialized transaction
                 $pos = $taskTable->tasks()->max('position') + 1;
 
-                // Create the task
-                $task = Task::create([
-                    'task_table' => $taskTable->id,
-                    'name' => $validatedData['name'],
-                    'description' => $validatedData['description'] ?? null,
-                    'delivery_date' => $validatedData['delivery_date'] ?? null,
-                    'priority' => $validatedData['priority'],
-                    'position' => $pos,
-                ]);
+        $task = new Task();
+        $task->task_table = $taskTable->id;
+        $task->name = $validatedData['name'];
+        $task->description = $validatedData['description'];
+        $task->deadline_date = $validatedData['deadline_date'];
+        $task->priority = $validatedData['priority'];
+        $task->position = $pos;
 
                 // Create a corresponding project event
                 ProjectEvent::create([

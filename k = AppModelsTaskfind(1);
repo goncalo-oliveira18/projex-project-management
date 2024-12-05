@@ -1,0 +1,13 @@
+[90m= [39m[34;4mApp\Models\Task[39;24m {#5185
+    [34mid[39m: [35m1[39m,
+    [34mtask_table[39m: [35m1[39m,
+    [34mname[39m: "[32mProject Setup and Initialization[39m",
+    [34mdescription[39m: "[32mInitialize the project with necessary tables, roles, and initial data[39m",
+    [34mstart_date[39m: "[32m2024-12-05[39m",
+    [34mdelivery_date[39m: [36mnull[39m,
+    [34mfinish_date[39m: [36mnull[39m,
+    [34mpriority[39m: "[32mHigh[39m",
+    [34mposition[39m: [35m1[39m,
+    [34mtsvectors[39m: "[32m'data':14B 'initi':4A,5B,13B 'necessari':9B 'project':1A,7B 'role':11B 'setup':2A 'tabl':10B[39m",
+  }
+
