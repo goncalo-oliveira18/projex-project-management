@@ -40,6 +40,7 @@ body {
 
 /* Header Styling */
 .header {
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -661,6 +662,7 @@ input[type="radio"]:checked.tab+label {
 .project-details {
   display: flex;
   flex-direction: column;
+  margin-left: 6rem;
   height: calc(100dvh - 8rem - 6rem); /* window - header - header-bar*/
   background-color: var(--background);
 }
@@ -1077,7 +1079,7 @@ input[type='text'].search:focus {
   width: 100%;
   display: flex;
   align-items: center;
-  padding: 20px;
+  padding: 1rem 2rem;
 }
 
 .header-bar h1 {
@@ -1101,6 +1103,13 @@ input[type='text'].search:focus {
   * {
     color: var(--primary);
   }
+}
+
+.project-header-bar {
+  justify-content: space-between;
+  margin-top: 1rem;
+  margin-left: 6rem;
+  width: calc(100% - 6rem);
 }
 
 .modal-actions .icon-button, #project-members .projectMembersIcon {
@@ -1448,11 +1457,6 @@ input[type='text'].search:focus {
 .add-task:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
   transform: translateY(-4px);
-}
-
-.project-header-bar {
-  justify-content: space-between;
-  margin-top: 1rem;
 }
 
 
@@ -1900,4 +1904,73 @@ form button.btn-manage-members{
 .list-group-item:hover {
   background-color: #e9ecef;
   transition: background-color 0.3s;
+}
+
+/* Side bar */
+.project-page {
+  position: relative;
+}
+
+#side-bar {
+  position: absolute;
+  background-color: var(--accent-primary);
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 6rem;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+#side-bar > ul {
+  list-style: none;
+  padding: 2rem 0;
+  margin: 0;
+  justify-content: center;
+  li {
+    position: relative;
+    margin: 0;
+    width: max-content;
+
+    i {
+      min-width: 3rem;
+      max-width: 3rem;
+      text-align: center;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem;
+      margin: 0.5rem;
+      width: 5rem;
+      border-radius: 1rem;
+      color: #606c76;
+      transition: all 0.3s;
+
+      span {
+        font-size: large;
+      }
+    }
+  }
+  .nav-text {
+    display: table-cell;
+    vertical-align:middle;
+  }
+}
+
+#side-bar a:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+#side-bar.open {
+  width: 20rem;
+  a {
+    width: 19rem;
+  }
 }

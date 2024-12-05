@@ -72,6 +72,7 @@
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
+            <script src="{{ asset('js/sideBar.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/projectMembers') && $isCoordinator )
             <script src="{{ asset('js/utils.js') }}" defer></script>
@@ -208,7 +209,7 @@
                 </article>
             </section>
         @endif
-        <section id="content">
+        <section id="content" {{Request::is('project/*') ? "class=project-page" : ""}}>
             @yield('content') 
         </section>
     </main>

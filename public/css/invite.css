@@ -73,28 +73,3 @@ body {
 .invite-user button:hover {
     background-color: var(--secondary);
 }
-
-.header-bar {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    padding: 1rem 2rem;
-}
-
-.header-bar h1 {
-    font-size: 2rem;
-    margin: 0;
-    padding-left: 10px;
-}
-
-.header-bar .back-arrow {
-    color: #333;
-    font-size: 1.5rem;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-}
-
-.header-bar .back-arrow:hover {
-    color: var(--primary);
-}

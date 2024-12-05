@@ -61,6 +61,28 @@
 
 
 </div>
+<div id="side-bar">
+    <ul>
+        <li>
+            <a id="open-side-bar">
+                <i class="fa fa-bars fa-lg"></i>
+                <span class="nav-text">Home</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}">
+                <i class="fa fa-users fa-lg"></i>
+                <span class="nav-text">Members</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('project.timeline', ['project' => $project->id]) }}">
+                <i class="fa fa-history fa-lg"></i>
+                <span class="nav-text">History</span>
+            </a>
+        </li>
+    </ul>
+</div>
 <div class="project-details">
     @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
 </div>
