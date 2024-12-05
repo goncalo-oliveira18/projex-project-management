@@ -14,6 +14,43 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Account extends Authenticatable implements CanResetPassword
 {
+    protected static function boot()
+    {
+        parent::boot();
+    
+        static::deleting(function ($user) {
+            // Encontra o usuário genérico "unknown"
+            $unknownUser = Account::where('email', 'unknown@example.com')->first();
+    
+            if (!$unknownUser) {
+                throw new \Exception('Unknown user not found. Please create it first.');
+            }
+    
+            //e coordenadores?
+            
+            $projectsAsMember = $user->projects()->get();
+            foreach ($projectsAsMember as $project) {
+                $project->members()->detach($user->id);
+                $project->members()->attach($unknownUser->id, [
+                    'is_favourite' => false,
+                ]);
+            }
+    
+            // Atualiza as tarefas associadas a esse usuário
+            $tasks = $user->tasks()->get(); // Busca as tarefas associadas ao usuário
+    
+            foreach ($tasks as $task) {
+                // Remove a associação da conta atual
+                $task->accounts()->detach($user->id);
+    
+                // Reassocia o "unknownUser" se necessário
+                $task->accounts()->attach($unknownUser->id);
+            }
+    
+            
+        });
+    }
+
     use HasApiTokens, HasFactory, Notifiable;
 
     // Don't add create and update timestamps in database.
@@ -117,5 +154,6 @@ class Account extends Authenticatable implements CanResetPassword
     {
         return $this->hasMany(ProjectEvent::class, 'account');
     }
+
 
 }

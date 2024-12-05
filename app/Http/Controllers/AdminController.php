@@ -141,4 +141,19 @@ class AdminController extends Controller
         return redirect()->back()->with('success', $message);
     }    
 
+    public function delete($id)
+    {     
+
+        $user = Account::findOrFail($id);
+
+        // Proteger o usuário "Unknown" de ser deletado
+        if ($user->email === 'unknown@example.com') {
+            return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
+        }
+
+        // Deletar usuário
+        $user->delete();
+
+        return redirect()->route('admin.users')->with('success', 'User deleted and tasks reassigned.');
+    }
 }
