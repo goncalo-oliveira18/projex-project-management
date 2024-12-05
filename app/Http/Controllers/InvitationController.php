@@ -31,11 +31,15 @@ class InvitationController extends Controller
         }
         $invitation->update(['accepted' => true]);
 
+        $user = $user = Account::find($invitation->account);
+        Auth::login($user);
+
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Invitation accepted.',
         ]);
-        return redirect()->back()->with('success', 'Invitation accepted.');
+        return redirect()->route('project.show', ['project' => $invitation->project])
+        ->with('success', 'Invitation accepted. Welcome to the project!');
     }
 
     public function acceptByLink(Invitation $invitation)
