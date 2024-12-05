@@ -128,74 +128,9 @@ class InvitationController extends Controller
         $newInvite -> save();
         // Dispatch the event after saving the invitation
         event(new InvitedToProject($newInvite->id));
-        return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
-    }
-
-    public function sendInviteMail(Request $request, Project $project)
-    {
-        try {
-            // Verifica se o usuário tem permissão para enviar convite (somente coordenador pode)
-            $this->authorize('sendInvite', $project);
-        } catch (\Exception $e) {
-            return response()->json([
-                'errors' => [
-                    'email' => ['Unauthorized action.'],
-                ]
-            ], 422);
-        }
-
-        // Validação do e-mail do convidado
-        $request->validate([
-            'email' => 'required|string|email',
-        ]);
-
-        $email = $request->input('email');
-        $project_members = $project->members()->pluck('id')->toArray();
-
-        // Verifica se o usuário existe
-        $user = Account::where('email', $email)->first();
-
-        if (!$user) {
-            return response()->json([
-                'errors' => [
-                    'email' => ['No user found with this email.'],
-                ]
-            ], 422);
-        }
-
-        // Verifica se o usuário já é membro do projeto
-        if (in_array($user->id, $project_members)) {
-            return response()->json([
-                'errors' => [
-                    'email' => ['This user is already a member of the project.'],
-                ]
-            ], 422);
-        }
-
-        // Verifica se o convite já foi enviado anteriormente
-        $existingInvitation = Invitation::where('project', $project->id)
-            ->where('account', $user->id)
-            ->first();
-
-        /*if ($existingInvitation) {
-            return response()->json([
-                'errors' => [
-                    'email' => ['User has already been invited.'],
-                ]
-            ], 422);
-        }*/ 
-
-        // Cria um novo convite
-        $newInvite = new Invitation();
-        $newInvite->project = $project->id;
-        $newInvite->account = $user->id;
-        $newInvite->accepted = false;
-        $newInvite->save();
-
-        // Envia o convite por e-mail (aqui você pode personalizar o conteúdo do convite)
         Mail::to($email)->send(new ProjectInviteMail($newInvite));
-
         return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
-
     }
+
+
 }

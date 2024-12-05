@@ -1,9 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
+
+
 <div class="form-box">
     <h2 class="form-title">Login to your ProjeX Account</h2>
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ url('/login') }}">
         {{ csrf_field() }}
 
         <label for="username_email">Username or E-mail</label>
@@ -24,7 +26,6 @@
 
         <button type="submit">Login</button>
         <a class="btn" href="{{ route('register') }}">Sign Up</a>
-        <a href="{{ route('forgot.password.show') }}">Forgot your password?</a>
 
         @if (session('success'))
             <p class="form-success">{{ session('success') }}</p>
