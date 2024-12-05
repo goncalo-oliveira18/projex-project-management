@@ -586,6 +586,11 @@ class TaskController extends Controller
             'account' => $user->id,
             'task' => $task->id,
         ]);
+        $notification = DB::table('notification')
+            ->where('type', 'Assigned_Task')
+            ->latest('id')
+            ->first();
+        broadcast(new NotificationEvent($notification->id));
         session()->flash('message', [
             'type' => 'success',
             'text' => 'User assigned to task successfully.',

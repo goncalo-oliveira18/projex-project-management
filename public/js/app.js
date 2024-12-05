@@ -148,6 +148,52 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   });
+  // Bind 'project-notification' event to the channel
+  channel.bind('project-notification', function (data) {
+    console.log(data);
+    // Check if the notification is for the logged-in user
+    if (data.account_id === window.userId) {
+      // Create a new notification item
+      const notificationItem = `
+            <div class="notification-item">
+                <p>${data.notification_description}</p>
+                <div class="notification-actions">
+                    <form action="/notification/${data.notification_id}/check" method="POST" class="decline-form">
+                        <input type="hidden" name="_method" value="PATCH"> 
+                        <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
+                        <button type="submit" class="accept-btn" title="Mark as Read"><i class="fas fa-check"></i></button>
+                    </form>
+                </div>
+            </div>
+        `;
+
+      // Update the notifications dropdown
+      const notificationsDropdown = document.querySelector('.notifications-dropdown');
+
+      // If there are already 3 notifications, remove the last one
+      const existingNotifications = notificationsDropdown.querySelectorAll('.notification-item');
+      if (existingNotifications.length >= 3) {
+        existingNotifications[existingNotifications.length - 1].remove();
+      }
+
+      // Add the new notification to the top of the dropdown
+      notificationsDropdown.insertAdjacentHTML('afterbegin', notificationItem);
+
+      // Update the notifications badge
+      const notificationBadge = document.querySelector('.dropdown-toggle .badge');
+      if (notificationBadge) {
+        let currentCount = parseInt(notificationBadge.textContent) || 0;
+        notificationBadge.textContent = currentCount + 1;
+      } else {
+        // If no badge exists, create it
+        const badge = document.createElement('span');
+        badge.classList.add('badge');
+        badge.textContent = '1';
+        document.querySelector('.dropdown-toggle').appendChild(badge);
+      }
+    }
+  });
+
 
 });
   

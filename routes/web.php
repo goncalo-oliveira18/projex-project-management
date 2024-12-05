@@ -72,7 +72,7 @@ Route::middleware('auth')->group(function () {
     });
     // Notifications
     Route::controller(NotificationController::class)->group(function () {
-        Route::patch('/notifications/{notification}/check', 'check')->where('notification', '[0-9]+')->name('notification.check');
+        Route::patch('/notification/{notification}/check', 'check')->where('notification', '[0-9]+')->name('notification.check');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {

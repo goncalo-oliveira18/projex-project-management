@@ -58,13 +58,15 @@ class NotificationEvent implements ShouldBroadcast
             return [
                 'notification_id' => $this->notification->id,
                 'notification_description' => $this->notification->description(),
-                'account_id' => $this->notification->emmited_to,
+                'notification_date' => $this->notification->create_date->format('F j, Y'),
+                'account_id' => $this->notification->emitted_to,
             ];
         }
         else{
             return [
                 'notification_id' => $this->notification->id,
                 'notification_description' => $this->notification->description(),
+                'notification_date' => $this->notification->create_date,
                 'account_id' => $this->accountId,
             ];
         }
