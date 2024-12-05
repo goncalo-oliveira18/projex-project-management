@@ -81,6 +81,12 @@
                 <span class="nav-text">History</span>
             </a>
         </li>
+        <li>
+            <a href="{{ route('project.forum', ['project' => $project->id]) }}">
+                <i class="fa fa-comments fa-lg"></i>
+                <span class="nav-text">Forum</span>
+            </a>
+        </li>
     </ul>
 </div>
 <div class="project-details">
