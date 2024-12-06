@@ -140,8 +140,6 @@ class TaskController extends Controller
             DB::transaction(function () use ($validatedData, $task) {
                 // Detect priority change
                 if ($task->priority->value != $validatedData['priority']) {
-                    Log::info("Before proority: ". $task->priority->value);
-                    Log::info("new proority: ". $validatedData['priority']);
                     ProjectEvent::create([
                         'account' => Auth::user()->id,
                         'task' => $task->id,

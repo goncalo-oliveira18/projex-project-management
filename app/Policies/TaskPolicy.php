@@ -27,7 +27,6 @@ class TaskPolicy
 
     public function coordinatorAccess(Account $account, Task $task){
         $coordinator = $task->taskTable->getProject->coordinator; // Obter o projeto relacionado à tarefa
-        Log::info($coordinator=== $account->id);
         return ($coordinator=== $account->id);
     }
 

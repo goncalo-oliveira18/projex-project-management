@@ -66,33 +66,38 @@ class ProjectEvent extends Model
 
         return null;
     }
-    public function description(): string
+    //Get the account name that will be displayed in the project event
+    public function accountInDescription(): string
     {
         $account = $this->account()->first();
-        $accountName = $account->name ?? 'Unknown Account';
+        $accountName = '@' . ($account->username ?? 'Unknown Account');
+        return $accountName;
+    }
+    public function description(): string
+    {
         $taskName = $this->getTask->name ?? 'Unknown Task';
 
         switch ($this->event_type) {
             case EventType::Task_Created:
-                return "$accountName created the task \"$taskName\".";
+                return " created task \"$taskName\".";
 
             case EventType::Task_Completed:
-                return "$accountName marked the task \"$taskName\" as completed.";
+                return " marked task \"$taskName\" as completed.";
 
             case EventType::Task_Priority_Changed:
-                return "$accountName changed the priority of the task \"$taskName\".";
+                return " changed the priority of task \"$taskName\".";
 
             case EventType::Task_Deactivated:
-                return "$accountName deactivated the task \"$taskName\".";
+                return " deactivated task \"$taskName\".";
 
             case EventType::Task_Assigned:
-                return "$accountName was assigned to the task \"$taskName\".";
+                return " was assigned to task \"$taskName\".";
 
             case EventType::Task_Unassigned:
-                return "$accountName was unassigned from the task \"$taskName\".";
+                return " was unassigned from task \"$taskName\".";
 
             default:
-                return "An event occurred for the task \"$taskName\".";
+                return "An event occurred for task \"$taskName\".";
         }
     }
 
