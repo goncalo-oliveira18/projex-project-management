@@ -84,7 +84,7 @@
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
                 <p><strong>Assignees:</strong></p>
                 <div>
-                    <p><strong>Task Events:</strong></p>
+                    <p><strong>Task Events</strong></p>
                     <ul class="list-group">
                     </ul>
                 </div>
@@ -96,10 +96,10 @@
                         @method('PATCH')
                         <button type="submit" class="btn btn-success">Mark as Completed</button>
                     </form>
-                    <form id="markIncompletedForm" action="" method="POST" style="display:inline;">
+                    <form id="markUncompletedForm" action="" method="POST" style="display:inline;">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('PATCH')
-                        <button type="submit" class="btn btn-success">Mark as Incompleted</button>
+                        <button type="submit" class="btn btn-success">Mark as Uncompleted</button>
                     </form>
                 @endif
             </div>

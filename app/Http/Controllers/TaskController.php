@@ -247,7 +247,7 @@ class TaskController extends Controller
     /**
      * Mark a task as completed.
      */
-    public function complete($id)
+    public function completed($id)
     {
         try {
             $task = Task::findOrFail($id);
@@ -278,7 +278,7 @@ class TaskController extends Controller
     });
 
         try {
-            $this->authorize('complete', $task);
+            $this->authorize('completed', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -306,9 +306,9 @@ class TaskController extends Controller
     }
 
     /**
-     * Mark a task as incompleted.
+     * Mark a task as uncompleted.
      */
-    public function incomplete($id)
+    public function uncompleted($id)
     {
         try {
             $task = Task::findOrFail($id);
@@ -320,7 +320,7 @@ class TaskController extends Controller
             return redirect()->back();
         }
         try {
-            $this->authorize('incomplete', $task);
+            $this->authorize('uncompleted', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -333,9 +333,9 @@ class TaskController extends Controller
 
         session()->flash('message', [
             'type' => 'success',
-            'text' => 'Task changed to incomplete successfully.',
+            'text' => 'Task changed to uncompleted successfully.',
         ]);
-        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task changed to incomplete successfully.');
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task changed to uncompleted successfully.');
     }
 
     public function store(Request $request, TaskTable $taskTable)
@@ -564,7 +564,7 @@ class TaskController extends Controller
             return redirect()->back();
         }
         try {
-            $this->authorize('complete', $task);
+            $this->authorize('completed', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [

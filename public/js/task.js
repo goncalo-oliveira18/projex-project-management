@@ -112,13 +112,13 @@ function handleTaskAssignees(accounts) {
 // Update task-related form actions
 function updateTaskForms(taskId, data) {
     const markCompletedForm = document.getElementById('markCompletedForm');
-    const markIncompletedForm = document.getElementById('markIncompletedForm');
+    const markUncompletedForm = document.getElementById('markUncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
     const editTaskForm = document.getElementById('editTaskForm');
     const commentForm = document.getElementById('commentForm');
 
-    if (markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
-    if (markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
+    if (markCompletedForm) markCompletedForm.action = `/task/${taskId}/completed`;
+    if (markUncompletedForm) markUncompletedForm.action = `/task/${taskId}/uncompleted`;
     if (deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
     if (commentForm) commentForm.action = `/task/${taskId}/comment`;
     if (editTaskForm) editTaskForm.action = `/task/${taskId}`;
@@ -139,15 +139,15 @@ function updateTaskForms(taskId, data) {
 // Handle modal visibility based on task completion
 function handleModalVisibility(finishDate) {
     const markCompletedForm = document.getElementById('markCompletedForm');
-    const markIncompletedForm = document.getElementById('markIncompletedForm');
+    const markUncompletedForm = document.getElementById('markUncompletedForm');
     const taskFinishDateWrapper = document.getElementById('taskFinishDateModal').parentElement;
 
     if (finishDate) {
         if (markCompletedForm) markCompletedForm.style.display = 'none';
-        if (markIncompletedForm) markIncompletedForm.style.display = 'block';
+        if (markUncompletedForm) markUncompletedForm.style.display = 'block';
     } else {
         taskFinishDateWrapper.style.display = 'none';
-        if (markIncompletedForm) markIncompletedForm.style.display = 'none';
+        if (markUncompletedForm) markUncompletedForm.style.display = 'none';
         if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
 }
