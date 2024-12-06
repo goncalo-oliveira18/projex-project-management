@@ -28,8 +28,9 @@ class Account extends Authenticatable implements CanResetPassword
     
             //e coordenadores?
             $tasks = $user->tasks()->get(); // Busca as tarefas associadas ao usuário
-            Log::info("Tasks retrieved for user {$user->id}: " . $tasks->count());
+            $comments = $user->comments()->get();
             $projectsAsMember = $user->projects()->get();
+            $forumMessages = $user->forumMessages()->get();
             foreach ($projectsAsMember as $project) {
                 $project->members()->detach($user->id);
 
@@ -45,18 +46,22 @@ class Account extends Authenticatable implements CanResetPassword
             
 
             foreach ($tasks as $task) {
-                Log::info("Syncing task {$task->id} for unknown user {$unknownUser->id}");
                 $task->accounts()->sync([$unknownUser->id]);
-                Log::info("Task {$task->id} synced successfully");
             }
 
             ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
     
-            $comments = $user->comments()->get(); // Busca os comentários associados ao usuário
+             // Busca os comentários associados ao usuário
             foreach ($comments as $comment) {
                 Log::info("Reassigning comment {$comment->id} to unknown user {$unknownUser->id}");
                 $comment->update(['account' => $unknownUser->id]); // Substitui pelo unknown user
                 Log::info("Comment {$comment->id} reassigned successfully.");
+            }
+
+            foreach ($forumMessages as $message) {
+                Log::info("Reassigning forum message {$message->id} to unknown user {$unknownUser->id}");
+                $message->update(['account' => $unknownUser->id]); // Substitui pelo unknown user
+                Log::info("Forum message {$message->id} reassigned successfully.");
             }
         });
     }
