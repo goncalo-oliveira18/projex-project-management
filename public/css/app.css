@@ -1076,6 +1076,28 @@ input[type='text'].search:focus {
   background-color: var(--tertiary);
 }
 
+.allResultsButton {
+  background-color: unset;
+  color: var(--text-secondary);
+  display: block;
+  width: auto;
+  margin: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  p {
+    margin: 0;
+    text-align: center;
+    text-decoration: underline;
+    font-size: small;
+    font-weight: bold;
+  }
+}
+
+.allResultsButton:hover {
+  color: var(--primary);
+}
+
 .result-name {
   margin: 0;
   font-size: small;
@@ -1338,7 +1360,7 @@ input[type='text'].search:focus {
 
 .form-title {
   font-size: x-large;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   margin-bottom: 2rem;
   font-weight: bold;
 }

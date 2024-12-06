@@ -38,6 +38,26 @@ function searchHandler() {
                     });
                 }
             });
+
+            if (searchResults.length >= 10) {
+                resultsContainer.innerHTML += `<a class="allResultsButton">
+                                                    <p>See all results</p>
+                                                </a>`;
+                const allResultsButton = resultsContainer.querySelector('.allResultsButton')
+                if (allResultsButton) {
+                    allResultsButton.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const search = searchInput.value;
+
+                        if (search === '') {
+                            window.location.href = window.location.origin + window.location.pathname;
+                        }
+                        else {
+                            window.location.href = `${window.location.pathname}?search=${encodeURIComponent(search)}`;
+                        }
+                    })
+                }
+            }
         }
     }
 }

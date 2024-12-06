@@ -63,7 +63,10 @@ class TaskTableController extends Controller{
                     [$search]
                 )->orderByDesc('rank')->get();
             }
-        }])->where('position', '>', 0)->orderBy('position')->get();
+        }])->where('position', '>', 0)
+            ->orderBy('position')
+            ->limit(10)
+            ->get();
 
         return response()->json(['taskTables' => $tasks]);
     }

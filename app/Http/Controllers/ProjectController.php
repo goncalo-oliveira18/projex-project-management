@@ -101,7 +101,9 @@ class ProjectController extends Controller
         )->whereRaw(
             "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
             [$search]
-        )->orderByDesc('rank')->get();
+        )->orderByDesc('rank')
+            ->limit(10)
+            ->get();
 
         return response()->json(['projects' => $projects]);
     }

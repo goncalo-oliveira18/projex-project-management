@@ -81,6 +81,7 @@ class AdminController extends Controller
                         ->orWhere('email', 'ILIKE', '%' . $search . '%');
                 })
                 ->orderBy('name', 'asc')
+                ->limit(10)
                 ->get();
             return response()->json(['users' => $users]);
         }
@@ -102,6 +103,7 @@ class AdminController extends Controller
                         ->orWhere('descriprion', 'ILIKE', '%' . $search . '%');
                 })
                 ->orderBy('name', 'asc')
+                ->limit(10)
                 ->get();
             return response()->json(['projects' => $projects]);
         }
