@@ -5,7 +5,7 @@
         <ul class="list-group">
             @foreach($projectEvents as $event)
                 <li class="list-group-item">
-                    <strong>{{ $event->date->format('F j, Y') }}</strong>  {{ $event->description() }}
+                    <strong>{{ $event->time->format('F j, Y') }}</strong>  {{ $event->description() }}
                 </li>
             @endforeach
         </ul>

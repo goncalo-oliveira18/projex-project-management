@@ -72,13 +72,13 @@ Route::middleware('auth')->group(function () {
 
     // Invitations
     Route::controller(InvitationController::class)->group(function () {
-        Route::get('/invitations/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
-        Route::delete('/invitations/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
+        Route::get('/invitation/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
+        Route::delete('/invitation/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
     });
     // Notifications
     Route::controller(NotificationController::class)->group(function () {
-        Route::patch('/notifications/{notification}/check', 'check')->where('notification', '[0-9]+')->name('notification.check');
+        Route::patch('/notification/{notification}/check', 'check')->where('notification', '[0-9]+')->name('notification.check');
     });
     //Projects
     Route::controller(ProjectController::class)->group(function () {

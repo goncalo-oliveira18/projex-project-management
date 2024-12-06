@@ -28,12 +28,12 @@ class ProjectEvent extends Model
     protected $fillable = [
         'account',
         'task',
-        'date',
+        'time',
         'event_type',
     ];
 
     protected $casts = [
-        'date' => 'date',
+        'time' => 'datetime',
         'event_type' => EventType::class,
     ];
 

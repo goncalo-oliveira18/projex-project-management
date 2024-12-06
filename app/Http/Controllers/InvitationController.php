@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Events\InvitedToProject;
+use App\Events\NotificationEvent;
 use App\Models\Account;
 use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ProjectInviteMail;
@@ -29,9 +32,30 @@ class InvitationController extends Controller
             ]);
             return redirect()->back()->with('error', 'Unauthorized action.');
         }
+        if ($invitation->accepted) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Invitation has already been accepted.',
+            ]);
+            return redirect()->route('projects')->with('error', 'Invitation has already been accepted.');
+        }
         $invitation->update(['accepted' => true]);
+        $notification = DB::table('notification')
+            ->where('project', $invitation->project)
+            ->where('type', 'Accepted_Invite')
+            ->latest('id')
+            ->first();
+        $project = $invitation->getProject()->first();
+        if ($project) {
+            $members = $project->members;
+            foreach ($members as $member) {
+                if($member->id != Auth::user()->id) {
+                    broadcast(new NotificationEvent($notification->id, $member->id));
+                }
+            }
+        }
 
-        $user = $user = Account::find($invitation->account);
+        $user = Account::find($invitation->account);
         Auth::login($user);
 
         session()->flash('message', [
@@ -40,23 +64,6 @@ class InvitationController extends Controller
         ]);
         return redirect()->route('project.show', ['project' => $invitation->project])
         ->with('success', 'Invitation accepted. Welcome to the project!');
-    }
-
-    public function acceptByLink(Invitation $invitation)
-    {
-        try {
-            $this->authorize('accept', $invitation);
-
-            if ($invitation->accepted) {
-                return redirect()->route('projects')->with('info', 'Invitation has already been accepted.');
-            }
-
-            $invitation->update(['accepted' => true]);
-
-            return redirect()->route('projects')->with('success', 'Invitation accepted successfully.');
-        } catch (\Exception $e) {
-            return redirect()->route('projects')->with('error', 'Unauthorized or invalid invitation.');
-        }
     }
 
 
@@ -157,9 +164,9 @@ class InvitationController extends Controller
         $newInvite -> save();
         // Dispatch the event after saving the invitation
         event(new InvitedToProject($newInvite->id));
-        Mail::to($email)->send(new ProjectInviteMail($newInvite));
+        if (filter_var($input, FILTER_VALIDATE_EMAIL)) {
+            Mail::to($user->email)->send(new ProjectInviteMail($newInvite));
+        }
         return response()->json(['success' => true, 'message' => 'Invitation sent successfully.']);
     }
-
-
 }

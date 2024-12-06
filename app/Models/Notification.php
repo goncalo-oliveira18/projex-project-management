@@ -31,10 +31,11 @@ class Notification extends Model
     ];
 
     protected $casts = [
-        'create_date' => 'date',
+        'create_date' => 'datetime',
         'type' => NotificationType::class,
         'checked' => 'boolean',
     ];
+
 
     public function getProject()
     {

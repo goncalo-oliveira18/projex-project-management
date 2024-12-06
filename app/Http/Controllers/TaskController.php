@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NotificationEvent;
 use App\Models\Notification;
 use App\Models\Project;
 use App\Models\Task;
@@ -14,7 +15,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-
 
 class TaskController extends Controller
 {
@@ -282,7 +282,16 @@ class TaskController extends Controller
             return redirect()->back();
         }
         $task->update(['finish_date' => now()]);
-
+        $notification = DB::table('notification')
+            ->where('type', 'Task_Completed')
+            ->latest('id')
+            ->first();
+        $assignees = $task->accounts()->get();
+        if ($assignees) {
+            foreach ($assignees as $assignee) {
+                broadcast(new NotificationEvent($notification->id, $assignee->id));
+            }
+        }
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Task completed successfully.',
@@ -593,6 +602,11 @@ class TaskController extends Controller
             'account' => $user->id,
             'task' => $task->id,
         ]);
+        $notification = DB::table('notification')
+            ->where('type', 'Assigned_Task')
+            ->latest('id')
+            ->first();
+        broadcast(new NotificationEvent($notification->id));
         session()->flash('message', [
             'type' => 'success',
             'text' => 'User assigned to task successfully.',

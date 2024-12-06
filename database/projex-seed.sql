@@ -145,7 +145,7 @@ CREATE TABLE project_event (
     id SERIAL PRIMARY KEY,
     account INT NOT NULL REFERENCES account(id),
     task INT NOT NULL REFERENCES task(id),
-    date DATE NOT NULL DEFAULT CURRENT_DATE CHECK (date <= CURRENT_DATE),
+    time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (time <= CURRENT_TIMESTAMP),
     event_type EventType NOT NULL
 );
 
@@ -155,7 +155,7 @@ CREATE TABLE comment (
     id SERIAL PRIMARY KEY,
     account INT NOT NULL REFERENCES account(id),
     content TEXT NOT NULL,
-    create_date DATE NOT NULL DEFAULT CURRENT_DATE CHECK (create_date <= CURRENT_DATE),
+    create_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (create_date <= CURRENT_TIMESTAMP),
     task INT NOT NULL REFERENCES task(id)
 );
 
@@ -522,6 +522,42 @@ CREATE TRIGGER check_account_assigned_once
    EXECUTE PROCEDURE check_account_assigned_once();
 
 
+
+
+--TRIGGER08: Notifications must be sent when a task is completed -> BR18
+CREATE OR REPLACE FUNCTION notify_task_update() RETURNS TRIGGER AS $$
+DECLARE
+   notification_id INT;
+   account INT;
+   rec INT;
+   event INT;
+BEGIN
+    IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
+    FOR rec IN
+    SELECT account_task.account
+    FROM account_task
+    WHERE task = NEW.id
+        LOOP
+            INSERT INTO project_event(account, task, event_type)
+            VALUES (rec, NEW.id, 'Task_Completed')
+                RETURNING id INTO event;
+
+            INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
+            VALUES ('Task_Completed', NEW.finish_date, FALSE, rec, event);
+
+        END LOOP;
+    END IF;
+RETURN NEW;
+END
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER notify_task_update
+    AFTER UPDATE ON task
+    FOR EACH ROW
+    EXECUTE PROCEDURE notify_task_update();
+
+
+
 --TRIGGER09: Invitations can only be sent to users that currently are not project members ->BR19
 CREATE OR REPLACE FUNCTION check_proj_member() RETURNS TRIGGER AS $BODY$
 BEGIN
@@ -559,7 +595,7 @@ BEGIN
     SELECT project_member.account FROM project_member WHERE project = NEW.id
         LOOP
             INSERT INTO notification (type, create_date, viewed, emitted_to, project)
-            VALUES ('Coordinator_Change', CURRENT_DATE, FALSE, rec, NEW.id);
+            VALUES ('Coordinator_Change', CURRENT_TIMESTAMP, FALSE, rec, NEW.id);
 
         END LOOP;
     END IF;
@@ -595,7 +631,7 @@ BEGIN
     RETURNING id INTO event;
 
 INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
-VALUES ('Assigned_Task', CURRENT_DATE, FALSE, NEW.account, event);
+VALUES ('Assigned_Task', CURRENT_TIMESTAMP, FALSE, NEW.account, event);
 
 END IF;
 RETURN NEW;
@@ -620,7 +656,7 @@ FOR rec IN
 SELECT project_member.account FROM project_member WHERE project = NEW.project
     LOOP
 INSERT INTO notification (type, create_date, viewed, emitted_to, project)
-VALUES ('Accepted_Invite', CURRENT_DATE, FALSE, rec, NEW.project);
+VALUES ('Accepted_Invite', CURRENT_TIMESTAMP, FALSE, rec, NEW.project);
 END LOOP;
 INSERT INTO project_member (account, project) VALUES (NEW.account, NEW.project);
 RETURN NEW;
@@ -873,14 +909,15 @@ VALUES
     (20, 29);  -- Samuel Harris assigned to "Approval Meeting"
 
 INSERT INTO comment (id, account, content, create_date, task)
-VALUES 
-    (0, 1, 'Initial discussion on requirements for user stories.', CURRENT_DATE, 0),  -- Alice Smith on task 0 in Project 0
-    (1, 2, 'Setup is complete. Ready for the next steps.', CURRENT_DATE, 1),          -- Adriana Almeida on task 1 in Project 0
-    (2, 4, 'Checklist is being updated as requested.', CURRENT_DATE, 3),              -- Marta Silva on task 3 in Project 0
-    (3, 6, 'Campaign design draft is under review.', CURRENT_DATE, 5),                -- Bob Johnson on task 5 in Project 1
-    (4, 8, 'Content creation is progressing well.', CURRENT_DATE, 6),                 -- Jessica Turner on task 6 in Project 1
-    (5, 11, 'Wireframes for the main modules are ready.', CURRENT_DATE, 10),          -- Charlie Brown on task 10 in Project 2
-    (6, 16, 'UML diagrams completed for the main classes.', CURRENT_DATE, 12);        -- Eve White on task 12 in Project 3
+VALUES
+    (0, 1, 'Initial discussion on requirements for user stories.', '2024-11-26 09:15:00', 0),  -- Alice Smith on task 0 in Project 0
+    (1, 2, 'Setup is complete. Ready for the next steps.', '2024-12-05 14:30:00', 1),          -- Adriana Almeida on task 1 in Project 0
+    (2, 4, 'Checklist is being updated as requested.', '2024-12-03 11:45:00', 3),             -- Marta Silva on task 3 in Project 0
+    (3, 6, 'Campaign design draft is under review.', '2024-11-30 16:20:00', 5),               -- Bob Johnson on task 5 in Project 1
+    (4, 8, 'Content creation is progressing well.', '2024-11-26 10:05:00', 6),                -- Jessica Turner on task 6 in Project 1
+    (5, 11, 'Wireframes for the main modules are ready.', '2024-12-05 13:40:00', 10),         -- Charlie Brown on task 10 in Project 2
+    (6, 16, 'UML diagrams completed for the main classes.', '2024-12-02 17:15:00', 12);       -- Eve White on task 12 in Project 3
+
 
 SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
 
@@ -895,20 +932,21 @@ VALUES
 
 SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
 
-INSERT INTO project_event (account, task, date, event_type)
+INSERT INTO project_event (account, task, time, event_type)
 VALUES
     -- Project 0
-    (2, 1, '2024-11-20', 'Task_Completed'),  -- Task: Project Setup and Initialization
-    (3, 3, '2024-11-28', 'Task_Completed'),  -- Task: Complete Artifact Checklist
-    (5, 7, '2024-12-02', 'Task_Completed'),  -- Task: Review Business Requirements
-    (4, 10, '2024-12-01', 'Task_Completed'), -- Task: Design Wireframes
+    (2, 1, '2024-11-20 09:00:00', 'Task_Completed'),  -- Task: Project Setup and Initialization
+    (3, 3, '2024-11-28 10:30:00', 'Task_Completed'),  -- Task: Complete Artifact Checklist
+    (5, 7, '2024-12-02 14:00:00', 'Task_Completed'),  -- Task: Review Business Requirements
+    (4, 10, '2024-12-01 16:15:00', 'Task_Completed'), -- Task: Design Wireframes
     -- Project 1
-    (7, 13, '2024-12-03', 'Task_Completed'), -- Task: Conduct Initial Market Research
+    (7, 13, '2024-12-03 08:45:00', 'Task_Completed'), -- Task: Conduct Initial Market Research
     -- Project 2
-    (14, 19, '2024-11-28', 'Task_Completed'), -- Task: Define Project Scope
+    (14, 19, '2024-11-28 11:00:00', 'Task_Completed'), -- Task: Define Project Scope
     -- Project 3
-    (18, 25, '2024-11-29', 'Task_Completed'), -- Task: Gather Initial Requirements
-    (20, 29, '2024-11-28', 'Task_Completed'); -- Task: Approval Meeting
+    (18, 25, '2024-11-29 13:30:00', 'Task_Completed'), -- Task: Gather Initial Requirements
+    (20, 29, '2024-11-28 15:00:00', 'Task_Completed'); -- Task: Approval Meeting
+
 
 -----------------------------------------
 -- end
