@@ -284,7 +284,7 @@ paths:
         '419':
           "$ref": '#/components/responses/CsrfError'
 
-  "/invitations/{invitation}/accept":
+  "/invitation/{invitation}/accept":
     patch:
       operationId: R210
       summary: 'R210: Accept an invitation'
@@ -314,7 +314,7 @@ paths:
         '419':
           "$ref": '#/components/responses/CsrfError'
 
-  "/invitations/{invitation}/decline":
+  "/invitation/{invitation}/decline":
     delete:
       operationId: R211
       summary: 'R211: Decline an invitation'

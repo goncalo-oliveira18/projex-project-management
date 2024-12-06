@@ -70,8 +70,8 @@
         <h3>Invite User</h3>
         <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
             <input type="hidden" name="_token" value="{{ csrf_token() }}">
-            <label for="email">Invite User</label>
-            <input type="text" id="email" name="email" placeholder="Enter email" required>
+            <label for="username/email">Invite User</label>
+            <input type="text" id="username/email" name="username/email" placeholder="Enter email" required>
             <button type="submit">Send Invitation</button>
         </form>
     </div>
