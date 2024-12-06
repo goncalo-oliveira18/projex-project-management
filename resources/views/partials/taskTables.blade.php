@@ -83,6 +83,11 @@
                 <p><strong>Priority:</strong> <span id="taskPriorityModal"></span></p>
                 <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
                 <p><strong>Assignees:</strong></p>
+                <div>
+                    <p><strong>Task Events:</strong></p>
+                    <ul class="list-group">
+                    </ul>
+                </div>
                 <div id="taskAssigneesModal" class="assignees-list">
                 </div>
             @if($isMember)

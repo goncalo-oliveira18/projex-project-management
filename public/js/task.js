@@ -39,6 +39,9 @@ function updateTaskDetails(data) {
     const taskFinishDate = document.getElementById('taskFinishDateModal');
     const taskPriority = document.getElementById('taskPriorityModal');
     const taskPosition = document.getElementById('taskPositionModal');
+    const taskEventsList = document.querySelector('.list-group');
+    // Clear existing events
+    taskEventsList.innerHTML = '';
 
     taskTitles.forEach(taskTitle => {
         taskTitle.textContent = data.task.name;
@@ -50,6 +53,38 @@ function updateTaskDetails(data) {
     taskFinishDate.textContent = data.task.finish_date || 'N/A';
     taskPriority.textContent = data.task.priority;
     taskPosition.textContent = data.task.position;
+
+    // Populate task events
+    data.project_events.forEach(event => {
+        const eventItem = document.createElement('li');
+        eventItem.className = 'list-group-item';
+
+        const eventDate = document.createElement('strong');
+        eventDate.textContent = new Date(event.time).toLocaleDateString('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+        });
+
+        const eventAccount = document.createElement('span');
+        eventAccount.textContent = event.account_in_description;
+        eventAccount.style.cursor = 'pointer';
+        eventAccount.style.textDecoration = 'underline';
+        eventAccount.onclick = () => {
+            window.location = `{{ route('memberAccount.show', ['project' => '${data.project_id}', 'member' => '${event.account_id}']) }}`;
+        };
+
+        const eventDescription = document.createTextNode(` ${event.description}`);
+
+        // Append elements to the list item
+        eventItem.appendChild(eventDate);
+        eventItem.appendChild(document.createTextNode(' ')); // Space between date and account
+        eventItem.appendChild(eventAccount);
+        eventItem.appendChild(eventDescription);
+
+        // Append the list item to the task events list
+        taskEventsList.appendChild(eventItem);
+    });
 }
 
 // Handle assignees section

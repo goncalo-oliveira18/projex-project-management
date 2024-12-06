@@ -66,10 +66,18 @@ class TaskController extends Controller
                 ? $comment->getAccount->accountImage->image
                 : '/assets/account/defaultUser.png';
         });
+        $projectEvents = $task->projectEvents()->get()->map(function($projectEvent) {
+            return [
+                'account_in_description' => $projectEvent->accountInDescription(),
+                'description' => $projectEvent->description(),
+                'time' =>$projectEvent->time,
+            ];
+        });
         return response()->json([
             'task' => $task,
             'project_members' => $projectMembers,
             'comments' => $comments,
+            'project_events' => $projectEvents,
         ]);
     }
 
