@@ -1132,7 +1132,7 @@ input[type='text'].search:focus {
   width: calc(100% - 6rem);
 }
 
-.modal-actions .icon-button, #project-members .projectMembersIcon {
+.modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon{
   background: none;
   border: none;
   line-height: normal;
@@ -1144,7 +1144,7 @@ input[type='text'].search:focus {
   margin-left: 10px;
 }
 
-.modal-actions .icon-button:hover, #project-members .projectMembersIcon:hover {
+.modal-actions .icon-button:hover, .panel-actions .icon-button:hover, #project-members .projectMembersIcon:hover, #toggleAssignIcon {
   color: #0056b3;
 }
 /*Project Members Page */

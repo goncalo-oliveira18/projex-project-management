@@ -34,104 +34,24 @@
     @if($taskTables->isEmpty())
         <p>No task tables available for this project.</p>
         @if($isCoordinator)
-            <div class = "openCreateTaskTable">
-                <a id="create-first-task-table" class="create-task-table" >Create task table</a>
+            <div class="openCreateTaskTable">
+                <a id="create-first-task-table" class="create-task-table">Create task table</a>
             </div>
         @endif
     @else
         @if($isCoordinator)
-            <div class = "openCreateTaskTable">
+            <div class="openCreateTaskTable">
                 <a id="create-task-table" class="create-task-table">+</a>
             </div>
         @endif
     @endif
 
-    <!-- Task Details Modal -->
-    <div id="taskDetailsModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="taskTitleModal"></h2>
-                <div class="modal-actions">
-                    <a href="#" id="commentsLink" class="icon-button">
-                        <i class="fa fa-comments"></i>
-                    </a>
-                    <a href="#" id="viewUsersLink" class="icon-button">
-                        <i class="fa fa-users"></i>
-                    </a>
-                    @if($isMember)
-                        <a href="#" id="editTaskLink" class="icon-button">
-                            <i class="fa fa-pencil"></i>
-                        </a>
-                        <form id="deleteTaskForm" action="" method="POST" class="confirmation" style="display:inline;">
-                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                            @method('PUT')
-                            <button type="submit" class="icon-button confirm-action">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </form>
-                    @endif
-                    <button class="icon-button close-modal" id="closeModal">
-                        <i class="fa fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <p><strong>Description:</strong> <span id="taskDescriptionModal"></span></p>
-                <p><strong>Start Date:</strong> <span id="taskStartDateModal"></span></p>
-                <p><strong>Deadline Date:</strong> <span id="taskDeadlineDateModal"></span></p>
-                <p><strong>Finish Date:</strong> <span id="taskFinishDateModal"></span></p>
-                <p><strong>Priority:</strong> <span id="taskPriorityModal"></span></p>
-                <p><strong>Position:</strong> <span id="taskPositionModal"></span></p>
-                <p><strong>Assignees:</strong></p>
-                <div>
-                    <p><strong>Task Events</strong></p>
-                    <ul class="list-group">
-                    </ul>
-                </div>
-                <div id="taskAssigneesModal" class="assignees-list">
-                </div>
-            @if($isMember)
-                    <form id="markCompletedForm" action="" method="POST" style="display:inline;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        @method('PATCH')
-                        <button type="submit" class="btn btn-success">Mark as Completed</button>
-                    </form>
-                    <form id="markUncompletedForm" action="" method="POST" style="display:inline;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        @method('PATCH')
-                        <button type="submit" class="btn btn-success">Mark as Uncompleted</button>
-                    </form>
-                @endif
-            </div>
-        </div>
+    <div class="task-modal">
+        @include('partials.taskPanel', compact("isMember"))
     </div>
 
 
-    <!-- Assigned Users Modal -->
-    <div id="viewUsersModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="taskTitleModal"></h2>
-                <div class="modal-actions">
-                    <a href="#" class="viewDetailsLink icon-button">
-                        <i class="fa-regular fa-file-lines"></i>
-                    </a>
-                    <button class="icon-button close-modal" id="closeViewUsersModal">
-                        <i class="fa fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <p><strong>Assigned Accounts</strong></p>
-                <ul id="usersList" class="user-list">
-                    <!-- Dynamically populated users with checklists -->
-                </ul>
-            </div>
-        </div>
-    </div>
-
-
-@if($isMember)
+    @if($isMember)
         <!-- Edit Task Modal -->
         <div id="editTaskModal" class="modal">
             <div class="modal-content">
@@ -159,7 +79,9 @@
                                       style="resize:none"></textarea>
                         </div>
 
-                        <div class="task-attribute">@if(!$isCoordinator) style="display: none;" @endif>
+                        <div class="task-attribute">@if(!$isCoordinator)
+                                style="display: none;"
+                            @endif>
                             <label for="editTaskDeadlineDate" class="form-label">Deadline</label>
                             <input type="date" class="form-control" id="editTaskDeadlineDate" name="deadline_date">
                         </div>
@@ -242,7 +164,8 @@
                     </div>
                 </div>
                 <div class="modal-body">
-                    <form id="createTaskTableForm" action="{{ route('taskTable.store', ['project' => $project->id]) }}" method="POST">
+                    <form id="createTaskTableForm" action="{{ route('taskTable.store', ['project' => $project->id]) }}"
+                          method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div class="form-group">
                             <label for="createTaskTableName" class="form-label">Task Table Name</label>
@@ -254,31 +177,4 @@
             </div>
         </div>
     @endif
-
-    <div id="commentsModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="taskTitleModal"></h2>
-                <div class="modal-actions">
-                    <a href="#" class="viewDetailsLink icon-button">
-                        <i class="fa-regular fa-file-lines"></i>
-                    </a>
-                    <button class="icon-button close-modal" id="closeCommentsModal">
-                        <i class="fa fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <p><strong>Comments</strong></p>
-                <div id="commentsContainer"></div>
-                <div class="comment-form">
-                    <form id="commentForm" method="POST" action="">
-                        @csrf
-                        <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
-                        <button type="submit">Send</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
 </section>

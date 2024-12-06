@@ -617,7 +617,18 @@ class TaskController extends Controller
             'type' => 'success',
             'text' => 'User assigned to task successfully.',
         ]);
-        return response()->json(['success' => true, 'message' => 'Account assigned to the task successfully.']);
+        // Return user details for frontend updates
+        return response()->json([
+            'success' => true,
+            'message' => 'Account assigned to the task successfully.',
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'image_path' => $user->accountImage && file_exists(public_path($user->accountImage->image))
+                    ? $user->accountImage->image
+                    : '/assets/account/defaultUser.png'
+            ]
+        ]);
 
     }
 }

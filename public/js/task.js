@@ -4,14 +4,12 @@ const pusher = new Pusher(pusherAppKey, {
     cluster: pusherCluster,
     encrypted: true,
 });
-// Main function to open task modal
-function openTaskModal(data, taskId) {
+// Main function to open task panel
+function openTaskPanel(data, taskId) {
     updateTaskDetails(data);
     handleTaskAssignees(data.task.accounts);
     updateTaskForms(taskId, data);
     handleModalVisibility(data.task.finish_date);
-    bindModalActions(taskId, data);
-    addTaskToUrl(taskId);
     initializePusher(taskId);
     populateCommentsModal(data.comments);
     populateUsersModal(taskId, data.project_members, data.task.accounts)
@@ -29,16 +27,20 @@ function closeAllModals() {
         modal.style.display = 'none';
         removeTaskFromUrl();
     });
+    document.querySelectorAll('.panel').forEach(panel => {
+        panel.style.display = 'none';
+        removeTaskFromUrl();
+    });
 }
 // Update task details in the modal
 function updateTaskDetails(data) {
     const taskTitles = document.querySelectorAll('.taskTitleModal');
-    const taskDescription = document.getElementById('taskDescriptionModal');
-    const taskStartDate = document.getElementById('taskStartDateModal');
-    const taskDeadlineDate = document.getElementById('taskDeadlineDateModal');
-    const taskFinishDate = document.getElementById('taskFinishDateModal');
-    const taskPriority = document.getElementById('taskPriorityModal');
-    const taskPosition = document.getElementById('taskPositionModal');
+    const taskDescription = document.getElementById('taskDescriptionPanel');
+    const taskStartDate = document.getElementById('taskStartDatePanel');
+    const taskDeadlineDate = document.getElementById('taskDeadlineDatePanel');
+    const taskFinishDate = document.getElementById('taskFinishDatePanel');
+    const taskPriority = document.getElementById('taskPriorityPanel');
+    const taskPosition = document.getElementById('taskPositionPanel');
     const taskEventsList = document.querySelector('.list-group');
     // Clear existing events
     taskEventsList.innerHTML = '';
@@ -89,7 +91,7 @@ function updateTaskDetails(data) {
 
 // Handle assignees section
 function handleTaskAssignees(accounts) {
-    const taskAssignees = document.getElementById('taskAssigneesModal');
+    const taskAssignees = document.getElementById('taskAssigneesPanel');
     taskAssignees.innerHTML = '';
 
     if (accounts && accounts.length > 0) {
@@ -99,6 +101,7 @@ function handleTaskAssignees(accounts) {
             img.alt = account.name;
             img.className = "round-photo";
             img.title = account.name;
+            img.setAttribute('data-user-id', account.id);
             taskAssignees.appendChild(img);
         });
     } else {
@@ -138,9 +141,17 @@ function updateTaskForms(taskId, data) {
 
 // Handle modal visibility based on task completion
 function handleModalVisibility(finishDate) {
+    const panel = document.getElementById('taskPanel');
+    const editModal = document.getElementById('editTaskModal');
+
+    document.getElementById('editTaskLink').addEventListener('click', () => {
+        panel.style.display = 'none';
+        if (editModal) editModal.style.display = 'block';
+    });
+
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markUncompletedForm = document.getElementById('markUncompletedForm');
-    const taskFinishDateWrapper = document.getElementById('taskFinishDateModal').parentElement;
+    const taskFinishDateWrapper = document.getElementById('taskFinishDatePanel').parentElement;
 
     if (finishDate) {
         if (markCompletedForm) markCompletedForm.style.display = 'none';
@@ -150,41 +161,16 @@ function handleModalVisibility(finishDate) {
         if (markUncompletedForm) markUncompletedForm.style.display = 'none';
         if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
+    panel.style.display = 'block'
+    const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const taskAssignPanel = document.getElementById('taskAssignPanel');
+    const openAssignIcon = document.getElementById('openAssignIcon');
+    taskAssignPanel.style.display = 'none';
+    closeAssignIcon.style.display='none'
+    openAssignIcon.style.display = 'block';
+
 }
 
-// Bind modal actions (view details, users, edit, comments)
-function bindModalActions(taskId, data) {
-    const modal = document.getElementById('taskDetailsModal');
-    const viewUsersModal = document.getElementById('viewUsersModal');
-    const editModal = document.getElementById('editTaskModal');
-    const commentsModal = document.getElementById('commentsModal');
-    const commentsContainer = document.getElementById('commentsContainer');
-
-    document.querySelectorAll('.viewDetailsLink').forEach(link => {
-        link.addEventListener('click', () => {
-            getTaskInformation(taskId);
-
-        });
-    });
-
-    document.getElementById('viewUsersLink').addEventListener('click', () => {
-        modal.style.display = 'none';
-        if (viewUsersModal) viewUsersModal.style.display = 'block';
-    });
-
-    document.getElementById('editTaskLink').addEventListener('click', () => {
-        modal.style.display = 'none';
-        if (editModal) editModal.style.display = 'block';
-    });
-
-    document.getElementById('commentsLink').addEventListener('click', () => {
-        modal.style.display = 'none';
-        if (commentsModal) commentsModal.style.display = 'block';
-        commentsContainer.scrollTop = commentsContainer.scrollHeight;
-    });
-    closeAllModals();
-    modal.style.display = 'block';
-}
 
 // Initialize Pusher for real-time updates
 function initializePusher(taskId) {
@@ -265,7 +251,7 @@ function getTaskInformation(taskId){
     sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
         const data = JSON.parse(this.responseText);
         if (this.status >= 200 && this.status < 300) {
-            openTaskModal(data, taskId);
+            openTaskPanel(data, taskId);
         }
         else{
             if (data.error) {
@@ -281,34 +267,32 @@ function getTaskInformation(taskId){
 function detectTaskInURL(){
     const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
     const taskId = match ? match[1] : null;
+    const panel = document.getElementById('taskPanel');
 
     if (taskId) {
-        // Open the task modal for the detected taskId
+        // Open the task panel for the detected taskId
         getTaskInformation(taskId);
+    }
+    else{
+        panel.style.display = 'none';
     }
 
 }
 document.addEventListener('DOMContentLoaded', function () {
 
-    const modal = document.getElementById('taskDetailsModal');
-    const editModal = document.getElementById('editTaskModal');
-
-    const taskLinks = document.querySelectorAll('.task-link');
+    const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
-
     const createModal = document.getElementById('createModal');
+    const editModal = document.getElementById('editTaskModal');
+    const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
-    const viewUsersModal = document.getElementById('viewUsersModal');
-    const commentsModal = document.getElementById('commentsModal');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
-    setupCloseModal('closeModal', modal);
+    setupCloseModal('closePanel', panel);
     setupCloseModal('closeEditModal', editModal);
-    setupCloseModal('closeViewUsersModal', viewUsersModal);
     setupCloseModal('closeCreateModal', createModal);
-    setupCloseModal('closeCommentsModal', commentsModal);
 
     
     document.addEventListener('keydown', function (e) {
@@ -322,6 +306,7 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             const taskId = this.dataset.id;
             getTaskInformation(taskId);
+            addTaskToUrl(taskId);
         });
     });
 
@@ -334,6 +319,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
     })
+    const toggleAssignIcon = document.getElementById('toggleAssignIcon');
+    const openAssignIcon = document.getElementById('openAssignIcon');
+    const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const taskAssignPanel = document.getElementById('taskAssignPanel');
+    // Toggle dropdown and icons
+    toggleAssignIcon.addEventListener('click', () => {
+        const isDropdownVisible = taskAssignPanel.style.display === 'block';
+
+        if (isDropdownVisible) {
+            // Hide dropdown and show "user-plus" icon
+            taskAssignPanel.style.display = 'none';
+            openAssignIcon.style.display = 'inline';
+            closeAssignIcon.style.display = 'none';
+        } else {
+            // Show dropdown and show "times" icon
+            taskAssignPanel.style.display = 'block';
+            openAssignIcon.style.display = 'none';
+            closeAssignIcon.style.display = 'inline';
+        }
+    });
 
     // Handle form submission for Create Task
     if (createTaskForm) handleFormSubmit(createTaskForm, true);
@@ -384,11 +389,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     observer.observe(commentsContainer, { childList: true });
 
-    commentsModal.addEventListener('show', () => {
+    panel.addEventListener('show', () => {
         observer.observe(commentsContainer, { childList: true });
     });
 
-    commentsModal.addEventListener('hide', () => {
+    panel.addEventListener('hide', () => {
         observer.disconnect();
     });
 
@@ -604,7 +609,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
 }
 
 function populateUsersModal(taskId, allUsers, assignedUsers) {
-    const usersList = document.getElementById('usersList');
+    const usersList = document.getElementById('taskAssignPanel');
     usersList.innerHTML = ''; // Clear previous content
 
     allUsers.forEach(user => {
@@ -643,8 +648,8 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
     });
 }
 
-function handleTaskAction(endpoint, method, payload, successMessage, errorMessage) {
-    fetch(endpoint, {
+function handleTaskAssignAction(endpoint, method, payload, successMessage, errorMessage) {
+    return fetch(endpoint, {
         method,
         headers: {
             'Content-Type': 'application/json',
@@ -658,11 +663,29 @@ function handleTaskAction(endpoint, method, payload, successMessage, errorMessag
         })
         .then(data => {
             createToastNotification(true, successMessage);
+            return data;
         })
         .catch(error => {
-            console.error(error);
             createToastNotification(false, errorMessage);
+            throw error;
         });
+}
+function addAssignedUser(account) {
+    const taskAssignees = document.getElementById('taskAssigneesPanel');
+    // Check if "No assignees" placeholder exists and remove it
+    const placeholder = taskAssignees.querySelector('p');
+    if (placeholder && placeholder.textContent === 'No assignees for this task.') {
+        placeholder.remove();
+    }
+
+    // Create a new image element for the assigned user
+    const img = document.createElement('img');
+    img.src = account.image_path;
+    img.alt = account.name;
+    img.className = "round-photo";
+    img.title = account.name;
+    img.setAttribute('data-user-id', account.id); // For identifying the user
+    taskAssignees.appendChild(img);
 }
 
 function assignUserToTask(taskId, userId) {
@@ -670,14 +693,38 @@ function assignUserToTask(taskId, userId) {
     const payload = { userId };
     const successMessage = 'User assigned successfully.';
     const errorMessage = 'Failed to assign user.';
-    handleTaskAction(endpoint, 'POST', payload, successMessage, errorMessage);
+    handleTaskAssignAction(endpoint, 'POST', payload, successMessage, errorMessage)
+        .then(data => {
+            if (data && data.user) {
+                addAssignedUser(data.user);
+            }
+        })
+        .catch(error => {
+            console.error('Error while assigning user:', error);
+        });
 }
+function removeAssignedUser(userId) {
+    const taskAssignees = document.getElementById('taskAssigneesPanel');
+    // Find the user's image by its data-user-id attribute
+    const userImg = taskAssignees.querySelector(`img[data-user-id="${userId}"]`);
 
+    if (userImg) {
+        userImg.remove();
+    }
+
+    if (taskAssignees.children.length === 0) {
+        const placeholder = document.createElement('p');
+        placeholder.textContent = 'No assignees for this task.';
+        placeholder.style.fontStyle = 'italic';
+        taskAssignees.appendChild(placeholder);
+    }
+}
 function removeUserFromTask(taskId, userId) {
     const endpoint = `/task/${taskId}/removeAccount/${userId}`;
     const successMessage = 'User removed successfully.';
     const errorMessage = 'Failed to remove user.';
-    handleTaskAction(endpoint, 'DELETE', null, successMessage, errorMessage);
+    handleTaskAssignAction(endpoint, 'DELETE', null, successMessage, errorMessage);
+    removeAssignedUser(userId);
 }
 
 function populateCommentsModal(comments) {
