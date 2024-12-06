@@ -150,7 +150,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   // Bind 'project-notification' event to the channel
   channel.bind('project-notification', function (data) {
-    console.log(data);
     // Check if the notification is for the logged-in user
     if (data.account_id === window.userId) {
       // Create a new notification item

@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Listen for the posted-message event
     channel.bind('posted-message', function (data) {
-        console.log(data);
         if (data.project_id == projectId) {
             // Add the new message to the DOM
             const newMessageHtml = `
@@ -64,7 +63,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     showValidationErrors(form, response.errors);
                 }
             } catch (e) {
-                console.log(xhr.responseText);
                 console.error('Error parsing server response.');
             }
         };

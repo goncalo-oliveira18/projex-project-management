@@ -63,13 +63,19 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     channel.bind('project-notification', function (data) {
-        // Check if the notification is for the logged-in user
+        // Check if the notification is for the authenticated user
         if (data.account_id === window.userId) {
+            const notificationDate = new Date(data.notification_date);
+            const formattedDate = new Intl.DateTimeFormat('en-US', {
+                month: 'long', // Full month name
+                day: 'numeric', // Day of the month
+                year: 'numeric' // Full year
+            }).format(notificationDate);
             // Update the notifications list dynamically
             const notificationItem = `
                 <li class="notification-item">
                     <p class="notification-description">${data.notification_description}</p>
-                    <p class="notification-date">${data.notification_date}</p>
+                    <p class="notification-date">${formattedDate}</p>
                     <div class="notification-actions">
                         <form action="/notification/${data.notification_id}/check" method="POST" class="accept-form">
                           <input type="hidden" name="_method" value="PATCH"> 

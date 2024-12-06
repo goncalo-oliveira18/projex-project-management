@@ -21,7 +21,7 @@ class Comment extends Model
     ];
 
     protected $casts = [
-        'create_date' => 'date',
+        'create_date' => 'datetime',
         'content' => 'string',
     ];
 

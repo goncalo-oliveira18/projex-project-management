@@ -501,14 +501,14 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
-        $projectEvents = $project->projectEvents()->orderBy('date', 'desc')->get();
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
 
         // Determine the date range
-        $minDate = $projectEvents->min('date');
-        $maxDate = $projectEvents->max('date');
+        $minDate = $projectEvents->min('time'); // Use 'time' for min/max
+        $maxDate = $projectEvents->max('time');
 
-        $start = $minDate ? new \DateTime($minDate) : new \DateTime();
-        $end = $maxDate ? new \DateTime($maxDate) : new \DateTime();
+        $start = $minDate ? (new \DateTime($minDate))->setTime(0, 0) : new \DateTime();
+        $end = $maxDate ? (new \DateTime($maxDate))->setTime(0, 0) : new \DateTime();
 
         // Generate the date range
         $interval = new \DateInterval('P1D'); // 1 day interval
@@ -521,7 +521,8 @@ class ProjectController extends Controller
             $eventsPerDay[] = [
                 'date' => $day,
                 'count' => $projectEvents->filter(function ($event) use ($day) {
-                    $eventDate = (new \DateTime($event->date))->format('Y-m-d');
+                    // Group by date (ignoring time)
+                    $eventDate = (new \DateTime($event->time))->format('Y-m-d');
                     return $eventDate === $day;
                 })->count(),
             ];

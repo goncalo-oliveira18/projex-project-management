@@ -76,7 +76,7 @@
                     @foreach($notifications as $notification)
                         <li class="notification-item">
                             <p class="notification-description">{{ $notification->description()}}</p>
-                            <p class="notification-date">{{ $notification->create_date->format('F j, Y') }}</p>
+                            <p class="notification-date">{{ $notification->create_date->format('d M Y') }}</p>
                             <div class="notification-actions">
                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST">
                                     @csrf

@@ -15,8 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function fetchCities(countryId, saveOldCity) {
         const cityIdInput = document.getElementById('cityId');
-        console.log("Fetching cities for countryId: ", countryId);
-        console.log(cityIdInput.value);
         let selectedCityId = null;
         if (saveOldCity) selectedCityId = cityIdInput.value;
         citySelect.innerHTML = '<option value="">Select a city</option>';
@@ -43,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 citySelect.disabled = false;
                 if (selectedCityId) {
-                    console.log("selected city id: ", selectedCityId);
                     citySelect.value = selectedCityId;
                 } else {
                     citySelect.value = "default";
@@ -65,8 +62,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const selectedCountryId = countrySelect.value || countrySelect.oldvalue;
     if (selectedCountryId) {
-        console.log("selected country id: ", selectedCountryId);
-        console.log("user country id: ", userCountry);
         fetchCities(selectedCountryId, selectedCountryId === userCountry.value);
     }
 

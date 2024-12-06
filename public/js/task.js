@@ -651,6 +651,16 @@ function populateCommentsModal(comments) {
 
     if (comments.length > 0) {
         comments.forEach(comment => {
+            const notificationDate = new Date(comment.create_date); // Example date string
+
+            const formattedDate = notificationDate.toLocaleString('en-GB', {
+                day: '2-digit',        // Day with leading zero
+                month: 'short',        // Abbreviated month
+                year: 'numeric',       // Full year
+                hour: '2-digit',       // 24-hour format
+                minute: '2-digit',     // Minute with leading zeros
+                hour12: false          // Ensure 24-hour time format
+            }).replace(',', '');
             const commentSection = document.createElement('section');
             commentSection.className = 'message-item';
 
@@ -674,7 +684,7 @@ function populateCommentsModal(comments) {
 
             const dateP = document.createElement('p');
             dateP.className = 'message-date';
-            dateP.textContent = new Date(comment.create_date).toLocaleString();
+            dateP.textContent = formattedDate;
 
             headerDiv.appendChild(accountInfoDiv);
             headerDiv.appendChild(dateP);
