@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-
+use Illuminate\Support\Facades\Log;
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -27,27 +27,37 @@ class Account extends Authenticatable implements CanResetPassword
             }
     
             //e coordenadores?
-            
+            $tasks = $user->tasks()->get(); // Busca as tarefas associadas ao usuário
+            Log::info("Tasks retrieved for user {$user->id}: " . $tasks->count());
             $projectsAsMember = $user->projects()->get();
             foreach ($projectsAsMember as $project) {
                 $project->members()->detach($user->id);
-                $project->members()->attach($unknownUser->id, [
-                    'is_favourite' => false,
-                ]);
+
+                $isAlreadyMember = $project->members()->wherePivot('account', $unknownUser->id)->exists();
+                if (!$isAlreadyMember) {
+                    $project->members()->attach($unknownUser->id, [
+                        'is_favourite' => false,
+                    ]);
+                }
             }
     
             // Atualiza as tarefas associadas a esse usuário
-            $tasks = $user->tasks()->get(); // Busca as tarefas associadas ao usuário
-    
-            foreach ($tasks as $task) {
-                // Remove a associação da conta atual
-                $task->accounts()->detach($user->id);
-    
-                // Reassocia o "unknownUser" se necessário
-                $task->accounts()->attach($unknownUser->id);
-            }
-    
             
+
+            foreach ($tasks as $task) {
+                Log::info("Syncing task {$task->id} for unknown user {$unknownUser->id}");
+                $task->accounts()->sync([$unknownUser->id]);
+                Log::info("Task {$task->id} synced successfully");
+            }
+
+            ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
+    
+            $comments = $user->comments()->get(); // Busca os comentários associados ao usuário
+            foreach ($comments as $comment) {
+                Log::info("Reassigning comment {$comment->id} to unknown user {$unknownUser->id}");
+                $comment->update(['account' => $unknownUser->id]); // Substitui pelo unknown user
+                Log::info("Comment {$comment->id} reassigned successfully.");
+            }
         });
     }
 
