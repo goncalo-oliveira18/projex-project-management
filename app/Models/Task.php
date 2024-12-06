@@ -13,6 +13,24 @@ enum Priority: string {
 
 class Task extends Model
 {
+    public static function boot()
+    {
+        parent::boot();
+
+        static::saving(function ($task) {
+            // Impedir que o evento seja disparado se necessário
+            if (app()->runningInConsole()) {
+                return false;
+            }
+        });
+
+        static::updating(function ($task) {
+            // Impedir que o evento seja disparado se necessário
+            if (app()->runningInConsole()) {
+                return false;
+            }
+        });
+    }
     use HasFactory;
     public $timestamps = false;
 

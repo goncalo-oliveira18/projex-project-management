@@ -152,13 +152,7 @@
                                     <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
                                 </form>
 
-                                <form action="{{ route('admin.users.delete', $user->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">
-                                        <i class="fas fa-trash-alt"></i> Delete
-                                    </button>
-                                </form>
+                                
                                 @endif
                                 @if (!$user->admin)
                                 <form action="{{ url('/admin/block', $blocked_user->id) }}" method="POST" style="display:inline;">
@@ -167,6 +161,15 @@
                                         <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
 
                                 @endif
+                                </form>
+                                @if (!$user->admin)
+                                <form action="{{ route('admin.users.delete', $user->id) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="iconB" onclick="return confirm('Are you sure you want to delete this user?')">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                    @endif
                                 </form>
 
                                 <!-- Botão para Deletar Usuário -->
