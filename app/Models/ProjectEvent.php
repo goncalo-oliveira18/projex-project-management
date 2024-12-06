@@ -100,5 +100,10 @@ class ProjectEvent extends Model
                 return "An event occurred for task \"$taskName\".";
         }
     }
+    public function type(): string
+    {
+        $type = $this->event_type->name ?? 'Unknown';
+        return "$type";
+    }
 
 }

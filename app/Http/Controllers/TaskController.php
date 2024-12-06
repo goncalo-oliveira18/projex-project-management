@@ -71,6 +71,7 @@ class TaskController extends Controller
                 'account_in_description' => $projectEvent->accountInDescription(),
                 'description' => $projectEvent->description(),
                 'time' =>$projectEvent->time,
+                'type' =>$projectEvent->type(),
             ];
         });
         return response()->json([

@@ -19,51 +19,51 @@
                     <i class="fa fa-times"></i>
                 </button>
             </div>
+            <p class="taskPriority High"><span id="taskPriorityPanel">High</span></p>
+            <p class="startDate date"><strong>Start Date:</strong> <span id="taskStartDatePanel"></span></p>
         </div>
         <div class="panel-body">
             <!-- Task Details Section -->
-            <section>
-                <p><strong>Description:</strong> <span id="taskDescriptionPanel"></span></p>
-                <p><strong>Start Date:</strong> <span id="taskStartDatePanel"></span></p>
-                <p><strong>Deadline Date:</strong> <span id="taskDeadlineDatePanel"></span></p>
-                <p><strong>Finish Date:</strong> <span id="taskFinishDatePanel"></span></p>
-                <p><strong>Priority:</strong> <span id="taskPriorityPanel"></span></p>
-                <p><strong>Position:</strong> <span id="taskPositionPanel"></span></p>
+            <section id="details">
+                <p class="description"><span id="taskDescriptionPanel"></span></p>
+                <p class="date"><strong>Deadline Date:</strong> <span id="taskDeadlineDatePanel"></span></p>
+                <p class="date"><strong>Finish Date:</strong> <span id="taskFinishDatePanel"></span></p>
             </section>
 
             <!-- Assignees Section -->
-            <section>
-                <p>
-                    <strong>Assignees:</strong>
-                    <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
+            <section id="panel-right">
+                <section id="assignees">
+                    <p>
+                        <strong>Assignees:</strong>
+                        <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
                                 <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                 <i class="fa fa-times hidden" id="closeAssignIcon"></i>
-                    </span>
-                </p>
-                <div id="taskAssigneesPanel" class="assignees-list">
-                </div>
-                @if($isMember)
-                    <div id="taskAssignDropdown" class="dropdown-container">
-                        <div id="taskAssignPanel" class="usersList">
-                        </div>
-                    </div>
-                @endif
-                @if($isMember)
-                    <form id="markCompletedForm" action="" method="POST" style="display:inline;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        @method('PATCH')
-                        <button type="submit" class="btn btn-success">Mark as Completed</button>
-                    </form>
-                    <form id="markUncompletedForm" action="" method="POST" style="display:inline;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        @method('PATCH')
-                        <button type="submit" class="btn btn-success">Mark as Uncompleted</button>
-                    </form>
-                @endif
+                        </span>
+                    </p>
+                    <div id="taskAssigneesPanel" class="assignees-list"></div>
+                    @if($isMember)
+                        <ul id="taskAssignPanel" class="usersList">
+                        </ul>
+                    @endif
+                </section>
+                <section id="button-complete">
+                    @if($isMember)
+                        <form id="markCompletedForm" action="" method="POST" style="display:inline;">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            @method('PATCH')
+                            <button type="submit" class="btn btn-success">Mark as Completed</button>
+                        </form>
+                        <form id="markUncompletedForm" action="" method="POST" style="display:inline;">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            @method('PATCH')
+                            <button type="submit" class="btn btn-success">Mark as Uncompleted</button>
+                        </form>
+                    @endif
+                </section>
             </section>
 
             <!-- Task Events Section -->
-            <section>
+            <section id="events">
                 <p><strong>Task Events:</strong></p>
                 <ul class="list-group">
                     <!-- Dynamically populated -->
@@ -71,7 +71,7 @@
             </section>
 
             <!-- Comments Section -->
-            <section>
+            <section id="comments">
                 <p><strong>Comments</strong></p>
                 <div id="commentsContainer"></div>
                 <div class="comment-form">

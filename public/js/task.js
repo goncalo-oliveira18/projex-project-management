@@ -40,7 +40,6 @@ function updateTaskDetails(data) {
     const taskDeadlineDate = document.getElementById('taskDeadlineDatePanel');
     const taskFinishDate = document.getElementById('taskFinishDatePanel');
     const taskPriority = document.getElementById('taskPriorityPanel');
-    const taskPosition = document.getElementById('taskPositionPanel');
     const taskEventsList = document.querySelector('.list-group');
     // Clear existing events
     taskEventsList.innerHTML = '';
@@ -54,7 +53,7 @@ function updateTaskDetails(data) {
     taskDeadlineDate.textContent = data.task.deadline_date || 'N/A';
     taskFinishDate.textContent = data.task.finish_date || 'N/A';
     taskPriority.textContent = data.task.priority;
-    taskPosition.textContent = data.task.position;
+    taskPriority.parentElement.classList = `taskPriority ${data.task.priority}`
 
     // Populate task events
     data.project_events.forEach(event => {
@@ -68,6 +67,30 @@ function updateTaskDetails(data) {
             year: 'numeric'
         });
 
+        const eventType = document.createElement('span');
+        eventType.classList = `event-icon`;
+
+        console.log(event.type)
+        if (event.type === 'Task_Assigned') {
+            eventType.innerHTML = '<i class="fa fa-arrow-right"></i>';
+        }
+        else if (event.type === 'Task_Unassigned') {
+            eventType.innerHTML = '<i class="fa fa-arrow-left"></i>';
+        }
+        else if (event.type === 'Task_Created') {
+            eventType.innerHTML = '<i class="fa fa-plus"></i>';
+        }
+        else if (event.type === 'Task_Completed') {
+            eventType.innerHTML = '<i class="fa fa-check"></i>';
+        }
+        else if (event.type === 'Task_Deactivated') {
+            eventType.innerHTML = '<i class="fa fa-trash"></i>';
+        }
+        else {
+            eventType.innerHTML = '<i class="fa fa-calendar"></i>';
+        }
+
+
         const eventAccount = document.createElement('span');
         eventAccount.textContent = event.account_in_description;
         eventAccount.style.cursor = 'pointer';
@@ -79,6 +102,7 @@ function updateTaskDetails(data) {
         const eventDescription = document.createTextNode(` ${event.description}`);
 
         // Append elements to the list item
+        eventItem.appendChild(eventType);
         eventItem.appendChild(eventDate);
         eventItem.appendChild(document.createTextNode(' ')); // Space between date and account
         eventItem.appendChild(eventAccount);
@@ -167,7 +191,7 @@ function handleModalVisibility(finishDate) {
     const openAssignIcon = document.getElementById('openAssignIcon');
     taskAssignPanel.style.display = 'none';
     closeAssignIcon.style.display='none'
-    openAssignIcon.style.display = 'block';
+    openAssignIcon.style.display = 'inline';
 
 }
 
