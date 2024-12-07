@@ -9,6 +9,14 @@
             <div class="suggestions-header">
                 <h2>Project Suggestions</h2>
             </div>
+            <div class="priority-slider-container">
+                <label for="priority-slider" class="priority-label">Adjust Prioritization:</label>
+                <input type="range" id="priority-slider" min="0" max="100" value="50">
+                <div class="priority-indicator">
+                    <span>Deadline Focus</span>
+                    <span>Priority Focus</span>
+                </div>
+            </div>
             <div class="suggestions-details">
                 @include('partials.tasksPrioritization', ['assignedTasks' => $assignedTasks])
             </div>

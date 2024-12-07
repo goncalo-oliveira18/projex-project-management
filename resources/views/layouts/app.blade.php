@@ -70,7 +70,7 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline') && !Request::is('project/*/suggestions'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
@@ -86,6 +86,9 @@
         @endif
         @if (Request::is('project/*/forum') )
             <script src="{{ asset('js/forum.js') }}" defer></script>
+        @endif
+        @if (Request::is('project/*/suggestions') )
+            <script src="{{ asset('js/projectSuggestions.js') }}" defer></script>
         @endif
 
     </head>
