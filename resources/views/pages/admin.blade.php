@@ -99,13 +99,7 @@
                                             <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
                                         </form>
 
-                                                                                <form action="{{ route('admin.users.delete', $user->id) }}" method="POST" style="display:inline;">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">
-                                                <i class="fas fa-trash-alt"></i> Delete
-                                            </button>
-                                        </form>
+                                        
                                     @endif
                                     @if (!$user->admin)
                                     <form action="{{ url('/admin/block', $user->id) }}" method="POST" style="display:inline;">
@@ -116,6 +110,14 @@
                                         @else
                                             <button type="submit" class="iconB"><i class="fas fa-lock"></i> Block</button>
                                         @endif
+                                    </form>
+                                    @endif
+
+                                    @if (!$user->admin)
+                                    <form action="{{ route('admin.users.delete', $user->id) }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="iconB"><i class="fas fa-trash-alt"></i> Delete</button>
                                     </form>
                                     @endif
                                 </td>
