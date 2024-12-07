@@ -2185,3 +2185,61 @@ form button.btn-manage-members{
     font-size: 1rem;
   }
 }
+/* Suggestions Section */
+#suggestions-content {
+  margin-top: 2rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#suggestions-content strong {
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+#suggestions-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+#suggestions-content li {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+#suggestions-content li:last-child {
+  margin-bottom: 0;
+}
+
+
+#suggestions-content li::before {
+  content: "•";
+  color: var(--primary);
+  font-size: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  #suggestions-content {
+    padding: 1rem;
+  }
+
+  #suggestions-content strong {
+    font-size: 1rem;
+  }
+
+  #suggestions-content ul {
+    margin-top: 0.5rem;
+  }
+
+  #suggestions-content li {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}

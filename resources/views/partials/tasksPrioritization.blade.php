@@ -16,15 +16,21 @@
             <tbody>
             @foreach($assignedTasks as $index => $task)
                 <tr class="task-prioritization-item" data-task-id="{{ $task->id }}">
-                    <td>{{ $index }}</td> <!-- Row Number -->
+                    <td>{{ $index + 1 }}</td> <!-- Row Number -->
                     <td>
                         <a href="{{ route('project.task.show', ['project' => $project->id, 'task' => $task->id]) }}" class="task-link">
                             {{ $task->name }}
                         </a>
                     </td>
                     <td>{{ $task->description }}</td>
-                    <td>{{ $task->start_date }}</td>
-                    <td>{{ $task->deadline_date }}</td>
+                    <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td>
+                        @if($task->deadline_date)
+                            {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
+                        @else
+                            N/A
+                        @endif
+                    </td>
                     <td>
                         @if($task->priority->value === 'High')
                             <i class="fa-solid fa-flag priority-high"></i> High

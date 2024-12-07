@@ -601,7 +601,7 @@ class ProjectController extends Controller
         );
         $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
         $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
-
+        $assignedTasks = $assignedTasks->values();
         return view('pages.taskManagement', compact('project', 'assignedTasks', 'taskSortWeight', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
     }
     /*

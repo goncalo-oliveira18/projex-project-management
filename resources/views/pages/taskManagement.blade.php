@@ -7,6 +7,10 @@
                 <h2>Project Suggestions</h2>
                 <p class="page-description">This page helps you prioritize tasks for your project based on deadlines and priority levels. Adjust the slider to fine-tune task importance.</p>
             </div>
+            <div class="suggestions-feedback">
+                <h3>Suggestions</h3>
+                <p id="suggestions-content">Adjust the slider to see recommendations for prioritizing tasks.</p>
+            </div>
             <div class="priority-slider-container">
                 <label for="priority-slider" class="priority-label">Adjust Prioritization:</label>
                 <div class="priority-slider-wrapper">
