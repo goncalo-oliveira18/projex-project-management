@@ -2,20 +2,18 @@
 
 @section('content')
     <section id="suggestions-page">
-        <div class="header-bar">
-            <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
-        </div>
         <div class="suggestions-container">
             <div class="suggestions-header">
                 <h2>Project Suggestions</h2>
+                <p class="page-description">This page helps you prioritize tasks for your project based on deadlines and priority levels. Adjust the slider to fine-tune task importance.</p>
             </div>
             <div class="priority-slider-container">
                 <label for="priority-slider" class="priority-label">Adjust Prioritization:</label>
-                <input type="range" id="priority-slider" min="0" max="100" value="{{ $taskSortWeight }}" data-project-id="{{ $project->id }}">
-                @csrf
-                <div class="priority-indicator">
-                    <span>Deadline Focus</span>
-                    <span>Priority Focus</span>
+                <div class="priority-slider-wrapper">
+                    <span class="priority-indicator">Deadline Focus</span>
+                    <input type="range" id="priority-slider" min="0" max="100" value="{{ $taskSortWeight }}" data-project-id="{{ $project->id }}">
+                    @csrf
+                    <span class="priority-indicator">Priority Focus</span>
                 </div>
             </div>
             <div class="suggestions-details">

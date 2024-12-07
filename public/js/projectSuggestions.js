@@ -10,8 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(saveTimeout);
         const sliderValue = slider.value;
 
-        // Fetch the task data from the table rows)
-        const tasks = Array.from(tableBody.querySelectorAll('tr')).map(row => {
+        // Fetch the task data from the table rows
+        const tasks = Array.from(tableBody.querySelectorAll('tr'))
+            .filter(row => !row.classList.contains('summary-row'))
+            .map(row => {
             const deadlineText = row.children[3].textContent.trim();
             const priorityText = row.children[4].textContent.trim();
             const priorityMap = {
@@ -47,16 +49,27 @@ document.addEventListener('DOMContentLoaded', () => {
             return scoreB - scoreA;
         });
 
+        // Extract the summary row HTML
+        const summaryRow = tableBody.querySelector('.summary-row');
+        const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
+
         // Rebuild the table rows based on the sorted order
-        tableBody.innerHTML = tasks.map(task => `
+        const taskRowsHTML = tasks.map(task => `
             <tr class="task-prioritization-item">
                 <td>${task.name}</td>
                 <td>${task.description}</td>
                 <td>${task.startDate.toISOString().split('T')[0]}</td>
                 <td>${task.deadline ? task.deadline.toISOString().split('T')[0] : 'N/A'}</td>
-                <td>${task.priority === 3 ? 'High' : task.priority === 2 ? 'Medium' : 'Low'}</td>
+                <td>
+                    ${task.priority === 3 ? ' <i class="fa-solid fa-flag priority-high"></i>  High'
+                    : task.priority === 2 ? ' <i class="fa-solid fa-flag priority-medium"></i> Medium'
+                    : ' <i class="fa-solid fa-flag priority-low"></i> Low'}
+                </td>
             </tr>
         `).join('');
+
+        // Update the table body: add task rows and reappend the summary row
+        tableBody.innerHTML = taskRowsHTML + summaryHTML;
 
         // Delay saving the value of the slider by 1 second after the last input
         saveTimeout = setTimeout(() => {
