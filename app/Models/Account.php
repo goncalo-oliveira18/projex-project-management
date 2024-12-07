@@ -9,6 +9,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
+
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -26,33 +28,36 @@ class Account extends Authenticatable implements CanResetPassword
                 throw new \Exception('Unknown user not found. Please create it first.');
             }
     
-            //e coordenadores?
-            $comments = $user->comments()->get();
-            $projectsAsMember = $user->projects()->get();
-            $forumMessages = $user->forumMessages()->get();
-            foreach ($projectsAsMember as $project) {
-                $project->members()->detach($user->id);
+            DB::transaction(function () use ($user, $unknownUser) {
+                // Desabilitar triggers
+                DB::statement('ALTER TABLE project_member DISABLE TRIGGER delete_project_member;');
+                DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_membership_in_project;');
 
-                $isAlreadyMember = $project->members()->wherePivot('account', $unknownUser->id)->exists();
-                if (!$isAlreadyMember) {
-                    $project->members()->attach($unknownUser->id, [
-                        'is_favourite' => false,
-                    ]);
+                
+    
+                // Atualizar projetos
+                $projectsAsMember = $user->projects()->get();
+                foreach ($projectsAsMember as $project) {
+                    $project->members()->syncWithoutDetaching([$unknownUser->id => ['is_favourite' => false]]);
+                    $project->members()->detach($user->id);
                 }
-            }
     
-            // Atualiza as tarefas associadas a esse usuário
-
-            ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
+                // Atualizar tarefas associadas ao usuário
+                $user->tasks()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
     
-             // Busca os comentários associados ao usuário
-            foreach ($comments as $comment) {
-                $comment->update(['account' => $unknownUser->id]); // Substitui pelo unknown user
-            }
-
-            foreach ($forumMessages as $message) {
-                $message->update(['account' => $unknownUser->id]); // Substitui pelo unknown user
-            }
+                // Atualizar eventos de projeto
+                ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
+    
+                // Atualizar comentários
+                $user->comments()->update(['account' => $unknownUser->id]);
+    
+                // Atualizar mensagens de fórum
+                $user->forumMessages()->update(['account' => $unknownUser->id]);
+    
+                // Reativar triggers
+                DB::statement('ALTER TABLE project_member ENABLE TRIGGER delete_project_member;');
+                DB::statement('ALTER TABLE account_task ENABLE TRIGGER check_account_membership_in_project;');
+            });
         });
     }
 

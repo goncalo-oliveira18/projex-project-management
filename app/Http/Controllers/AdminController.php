@@ -153,33 +153,6 @@ class AdminController extends Controller
             return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
         }
 
-        DB::transaction(function () use ($user) {
-            $unknownUser = Account::where('email', 'unknown@example.com')->first();
-    
-            if (!$unknownUser) {
-                $unknownUser = Account::create([
-                    'name' => 'Unknown',
-                    'email' => 'unknown@example.com',
-                    'password' => bcrypt('defaultpassword'), // Caso o "Unknown" não exista
-                ]);
-            }
-
-        foreach ($user->tasks as $task) {
-            
-            try {
-                
-                $validatedData = [
-                    'account' => $unknownUser->id, 
-                    
-                ];
-
-                $this->update($task->id, $validatedData);
-            } catch (\Exception $e) {
-                Log::error('Error updating task during user deletion: ' . $e->getMessage());
-            }
-        }
-        });
-
         $user->delete();
 
         return redirect()->route('admin.users')->with('success', 'User deleted and tasks reassigned.');
