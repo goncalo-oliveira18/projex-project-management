@@ -42,8 +42,15 @@ class Account extends Authenticatable implements CanResetPassword
                     $project->members()->detach($user->id);
                 }
     
-                // Atualizar tarefas associadas ao usuário
-                $user->tasks()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
+                
+                $user->tasks()->each(function ($task) use ($unknownUser) {
+                    // Verifica se o "usuário desconhecido" já está associado à tarefa
+                    if (!$task->accounts->contains($unknownUser->id)) {
+                        // Adiciona o "usuário desconhecido" à tarefa
+                        $task->accounts()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
+                    }
+                    
+                });
     
                 // Atualizar eventos de projeto
                 ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);

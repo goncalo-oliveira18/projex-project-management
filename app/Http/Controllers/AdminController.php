@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\ProjectController;
+
 
 class AdminController extends Controller
 {
@@ -141,9 +143,47 @@ class AdminController extends Controller
         $message = $user->blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
         return redirect()->back()->with('success', $message);
-    }    
+    } 
+    
+    public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
+    {
+        try {
+            $project = Project::findOrFail($projectId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return redirect()->back()->with('error', 'The requested project could not be found');
+        }
+        try {
+            $newCoordinator = Account::findOrFail($newCoordinatorId);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested account could not be found.',
+            ]);
+            return redirect()->back()->with('error', 'The requested account could not be found');
+        }
+        try {
+            $this->authorize('changeCoordinator', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back()->with('error', 'Failed changing project coordinator');
+        }
+        $project->update(['project_coordinator_id' => $newCoordinator->id]);
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Project coordinator changed successfully.',
+        ]);
+        return redirect()->back()->with('success', 'Project coordinator changed successfully');
+    }
 
-    public function delete($id)
+    public function delete(Request $request, $id)
     {     
 
         $user = Account::findOrFail($id);
@@ -152,6 +192,28 @@ class AdminController extends Controller
         if ($user->email === 'unknown@example.com') {
             return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
         }
+        $unknownUser = Account::where('email', 'unknown@example.com')->first(); 
+
+        $projects = Project::where('project_coordinator_id', $user->id)->get();
+    
+    // Caso o usuário seja coordenador de algum projeto, atribuir um novo coordenador
+    foreach ($projects as $project) {
+        // Aqui você pode determinar como escolher o novo coordenador, por exemplo, atribuindo o primeiro usuário disponível ou solicitando ao administrador.
+        // Para este exemplo, vamos pegar o primeiro usuário que não seja o coordenador atual.
+        $newCoordinator = Account::where('id', '!=', $user->id)->first(); // Substitua conforme a lógica do seu sistema
+        
+        // Se um novo coordenador foi encontrado, atribui-lo ao projeto
+        if ($newCoordinator) {
+            $this->changeCoordinator($request, $project->id, $newCoordinator->id);
+        } else {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'No available coordinator to replace.',
+            ]);
+            return redirect()->back()->with('error', 'No available coordinator to replace');
+        }
+    }
+        
 
         $user->delete();
 
