@@ -136,6 +136,7 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
     Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('search.projects.ajax');
+    Route::delete('/admin/users/{id}/delete', [AdminController::class, 'delete'])->name('admin.users.delete');
     
     //Route::get('/admin/projects', [AdminController::class, 'searchProjects'])->name('admin.projects.search');
 

@@ -576,6 +576,15 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+
+        if ($user->email === 'unknown@example.com') {
+            return response()->json([
+                'error' => [
+                    'text' => ['The user "unknown" cannot be assigned to a task.'],
+                ]
+            ], 422);
+        }
+        
         $taskTable = $task->taskTable;
         $project=$taskTable->getProject;
         $project_members= $project->members()->pluck('id')->toArray();

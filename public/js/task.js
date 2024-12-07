@@ -573,6 +573,11 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
     usersList.innerHTML = ''; // Clear previous content
 
     allUsers.forEach(user => {
+        //Unkown user cannot be assigned
+        if (user.email === 'unknown@example.com') {
+            return; // Ignora a iteração se o usuário for "unknown"
+        }
+
         const listItem = document.createElement('li');
         listItem.className = 'user-item';
 
