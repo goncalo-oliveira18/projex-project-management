@@ -16,57 +16,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Account extends Authenticatable implements CanResetPassword
 {
-    protected static function boot()
-    {
-        parent::boot();
-    
-        static::deleting(function ($user) {
-            // Encontra o usuário genérico "unknown"
-            $unknownUser = Account::where('email', 'unknown@example.com')->first();
-    
-            if (!$unknownUser) {
-                throw new \Exception('Unknown user not found. Please create it first.');
-            }
-    
-            DB::transaction(function () use ($user, $unknownUser) {
-                // Desabilitar triggers
-                DB::statement('ALTER TABLE project_member DISABLE TRIGGER delete_project_member;');
-                DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_membership_in_project;');
-                DB::statement('ALTER TABLE account_task DISABLE TRIGGER notify_task_assigned;');
-                DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_assigned_once;');
-                
-                // Atualizar projetos
-                $projectsAsMember = $user->projects()->get();
-                foreach ($projectsAsMember as $project) {
-                    $project->members()->syncWithoutDetaching([$unknownUser->id => ['is_favourite' => false]]);
-                    $project->members()->detach($user->id);
-                }
-                
-                
-                $user->tasks()->each(function ($task) use ($unknownUser) {
-                    if (!$task->accounts->contains($unknownUser->id)) {
-                        $task->accounts()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
-                    }
-                    
-                });
-    
-                // Atualizar eventos de projeto
-                ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
-    
-                // Atualizar comentários
-                $user->comments()->update(['account' => $unknownUser->id]);
-    
-                // Atualizar mensagens de fórum
-                $user->forumMessages()->update(['account' => $unknownUser->id]);
-    
-                // Reativar triggers
-                DB::statement('ALTER TABLE account_task ENABLE TRIGGER notify_task_assigned;');
-                DB::statement('ALTER TABLE project_member ENABLE TRIGGER delete_project_member;');
-                DB::statement('ALTER TABLE account_task ENABLE TRIGGER check_account_membership_in_project;');
-            });
-        });
-    }
-
     use HasApiTokens, HasFactory, Notifiable;
 
     // Don't add create and update timestamps in database.
