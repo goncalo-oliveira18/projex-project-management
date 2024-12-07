@@ -196,23 +196,23 @@ class AdminController extends Controller
 
         $projects = Project::where('project_coordinator_id', $user->id)->get();
     
-    // Caso o usuário seja coordenador de algum projeto, atribuir um novo coordenador
-    foreach ($projects as $project) {
-        // Aqui você pode determinar como escolher o novo coordenador, por exemplo, atribuindo o primeiro usuário disponível ou solicitando ao administrador.
-        // Para este exemplo, vamos pegar o primeiro usuário que não seja o coordenador atual.
-        $newCoordinator = Account::where('id', '!=', $user->id)->first(); // Substitua conforme a lógica do seu sistema
-        
-        // Se um novo coordenador foi encontrado, atribui-lo ao projeto
-        if ($newCoordinator) {
-            $this->changeCoordinator($request, $project->id, $newCoordinator->id);
-        } else {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'No available coordinator to replace.',
-            ]);
-            return redirect()->back()->with('error', 'No available coordinator to replace');
+        // Caso o usuário seja coordenador de algum projeto, atribuir um novo coordenador
+        foreach ($projects as $project) {
+            // Aqui você pode determinar como escolher o novo coordenador, por exemplo, atribuindo o primeiro usuário disponível ou solicitando ao administrador.
+            // Para este exemplo, vamos pegar o primeiro usuário que não seja o coordenador atual.
+            $newCoordinator = Account::where('id', '!=', $user->id)->first(); // Substitua conforme a lógica do seu sistema
+            
+            // Se um novo coordenador foi encontrado, atribui-lo ao projeto
+            if ($newCoordinator) {
+                $this->changeCoordinator($request, $project->id, $newCoordinator->id);
+            } else {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'No available coordinator to replace.',
+                ]);
+                return redirect()->back()->with('error', 'No available coordinator to replace');
+            }
         }
-    }
         
 
         $user->delete();

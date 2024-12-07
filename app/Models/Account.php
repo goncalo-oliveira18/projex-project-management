@@ -32,21 +32,19 @@ class Account extends Authenticatable implements CanResetPassword
                 // Desabilitar triggers
                 DB::statement('ALTER TABLE project_member DISABLE TRIGGER delete_project_member;');
                 DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_membership_in_project;');
-
+                DB::statement('ALTER TABLE account_task DISABLE TRIGGER notify_task_assigned;');
+                DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_assigned_once;');
                 
-    
                 // Atualizar projetos
                 $projectsAsMember = $user->projects()->get();
                 foreach ($projectsAsMember as $project) {
                     $project->members()->syncWithoutDetaching([$unknownUser->id => ['is_favourite' => false]]);
                     $project->members()->detach($user->id);
                 }
-    
+                
                 
                 $user->tasks()->each(function ($task) use ($unknownUser) {
-                    // Verifica se o "usuário desconhecido" já está associado à tarefa
                     if (!$task->accounts->contains($unknownUser->id)) {
-                        // Adiciona o "usuário desconhecido" à tarefa
                         $task->accounts()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
                     }
                     
@@ -62,6 +60,7 @@ class Account extends Authenticatable implements CanResetPassword
                 $user->forumMessages()->update(['account' => $unknownUser->id]);
     
                 // Reativar triggers
+                DB::statement('ALTER TABLE account_task ENABLE TRIGGER notify_task_assigned;');
                 DB::statement('ALTER TABLE project_member ENABLE TRIGGER delete_project_member;');
                 DB::statement('ALTER TABLE account_task ENABLE TRIGGER check_account_membership_in_project;');
             });
