@@ -14,17 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const tasks = Array.from(tableBody.querySelectorAll('tr'))
             .filter(row => !row.classList.contains('summary-row'))
             .map(row => {
-            const deadlineText = row.children[3].textContent.trim();
-            const priorityText = row.children[4].textContent.trim();
+            const deadlineText = row.children[4].textContent.trim();
+            const priorityText = row.children[5].textContent.trim();
             const priorityMap = {
                 'High': 3,
                 'Medium': 2,
                 'Low': 1
             };
             return {
-                name: row.children[0].textContent.trim(),
-                description: row.children[1].textContent.trim(),
-                startDate: new Date(row.children[2].textContent.trim()),
+                id: row.dataset.taskId,
+                name: row.children[1].textContent.trim(),
+                description: row.children[2].textContent.trim(),
+                startDate: new Date(row.children[3].textContent.trim()),
                 deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
                 priority: priorityMap[priorityText] || 0 // Default to 0 if not found
             };
@@ -52,11 +53,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // Extract the summary row HTML
         const summaryRow = tableBody.querySelector('.summary-row');
         const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
+        const projectId = slider.dataset.projectId;
 
         // Rebuild the table rows based on the sorted order
-        const taskRowsHTML = tasks.map(task => `
-            <tr class="task-prioritization-item">
-                <td>${task.name}</td>
+        const taskRowsHTML = tasks.map((task, index) => `
+              <tr class="task-prioritization-item" data-task-id="${task.id}">
+                <td>${index + 1}</td>
+                <td>
+                            <a href="/project/${projectId}/task/${task.id}" class="task-link">
+                ${task.name}
+            </a>
+                </td>
                 <td>${task.description}</td>
                 <td>${task.startDate.toISOString().split('T')[0]}</td>
                 <td>${task.deadline ? task.deadline.toISOString().split('T')[0] : 'N/A'}</td>
@@ -74,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Delay saving the value of the slider by 1 second after the last input
         saveTimeout = setTimeout(() => {
             const sliderValue = slider.value;
-            const projectId = slider.dataset.projectId;
 
             fetch(`/project/${projectId}/update-slider-value`, {
                 method: 'POST',

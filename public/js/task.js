@@ -70,7 +70,6 @@ function updateTaskDetails(data) {
         const eventType = document.createElement('span');
         eventType.classList = `event-icon`;
 
-        console.log(event.type)
         if (event.type === 'Task_Assigned') {
             eventType.innerHTML = '<i class="fa fa-arrow-right"></i>';
         }

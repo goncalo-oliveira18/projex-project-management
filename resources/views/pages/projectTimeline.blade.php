@@ -13,7 +13,7 @@
                 {!! $chart->render() !!}
             </div>
             <div class="timeline-details">
-                @include('partials.projectEvents', ['projectEvents' => $projectEvents])
+                @include('partials.projectEvents', compact('projectEvents', 'project'))
             </div>
         </div>
     </section>

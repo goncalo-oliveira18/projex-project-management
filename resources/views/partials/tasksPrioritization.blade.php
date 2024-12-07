@@ -5,6 +5,7 @@
         <table id="tasks-prioritization-table">
             <thead>
             <tr>
+                <th>#</th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Start Date</th>
@@ -13,12 +14,17 @@
             </tr>
             </thead>
             <tbody>
-            @foreach($assignedTasks as $task)
-                <tr class="task-prioritization-item">
-                    <td>{{$task->name}}</td>
-                    <td>{{$task->description}}</td>
-                    <td>{{$task->start_date}}</td>
-                    <td>{{$task->deadline_date}}</td>
+            @foreach($assignedTasks as $index => $task)
+                <tr class="task-prioritization-item" data-task-id="{{ $task->id }}">
+                    <td>{{ $index }}</td> <!-- Row Number -->
+                    <td>
+                        <a href="{{ route('project.task.show', ['project' => $project->id, 'task' => $task->id]) }}" class="task-link">
+                            {{ $task->name }}
+                        </a>
+                    </td>
+                    <td>{{ $task->description }}</td>
+                    <td>{{ $task->start_date }}</td>
+                    <td>{{ $task->deadline_date }}</td>
                     <td>
                         @if($task->priority->value === 'High')
                             <i class="fa-solid fa-flag priority-high"></i> High
@@ -31,7 +37,7 @@
                 </tr>
             @endforeach
             <tr class="summary-row">
-                <td colspan="2">{{ $taskCount }} tasks</td>
+                <td colspan="3">{{ $taskCount }} tasks</td>
                 <td>{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
                 <td>
