@@ -94,6 +94,12 @@
             <a class="btn" href="{{ route('forgot.password.show', ['email' => $account->email]) }}">Change your password?</a>
         @endif
     </form>
+
+    <form method="POST" action="{{ route('account.delete', $account->id) }}" onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.')">
+    {{ csrf_field() }}
+    {{ method_field('DELETE') }}
+    <button type="submit" class="delete-account-button">Delete Account</button>
+</form>
 </div>
 
 @endsection

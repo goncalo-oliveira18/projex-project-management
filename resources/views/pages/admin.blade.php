@@ -114,7 +114,7 @@
                                     @endif
 
                                     @if (!$user->admin)
-                                    <form action="{{ route('admin.users.delete', $user->id) }}" method="POST" style="display:inline;">
+                                    <form action="{{ route('account.delete', $user->id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="iconB"><i class="fas fa-trash-alt"></i> Delete</button>

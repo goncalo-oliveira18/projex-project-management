@@ -67,7 +67,7 @@ Route::middleware('auth')->group(function () {
         Route::get('account/edit', 'showEditAccountPage')->name('account.edit');
         Route::put('/account/update/{id?}', 'update')->where('id', '[0-9]+')->name('account.update');
         Route::put('/account/updatePassword/{id?}', 'updatePassword')->where('id', '[0-9]+')->name('account.update.password');
-
+        Route::delete('/admin/users/{id}/delete', 'delete')->name('account.delete');
     });
 
     // Invitations
@@ -136,7 +136,6 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
     Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('search.projects.ajax');
-    Route::delete('/admin/users/{id}/delete', [AdminController::class, 'delete'])->name('admin.users.delete');
     
     //Route::get('/admin/projects', [AdminController::class, 'searchProjects'])->name('admin.projects.search');
 

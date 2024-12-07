@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\DB;
 
 
 class AdminController extends Controller
@@ -147,119 +146,6 @@ class AdminController extends Controller
         return redirect()->back()->with('success', $message);
     } 
     
-    public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
-    {
-        try {
-            $project = Project::findOrFail($projectId);
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested project could not be found.',
-            ]);
-            return redirect()->back()->with('error', 'The requested project could not be found');
-        }
-        try {
-            $newCoordinator = Account::findOrFail($newCoordinatorId);
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested account could not be found.',
-            ]);
-            return redirect()->back()->with('error', 'The requested account could not be found');
-        }
-        try {
-            $this->authorize('changeCoordinator', $project);
-        }
-        catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Unauthorized action.',
-            ]);
-            return redirect()->back()->with('error', 'Failed changing project coordinator');
-        }
-        $project->update(['project_coordinator_id' => $newCoordinator->id]);
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Project coordinator changed successfully.',
-        ]);
-        return redirect()->back()->with('success', 'Project coordinator changed successfully');
-    }
-
-    public function delete(Request $request, $id)
-    {     
-        $user = Account::findOrFail($id);
-
-        if ($user->email === 'unknown@example.com') {
-            return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
-        }
-        $unknownUser = Account::where('email', 'unknown@example.com')->first(); 
-
-        if (!$unknownUser) {
-            throw new \Exception('Unknown user not found. Please create it first.');
-        }
-
-        DB::transaction(function () use ($user, $unknownUser, $request) {
-            // Desabilitar triggers
-            DB::statement('ALTER TABLE project_member DISABLE TRIGGER delete_project_member;');
-            DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_membership_in_project;');
-            DB::statement('ALTER TABLE account_task DISABLE TRIGGER notify_task_assigned;');
-            DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_assigned_once;');
-
-            $projects = Project::where('project_coordinator_id', $user->id)->get();
     
-            foreach ($projects as $project) {
-                $newCoordinator = Account::where('id', '!=', $user->id)->first();
-                
-                if ($newCoordinator) {
-                    $this->changeCoordinator($request, $project->id, $newCoordinator->id);
-                } else {
-                    session()->flash('message', [
-                        'type' => 'error',
-                        'text' => 'No available coordinator to replace.',
-                    ]);
-                    return redirect()->back()->with('error', 'No available coordinator to replace');
-                }
-            }
-
-            $projectsAsMember = $user->projects()->get();
-            foreach ($projectsAsMember as $project) {
-                $project->members()->syncWithoutDetaching([$unknownUser->id => ['is_favourite' => false]]);
-                $project->members()->detach($user->id);
-            }
-            
-            $user->tasks()->each(function ($task) use ($unknownUser) {
-                if (!$task->accounts->contains($unknownUser->id)) {
-                    $task->accounts()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
-                }
-                
-            });
-
-            ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
-
-            $user->comments()->update(['account' => $unknownUser->id]);
-
-            $user->forumMessages()->update(['account' => $unknownUser->id]);
-
-            DB::statement('ALTER TABLE account_task ENABLE TRIGGER notify_task_assigned;');
-            DB::statement('ALTER TABLE project_member ENABLE TRIGGER delete_project_member;');
-            DB::statement('ALTER TABLE account_task ENABLE TRIGGER check_account_membership_in_project;');
-        });
-        
-        try {
-            $user->delete();
-            session()->flash('message', [
-                'type' => 'success',
-                'text' => 'User deleted successfully.',
-            ]);
-            return redirect()->back()->with('success', 'User deleted successfully');
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Error deleting the user.',
-            ]);
-            return redirect()->back()->with('error', 'Error deleting the user');
-        }
-
-        return redirect()->route('admin.users')->with('success', 'User deleted and tasks reassigned.');
-    }
+    
 }
