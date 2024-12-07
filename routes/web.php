@@ -98,6 +98,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
         Route::get('/project/{project}/timeline', 'showProjectTimelinePage')->where('project', '[0-9]+')->name('project.timeline');
         Route::get('/project/{project}/suggestions', 'showProjectSuggestionsPage')->where('project', '[0-9]+')->name('project.suggestions');
+        Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
 
     });
     // TaskTables

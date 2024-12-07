@@ -92,6 +92,7 @@ CREATE TABLE project_member (
     analytics_component Layout NOT NULL DEFAULT 'None',
     members_component Layout NOT NULL DEFAULT 'None',
     productivity_component Layout NOT NULL DEFAULT 'None',
+    task_sort_weight INT DEFAULT 50,
     PRIMARY KEY (account, project)
 );
 

@@ -11,7 +11,8 @@
             </div>
             <div class="priority-slider-container">
                 <label for="priority-slider" class="priority-label">Adjust Prioritization:</label>
-                <input type="range" id="priority-slider" min="0" max="100" value="50">
+                <input type="range" id="priority-slider" min="0" max="100" value="{{ $taskSortWeight }}" data-project-id="{{ $project->id }}">
+                @csrf
                 <div class="priority-indicator">
                     <span>Deadline Focus</span>
                     <span>Priority Focus</span>
