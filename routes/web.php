@@ -97,6 +97,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
         Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
         Route::get('/project/{project}/timeline', 'showProjectTimelinePage')->where('project', '[0-9]+')->name('project.timeline');
+        Route::get('/project/{project}/suggestions', 'showProjectSuggestionsPage')->where('project', '[0-9]+')->name('project.suggestions');
 
     });
     // TaskTables

@@ -490,7 +490,6 @@ class ProjectController extends Controller
 
     public function showProjectTimelinePage(Request $request, Project $project)
     {
-        $user = Auth::user();
         try {
             $this->authorize('view', $project);
         }
@@ -568,5 +567,25 @@ class ProjectController extends Controller
             ]);
 
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
+    }
+
+    public function showProjectSuggestionsPage(Request $request, Project $project){
+        $account = Auth::user();
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $assignedTasks = $account->tasks()->get()->filter(function ($task) use ($project) {
+            return is_null($task->finish_date) && $task->getProject()->id === $project->id;
+        });
+
+        Log::info($assignedTasks);
+        return view('pages.projectSuggestions', compact('project', 'assignedTasks'));
     }
 }

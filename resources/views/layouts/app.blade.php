@@ -81,7 +81,7 @@
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum')&& !Request::is('project/*/timeline') && $isCoordinator)
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum')&& !Request::is('project/*/timeline')  && !Request::is('project/*/suggestions') && $isCoordinator)
             <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
         @endif
         @if (Request::is('project/*/forum') )
