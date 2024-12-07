@@ -569,7 +569,7 @@ class ProjectController extends Controller
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 
-    public function showProjectSuggestionsPage(Request $request, Project $project){
+    public function showTaskManagementPage(Request $request, Project $project){
         $account = Auth::user();
         try {
             $this->authorize('view', $project);
@@ -602,7 +602,7 @@ class ProjectController extends Controller
         $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
         $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
 
-        return view('pages.projectSuggestions', compact('project', 'assignedTasks', 'taskSortWeight', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
+        return view('pages.taskManagement', compact('project', 'assignedTasks', 'taskSortWeight', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
     }
     /*
      * Update the slider value from the bar in the Project Suggestions Page
