@@ -53,17 +53,17 @@
 
     @if($isMember)
         <!-- Create Task Modal -->
-        <div id="createModal" class="panel">
-            <div class="panel-content">
-                <div class="panel-header">
+        <div id="createModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
                     <h2>Create New Task</h2>
-                    <div class="panel-actions">
+                    <div class="modal-actions">
                         <button class="icon-button close-modal" id="closeCreateModal">
                             <i class="fa fa-times"></i>
                         </button>
                     </div>
                 </div>
-                <div class="panel-body">
+                <div class="modal-body">
                     <form id="createTaskForm" action="" method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('POST')
@@ -103,17 +103,17 @@
 
     @if($isCoordinator)
         <!-- Create Task Table Modal -->
-        <div id="createTaskTableModal" class="panel">
-            <div class="panel-content">
-                <div class="panel-header">
+        <div id="createTaskTableModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
                     <h2>Create New Task Table</h2>
-                    <div class="panel-actions">
+                    <div class="modal-actions">
                         <button class="icon-button close-modal" id="closeCreateTaskTableModal">
                             <i class="fa fa-times"></i>
                         </button>
                     </div>
                 </div>
-                <div class="panel-body">
+                <div class="modal-body">
                     <form id="createTaskTableForm" action="{{ route('taskTable.store', ['project' => $project->id]) }}"
                           method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">

@@ -147,9 +147,9 @@
     </div>
 
     <!-- Create Project Modal -->
-    <div id="createProjectModal" class="panel">
-        <div class="panel-content">
-            <div class="panel-header">
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
                 <h2>Create a New Project</h2>
                 <div class="panel-actions">
                     <button class="icon-button close-modal" id="closeCreateProjectModal">
@@ -157,7 +157,7 @@
                     </button>
                 </div>
             </div>
-            <div class="panel-body">
+            <div class="modal-body">
                 <form id="createProjectForm" action="{{ route('projects.store') }}" method="POST">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <div class="form-group">

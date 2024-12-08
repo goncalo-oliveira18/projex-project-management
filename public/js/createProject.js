@@ -7,17 +7,27 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Open modal
     openCreateProjectModalButton.addEventListener('click', () => {
-        createProjectModal.style.display = 'block';
+        createProjectModal.classList.remove('fade-out-modal');
+        createProjectModal.classList.add('fade-in-modal');
+        createProjectModal.firstElementChild.classList.remove('close-modal-anim');
+        createProjectModal.firstElementChild.classList.add('open-modal-anim');
+        createProjectModal.style.display = 'flex';
     });
 
     // Close modal
     closeCreateProjectModalButton.addEventListener('click', () => {
-        createProjectModal.style.display = 'none';
+        createProjectModal.classList.remove('fade-in-modal');
+        createProjectModal.classList.add('fade-out-modal');
+        createProjectModal.firstElementChild.classList.remove('open-modal-anim');
+        createProjectModal.firstElementChild.classList.add('close-modal-anim');
     });
 
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
-            createProjectModal.style.display = 'none';
+            createProjectModal.classList.remove('fade-in-modal');
+            createProjectModal.classList.add('fade-out-modal');
+            createProjectModal.firstElementChild.classList.remove('open-modal-anim');
+            createProjectModal.firstElementChild.classList.add('close-modal-anim');
         }
     });
 

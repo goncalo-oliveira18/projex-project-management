@@ -24,20 +24,17 @@ function removeTaskFromUrl(){
 }
 function closeAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
-        modal.style.animation = 'fade-model 0.5s reverse';
-        modal.firstElementChild.classList.remove('open-modal-anim');
-        modal.firstElementChild.classList.add('close-modal-anim');
-        modal.lastElementChild.classList.remove('open-modal-anim');
-        modal.lastElementChild.classList.add('close-modal-anim');
         modal.classList.remove('fade-in-modal');
         modal.classList.add('fade-out-modal');
+        modal.firstElementChild.classList.remove('open-modal-anim');
+        modal.firstElementChild.classList.add('close-modal-anim');
         removeTaskFromUrl();
     });
     document.querySelectorAll('.panel').forEach(panel => {
-        panel.firstElementChild.classList.remove('open-modal-anim');
-        panel.firstElementChild.classList.add('close-modal-anim');
-        panel.lastElementChild.classList.remove('open-modal-anim');
-        panel.lastElementChild.classList.add('close-modal-anim');
+        panel.firstElementChild.classList.remove('open-panel-anim');
+        panel.firstElementChild.classList.add('close-panel-anim');
+        panel.lastElementChild.classList.remove('open-panel-anim');
+        panel.lastElementChild.classList.add('close-panel-anim');
         panel.classList.remove('fade-in-modal');
         panel.classList.add('fade-out-modal');
         removeTaskFromUrl();
@@ -190,11 +187,11 @@ function handleModalVisibility(finishDate) {
         //if (detailsModal) detailsModal.style.display = 'none';
         //if (editModal) editModal.style.display = 'block';
 
-        if (detailsModal) detailsModal.classList.remove('open-modal-anim');
-        if (detailsModal) detailsModal.classList.add('close-modal-anim');
+        if (detailsModal) detailsModal.classList.remove('open-panel-anim');
+        if (detailsModal) detailsModal.classList.add('close-panel-anim');
 
-        if (editModal) editModal.classList.remove('close-modal-anim');
-        if (editModal) editModal.classList.add('open-modal-anim');
+        if (editModal) editModal.classList.remove('close-panel-anim');
+        if (editModal) editModal.classList.add('open-panel-anim');
         editModal.style.display = 'block';
     });
 
@@ -210,11 +207,11 @@ function handleModalVisibility(finishDate) {
         if (markUncompletedForm) markUncompletedForm.style.display = 'none';
         if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
-    panel.firstElementChild.classList.remove('close-modal-anim');
-    panel.firstElementChild.classList.add('open-modal-anim');
-    panel.lastElementChild.classList.remove('open-modal-anim');
-    panel.lastElementChild.classList.add('close-modal-anim');
-    panel.lastElementChild.classList.add('open-modal-anim');
+    panel.firstElementChild.classList.remove('close-panel-anim');
+    panel.firstElementChild.classList.add('open-panel-anim');
+    panel.lastElementChild.classList.remove('open-panel-anim');
+    panel.lastElementChild.classList.add('close-panel-anim');
+    panel.lastElementChild.classList.add('open-panel-anim');
     panel.lastElementChild.style.display = 'none';
     panel.classList.remove('fade-out-modal');
     panel.classList.add('fade-in-modal');
@@ -266,10 +263,10 @@ function setupCloseModal(buttonId, modalElement) {
     const button = document.getElementById(buttonId);
     if (button) {
         button.addEventListener('click', () => {
-            modalElement.firstElementChild.classList.remove('open-modal-anim');
-            modalElement.firstElementChild.classList.add('close-modal-anim');
-            modalElement.lastElementChild.classList.remove('open-modal-anim');
-            modalElement.lastElementChild.classList.add('close-modal-anim');
+            modalElement.firstElementChild.classList.remove('open-panel-anim');
+            modalElement.firstElementChild.classList.add('close-panel-anim');
+            modalElement.lastElementChild.classList.remove('open-panel-anim');
+            modalElement.lastElementChild.classList.add('close-panel-anim');
             modalElement.classList.remove('fade-in-modal');
             modalElement.classList.add('fade-out-modal');
             // Revert the URL to the project URL (remove /task/{taskId})
@@ -342,6 +339,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
     const createModal = document.getElementById('createModal');
+    const closeCreateTaskModalButton = document.getElementById('closeCreateModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
 
@@ -349,7 +347,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setupCloseModal('closePanel', panel);
     setupCloseModal('closeEditModal', panel);
-    setupCloseModal('closeCreateModal', createModal);
+    closeCreateTaskModalButton.addEventListener('click', () => {
+        createModal.classList.remove('fade-in-modal');
+        createModal.classList.add('fade-out-modal');
+        createModal.firstElementChild.classList.remove('open-modal-anim');
+        createModal.firstElementChild.classList.add('close-modal-anim');
+    });
 
     
     document.addEventListener('keydown', function (e) {
@@ -371,7 +374,11 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskTableId = this.dataset.id;
-            createModal.style.display = 'block';
+            createModal.classList.remove('fade-out-modal');
+            createModal.classList.add('fade-in-modal');
+            createModal.firstElementChild.classList.remove('close-modal-anim');
+            createModal.firstElementChild.classList.add('open-modal-anim');
+            createModal.style.display = 'flex';
             createTaskForm.action = `/taskTable/${taskTableId}/storeTask`;
 
         });

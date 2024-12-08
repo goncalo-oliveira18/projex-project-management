@@ -1,5 +1,5 @@
 /* Modal Background */
-.panel {
+.modal, .panel {
     display: none;
     position: fixed;
     top: 0;
@@ -13,9 +13,15 @@
     grid-template-areas: 'content';
 }
 
+.modal {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
 .fade-in-modal {
     background-color: unset;
-    animation: fade-in-modal 0.5s forwards;
+    animation: fade-in-modal 0.2s forwards;
 }
 
 @keyframes fade-in-modal {
@@ -26,7 +32,7 @@
 
 .fade-out-modal {
     background-color: rgba(0, 0, 0, 0.1);
-    animation: fade-out-modal 0.5s forwards;
+    animation: fade-out-modal 0.2s forwards;
 }
 
 @keyframes fade-out-modal {
@@ -39,9 +45,9 @@
 /* Modal Content */
 .panel-content {
     position: relative;
-    background: #fff;
-    border-radius: 8px;
-    padding: 20px;
+    background: var(--background);
+    border-radius: 1rem;
+    padding: 2rem;
     width: 80rem;
     height: 100%;
     max-width: 70%;
@@ -50,39 +56,76 @@
     grid-area: content;
 }
 
-.open-modal-anim {
-    transform: translateX(100%);
-    animation: open-modal-anim 0.5s forwards;
+.modal-content {
+    position: relative;
+    background: var(--background);
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 40rem;
+    max-width: 80%;
+    overflow: auto;
+    box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.4);
 }
 
-@keyframes open-modal-anim {
+.open-panel-anim {
+    transform: translateX(100%);
+    animation: open-panel-anim 0.5s forwards;
+}
+
+@keyframes open-panel-anim {
     100% {
         transform: translateX(0);
     }
 }
 
-.close-modal-anim {
+.close-panel-anim {
     transform: translateX(0);
-    animation: close-modal-anim 0.5s forwards;
+    animation: close-panel-anim 0.5s forwards;
 }
 
-@keyframes close-modal-anim {
+@keyframes close-panel-anim {
     100% {
         transform: translateX(100%);
     }
 }
 
-.panel-actions {
+.open-modal-anim {
+    opacity: 0;
+    transform: scale(80%);
+    animation: open-modal-anim 0.2s forwards;
+}
+
+@keyframes open-modal-anim {
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-modal-anim {
+    opacity: 1;
+    transform: scale(1);
+    animation: close-modal-anim 0.2s forwards;
+}
+
+@keyframes close-modal-anim {
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+.modal-actions, .panel-actions {
     display: flex;
     align-items: center;
     grid-area: actions;
 }
 
-.close-panel {
+.close-modal, .close-panel {
     margin-bottom: 0;
 }
 
-.panel-header {
+.modal-header, .panel-header {
     .taskPriority {
         width: fit-content;
         font-weight: bold;
@@ -179,7 +222,7 @@
 }
 
 /* Modal Header */
-.panel-header {
+.modal-header, .panel-header {
     display: grid;
     flex-wrap: wrap-reverse;
     grid-template-areas: 'title title actions'
@@ -190,7 +233,7 @@
     padding-bottom: 10px;
 }
 
-.panel-header h2 {
+.modal-header h2, .panel-header h2 {
     grid-area: title;
     max-width: 100%;
     overflow-wrap: break-word;
@@ -199,18 +242,18 @@
     margin: 0;
 }
 
-.panel-body {
+.modal-body, .panel-body {
     margin-top: 20px;
     font-size: 14px;
     color: #555;
 }
 
-.panel-modal i {
+.modal-body i, .panel-modal i {
     color: #999;
     font-size: 20px;
 }
 
-.panel-modal:hover i {
+.modal-body:hover i, .panel-modal:hover i {
     color: #000;
 }
 
