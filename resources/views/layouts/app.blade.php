@@ -219,5 +219,24 @@
             @yield('content') 
         </section>
     </main>
+    <footer>
+        <div class="footer">
+            <div class="logo" id="footerimage">
+                <a href="{{ route('main.page') }}">
+                    <img src="/assets/projex_logo.png" alt="ProjeX logo">
+                </a>
+            </div>
+            <div class="links">
+                <a href="{{ route('main.page') }}">Home Page</a>
+                <br>
+                <a href="{{ route('aboutUs.page') }}"> About ProjeX </a>
+                <a href="/mainFeatures"></a>
+            </div>
+
+            <div class="contacts">
+                <h4>Contacts</h4>
+            </div>
+        </div>
+    </footer>
     </body>
 </html>

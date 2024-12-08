@@ -57,7 +57,7 @@ body {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-.header .logo {
+.logo {
   min-width: fit-content;
   padding-left: 10px;
 
@@ -65,6 +65,92 @@ body {
     height: 5rem;
   }
 }
+
+#footerimage {
+  background-color: white;
+}
+
+.aboutUs .intro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 40px;
+  gap: 100px;
+  width: 100%;
+}
+
+.aboutUs .intro-image img {
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.aboutUs .intro-text h1{
+  color: var(--accent-secondary);
+}
+.aboutUs .intro-text{
+  border-style: inset;
+  font-size: 20px;
+  border-color: var(--accent-secondary);
+  padding: 30px;
+}
+
+.aboutUs h2{
+  color: var(--accent-secondary);
+}
+.aboutUs section {
+  margin: 2rem;
+}
+
+.aboutUs .mission, .aboutUs .features {
+  padding: 40px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-size: 18px;
+  margin: 9rem;
+}
+
+.aboutUs ul {
+  list-style: none;
+  padding-left: 16px;
+}
+
+.aboutUs ul li::before {
+  content: "\2022";
+  color: var(--accent-secondary);
+  font-size: 1.5em;
+  margin-right: 10px;
+}
+
+
+.footer {
+  background-color: #1f3549;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  color: white;
+}
+.footer .logo img {
+  width: 120px;
+  height: auto;
+}
+.links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  margin: 4rem 4rem;
+}
+.links a:hover {
+  color: var(--confirm-background);
+}
+
+
+
+
 
 .project-intro {
   display: flex;
