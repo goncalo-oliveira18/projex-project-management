@@ -1,5 +1,5 @@
 <div id="taskPanel" class="panel">
-    <div class="panel-content">
+    <div id="content-task-details" class="panel-content">
         <div class="panel-header">
             <h2 class="taskTitleModal"></h2>
             <div class="panel-actions">
@@ -22,7 +22,7 @@
             <p class="taskPriority High"><span id="taskPriorityPanel">High</span></p>
             <p class="startDate date"><strong>Start Date:</strong> <span id="taskStartDatePanel"></span></p>
         </div>
-        <div class="panel-body">
+        <div class="details-panel-body">
             <!-- Task Details Section -->
             <section id="details">
                 <p class="description"><span id="taskDescriptionPanel"></span></p>
@@ -86,4 +86,53 @@
             </section>
         </div>
     </div>
+    @if($isMember)
+        <!-- Edit Task Modal -->
+        <div id="content-task-edit" class="panel-content">
+            <div class="panel-header">
+                <h2>Edit Task</h2>
+                <div class="panel-actions">
+                    <button class="icon-button close-panel" id="closeEditModal">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <form id="editTaskForm" action="" method="POST">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    @method('PUT')
+
+                    <div class="task-attribute">
+                        <label for="editTaskName" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="editTaskName" name="name" required>
+                    </div>
+
+                    <div class="task-attribute">
+                        <label for="editTaskDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editTaskDescription" name="description"
+                                  style="resize:none"></textarea>
+                    </div>
+                    @if($isCoordinator)
+
+                        <div class="task-attribute">
+                            <label for="editTaskDeadlineDate" class="form-label">Deadline</label>
+                            <input type="date" class="form-control" id="editTaskDeadlineDate" name="deadline_date">
+                        </div>
+                    @endif
+
+                    <div class="task-attribute">
+                        <label for="editTaskPriority" class="form-label">Priority</label>
+                        <select class="form-select" id="editTaskPriority" name="priority" required>
+                            <option value="" selected>Select an Option</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Task</button>
+                </form>
+            </div>
+        </div>
+    @endif
 </div>

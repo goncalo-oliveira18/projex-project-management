@@ -24,11 +24,22 @@ function removeTaskFromUrl(){
 }
 function closeAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
-        modal.style.display = 'none';
+        modal.style.animation = 'fade-model 0.5s reverse';
+        modal.firstElementChild.classList.remove('open-modal-anim');
+        modal.firstElementChild.classList.add('close-modal-anim');
+        modal.lastElementChild.classList.remove('open-modal-anim');
+        modal.lastElementChild.classList.add('close-modal-anim');
+        modal.classList.remove('fade-in-modal');
+        modal.classList.add('fade-out-modal');
         removeTaskFromUrl();
     });
     document.querySelectorAll('.panel').forEach(panel => {
-        panel.style.display = 'none';
+        panel.firstElementChild.classList.remove('open-modal-anim');
+        panel.firstElementChild.classList.add('close-modal-anim');
+        panel.lastElementChild.classList.remove('open-modal-anim');
+        panel.lastElementChild.classList.add('close-modal-anim');
+        panel.classList.remove('fade-in-modal');
+        panel.classList.add('fade-out-modal');
         removeTaskFromUrl();
     });
 }
@@ -171,11 +182,20 @@ function updateTaskForms(taskId, data) {
 // Handle modal visibility based on task completion
 function handleModalVisibility(finishDate) {
     const panel = document.getElementById('taskPanel');
-    const editModal = document.getElementById('editTaskModal');
+    const detailsModal = document.getElementById('content-task-details');
+    const editModal = document.getElementById('content-task-edit');
 
     document.getElementById('editTaskLink').addEventListener('click', () => {
-        panel.style.display = 'none';
-        if (editModal) editModal.style.display = 'block';
+        //panel.style.display = 'none';
+        //if (detailsModal) detailsModal.style.display = 'none';
+        //if (editModal) editModal.style.display = 'block';
+
+        if (detailsModal) detailsModal.classList.remove('open-modal-anim');
+        if (detailsModal) detailsModal.classList.add('close-modal-anim');
+
+        if (editModal) editModal.classList.remove('close-modal-anim');
+        if (editModal) editModal.classList.add('open-modal-anim');
+        editModal.style.display = 'block';
     });
 
     const markCompletedForm = document.getElementById('markCompletedForm');
@@ -190,7 +210,15 @@ function handleModalVisibility(finishDate) {
         if (markUncompletedForm) markUncompletedForm.style.display = 'none';
         if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
-    panel.style.display = 'block'
+    panel.firstElementChild.classList.remove('close-modal-anim');
+    panel.firstElementChild.classList.add('open-modal-anim');
+    panel.lastElementChild.classList.remove('open-modal-anim');
+    panel.lastElementChild.classList.add('close-modal-anim');
+    panel.lastElementChild.classList.add('open-modal-anim');
+    panel.lastElementChild.style.display = 'none';
+    panel.classList.remove('fade-out-modal');
+    panel.classList.add('fade-in-modal');
+    panel.style.display = 'grid'
     const closeAssignIcon = document.getElementById('closeAssignIcon');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     const openAssignIcon = document.getElementById('openAssignIcon');
@@ -238,7 +266,12 @@ function setupCloseModal(buttonId, modalElement) {
     const button = document.getElementById(buttonId);
     if (button) {
         button.addEventListener('click', () => {
-            modalElement.style.display = 'none';
+            modalElement.firstElementChild.classList.remove('open-modal-anim');
+            modalElement.firstElementChild.classList.add('close-modal-anim');
+            modalElement.lastElementChild.classList.remove('open-modal-anim');
+            modalElement.lastElementChild.classList.add('close-modal-anim');
+            modalElement.classList.remove('fade-in-modal');
+            modalElement.classList.add('fade-out-modal');
             // Revert the URL to the project URL (remove /task/{taskId})
             removeTaskFromUrl();
             stopListening();
@@ -309,14 +342,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
     const createModal = document.getElementById('createModal');
-    const editModal = document.getElementById('editTaskModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
     setupCloseModal('closePanel', panel);
-    setupCloseModal('closeEditModal', editModal);
+    setupCloseModal('closeEditModal', panel);
     setupCloseModal('closeCreateModal', createModal);
 
     

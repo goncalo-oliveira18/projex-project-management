@@ -147,17 +147,17 @@
     </div>
 
     <!-- Create Project Modal -->
-    <div id="createProjectModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
+    <div id="createProjectModal" class="panel">
+        <div class="panel-content">
+            <div class="panel-header">
                 <h2>Create a New Project</h2>
-                <div class="modal-actions">
+                <div class="panel-actions">
                     <button class="icon-button close-modal" id="closeCreateProjectModal">
                         <i class="fa fa-times"></i>
                     </button>
                 </div>
             </div>
-            <div class="modal-body">
+            <div class="panel-body">
                 <form id="createProjectForm" action="{{ route('projects.store') }}" method="POST">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <div class="form-group">

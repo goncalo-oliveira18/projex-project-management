@@ -52,68 +52,18 @@
 
 
     @if($isMember)
-        <!-- Edit Task Modal -->
-        <div id="editTaskModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Edit Task</h2>
-                    <div class="modal-actions">
-                        <button class="icon-button close-modal" id="closeEditModal">
-                            <i class="fa fa-times"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="modal-body">
-                    <form id="editTaskForm" action="" method="POST">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        @method('PUT')
-
-                        <div class="task-attribute">
-                            <label for="editTaskName" class="form-label">Name</label>
-                            <input type="text" class="form-control" id="editTaskName" name="name" required>
-                        </div>
-
-                        <div class="task-attribute">
-                            <label for="editTaskDescription" class="form-label">Description</label>
-                            <textarea class="form-control" id="editTaskDescription" name="description"
-                                      style="resize:none"></textarea>
-                        </div>
-                        @if($isCoordinator)
-
-                        <div class="task-attribute">
-                            <label for="editTaskDeadlineDate" class="form-label">Deadline</label>
-                            <input type="date" class="form-control" id="editTaskDeadlineDate" name="deadline_date">
-                        </div>
-                        @endif
-
-                        <div class="task-attribute">
-                            <label for="editTaskPriority" class="form-label">Priority</label>
-                            <select class="form-select" id="editTaskPriority" name="priority" required>
-                                <option value="" selected>Select an Option</option>
-                                <option value="High">High</option>
-                                <option value="Medium">Medium</option>
-                                <option value="Low">Low</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">Update Task</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-
         <!-- Create Task Modal -->
-        <div id="createModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
+        <div id="createModal" class="panel">
+            <div class="panel-content">
+                <div class="panel-header">
                     <h2>Create New Task</h2>
-                    <div class="modal-actions">
+                    <div class="panel-actions">
                         <button class="icon-button close-modal" id="closeCreateModal">
                             <i class="fa fa-times"></i>
                         </button>
                     </div>
                 </div>
-                <div class="modal-body">
+                <div class="panel-body">
                     <form id="createTaskForm" action="" method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('POST')
@@ -153,17 +103,17 @@
 
     @if($isCoordinator)
         <!-- Create Task Table Modal -->
-        <div id="createTaskTableModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
+        <div id="createTaskTableModal" class="panel">
+            <div class="panel-content">
+                <div class="panel-header">
                     <h2>Create New Task Table</h2>
-                    <div class="modal-actions">
+                    <div class="panel-actions">
                         <button class="icon-button close-modal" id="closeCreateTaskTableModal">
                             <i class="fa fa-times"></i>
                         </button>
                     </div>
                 </div>
-                <div class="modal-body">
+                <div class="panel-body">
                     <form id="createTaskTableForm" action="{{ route('taskTable.store', ['project' => $project->id]) }}"
                           method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
