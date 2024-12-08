@@ -60,8 +60,11 @@ document.addEventListener('DOMContentLoaded', function () {
                             form.reset();
                         }
                     }
-                    else {
+                    else if(response.errors) {
                         showValidationErrors(form, response.errors);
+                    }
+                    else if(response.error){
+                        createToastNotification(false, response.error);
                     }
                 } catch (e) {
                     console.error('Error parsing server response.');

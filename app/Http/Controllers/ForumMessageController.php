@@ -58,7 +58,7 @@ class ForumMessageController extends Controller
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
-            return redirect()->back()->with('error', 'Unauthorized action.');
+            return response()->json(['error' => 'Unauthorized action'], 401);
         }
         $request->validate([
             'messageContent' => 'required|string|max:255'
