@@ -38,7 +38,7 @@
 @keyframes fade-out-modal {
     100% {
         background-color: unset;
-        display: none;
+        visibility: hidden;
     }
 }
 
