@@ -643,4 +643,12 @@ class ProjectController extends Controller
 
         return response()->json(['status' => 'success']);
     }
+
+    public function settings(Project $project)
+    {
+        $this->authorize('view', $project); 
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.settings', compact('project', 'isCoordinator'));
+    }
+
 }
