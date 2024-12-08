@@ -30,11 +30,7 @@ function searchHandler() {
                     taskLink.addEventListener('click', function (e) {
                         e.preventDefault();
                         const taskId = this.dataset.id;
-
-                        sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
-                            const task = JSON.parse(this.responseText);
-                            openTaskModal(task, taskId);
-                        });
+                        getTaskInformation(taskId);
                     });
                 }
             });
