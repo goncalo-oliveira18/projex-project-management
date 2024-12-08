@@ -93,7 +93,7 @@
         </li>
         <li>
             <a href="{{ route('project.settings', ['project' => $project->id]) }}">
-                <i class="fa fa-settings fa-lg"></i>
+                <i class="fa fa-cog fa-lg"></i>
                 <span class="nav-text">Settings</span>
             </a>
         </li>

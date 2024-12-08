@@ -18,7 +18,7 @@
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
-        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
+        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*') || Request::is('project/*/settings'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -70,14 +70,14 @@
             <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
         @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline') && !Request::is('project/*/taskManagement'))
+        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline') && !Request::is('project/*/taskManagement') && !Request::is('project/*/settings'))
             <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
             <script src="{{ asset('js/modal.js') }}" defer></script>
             <script src="{{ asset('js/taskSearch.js') }}" defer></script>
             <script src="{{ asset('js/task.js') }}" defer></script>
             <script src="{{ asset('js/sideBar.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*/projectMembers') && $isCoordinator )
+        @if (Request::is('project/*/projectMembers') && $isCoordinator && Request::is('project/*/settings') )
             <script src="{{ asset('js/utils.js') }}" defer></script>
             <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
         @endif

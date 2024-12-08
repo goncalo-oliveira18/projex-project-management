@@ -2,12 +2,12 @@
 @section('title', 'Project Settings')
 @section('content')
 
-<section id="project-settings">
+<section id="project-members">
     <div class="header-bar">
         <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
     </div>
     <div class="settings-container">
-        <h2>Settings</h2>
+        <h1>Settings</h1>
         <div class="project-details-container">
         <h2 class="project-title">{{ $project->name }}</h2>
         <div id="project-description-container">
@@ -67,7 +67,6 @@
         @endif
     </div>
 
-    </div>
 </section>
 
 @endsection

@@ -2318,3 +2318,14 @@ button[type="submit"].delete-account-button:hover {
     line-height: 1.4;
   }
 }
+
+
+
+.settings-container h1 {
+  font-size: 3rem;
+  text-align: left;
+  color: #333;
+
+  margin: 20px auto;
+  padding: 20px;
+}
