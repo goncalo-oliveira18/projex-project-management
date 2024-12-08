@@ -8,18 +8,28 @@ document.addEventListener('DOMContentLoaded', function () {
     for (let i = 0; i < createTaskTableModalLink.length; i++) {
         createTaskTableModalLink[i].addEventListener('click', function (e) {
             e.preventDefault();
-            createTaskTableModal.style.display = 'block';
+            createTaskTableModal.classList.remove('fade-out-modal');
+            createTaskTableModal.classList.add('fade-in-modal');
+            createTaskTableModal.firstElementChild.classList.remove('close-modal-anim');
+            createTaskTableModal.firstElementChild.classList.add('open-modal-anim');
+            createTaskTableModal.style.display = 'flex';
         });
     }
 
     // Close modal
     closeCreateTaskTableModalButton.addEventListener('click', () => {
-        createTaskTableModal.style.display = 'none';
+        createTaskTableModal.classList.remove('fade-in-modal');
+        createTaskTableModal.classList.add('fade-out-modal');
+        createTaskTableModal.firstElementChild.classList.remove('open-modal-anim');
+        createTaskTableModal.firstElementChild.classList.add('close-modal-anim');
     });
 
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
-            createTaskTableModal.style.display = 'none';
+            createTaskTableModal.classList.remove('fade-in-modal');
+            createTaskTableModal.classList.add('fade-out-modal');
+            createTaskTableModal.firstElementChild.classList.remove('open-modal-anim');
+            createTaskTableModal.firstElementChild.classList.add('close-modal-anim');
         }
     });
 

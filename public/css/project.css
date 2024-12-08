@@ -364,7 +364,7 @@ button[type="submit"]:hover {
 
 .button-container {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 5px;
 }
 
