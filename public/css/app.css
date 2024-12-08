@@ -1321,7 +1321,7 @@ input[type='text'].search:focus {
       margin: 0;
     }
 
-    #edit-profile-upload-button {
+    .edit-profile-upload-button {
       position: absolute;
       top: 0;
       right: 0;
@@ -1344,7 +1344,7 @@ input[type='text'].search:focus {
       }
     }
 
-    #edit-profile-upload-button:hover {
+    .edit-profile-upload-button:hover {
       background-color: var(--secondary);
       width: 30%;
       padding-bottom: 30%;
