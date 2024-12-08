@@ -336,6 +336,10 @@ function detectTaskInURL(){
 }
 document.addEventListener('DOMContentLoaded', function () {
 
+    window.addEventListener('popstate', () => {
+        detectTaskInURL();
+    });
+
     const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
@@ -364,6 +368,7 @@ document.addEventListener('DOMContentLoaded', function () {
             closeAllModals();
         }
     });
+
     detectTaskInURL();
     taskLinks.forEach(link => {
         link.addEventListener('click', function (e) {
