@@ -182,18 +182,20 @@ function handleModalVisibility(finishDate) {
     const detailsModal = document.getElementById('content-task-details');
     const editModal = document.getElementById('content-task-edit');
 
-    document.getElementById('editTaskLink').addEventListener('click', () => {
-        //panel.style.display = 'none';
-        //if (detailsModal) detailsModal.style.display = 'none';
-        //if (editModal) editModal.style.display = 'block';
+    if (document.getElementById('editTaskLink')) {
+        document.getElementById('editTaskLink').addEventListener('click', () => {
+            //panel.style.display = 'none';
+            //if (detailsModal) detailsModal.style.display = 'none';
+            //if (editModal) editModal.style.display = 'block';
 
-        if (detailsModal) detailsModal.classList.remove('open-panel-anim');
-        if (detailsModal) detailsModal.classList.add('close-panel-anim');
+            if (detailsModal) detailsModal.classList.remove('open-panel-anim');
+            if (detailsModal) detailsModal.classList.add('close-panel-anim');
 
-        if (editModal) editModal.classList.remove('close-panel-anim');
-        if (editModal) editModal.classList.add('open-panel-anim');
-        editModal.style.display = 'block';
-    });
+            if (editModal) editModal.classList.remove('close-panel-anim');
+            if (editModal) editModal.classList.add('open-panel-anim');
+            editModal.style.display = 'block';
+        });
+    }
 
     const markCompletedForm = document.getElementById('markCompletedForm');
     const markUncompletedForm = document.getElementById('markUncompletedForm');
@@ -207,21 +209,20 @@ function handleModalVisibility(finishDate) {
         if (markUncompletedForm) markUncompletedForm.style.display = 'none';
         if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
-    panel.firstElementChild.classList.remove('close-panel-anim');
-    panel.firstElementChild.classList.add('open-panel-anim');
-    panel.lastElementChild.classList.remove('open-panel-anim');
-    panel.lastElementChild.classList.add('close-panel-anim');
-    panel.lastElementChild.classList.add('open-panel-anim');
-    panel.lastElementChild.style.display = 'none';
+    detailsModal.classList.remove('close-panel-anim');
+    detailsModal.classList.add('open-panel-anim');
+    if (editModal) editModal.classList.remove('open-panel-anim');
+    if (editModal) editModal.classList.add('close-panel-anim');
+    if (editModal) editModal.style.display = 'none';
     panel.classList.remove('fade-out-modal');
     panel.classList.add('fade-in-modal');
     panel.style.display = 'grid'
     const closeAssignIcon = document.getElementById('closeAssignIcon');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     const openAssignIcon = document.getElementById('openAssignIcon');
-    taskAssignPanel.style.display = 'none';
-    closeAssignIcon.style.display='none'
-    openAssignIcon.style.display = 'inline';
+    if (taskAssignPanel) taskAssignPanel.style.display = 'none';
+    if (closeAssignIcon) closeAssignIcon.style.display='none'
+    if (openAssignIcon) openAssignIcon.style.display = 'inline';
 
 }
 
@@ -338,6 +339,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
+    const commentForm = document.getElementById('commentForm');
     const createModal = document.getElementById('createModal');
     const closeCreateTaskModalButton = document.getElementById('closeCreateModal');
     const taskLinks = document.querySelectorAll('.task-link');
@@ -346,13 +348,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const commentsContainer = document.getElementById('commentsContainer');
 
     setupCloseModal('closePanel', panel);
-    setupCloseModal('closeEditModal', panel);
-    closeCreateTaskModalButton.addEventListener('click', () => {
-        createModal.classList.remove('fade-in-modal');
-        createModal.classList.add('fade-out-modal');
-        createModal.firstElementChild.classList.remove('open-modal-anim');
-        createModal.firstElementChild.classList.add('close-modal-anim');
-    });
+    if (editTaskForm) setupCloseModal('closeEditModal', panel);
+    if (closeCreateTaskModalButton) {
+        closeCreateTaskModalButton.addEventListener('click', () => {
+            createModal.classList.remove('fade-in-modal');
+            createModal.classList.add('fade-out-modal');
+            createModal.firstElementChild.classList.remove('open-modal-anim');
+            createModal.firstElementChild.classList.add('close-modal-anim');
+        });
+    }
 
     
     document.addEventListener('keydown', function (e) {
@@ -388,21 +392,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeAssignIcon = document.getElementById('closeAssignIcon');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     // Toggle dropdown and icons
-    toggleAssignIcon.addEventListener('click', () => {
-        const isDropdownVisible = taskAssignPanel.style.display === 'block';
+    if (toggleAssignIcon) {
+        toggleAssignIcon.addEventListener('click', () => {
+            const isDropdownVisible = taskAssignPanel.style.display === 'block';
 
-        if (isDropdownVisible) {
-            // Hide dropdown and show "user-plus" icon
-            taskAssignPanel.style.display = 'none';
-            openAssignIcon.style.display = 'inline';
-            closeAssignIcon.style.display = 'none';
-        } else {
-            // Show dropdown and show "times" icon
-            taskAssignPanel.style.display = 'block';
-            openAssignIcon.style.display = 'none';
-            closeAssignIcon.style.display = 'inline';
-        }
-    });
+            if (isDropdownVisible) {
+                // Hide dropdown and show "user-plus" icon
+                taskAssignPanel.style.display = 'none';
+                openAssignIcon.style.display = 'inline';
+                closeAssignIcon.style.display = 'none';
+            } else {
+                // Show dropdown and show "times" icon
+                taskAssignPanel.style.display = 'block';
+                openAssignIcon.style.display = 'none';
+                closeAssignIcon.style.display = 'inline';
+            }
+        });
+    }
 
     // Handle form submission for Create Task
     if (createTaskForm) handleFormSubmit(createTaskForm, true);
@@ -411,40 +417,42 @@ document.addEventListener('DOMContentLoaded', function () {
     if (editTaskForm) handleFormSubmit(editTaskForm, true);
 
     // Handle comment form submission
-    commentForm.addEventListener('submit', event => {
-        event.preventDefault();
-        const formData = new FormData(commentForm);
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', commentForm.action, true);
-        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
-        xhr.setRequestHeader('Accept', 'application/json');
+    if (commentForm) {
+        commentForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const formData = new FormData(commentForm);
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', commentForm.action, true);
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
+            xhr.setRequestHeader('Accept', 'application/json');
 
-        xhr.onload = () => {
-            try {
-                const response = JSON.parse(xhr.responseText);
-                if (xhr.status >= 200 && xhr.status < 300) {
-                    if (response.errors) {
-                        showValidationErrors(commentForm, response.errors);
+            xhr.onload = () => {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        if (response.errors) {
+                            showValidationErrors(commentForm, response.errors);
+                        } else {
+                            commentForm.reset();
+                            createToastNotification(true, response.success);
+
+                        }
                     } else {
-                        commentForm.reset();
-                        createToastNotification(true, response.success);
-
+                        showValidationErrors(commentForm, response.errors);
                     }
-                } else {
-                    showValidationErrors(commentForm, response.errors);
+                } catch (e) {
+                    console.error('Error parsing server response:', xhr.responseText);
                 }
-            } catch (e) {
-                console.error('Error parsing server response:', xhr.responseText);
-            }
-        };
+            };
 
-        xhr.onerror = () => {
-            console.error('Network error.');
-        };
+            xhr.onerror = () => {
+                console.error('Network error.');
+            };
 
-        xhr.send(formData);
-    });
+            xhr.send(formData);
+        });
+    }
     commentsContainer.scrollTop = commentsContainer.scrollHeight;
 
     // Handle dynamic updates by scrolling to the bottom when new messages are added
@@ -674,7 +682,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
 
 function populateUsersModal(taskId, allUsers, assignedUsers) {
     const usersList = document.getElementById('taskAssignPanel');
-    usersList.innerHTML = ''; // Clear previous content
+    if (usersList) usersList.innerHTML = ''; // Clear previous content
 
     allUsers.forEach(user => {
         //Unkown user cannot be assigned
@@ -713,7 +721,7 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
         listItem.appendChild(avatar);
         listItem.appendChild(label);
         listItem.appendChild(checkbox);
-        usersList.appendChild(listItem);
+        if (usersList) usersList.appendChild(listItem);
     });
 }
 

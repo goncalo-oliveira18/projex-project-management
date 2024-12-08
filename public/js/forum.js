@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Listen for the posted-message event
     channel.bind('posted-message', function (data) {
-        if (data.project_id == projectId) {
+        if (data.project_id === projectId) {
             // Add the new message to the DOM
             const newMessageHtml = `
                 <section class="message-item">
@@ -37,41 +37,43 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     const form = document.getElementById('forumMessageForm');
-    form.addEventListener('submit', event => {
-        event.preventDefault();
-        const formData = new FormData(form);
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', form.action, true);
-        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
-        xhr.setRequestHeader('Accept', 'application/json');
-        xhr.onload = () => {
-            try {
-                const response = JSON.parse(xhr.responseText);
+    if (form) {
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const formData = new FormData(form);
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', form.action, true);
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.onload = () => {
+                try {
+                    const response = JSON.parse(xhr.responseText);
 
-                if (xhr.status >= 200 && xhr.status < 300) {
-                    if (response.errors) {
-                        showValidationErrors(form, response.errors);
-                        location.reload();
-                        form.reset();
-                    } else {
-                        location.reload();
-                        form.reset();
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        if (response.errors) {
+                            showValidationErrors(form, response.errors);
+                            location.reload();
+                            form.reset();
+                        } else {
+                            location.reload();
+                            form.reset();
+                        }
                     }
+                    else {
+                        showValidationErrors(form, response.errors);
+                    }
+                } catch (e) {
+                    console.error('Error parsing server response.');
                 }
-                else {
-                    showValidationErrors(form, response.errors);
-                }
-            } catch (e) {
-                console.error('Error parsing server response.');
-            }
-        };
-        xhr.onerror = () => {
-            console.error('Network error.');
-        };
+            };
+            xhr.onerror = () => {
+                console.error('Network error.');
+            };
 
-        xhr.send(formData);
-    });
+            xhr.send(formData);
+        });
+    }
 
 
     // Scroll to the bottom on load

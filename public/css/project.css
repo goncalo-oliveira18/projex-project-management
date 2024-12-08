@@ -138,6 +138,7 @@
 }
 
 .details-panel-body {
+    margin-top: 1rem;
     display: grid;
     grid-template-areas: 'details right'
                             'events right'

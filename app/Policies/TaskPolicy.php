@@ -14,7 +14,7 @@ class TaskPolicy
      */
     public function view(Account $account, Task $task)
     {
-        return ($task->taskTable->getProject->members->contains($account->id) || $task->taskTable->getProject->ispublic);
+        return ($task->taskTable->getProject->members->contains($account->id) || $task->taskTable->getProject->ispublic || $task->taskTable->getProject->archived || $account->admin);
     }
 
     /**

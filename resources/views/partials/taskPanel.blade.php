@@ -35,10 +35,12 @@
                 <section id="assignees">
                     <p>
                         <strong>Assignees:</strong>
-                        <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
-                                <i class="fa fa-user-plus" id="openAssignIcon"></i>
-                                <i class="fa fa-times hidden" id="closeAssignIcon"></i>
-                        </span>
+                        @if($isMember)
+                            <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
+                                    <i class="fa fa-user-plus" id="openAssignIcon"></i>
+                                    <i class="fa fa-times hidden" id="closeAssignIcon"></i>
+                            </span>
+                        @endif
                     </p>
                     <div id="taskAssigneesPanel" class="assignees-list"></div>
                     @if($isMember)
@@ -76,13 +78,15 @@
             <section id="comments">
                 <p><strong>Comments:</strong></p>
                 <div id="commentsContainer"></div>
-                <div class="comment-form">
-                    <form id="commentForm" method="POST" action="">
-                        @csrf
-                        <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
-                        <button type="submit">Comment</button>
-                    </form>
-                </div>
+                @if($isMember)
+                    <div class="comment-form">
+                        <form id="commentForm" method="POST" action="">
+                            @csrf
+                            <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
+                            <button type="submit">Comment</button>
+                        </form>
+                    </div>
+                @endif
             </section>
         </div>
     </div>

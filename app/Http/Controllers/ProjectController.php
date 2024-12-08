@@ -450,17 +450,28 @@ class ProjectController extends Controller
             return redirect()->back();
         }
         try {
-            $this->authorize('view', $project);
+            $this->authorize('interact', $project);
+            $isMember = true;
         }
         catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Unauthorized action.',
-            ]);
-            return redirect()->back();
+            try {
+                $this->authorize('view', $project);
+                session()->flash('message', [
+                    'type' => 'success',
+                    'text' => 'You can only view this project, not edit.',
+                ]);
+                $isMember = false;
+            }
+            catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'Unauthorized action.',
+                ]);
+                return redirect()->back();
+            }
         }
         $forumMessages = $project->forumMessages()->get();
-        return view('pages.forum', compact('project','forumMessages'));
+        return view('pages.forum', compact('project','forumMessages', 'isMember'));
     }
 
     public function toggleArchive(Project $project)
