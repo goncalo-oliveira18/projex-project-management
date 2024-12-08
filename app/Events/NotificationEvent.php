@@ -30,7 +30,6 @@ class NotificationEvent implements ShouldBroadcast
             // Attempt to find the notification, or fail if it doesn't exist
             $this->notification = Notification::find($notificationId);
             $this->accountId = $accountId; // Custom account ID for specific notifications
-            Log::info($this->notification->type->value);
         } catch (\Exception $e) {
             $this->notification = null;
             return;

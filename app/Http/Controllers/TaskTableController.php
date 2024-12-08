@@ -56,10 +56,10 @@ class TaskTableController extends Controller{
         $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
                 $query->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                    "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
                     [$search]
                 )->whereRaw(
-                    "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                    "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                     [$search]
                 )->orderByDesc('rank')->get();
             }

@@ -31,34 +31,34 @@ class ProjectController extends Controller
         $projects = [];
         if ($search) {
             $projects = Auth::user()->projects()->where('archived', false)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
                 [$search]
             )->whereRaw(
-                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
 
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
                 [$search]
             )->whereRaw(
-                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
 
             $publicProjects = DB::table('project')->where('ispublic', true)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
                 [$search]
             )->whereRaw(
-                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
 
             $archivedProjects = DB::table('project')->where('archived', true)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
                 [$search]
             )->whereRaw(
-                "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'archived_projects');
         } else {
@@ -96,10 +96,10 @@ class ProjectController extends Controller
     {
         $search = $request->input('search', '');
         $projects = Auth::user()->projects()->selectraw(
-            "*, ts_rank(tsvectors, to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')) as rank",
+            "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
             [$search]
         )->whereRaw(
-            "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+            "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
             [$search]
         )->orderByDesc('rank')
             ->limit(10)
@@ -169,7 +169,7 @@ class ProjectController extends Controller
         $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
             if ($search) {
                 $query->whereRaw(
-                    "tsvectors @@ to_tsquery('english', websearch_to_tsquery('english', ?)::text || ':*')",
+                    "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                     [$search]
                 )->orderBy('position')->get();
             }

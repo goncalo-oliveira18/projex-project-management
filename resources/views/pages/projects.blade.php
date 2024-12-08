@@ -151,7 +151,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Create a New Project</h2>
-                <div class="modal-actions">
+                <div class="panel-actions">
                     <button class="icon-button close-modal" id="closeCreateProjectModal">
                         <i class="fa fa-times"></i>
                     </button>

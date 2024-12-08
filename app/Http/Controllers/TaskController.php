@@ -66,10 +66,20 @@ class TaskController extends Controller
                 ? $comment->getAccount->accountImage->image
                 : '/assets/account/defaultUser.png';
         });
+        $projectEvents = $task->projectEvents()->get()->map(function($projectEvent) {
+            return [
+                'account_in_description' => $projectEvent->accountInDescription(),
+                'description' => $projectEvent->description(),
+                'time' =>$projectEvent->time,
+                'type' =>$projectEvent->type(),
+                'route' =>$projectEvent->accountRoute(),
+            ];
+        });
         return response()->json([
             'task' => $task,
             'project_members' => $projectMembers,
             'comments' => $comments,
+            'project_events' => $projectEvents,
         ]);
     }
 
@@ -140,8 +150,6 @@ class TaskController extends Controller
             DB::transaction(function () use ($validatedData, $task) {
                 // Detect priority change
                 if ($task->priority->value != $validatedData['priority']) {
-                    Log::info("Before proority: ". $task->priority->value);
-                    Log::info("new proority: ". $validatedData['priority']);
                     ProjectEvent::create([
                         'account' => Auth::user()->id,
                         'task' => $task->id,
@@ -241,7 +249,7 @@ class TaskController extends Controller
     /**
      * Mark a task as completed.
      */
-    public function complete($id)
+    public function completed($id)
     {
         try {
             $task = Task::findOrFail($id);
@@ -272,7 +280,7 @@ class TaskController extends Controller
     });
 
         try {
-            $this->authorize('complete', $task);
+            $this->authorize('completed', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -300,9 +308,9 @@ class TaskController extends Controller
     }
 
     /**
-     * Mark a task as incompleted.
+     * Mark a task as uncompleted.
      */
-    public function incomplete($id)
+    public function uncompleted($id)
     {
         try {
             $task = Task::findOrFail($id);
@@ -314,7 +322,7 @@ class TaskController extends Controller
             return redirect()->back();
         }
         try {
-            $this->authorize('incomplete', $task);
+            $this->authorize('uncompleted', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -327,9 +335,9 @@ class TaskController extends Controller
 
         session()->flash('message', [
             'type' => 'success',
-            'text' => 'Task changed to incomplete successfully.',
+            'text' => 'Task changed to uncompleted successfully.',
         ]);
-        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task changed to incomplete successfully.');
+        return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task changed to uncompleted successfully.');
     }
 
     public function store(Request $request, TaskTable $taskTable)
@@ -558,7 +566,7 @@ class TaskController extends Controller
             return redirect()->back();
         }
         try {
-            $this->authorize('complete', $task);
+            $this->authorize('completed', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -620,7 +628,18 @@ class TaskController extends Controller
             'type' => 'success',
             'text' => 'User assigned to task successfully.',
         ]);
-        return response()->json(['success' => true, 'message' => 'Account assigned to the task successfully.']);
+        // Return user details for frontend updates
+        return response()->json([
+            'success' => true,
+            'message' => 'Account assigned to the task successfully.',
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'image_path' => $user->accountImage && file_exists(public_path($user->accountImage->image))
+                    ? $user->accountImage->image
+                    : '/assets/account/defaultUser.png'
+            ]
+        ]);
 
     }
 }

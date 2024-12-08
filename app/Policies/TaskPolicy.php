@@ -27,7 +27,6 @@ class TaskPolicy
 
     public function coordinatorAccess(Account $account, Task $task){
         $coordinator = $task->taskTable->getProject->coordinator; // Obter o projeto relacionado à tarefa
-        Log::info($coordinator=== $account->id);
         return ($coordinator=== $account->id);
     }
 
@@ -46,16 +45,16 @@ class TaskPolicy
     }
 
     /**
-     * Determine if the account can mark the task as complete.
+     * Determine if the account can mark the task as completed.
      */
-    public function complete(Account $account, Task $task)
+    public function completed(Account $account, Task $task)
     {
         return ($task->taskTable->getProject->members->contains($account->id));
     }
     /**
-     * Determine if the account can mark the task as incomplete.
+     * Determine if the account can mark the task as uncompleted.
      */
-    public function incomplete(Account $account, Task $task)
+    public function uncompleted(Account $account, Task $task)
     {
         return ($task->taskTable->getProject->members->contains($account->id));
     }

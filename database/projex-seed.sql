@@ -524,40 +524,6 @@ CREATE TRIGGER check_account_assigned_once
 
 
 
---TRIGGER08: Notifications must be sent when a task is completed -> BR18
-CREATE OR REPLACE FUNCTION notify_task_update() RETURNS TRIGGER AS $$
-DECLARE
-   notification_id INT;
-   account INT;
-   rec INT;
-   event INT;
-BEGIN
-    IF NEW.finish_date IS NOT NULL AND OLD.finish_date IS NULL THEN
-    FOR rec IN
-    SELECT account_task.account
-    FROM account_task
-    WHERE task = NEW.id
-        LOOP
-            INSERT INTO project_event(account, task, event_type)
-            VALUES (rec, NEW.id, 'Task_Completed')
-                RETURNING id INTO event;
-
-            INSERT INTO notification (type, create_date, viewed, emitted_to, project_event)
-            VALUES ('Task_Completed', NEW.finish_date, FALSE, rec, event);
-
-        END LOOP;
-    END IF;
-RETURN NEW;
-END
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER notify_task_update
-    AFTER UPDATE ON task
-    FOR EACH ROW
-    EXECUTE PROCEDURE notify_task_update();
-
-
-
 --TRIGGER09: Invitations can only be sent to users that currently are not project members ->BR19
 CREATE OR REPLACE FUNCTION check_proj_member() RETURNS TRIGGER AS $BODY$
 BEGIN

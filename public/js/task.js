@@ -4,14 +4,12 @@ const pusher = new Pusher(pusherAppKey, {
     cluster: pusherCluster,
     encrypted: true,
 });
-// Main function to open task modal
-function openTaskModal(data, taskId) {
+// Main function to open task panel
+function openTaskPanel(data, taskId) {
     updateTaskDetails(data);
     handleTaskAssignees(data.task.accounts);
     updateTaskForms(taskId, data);
     handleModalVisibility(data.task.finish_date);
-    bindModalActions(taskId, data);
-    addTaskToUrl(taskId);
     initializePusher(taskId);
     populateCommentsModal(data.comments);
     populateUsersModal(taskId, data.project_members, data.task.accounts)
@@ -26,19 +24,33 @@ function removeTaskFromUrl(){
 }
 function closeAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
-        modal.style.display = 'none';
+        modal.classList.remove('fade-in-modal');
+        modal.classList.add('fade-out-modal');
+        modal.firstElementChild.classList.remove('open-modal-anim');
+        modal.firstElementChild.classList.add('close-modal-anim');
+        removeTaskFromUrl();
+    });
+    document.querySelectorAll('.panel').forEach(panel => {
+        panel.firstElementChild.classList.remove('open-panel-anim');
+        panel.firstElementChild.classList.add('close-panel-anim');
+        panel.lastElementChild.classList.remove('open-panel-anim');
+        panel.lastElementChild.classList.add('close-panel-anim');
+        panel.classList.remove('fade-in-modal');
+        panel.classList.add('fade-out-modal');
         removeTaskFromUrl();
     });
 }
 // Update task details in the modal
 function updateTaskDetails(data) {
     const taskTitles = document.querySelectorAll('.taskTitleModal');
-    const taskDescription = document.getElementById('taskDescriptionModal');
-    const taskStartDate = document.getElementById('taskStartDateModal');
-    const taskDeadlineDate = document.getElementById('taskDeadlineDateModal');
-    const taskFinishDate = document.getElementById('taskFinishDateModal');
-    const taskPriority = document.getElementById('taskPriorityModal');
-    const taskPosition = document.getElementById('taskPositionModal');
+    const taskDescription = document.getElementById('taskDescriptionPanel');
+    const taskStartDate = document.getElementById('taskStartDatePanel');
+    const taskDeadlineDate = document.getElementById('taskDeadlineDatePanel');
+    const taskFinishDate = document.getElementById('taskFinishDatePanel');
+    const taskPriority = document.getElementById('taskPriorityPanel');
+    const taskEventsList = document.querySelector('.list-group');
+    // Clear existing events
+    taskEventsList.innerHTML = '';
 
     taskTitles.forEach(taskTitle => {
         taskTitle.textContent = data.task.name;
@@ -49,12 +61,74 @@ function updateTaskDetails(data) {
     taskDeadlineDate.textContent = data.task.deadline_date || 'N/A';
     taskFinishDate.textContent = data.task.finish_date || 'N/A';
     taskPriority.textContent = data.task.priority;
-    taskPosition.textContent = data.task.position;
+    taskPriority.parentElement.classList = `taskPriority ${data.task.priority}`
+
+    // Populate task events
+    data.project_events.forEach(event => {
+        const eventItem = document.createElement('li');
+        eventItem.className = 'list-group-item';
+
+        const eventDate = document.createElement('strong');
+        eventDate.textContent = new Date(event.time).toLocaleDateString('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+        });
+
+        const eventType = document.createElement('span');
+        eventType.classList = `event-icon`;
+
+        if (event.type === 'Task_Assigned') {
+            eventType.innerHTML = '<i class="fa fa-arrow-right"></i>';
+        }
+        else if (event.type === 'Task_Unassigned') {
+            eventType.innerHTML = '<i class="fa fa-arrow-left"></i>';
+        }
+        else if (event.type === 'Task_Created') {
+            eventType.innerHTML = '<i class="fa fa-plus"></i>';
+        }
+        else if (event.type === 'Task_Completed') {
+            eventType.innerHTML = '<i class="fa fa-check"></i>';
+        }
+        else if (event.type === 'Task_Deactivated') {
+            eventType.innerHTML = '<i class="fa fa-trash"></i>';
+        }
+        else {
+            eventType.innerHTML = '<i class="fa fa-calendar"></i>';
+        }
+
+
+        const eventAccount = document.createElement('span');
+        eventAccount.className = `event-account`;
+        eventAccount.textContent = event.account_in_description;
+        if (event.route !== "") {
+            eventAccount.onclick = () => {
+                window.location = `${event.route}`;
+            };
+        }
+
+        const eventDescription = document.createTextNode(` ${event.description} on `);
+
+
+        const eventContent = document.createElement('div');
+        eventContent.className = 'event-content';
+        eventContent.appendChild(eventAccount);
+        eventContent.appendChild(eventDescription);
+        eventContent.appendChild(eventDate);
+
+
+        // Append elements to the list item
+        eventItem.appendChild(eventType);
+        eventItem.appendChild(eventContent);
+
+        // Append the list item to the task events list
+        taskEventsList.appendChild(eventItem);
+    });
 }
 
 // Handle assignees section
 function handleTaskAssignees(accounts) {
-    const taskAssignees = document.getElementById('taskAssigneesModal');
+    const taskAssignees = document.getElementById('taskAssigneesPanel');
     taskAssignees.innerHTML = '';
 
     if (accounts && accounts.length > 0) {
@@ -64,6 +138,7 @@ function handleTaskAssignees(accounts) {
             img.alt = account.name;
             img.className = "round-photo";
             img.title = account.name;
+            img.setAttribute('data-user-id', account.id);
             taskAssignees.appendChild(img);
         });
     } else {
@@ -77,13 +152,13 @@ function handleTaskAssignees(accounts) {
 // Update task-related form actions
 function updateTaskForms(taskId, data) {
     const markCompletedForm = document.getElementById('markCompletedForm');
-    const markIncompletedForm = document.getElementById('markIncompletedForm');
+    const markUncompletedForm = document.getElementById('markUncompletedForm');
     const deleteTaskForm = document.getElementById('deleteTaskForm');
     const editTaskForm = document.getElementById('editTaskForm');
     const commentForm = document.getElementById('commentForm');
 
-    if (markCompletedForm) markCompletedForm.action = `/task/${taskId}/complete`;
-    if (markIncompletedForm) markIncompletedForm.action = `/task/${taskId}/incomplete`;
+    if (markCompletedForm) markCompletedForm.action = `/task/${taskId}/completed`;
+    if (markUncompletedForm) markUncompletedForm.action = `/task/${taskId}/uncompleted`;
     if (deleteTaskForm) deleteTaskForm.action = `/task/${taskId}/delete`;
     if (commentForm) commentForm.action = `/task/${taskId}/comment`;
     if (editTaskForm) editTaskForm.action = `/task/${taskId}`;
@@ -103,60 +178,60 @@ function updateTaskForms(taskId, data) {
 
 // Handle modal visibility based on task completion
 function handleModalVisibility(finishDate) {
+    const panel = document.getElementById('taskPanel');
+    const detailsModal = document.getElementById('content-task-details');
+    const editModal = document.getElementById('content-task-edit');
+
+    document.getElementById('editTaskLink').addEventListener('click', () => {
+        //panel.style.display = 'none';
+        //if (detailsModal) detailsModal.style.display = 'none';
+        //if (editModal) editModal.style.display = 'block';
+
+        if (detailsModal) detailsModal.classList.remove('open-panel-anim');
+        if (detailsModal) detailsModal.classList.add('close-panel-anim');
+
+        if (editModal) editModal.classList.remove('close-panel-anim');
+        if (editModal) editModal.classList.add('open-panel-anim');
+        editModal.style.display = 'block';
+    });
+
     const markCompletedForm = document.getElementById('markCompletedForm');
-    const markIncompletedForm = document.getElementById('markIncompletedForm');
-    const taskFinishDateWrapper = document.getElementById('taskFinishDateModal').parentElement;
+    const markUncompletedForm = document.getElementById('markUncompletedForm');
+    const taskFinishDateWrapper = document.getElementById('taskFinishDatePanel').parentElement;
 
     if (finishDate) {
         if (markCompletedForm) markCompletedForm.style.display = 'none';
-        if (markIncompletedForm) markIncompletedForm.style.display = 'block';
+        if (markUncompletedForm) markUncompletedForm.style.display = 'block';
     } else {
         taskFinishDateWrapper.style.display = 'none';
-        if (markIncompletedForm) markIncompletedForm.style.display = 'none';
+        if (markUncompletedForm) markUncompletedForm.style.display = 'none';
         if (markCompletedForm) markCompletedForm.style.display = 'block';
     }
+    panel.firstElementChild.classList.remove('close-panel-anim');
+    panel.firstElementChild.classList.add('open-panel-anim');
+    panel.lastElementChild.classList.remove('open-panel-anim');
+    panel.lastElementChild.classList.add('close-panel-anim');
+    panel.lastElementChild.classList.add('open-panel-anim');
+    panel.lastElementChild.style.display = 'none';
+    panel.classList.remove('fade-out-modal');
+    panel.classList.add('fade-in-modal');
+    panel.style.display = 'grid'
+    const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const taskAssignPanel = document.getElementById('taskAssignPanel');
+    const openAssignIcon = document.getElementById('openAssignIcon');
+    taskAssignPanel.style.display = 'none';
+    closeAssignIcon.style.display='none'
+    openAssignIcon.style.display = 'inline';
+
 }
 
-// Bind modal actions (view details, users, edit, comments)
-function bindModalActions(taskId, data) {
-    const modal = document.getElementById('taskDetailsModal');
-    const viewUsersModal = document.getElementById('viewUsersModal');
-    const editModal = document.getElementById('editTaskModal');
-    const commentsModal = document.getElementById('commentsModal');
-    const commentsContainer = document.getElementById('commentsContainer');
-
-    document.querySelectorAll('.viewDetailsLink').forEach(link => {
-        link.addEventListener('click', () => {
-            getTaskInformation(taskId);
-
-        });
-    });
-
-    document.getElementById('viewUsersLink').addEventListener('click', () => {
-        modal.style.display = 'none';
-        if (viewUsersModal) viewUsersModal.style.display = 'block';
-    });
-
-    document.getElementById('editTaskLink').addEventListener('click', () => {
-        modal.style.display = 'none';
-        if (editModal) editModal.style.display = 'block';
-    });
-
-    document.getElementById('commentsLink').addEventListener('click', () => {
-        modal.style.display = 'none';
-        if (commentsModal) commentsModal.style.display = 'block';
-        commentsContainer.scrollTop = commentsContainer.scrollHeight;
-    });
-    closeAllModals();
-    modal.style.display = 'block';
-}
 
 // Initialize Pusher for real-time updates
 function initializePusher(taskId) {
 
     const channel = pusher.subscribe(`projeX`);
     channel.bind('posted-comment', (data) => {
-        if (data.task_id == taskId) {
+        if (data.task_id === taskId) {
             const commentsContainer = document.getElementById('commentsContainer');
             // Remove placeholder if it exists
             const placeholder = commentsContainer.querySelector('p');
@@ -166,16 +241,12 @@ function initializePusher(taskId) {
             // Add new comment
             const newCommentHtml = `
             <section class="message-item">
+                <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
                 <div class="message-header">
-                    <div class="account-info">
-                        <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
-                        <p class="account-name">${data.account_name}</p>
-                    </div>
+                    <p class="account-name">${data.account_name}</p>
                     <p class="message-date">${data.comment_date}</p>
                 </div>
-                <div class="message-content">
-                    <p>${data.comment_content}</p>
-                </div>
+                <p class="message-content">${data.comment_content}</p>
             </section>
         `;
             commentsContainer.innerHTML += newCommentHtml;
@@ -192,7 +263,12 @@ function setupCloseModal(buttonId, modalElement) {
     const button = document.getElementById(buttonId);
     if (button) {
         button.addEventListener('click', () => {
-            modalElement.style.display = 'none';
+            modalElement.firstElementChild.classList.remove('open-panel-anim');
+            modalElement.firstElementChild.classList.add('close-panel-anim');
+            modalElement.lastElementChild.classList.remove('open-panel-anim');
+            modalElement.lastElementChild.classList.add('close-panel-anim');
+            modalElement.classList.remove('fade-in-modal');
+            modalElement.classList.add('fade-out-modal');
             // Revert the URL to the project URL (remove /task/{taskId})
             removeTaskFromUrl();
             stopListening();
@@ -230,7 +306,7 @@ function getTaskInformation(taskId){
     sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
         const data = JSON.parse(this.responseText);
         if (this.status >= 200 && this.status < 300) {
-            openTaskModal(data, taskId);
+            openTaskPanel(data, taskId);
         }
         else{
             if (data.error) {
@@ -246,34 +322,37 @@ function getTaskInformation(taskId){
 function detectTaskInURL(){
     const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
     const taskId = match ? match[1] : null;
+    const panel = document.getElementById('taskPanel');
 
     if (taskId) {
-        // Open the task modal for the detected taskId
+        // Open the task panel for the detected taskId
         getTaskInformation(taskId);
+    }
+    else{
+        panel.style.display = 'none';
     }
 
 }
 document.addEventListener('DOMContentLoaded', function () {
 
-    const modal = document.getElementById('taskDetailsModal');
-    const editModal = document.getElementById('editTaskModal');
-
-    const taskLinks = document.querySelectorAll('.task-link');
+    const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
-
     const createModal = document.getElementById('createModal');
+    const closeCreateTaskModalButton = document.getElementById('closeCreateModal');
+    const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
-    const viewUsersModal = document.getElementById('viewUsersModal');
-    const commentsModal = document.getElementById('commentsModal');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
-    setupCloseModal('closeModal', modal);
-    setupCloseModal('closeEditModal', editModal);
-    setupCloseModal('closeViewUsersModal', viewUsersModal);
-    setupCloseModal('closeCreateModal', createModal);
-    setupCloseModal('closeCommentsModal', commentsModal);
+    setupCloseModal('closePanel', panel);
+    setupCloseModal('closeEditModal', panel);
+    closeCreateTaskModalButton.addEventListener('click', () => {
+        createModal.classList.remove('fade-in-modal');
+        createModal.classList.add('fade-out-modal');
+        createModal.firstElementChild.classList.remove('open-modal-anim');
+        createModal.firstElementChild.classList.add('close-modal-anim');
+    });
 
     
     document.addEventListener('keydown', function (e) {
@@ -287,6 +366,7 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             const taskId = this.dataset.id;
             getTaskInformation(taskId);
+            addTaskToUrl(taskId);
         });
     });
 
@@ -294,11 +374,35 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskTableId = this.dataset.id;
-            createModal.style.display = 'block';
+            createModal.classList.remove('fade-out-modal');
+            createModal.classList.add('fade-in-modal');
+            createModal.firstElementChild.classList.remove('close-modal-anim');
+            createModal.firstElementChild.classList.add('open-modal-anim');
+            createModal.style.display = 'flex';
             createTaskForm.action = `/taskTable/${taskTableId}/storeTask`;
 
         });
     })
+    const toggleAssignIcon = document.getElementById('toggleAssignIcon');
+    const openAssignIcon = document.getElementById('openAssignIcon');
+    const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const taskAssignPanel = document.getElementById('taskAssignPanel');
+    // Toggle dropdown and icons
+    toggleAssignIcon.addEventListener('click', () => {
+        const isDropdownVisible = taskAssignPanel.style.display === 'block';
+
+        if (isDropdownVisible) {
+            // Hide dropdown and show "user-plus" icon
+            taskAssignPanel.style.display = 'none';
+            openAssignIcon.style.display = 'inline';
+            closeAssignIcon.style.display = 'none';
+        } else {
+            // Show dropdown and show "times" icon
+            taskAssignPanel.style.display = 'block';
+            openAssignIcon.style.display = 'none';
+            closeAssignIcon.style.display = 'inline';
+        }
+    });
 
     // Handle form submission for Create Task
     if (createTaskForm) handleFormSubmit(createTaskForm, true);
@@ -349,11 +453,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     observer.observe(commentsContainer, { childList: true });
 
-    commentsModal.addEventListener('show', () => {
+    panel.addEventListener('show', () => {
         observer.observe(commentsContainer, { childList: true });
     });
 
-    commentsModal.addEventListener('hide', () => {
+    panel.addEventListener('hide', () => {
         observer.disconnect();
     });
 
@@ -569,7 +673,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
 }
 
 function populateUsersModal(taskId, allUsers, assignedUsers) {
-    const usersList = document.getElementById('usersList');
+    const usersList = document.getElementById('taskAssignPanel');
     usersList.innerHTML = ''; // Clear previous content
 
     allUsers.forEach(user => {
@@ -613,8 +717,8 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
     });
 }
 
-function handleTaskAction(endpoint, method, payload, successMessage, errorMessage) {
-    fetch(endpoint, {
+function handleTaskAssignAction(endpoint, method, payload, successMessage, errorMessage) {
+    return fetch(endpoint, {
         method,
         headers: {
             'Content-Type': 'application/json',
@@ -628,11 +732,29 @@ function handleTaskAction(endpoint, method, payload, successMessage, errorMessag
         })
         .then(data => {
             createToastNotification(true, successMessage);
+            return data;
         })
         .catch(error => {
-            console.error(error);
             createToastNotification(false, errorMessage);
+            throw error;
         });
+}
+function addAssignedUser(account) {
+    const taskAssignees = document.getElementById('taskAssigneesPanel');
+    // Check if "No assignees" placeholder exists and remove it
+    const placeholder = taskAssignees.querySelector('p');
+    if (placeholder && placeholder.textContent === 'No assignees for this task.') {
+        placeholder.remove();
+    }
+
+    // Create a new image element for the assigned user
+    const img = document.createElement('img');
+    img.src = account.image_path;
+    img.alt = account.name;
+    img.className = "round-photo";
+    img.title = account.name;
+    img.setAttribute('data-user-id', account.id); // For identifying the user
+    taskAssignees.appendChild(img);
 }
 
 function assignUserToTask(taskId, userId) {
@@ -640,14 +762,38 @@ function assignUserToTask(taskId, userId) {
     const payload = { userId };
     const successMessage = 'User assigned successfully.';
     const errorMessage = 'Failed to assign user.';
-    handleTaskAction(endpoint, 'POST', payload, successMessage, errorMessage);
+    handleTaskAssignAction(endpoint, 'POST', payload, successMessage, errorMessage)
+        .then(data => {
+            if (data && data.user) {
+                addAssignedUser(data.user);
+            }
+        })
+        .catch(error => {
+            console.error('Error while assigning user:', error);
+        });
 }
+function removeAssignedUser(userId) {
+    const taskAssignees = document.getElementById('taskAssigneesPanel');
+    // Find the user's image by its data-user-id attribute
+    const userImg = taskAssignees.querySelector(`img[data-user-id="${userId}"]`);
 
+    if (userImg) {
+        userImg.remove();
+    }
+
+    if (taskAssignees.children.length === 0) {
+        const placeholder = document.createElement('p');
+        placeholder.textContent = 'No assignees for this task.';
+        placeholder.style.fontStyle = 'italic';
+        taskAssignees.appendChild(placeholder);
+    }
+}
 function removeUserFromTask(taskId, userId) {
     const endpoint = `/task/${taskId}/removeAccount/${userId}`;
     const successMessage = 'User removed successfully.';
     const errorMessage = 'Failed to remove user.';
-    handleTaskAction(endpoint, 'DELETE', null, successMessage, errorMessage);
+    handleTaskAssignAction(endpoint, 'DELETE', null, successMessage, errorMessage);
+    removeAssignedUser(userId);
 }
 
 function populateCommentsModal(comments) {
@@ -683,7 +829,6 @@ function populateCommentsModal(comments) {
             nameP.className = 'account-name';
             nameP.textContent = comment.get_account.name;
 
-            accountInfoDiv.appendChild(img);
             accountInfoDiv.appendChild(nameP);
 
             const dateP = document.createElement('p');
@@ -693,16 +838,13 @@ function populateCommentsModal(comments) {
             headerDiv.appendChild(accountInfoDiv);
             headerDiv.appendChild(dateP);
 
-            const contentDiv = document.createElement('div');
-            contentDiv.className = 'message-content';
-
             const contentP = document.createElement('p');
+            contentP.className = 'message-content';
             contentP.textContent = comment.content;
 
-            contentDiv.appendChild(contentP);
-
+            commentSection.appendChild(img);
             commentSection.appendChild(headerDiv);
-            commentSection.appendChild(contentDiv);
+            commentSection.appendChild(contentP);
 
             commentsContainer.appendChild(commentSection);
         });
