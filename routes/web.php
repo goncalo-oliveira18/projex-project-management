@@ -85,7 +85,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
-        Route::get('/project/{project}/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.show');
+        Route::get('/project/{project}/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.task.show');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
         Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
         Route::get('/project/{project}/projectMembers/{member}', 'showMemberPage')->where('project', '[0-9]+')->where('member', '[0-9]+')->name('memberAccount.show');
@@ -97,6 +97,8 @@ Route::middleware('auth')->group(function () {
         Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
         Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
         Route::get('/project/{project}/timeline', 'showProjectTimelinePage')->where('project', '[0-9]+')->name('project.timeline');
+        Route::get('/project/{project}/taskManagement', 'showTaskManagementPage')->where('project', '[0-9]+')->name('project.taskManagement');
+        Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
 
     });
     // TaskTables

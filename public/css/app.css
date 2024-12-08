@@ -2075,5 +2075,246 @@ button[type="submit"].delete-account-button {
   transition: background-color 0.3s;
 }
 button[type="submit"].delete-account-button:hover {
-  background-color: #d43838; 
+  background-color: #d43838;
+}
+
+/* Suggestions Page */
+#suggestions-page {
+  padding: 2rem;
+}
+
+.suggestions-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+
+.page-description {
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+}
+
+.priority-slider-container {
+  margin: 2rem 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.priority-label {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.priority-slider-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+}
+
+.priority-slider-wrapper span {
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+#priority-slider {
+  flex: 1;
+  margin: 0 1rem;
+  height: 8px;
+  appearance: none;
+  background-color: var(--border);
+  border-radius: 4px;
+  outline: none;
+}
+
+#priority-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#priority-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.priority-indicator {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+}
+
+.tasks-prioritization table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background-color: var(--background);
+}
+
+.tasks-prioritization th,
+.tasks-prioritization td {
+  border: 1px solid var(--border);
+  padding: 1rem;
+  text-align: left;
+}
+
+.tasks-prioritization th {
+  background-color: var(--accent-quaternary);
+  font-weight: bold;
+}
+
+.task-prioritization-item:nth-child(even) {
+  background-color: var(--tertiary);
+}
+
+.task-prioritization-item i.fa-solid.fa-flag {
+  margin-right: 0.75rem;
+  color: inherit;
+}
+
+.summary-row {
+  background-color: var(--accent-primary);
+  font-weight: bold;
+  text-align: center;
+}
+
+.no-tasks-message {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  margin-top: 2rem;
+}
+
+/* Priority Colors */
+#tasks-prioritization-table{
+  .priority-high {
+    color: var(--priority-high);
+  }
+
+  .priority-medium {
+    color: var(--priority-medium);
+  }
+
+  .priority-low {
+    color: var(--priority-low);
+  }
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #suggestions-page {
+    padding: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .tasks-prioritization table {
+    font-size: 1rem;
+  }
+
+  .priority-indicator {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .priority-indicator span {
+    margin-bottom: 0.25rem;
+  }
+
+  .tasks-prioritization th,
+  .tasks-prioritization td {
+    padding: 0.75rem;
+  }
+
+  .suggestions-header h2 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .priority-slider-container input[type="range"] {
+    width: 100%;
+  }
+
+  .tasks-prioritization th,
+  .tasks-prioritization td {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+
+  .page-description {
+    font-size: 1rem;
+  }
+}
+/* Suggestions Section */
+#suggestions-content {
+  margin-top: 2rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#suggestions-content strong {
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+#suggestions-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+#suggestions-content li {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+#suggestions-content li:last-child {
+  margin-bottom: 0;
+}
+
+
+#suggestions-content li::before {
+  content: "•";
+  color: var(--primary);
+  font-size: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  #suggestions-content {
+    padding: 1rem;
+  }
+
+  #suggestions-content strong {
+    font-size: 1rem;
+  }
+
+  #suggestions-content ul {
+    margin-top: 0.5rem;
+  }
+
+  #suggestions-content li {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
 }

@@ -1,0 +1,58 @@
+<section class="tasks-prioritization">
+    @if(empty($assignedTasks))
+        <p>No tasks found for this project.</p>
+    @else
+        <table id="tasks-prioritization-table">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Start Date</th>
+                <th>Deadline</th>
+                <th>Priority</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach($assignedTasks as $index => $task)
+                <tr class="task-prioritization-item" data-task-id="{{ $task->id }}">
+                    <td>{{ $index + 1 }}</td> <!-- Row Number -->
+                    <td>
+                        <a href="{{ route('project.task.show', ['project' => $project->id, 'task' => $task->id]) }}" class="task-link">
+                            {{ $task->name }}
+                        </a>
+                    </td>
+                    <td>{{ $task->description }}</td>
+                    <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td>
+                        @if($task->deadline_date)
+                            {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
+                        @else
+                            N/A
+                        @endif
+                    </td>
+                    <td>
+                        @if($task->priority->value === 'High')
+                            <i class="fa-solid fa-flag priority-high"></i> High
+                        @elseif($task->priority->value === 'Medium')
+                            <i class="fa-solid fa-flag priority-medium"></i> Medium
+                        @elseif($task->priority->value === 'Low')
+                            <i class="fa-solid fa-flag priority-low"></i> Low
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+            <tr class="summary-row">
+                <td colspan="3">{{ $taskCount }} tasks</td>
+                <td>{{ $startDateRange }}</td>
+                <td>{{ $deadlineRange }}</td>
+                <td>
+                    <i class="fa-solid fa-flag priority-high"></i> {{ $priorityCounts['High'] }}
+                    <i class="fa-solid fa-flag priority-medium"></i> {{ $priorityCounts['Medium'] }}
+                    <i class="fa-solid fa-flag priority-low"></i> {{ $priorityCounts['Low'] }}
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    @endif
+</section>

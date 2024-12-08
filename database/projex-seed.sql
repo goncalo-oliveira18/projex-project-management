@@ -92,6 +92,7 @@ CREATE TABLE project_member (
     analytics_component Layout NOT NULL DEFAULT 'None',
     members_component Layout NOT NULL DEFAULT 'None',
     productivity_component Layout NOT NULL DEFAULT 'None',
+    task_sort_weight INT DEFAULT 50,
     PRIMARY KEY (account, project)
 );
 
@@ -802,42 +803,42 @@ VALUES
 
 SELECT SETVAL('task_table_id_seq', (SELECT MAX(id) FROM task_table) + 1);
 
-INSERT INTO task (id, task_table, name, description, start_date, finish_date, priority, position)
+INSERT INTO task (id, task_table, name, description, start_date, deadline_date, finish_date, priority, position)
 VALUES
     -- Tasks for Project 0
-    (0, 1, 'Implement High-Priority User Stories', 'Work on all user stories with high priority', '2024-11-25', NULL, 'High', 0), -- Project 0
-    (1, 1, 'Project Setup and Initialization', 'Initialize the project with necessary tables, roles, and initial data', '2024-11-20', NULL, 'High', 1), -- Past start date
-    (2, 2, 'Deliver EBD Artifact', 'Prepare and submit the EBD artifact as required', '2024-12-02', '2024-12-02', 'High', 0),
-    (3, 2, 'Complete Artifact Checklist', 'Review and complete all required items on the artifact checklist.', '2024-11-28', NULL, 'High', 1), -- Past start date
-    (4, 3, 'Creating SQL', 'Developing SQL statements for project database schema and data population', '2024-12-01', NULL, 'High', 1),
-    (5, 3, 'Writing SQL Population Script', 'Develop SQL to populate tables with initial data', '2024-11-25', NULL, 'High', 0),
-    (6, 3, 'Implementing Triggers', 'Define and create triggers to enforce business rules', '2024-11-29', NULL, 'High', 3),
-    (7, 3, 'Review Business Requirements', 'Analyze requirements and confirm they match implementation goals', '2024-12-02', NULL, 'High', 2), -- Past start date
-    (8, 3, 'Configuring Transactions', 'Setting up transactions with appropriate isolation levels', '2024-11-05', NULL, 'High', 4),
-    (9, 4, 'User Story Implementation', 'Complete implementation of high-priority user stories', '2024-12-01', NULL, 'High', 0),
-    (10, 4, 'Design Wireframes', 'Develop wireframes for application UI based on requirements', '2024-12-01', '2024-12-01', 'High', 1), -- Past start date
-    (11, 4, 'UML Class Model', 'Design and document the UML class model', '2024-12-03', NULL, 'High', 2),
-    (12, 4, 'Relational Model', 'Design and document the relational model', '2024-12-04', NULL, 'High', 3),
+    (0, 1, 'Implement High-Priority User Stories', 'Work on all user stories with high priority', '2024-11-25', NULL, NULL, 'High', 0), -- Project 0
+    (1, 1, 'Project Setup and Initialization', 'Initialize the project with necessary tables, roles, and initial data', '2024-11-20', NULL, NULL, 'High', 1),
+    (2, 2, 'Deliver EBD Artifact', 'Prepare and submit the EBD artifact as required', '2024-12-02','2024-12-10', '2024-12-02', 'High', 0),
+    (3, 2, 'Complete Artifact Checklist', 'Review and complete all required items on the artifact checklist.', '2024-11-28', '2024-12-20',NULL, 'High', 1),
+    (4, 3, 'Creating SQL', 'Developing SQL statements for project database schema and data population', '2024-12-01', NULL, NULL, 'Medium', 1),
+    (5, 3, 'Writing SQL Population Script', 'Develop SQL to populate tables with initial data', '2024-11-25', '2024-12-10', NULL, 'Medium', 0),
+    (6, 3, 'Implementing Triggers', 'Define and create triggers to enforce business rules', '2024-11-29','2024-12-10', NULL, 'High', 3),
+    (7, 3, 'Review Business Requirements', 'Analyze requirements and confirm they match implementation goals', '2024-12-02',NULL, NULL, 'Low', 2),
+    (8, 3, 'Configuring Transactions', 'Setting up transactions with appropriate isolation levels', '2024-11-05', '2024-12-20', NULL, 'Medium', 4),
+    (9, 4, 'User Story Implementation', 'Complete implementation of high-priority user stories', '2024-12-01','2024-12-30', NULL, 'High', 0),
+    (10, 4, 'Design Wireframes', 'Develop wireframes for application UI based on requirements', '2024-12-01', '2024-12-10','2024-12-01', 'High', 1),
+    (11, 4, 'UML Class Model', 'Design and document the UML class model', '2024-12-03',NULL, NULL, 'Low', 2),
+    (12, 4, 'Relational Model', 'Design and document the relational model', '2024-12-04',NULL, NULL, 'High', 3),
     -- Tasks for Project 1
-    (13, 6, 'Conduct Initial Market Research', 'Research market trends and competitor analysis.', '2024-11-22', '2024-12-03', 'Medium', 0), -- Past start date
-    (14, 7, 'Design Campaign Assets', 'Create visual and text assets for the campaign.', '2024-12-02', NULL, 'High', 0),
-    (15, 8, 'Produce Content for Ads', 'Develop engaging content for ad placements.', '2024-12-03', NULL, 'High', 0),
-    (16, 9, 'Secure Ad Placement Deals', 'Negotiate ad placements across platforms.', '2024-12-01', NULL, 'High', 0),
-    (17, 10, 'Execute Social Media Campaign', 'Launch and monitor social media push.', '2024-12-02', NULL, 'High', 0),
-    (18, 11, 'Analyze Campaign Performance', 'Track and report campaign analytics.', '2024-12-04', NULL, 'High', 0),
+    (13, 6, 'Conduct Initial Market Research', 'Research market trends and competitor analysis.', '2024-11-22', NULL, '2024-12-03', 'Medium', 0),
+    (14, 7, 'Design Campaign Assets', 'Create visual and text assets for the campaign.', '2024-12-02', NULL, NULL, 'High', 0),
+    (15, 8, 'Produce Content for Ads', 'Develop engaging content for ad placements.', '2024-12-03', NULL, NULL, 'High', 0),
+    (16, 9, 'Secure Ad Placement Deals', 'Negotiate ad placements across platforms.', '2024-12-01', NULL, NULL, 'High', 0),
+    (17, 10, 'Execute Social Media Campaign', 'Launch and monitor social media push.', '2024-12-02', NULL, NULL, 'High', 0),
+    (18, 11, 'Analyze Campaign Performance', 'Track and report campaign analytics.', '2024-12-04', NULL, NULL, 'High', 0),
     -- Tasks for Project 2
-    (19, 14, 'Define Project Scope', 'Outline project objectives and deliverables.', '2024-11-20', '2024-11-28', 'High', 0), -- Past start date
-    (20, 15, 'Create Initial Design Mockups', 'Develop early design mockups for feedback.', '2024-12-02', NULL, 'Medium', 0),
-    (21, 16, 'Develop Core Features', 'Implement core functionalities.', '2024-12-01', NULL, 'High', 0),
-    (22, 17, 'Perform Unit Testing', 'Test individual components for errors.', '2024-12-03', NULL, 'High', 0),
-    (23, 18, 'Deploy to Staging Environment', 'Prepare project for staging deployment.', '2024-12-04', NULL, 'High', 0),
-    (24, 19, 'Gather Stakeholder Feedback', 'Review project with stakeholders for adjustments.', '2024-12-04', NULL, 'Medium', 0),
+    (19, 14, 'Define Project Scope', 'Outline project objectives and deliverables.', '2024-11-20', NULL, '2024-11-28', 'High', 0),
+    (20, 15, 'Create Initial Design Mockups', 'Develop early design mockups for feedback.', '2024-12-02', NULL, NULL, 'Medium', 0),
+    (21, 16, 'Develop Core Features', 'Implement core functionalities.', '2024-12-01', NULL, NULL, 'High', 0),
+    (22, 17, 'Perform Unit Testing', 'Test individual components for errors.', '2024-12-03', NULL, NULL, 'High', 0),
+    (23, 18, 'Deploy to Staging Environment', 'Prepare project for staging deployment.', '2024-12-04', NULL, NULL, 'High', 0),
+    (24, 19, 'Gather Stakeholder Feedback', 'Review project with stakeholders for adjustments.', '2024-12-04', NULL, NULL, 'Medium', 0),
     -- Tasks for Project 3
-    (25, 22, 'Gather Initial Requirements', 'Collect requirements from key stakeholders.', '2024-11-21', '2024-11-29', 'High', 0), -- Past start date
-    (26, 23, 'Assign Development Tasks', 'Distribute tasks to development team.', '2024-12-02', NULL, 'Medium', 0),
-    (27, 24, 'Track Progress', 'Monitor progress on assigned tasks.', '2024-12-03', NULL, 'Medium', 0),
-    (28, 25, 'Review Task Completion', 'Ensure tasks meet quality standards.', '2024-12-04', NULL, 'High', 0),
-    (29, 26, 'Approval Meeting', 'Hold a meeting to approve project milestones.', '2024-11-28', '2024-11-28', 'High', 0); -- Past finish date
+    (25, 22, 'Gather Initial Requirements', 'Collect requirements from key stakeholders.', '2024-11-21', NULL, '2024-11-29', 'High', 0),
+    (26, 23, 'Assign Development Tasks', 'Distribute tasks to development team.', '2024-12-02', NULL, NULL, 'Medium', 0),
+    (27, 24, 'Track Progress', 'Monitor progress on assigned tasks.', '2024-12-03', NULL, NULL, 'Medium', 0),
+    (28, 25, 'Review Task Completion', 'Ensure tasks meet quality standards.', '2024-12-04', NULL, NULL, 'High', 0),
+    (29, 26, 'Approval Meeting', 'Hold a meeting to approve project milestones.', '2024-11-28', NULL, '2024-11-28', 'High', 0);
 
 SELECT SETVAL('task_id_seq', (SELECT MAX(id) FROM task) + 1);
 
@@ -851,8 +852,12 @@ VALUES
     (1, 4),  -- Alice Smith assigned to "Creating SQL" 
     (2, 8),  -- Adriana Almeida assigned to "Configuring Transactions"
     (3, 10), -- Bruno Aguiar assigned to "Design Wireframes" 
-    (4, 12), -- Marta Silva assigned to "UML Class Model" 
-    (5, 12), -- Pedro Oliveira assigned to "User Story Implementation"
+    (4, 12), -- Marta Silva assigned to "Relational Model"
+    (5, 12), -- Pedro Oliveira assigned to "Relational Model"
+    (5, 9), -- Pedro Oliveira assigned to "User Story Implementation"
+    (5, 8), -- Pedro Oliveira assigned to "Configuring Transactions"
+    (5, 5), -- Pedro Oliveira assigned to "Creating SQL"
+    (5, 2), -- Pedro Oliveira assigned to "Deliver EBD Artifact"
     -- Project 1
     (6, 13),   -- Bob Johnson assigned to "Conduct Initial Market Research" 
     (7, 14),   -- Tom Davis assigned to "Design Campaign Assets"

@@ -86,6 +86,10 @@
                 <i class="fa fa-comments fa-lg"></i>
                 <span class="nav-text">Forum</span>
             </a>
+            <a href="{{ route('project.taskManagement', ['project' => $project->id]) }}">
+                <i class="fa fa-clipboard-list fa-lg"></i>
+                <span class="nav-text">Task Management</span>
+            </a>
         </li>
     </ul>
 </div>

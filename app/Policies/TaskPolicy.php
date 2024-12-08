@@ -26,8 +26,8 @@ class TaskPolicy
     }
 
     public function coordinatorAccess(Account $account, Task $task){
-        $coordinator = $task->taskTable->getProject->coordinator; // Obter o projeto relacionado à tarefa
-        return ($coordinator=== $account->id);
+        $coordinator = $task->taskTable->getProject->coordinator;
+        return ($coordinator->id=== $account->id);
     }
 
     public function addDeadline(Account $account, Task $task)
