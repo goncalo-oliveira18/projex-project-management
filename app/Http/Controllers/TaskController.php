@@ -346,6 +346,9 @@ class TaskController extends Controller
             $this->authorize('update', $taskTable->getProject);
         }
         catch (\Exception $e) {
+            if (request()->expectsJson()) {
+                return response()->json(['error' => 'Unauthorized action'], 401);
+            }
             session()->flash('message', [
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
@@ -363,13 +366,14 @@ class TaskController extends Controller
                 // Determine the new position within a serialized transaction
                 $pos = $taskTable->tasks()->max('position') + 1;
 
-        $task = new Task();
-        $task->task_table = $taskTable->id;
-        $task->name = $validatedData['name'];
-        $task->description = $validatedData['description'];
-        $task->deadline_date = $validatedData['deadline_date'];
-        $task->priority = $validatedData['priority'];
-        $task->position = $pos;
+                $task = new Task();
+                $task->task_table = $taskTable->id;
+                $task->name = $validatedData['name'];
+                $task->description = $validatedData['description'];
+                $task->deadline_date = $validatedData['deadline_date'];
+                $task->priority = $validatedData['priority'];
+                $task->position = $pos;
+                $task->save();
 
                 // Create a corresponding project event
                 ProjectEvent::create([
@@ -379,7 +383,6 @@ class TaskController extends Controller
                     'event_type' => 'Task_Created',
                 ]);
             });
-
             session()->flash('message', [
                 'type' => 'success',
                 'text' => 'Task created successfully.',
@@ -387,6 +390,9 @@ class TaskController extends Controller
 
             return response()->json(['success' => true, 'message' => 'Task created successfully.']);
         } catch (\Exception $e) {
+            if (request()->expectsJson()) {
+                return response()->json(['error' => 'Failed to create task'], 500);
+            }
             // Rollback is automatic if an exception is thrown within the transaction
             session()->flash('message', [
                 'type' => 'error',
