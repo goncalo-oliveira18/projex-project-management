@@ -197,8 +197,15 @@ class ProjectController extends Controller
 
     public function removeAccountFromProject(Project $project, Account $user)
     {
+        $authUser = Auth::user();
+
         try {
-            $this->authorize('removeAccount', $project);
+            if($authUser->id != $user->id) {
+                $this->authorize('removeAccount', $project);
+            }
+            else {
+                $this->authorize('leaveProject', $project);
+            }
         }
         catch (\Exception $e) {
             session()->flash('message', [
@@ -207,28 +214,31 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
+
         $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
             $query->where('project', $project->id);
         })->get();
-    
+
         foreach ($tasks as $task) {
             $task->accounts()->detach($user->id);
         }
 
         $project->members()->detach($user->id);
 
-        // Delete all invitations where accepted = true for the given user and project
-        Invitation::where('project', $project->id)
-            ->where('account', $user->id)
-            ->where('accepted', true)
-            ->delete();
-
+        if($authUser->id == $user->id) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Left Project successfully..',
+            ]);
+            return redirect('/projects');
+        }
         session()->flash('message', [
             'type' => 'success',
             'text' => 'User removed from the project.',
         ]);
         return redirect()->back()->with('success', 'Account removed from the project.');
     }
+
     /**
      * Show the project members page
      */
@@ -243,6 +253,7 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
+        $account = Auth::user();
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         $invitedAccountsIds = $project->invitations()
             ->where('accepted', false)  // Filter invitations where accepted is false
@@ -250,7 +261,7 @@ class ProjectController extends Controller
             ->get()
             ->pluck('account');
         $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->get();
-        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts'));
+        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts', 'account'));
     }
 
     public function showMemberPage(Project $project, Account $member)
