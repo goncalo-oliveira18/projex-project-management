@@ -6,9 +6,10 @@
     left: 0;
     width: 100%;
     height: 100%;
-    padding: 16rem 0 2rem 0;
+    padding: 8rem 0 2rem 0;
     justify-items: end;
-    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.1);
+    z-index: 10;
 }
 
 /* Modal Content */
@@ -50,7 +51,7 @@
     display: grid;
     grid-template-areas: 'details right'
                             'events right'
-                            'comments right';
+                            'comments comments';
     grid-template-columns: 1fr 26rem;
     column-gap: 5rem;
 
@@ -89,12 +90,8 @@
         ul {
             display: flex;
             flex-direction: column;
-            padding: 4rem 0 4rem 4rem;
+            padding: 1rem 0 1rem 4rem;
             border-left: 2px solid var(--tertiary);
-        }
-        li {
-            display: flex;
-            gap: 2rem;
         }
     }
     #comments {
@@ -114,6 +111,7 @@
     height: 3rem;
     border-radius: 50%;
     margin-left: -7rem;
+    margin-right: 2rem;
     flex-shrink: 0;
     overflow: hidden;
     box-shadow: 0 0 0 6px white;
@@ -223,12 +221,14 @@
 }
 
 #commentsContainer {
-    flex-grow: 1;
     overflow-y: auto;
-    max-height: 300px; /* Set a fixed height for the comments area */
-    margin-bottom: 10px;
-    padding-right: 10px; /* Add some padding to avoid content clipping */
-    box-sizing: border-box;
+    max-height: 50dvh; /* Set a fixed height for the comments area */
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .comment-form {
@@ -239,7 +239,12 @@
 
 textarea#messageContent {
     width: 100%;
+    margin: 0;
     resize: none;
+}
+#commentForm button {
+    width: 40%;
+    margin: 0 30%;
 }
 /* Buttons in Modals */
 button[type="submit"], .icon-button {

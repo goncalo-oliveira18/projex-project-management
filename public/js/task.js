@@ -70,7 +70,6 @@ function updateTaskDetails(data) {
         const eventType = document.createElement('span');
         eventType.classList = `event-icon`;
 
-        console.log(event.type)
         if (event.type === 'Task_Assigned') {
             eventType.innerHTML = '<i class="fa fa-arrow-right"></i>';
         }
@@ -92,21 +91,27 @@ function updateTaskDetails(data) {
 
 
         const eventAccount = document.createElement('span');
+        eventAccount.className = `event-account`;
         eventAccount.textContent = event.account_in_description;
-        eventAccount.style.cursor = 'pointer';
-        eventAccount.style.textDecoration = 'underline';
-        eventAccount.onclick = () => {
-            window.location = `{{ route('memberAccount.show', ['project' => '${data.project_id}', 'member' => '${event.account_id}']) }}`;
-        };
+        if (event.route !== "") {
+            eventAccount.onclick = () => {
+                window.location = `${event.route}`;
+            };
+        }
 
-        const eventDescription = document.createTextNode(` ${event.description}`);
+        const eventDescription = document.createTextNode(` ${event.description} on `);
+
+
+        const eventContent = document.createElement('div');
+        eventContent.className = 'event-content';
+        eventContent.appendChild(eventAccount);
+        eventContent.appendChild(eventDescription);
+        eventContent.appendChild(eventDate);
+
 
         // Append elements to the list item
         eventItem.appendChild(eventType);
-        eventItem.appendChild(eventDate);
-        eventItem.appendChild(document.createTextNode(' ')); // Space between date and account
-        eventItem.appendChild(eventAccount);
-        eventItem.appendChild(eventDescription);
+        eventItem.appendChild(eventContent);
 
         // Append the list item to the task events list
         taskEventsList.appendChild(eventItem);
@@ -201,7 +206,7 @@ function initializePusher(taskId) {
 
     const channel = pusher.subscribe(`projeX`);
     channel.bind('posted-comment', (data) => {
-        if (data.task_id == taskId) {
+        if (data.task_id === taskId) {
             const commentsContainer = document.getElementById('commentsContainer');
             // Remove placeholder if it exists
             const placeholder = commentsContainer.querySelector('p');
@@ -211,16 +216,12 @@ function initializePusher(taskId) {
             // Add new comment
             const newCommentHtml = `
             <section class="message-item">
+                <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
                 <div class="message-header">
-                    <div class="account-info">
-                        <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
-                        <p class="account-name">${data.account_name}</p>
-                    </div>
+                    <p class="account-name">${data.account_name}</p>
                     <p class="message-date">${data.comment_date}</p>
                 </div>
-                <div class="message-content">
-                    <p>${data.comment_content}</p>
-                </div>
+                <p class="message-content">${data.comment_content}</p>
             </section>
         `;
             commentsContainer.innerHTML += newCommentHtml;
@@ -784,7 +785,6 @@ function populateCommentsModal(comments) {
             nameP.className = 'account-name';
             nameP.textContent = comment.get_account.name;
 
-            accountInfoDiv.appendChild(img);
             accountInfoDiv.appendChild(nameP);
 
             const dateP = document.createElement('p');
@@ -794,16 +794,13 @@ function populateCommentsModal(comments) {
             headerDiv.appendChild(accountInfoDiv);
             headerDiv.appendChild(dateP);
 
-            const contentDiv = document.createElement('div');
-            contentDiv.className = 'message-content';
-
             const contentP = document.createElement('p');
+            contentP.className = 'message-content';
             contentP.textContent = comment.content;
 
-            contentDiv.appendChild(contentP);
-
+            commentSection.appendChild(img);
             commentSection.appendChild(headerDiv);
-            commentSection.appendChild(contentDiv);
+            commentSection.appendChild(contentP);
 
             commentsContainer.appendChild(commentSection);
         });

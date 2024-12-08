@@ -65,20 +65,22 @@
             <!-- Task Events Section -->
             <section id="events">
                 <p><strong>Task Events:</strong></p>
-                <ul class="list-group">
-                    <!-- Dynamically populated -->
-                </ul>
+                <div class="events-scroll">
+                    <ul class="list-group">
+                        <!-- Dynamically populated -->
+                    </ul>
+                </div>
             </section>
 
             <!-- Comments Section -->
             <section id="comments">
-                <p><strong>Comments</strong></p>
+                <p><strong>Comments:</strong></p>
                 <div id="commentsContainer"></div>
                 <div class="comment-form">
                     <form id="commentForm" method="POST" action="">
                         @csrf
                         <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
-                        <button type="submit">Send</button>
+                        <button type="submit">Comment</button>
                     </form>
                 </div>
             </section>

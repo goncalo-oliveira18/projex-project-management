@@ -72,6 +72,7 @@ class TaskController extends Controller
                 'description' => $projectEvent->description(),
                 'time' =>$projectEvent->time,
                 'type' =>$projectEvent->type(),
+                'route' =>$projectEvent->accountRoute(),
             ];
         });
         return response()->json([

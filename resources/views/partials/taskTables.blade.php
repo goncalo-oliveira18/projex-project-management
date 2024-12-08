@@ -78,13 +78,13 @@
                             <textarea class="form-control" id="editTaskDescription" name="description"
                                       style="resize:none"></textarea>
                         </div>
+                        @if($isCoordinator)
 
-                        <div class="task-attribute">@if(!$isCoordinator)
-                                style="display: none;"
-                            @endif>
+                        <div class="task-attribute">
                             <label for="editTaskDeadlineDate" class="form-label">Deadline</label>
                             <input type="date" class="form-control" id="editTaskDeadlineDate" name="deadline_date">
                         </div>
+                        @endif
 
                         <div class="task-attribute">
                             <label for="editTaskPriority" class="form-label">Priority</label>
