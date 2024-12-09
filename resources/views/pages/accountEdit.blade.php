@@ -15,7 +15,11 @@
 @endif
 
 <div class="form-box">
-    <h2 class="form-title">Edit your ProjeX Account</h2>
+    @if ($isAdminViewingFromAdmin)
+        <h2 class="form-title">Edit the ProjeX Account</h2>
+    @else
+        <h2 class="form-title">Edit your ProjeX Account</h2>
+    @endif
     <!-- Profile Details Form -->
     <form method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
         {{ csrf_field() }}

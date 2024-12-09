@@ -48,6 +48,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+
         //Handle the case when the account doesn't have an image
         $task->accounts->each(function ($account) {
             $account->image_path = $account->accountImage && file_exists(public_path($account->accountImage->image))

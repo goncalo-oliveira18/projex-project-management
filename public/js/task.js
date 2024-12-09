@@ -57,9 +57,9 @@ function updateTaskDetails(data) {
     });
 
     taskDescription.textContent = data.task.description;
-    taskStartDate.textContent = data.task.start_date;
-    taskDeadlineDate.textContent = data.task.deadline_date || 'N/A';
-    taskFinishDate.textContent = data.task.finish_date || 'N/A';
+    taskStartDate.textContent = formatDate(data.task.start_date);
+    taskDeadlineDate.textContent = formatDate(data.task.deadline_date);
+    taskFinishDate.textContent = formatDate(data.task.finish_date);
     taskPriority.textContent = data.task.priority;
     taskPriority.parentElement.classList = `taskPriority ${data.task.priority}`
 

@@ -2,12 +2,6 @@ const normalizeDeadline = (deadline, minDeadline, maxDeadline) => {
     if (!deadline) return 1; // Null deadlines are treated as the latest possible deadline
     return (deadline.getTime() - minDeadline.getTime()) / (maxDeadline.getTime() - minDeadline.getTime());
 }
-const formatDate = (date) => {
-    if (!date) return 'N/A';
-    const options = { day: '2-digit', month: 'short', year: 'numeric' };
-    return new Intl.DateTimeFormat('en-GB', options).format(date);
-};
-
 const generateSuggestions = (tasks) => {
     // Generate suggestions based on the established order
     let suggestions = `<strong>Top Recommendations:</strong><ul>`;

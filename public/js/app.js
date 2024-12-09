@@ -19,6 +19,17 @@ function sendAjaxRequest(method, url, data, handler, json = false) {
   request.send(encodeForAjax(data));
 }
 
+const formatDate = (date) => {
+  if (!date) return 'N/A';
+  // Convert the string to a Date object if it is not already
+  const dateObj = new Date(date);
+
+  if (isNaN(dateObj)) return 'N/A'; // If date is invalid, return 'N/A'
+
+  const options = { day: '2-digit', month: 'short', year: 'numeric' };
+  return new Intl.DateTimeFormat('en-GB', options).format(dateObj);
+};
+
 function createToastNotification(success, msg) {
   let toast = document.getElementById('notification');
   if (toast) toast.remove();
