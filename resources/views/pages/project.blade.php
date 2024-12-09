@@ -32,6 +32,16 @@
                             style="display: {{ $search ? 'block' : 'none' }};">
                     </i>
                 </div>
+                <div class="filter-dropdown">
+                    <i id="filter-btn" class="fas fa-filter"></i>
+                    <select id="filter-select" name="filter" style="display: none;">
+                        <option value="">All Priorities</option>
+                        <option value="High" {{ $filter === 'High' ? 'selected' : '' }}>High</option>
+                        <option value="Medium" {{ $filter === 'Medium' ? 'selected' : '' }}>Medium</option>
+                        <option value="Low" {{ $filter === 'Low' ? 'selected' : '' }}>Low</option>
+                    </select>
+                </div>
+
             </form>
             <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
                 @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
