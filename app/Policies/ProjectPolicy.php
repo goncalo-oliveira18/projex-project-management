@@ -87,6 +87,15 @@ class ProjectPolicy
     {
         return $this->coordinatorAccess($account, $project);
     }
+
+    /**
+     * Determine whether the user can leave the project
+     */
+    public function leaveProject(Account $account, Project $project): bool
+    {
+        return $this->memberAccess($account, $project);
+    }
+
     /**
      * Determine whether the user can change the project coordinator
      */

@@ -45,6 +45,10 @@ Route::controller(RegisterController::class)->middleware('admin_or_guest')->grou
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
 });
+Route::get('/mainPage', [LoginController::class, 'mainPage'])->name('main.page');
+Route::get('/aboutUs', [LoginController::class, 'aboutUs'])->name('aboutUs.page');
+
+
 // Authentication
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'showLoginForm')->name('login');

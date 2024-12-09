@@ -20,6 +20,14 @@ class LoginController extends Controller
         return view('pages.mainPage');
     }
     /**
+     * Display a aboutUs.
+     */
+    public function aboutUs()
+    {
+        return view('pages.aboutUs');
+    }
+
+    /**
      * Display a login form.
      */
     public function showLoginForm()
