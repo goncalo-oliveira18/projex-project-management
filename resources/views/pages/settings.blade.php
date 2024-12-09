@@ -65,6 +65,39 @@
                 </div>
             </div>
         @endif
+        
+        <div id="privacy-settings">
+            @if($isCoordinator)
+                <form action="{{ route('project.updatePrivacy', ['project' => $project->id]) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <label for="visibility">Privacy:</label>
+                    <select id="visibility" name="visibility" required>
+                        <option value="public" {{ $project->isPublic ? 'selected' : '' }}>Public</option>
+                        <option value="private" {{ !$project->isPublic ? 'selected' : '' }}>Private</option>
+                    </select>
+                    <button type="submit">Save</button>
+                </form>
+            @else
+            <p>
+                <strong>Privacy:</strong> 
+                {{ $project->isPublic ? 'Public' : 'Private' }}
+            </p>
+            @endif
+
+        </div>
+
+        @if ($isCoordinator)
+                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn-manage-members"
+                            onclick="return confirm('Are you sure you want to {{ $project->archived ? 'unarchive' : 'archive' }} this project?')">
+                        {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
+                    </button>
+                </form>
+
+            @endif
     </div>
 
 </section>

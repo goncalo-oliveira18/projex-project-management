@@ -1802,12 +1802,6 @@ form button.btn-manage-members {
   font-size: 14px;
 }
 
-form button.btn-manage-members{
-  background-color: #28a745;
-  color: #28a745;
-  font-size: 30px;
-}
-
 /* Toll tips */
 .tooltip:before {
   content: attr(data-text);
@@ -2329,3 +2323,42 @@ button[type="submit"].delete-account-button:hover {
   margin: 20px auto;
   padding: 20px;
 }
+
+#privacy-settings h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+#privacy-settings label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+#visibility {
+  width: 200px;
+  padding: 8px 12px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#visibility:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+#visibility option {
+  padding: 8px;
+}
+
+#privacy-settings button[type="submit"] {
+  margin-top: 10px;
+  margin-left: 5px;
+  padding: 8px 12px;
+  font-size: 1.1rem;
+  transition: background-color 0.3s;
+}
+
+#privacy-settings button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+

@@ -100,8 +100,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/project/{project}/taskManagement', 'showTaskManagementPage')->where('project', '[0-9]+')->name('project.taskManagement');
         Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
         Route::get('/project/{project}/settings', 'settings')->name('project.settings');
-
-
+        Route::patch('/projects/{project}/privacy', 'updatePrivacy')->name('project.updatePrivacy');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
