@@ -1,6 +1,9 @@
 @extends('layouts.app')
 @section('title', 'Users and Projects Management')
 @section('content')
+<script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
+<script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
+<script type="text/javascript" src={{ url('js/search.js') }} defer></script>
 
     <div class="header-bar">
         <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>

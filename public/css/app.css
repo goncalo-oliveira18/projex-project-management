@@ -2085,15 +2085,19 @@ form button.btn-manage-members{
 /* Side bar */
 .project-page {
   position: relative;
+  > *:not(#side-bar) {
+    margin-left: 6rem;
+  }
 }
 
 #side-bar {
-  position: absolute;
+  position: fixed;
   background-color: var(--accent-primary);
   top: 0;
   left: 0;
   height: 100%;
   width: 6rem;
+  padding-top: 7rem;
   overflow: hidden;
   transition: all 0.3s;
   box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
@@ -2137,10 +2141,9 @@ form button.btn-manage-members{
   }
 }
 
-#side-bar a:hover {
+#side-bar a:hover, #side-bar a.selected {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   transform: translateY(-2px);
-  border-color: var(--border);
   color: var(--primary);
 }
 

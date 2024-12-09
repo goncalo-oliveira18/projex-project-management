@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+<script src="{{ asset('js/taskManagement.js') }}" defer></script>
+
     <section id="suggestions-page">
         <div class="suggestions-container">
             <div class="suggestions-header">
@@ -25,4 +27,5 @@
             </div>
         </div>
     </section>
+@include('partials.sidebar', ['project' => $project, 'page' => 'suggestions'])
 @endsection

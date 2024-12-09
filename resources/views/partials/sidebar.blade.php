@@ -1,0 +1,38 @@
+<div id="side-bar">
+    <ul>
+        <li>
+            <a id="open-side-bar">
+                <i class="fa fa-bars fa-lg"></i>
+                <span class="nav-text">Sidebar</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{$page === 'project' ? '' : route('project.show', ['project' => $project->id]) }}" class="{{$page === 'project' ? 'selected' : ''}}">
+                <i class="fa fa-house fa-lg"></i>
+                <span class="nav-text">Project</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{$page === 'members' ? '' :  route('projectMembers.show', ['project' => $project->id]) }}" class="{{$page === 'members' ? 'selected' : ''}}">
+                <i class="fa fa-users fa-lg"></i>
+                <span class="nav-text">Members</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{$page === 'history' ? '' :  route('project.timeline', ['project' => $project->id]) }}" class="{{$page === 'history' ? 'selected' : ''}}">
+                <i class="fa fa-history fa-lg"></i>
+                <span class="nav-text">History</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{$page === 'forum' ? '' :  route('project.forum', ['project' => $project->id]) }}" class="{{$page === 'forum' ? 'selected' : ''}}">
+                <i class="fa fa-comments fa-lg"></i>
+                <span class="nav-text">Forum</span>
+            </a>
+            <a href="{{$page === 'suggestions' ? '' :  route('project.taskManagement', ['project' => $project->id]) }}" class="{{$page === 'suggestions' ? 'selected' : ''}}">
+                <i class="fa fa-clipboard-list fa-lg"></i>
+                <span class="nav-text">Suggestions</span>
+            </a>
+        </li>
+    </ul>
+</div>

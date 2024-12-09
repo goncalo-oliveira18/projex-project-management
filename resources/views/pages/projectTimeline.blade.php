@@ -17,4 +17,5 @@
             </div>
         </div>
     </section>
+    @include('partials.sidebar', ['project' => $project, 'page' => 'history'])
 @endsection

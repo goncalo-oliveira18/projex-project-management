@@ -44,53 +44,10 @@
         </script>
         <script src="{{ asset('js/utils.js') }}" defer></script>
         <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
-        @if (Request::is('register'))
-            <script type="text/javascript" src={{ url('js/register.js') }} defer>
-            </script>
-        @endif
-        @if (Request::is('account'))
-            <script src={{ asset('js/account.js') }} defer></script>
-        @endif
-        @if (Request::is('account/edit'))
-            <script src={{ asset('js/register.js') }} defer></script>
-            <script src={{ asset('js/accountEdit.js') }} defer></script>
-        @endif
-        @if (Request::is('account/manage/*'))
-            <script src={{ asset('js/register.js') }} defer></script>
-        @endif
-        @if (Request::is('projects'))
-            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
-            <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
-            <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-        @endif
-        @if (Request::is('admin'))
-            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-        @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline') && !Request::is('project/*/taskManagement'))
-            <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-            <script src="{{ asset('js/modal.js') }}" defer></script>
-            <script src="{{ asset('js/taskSearch.js') }}" defer></script>
-            <script src="{{ asset('js/task.js') }}" defer></script>
+
+        @if (Request::is('project/*'))
             <script src="{{ asset('js/sideBar.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*/projectMembers') && $isCoordinator )
-            <script src="{{ asset('js/utils.js') }}" defer></script>
-            <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
-        @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum')&& !Request::is('project/*/timeline')  && !Request::is('project/*/taskManagement') && $isCoordinator)
-            <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
-        @endif
-        @if (Request::is('project/*/forum') )
-            <script src="{{ asset('js/forum.js') }}" defer></script>
-        @endif
-        @if (Request::is('project/*/taskManagement') )
-            <script src="{{ asset('js/taskManagement.js') }}" defer></script>
-        @endif
-
     </head>
     <body>
     <main>
@@ -216,7 +173,7 @@
             </section>
         @endif
         <section id="content" {{Request::is('project/*') ? "class=project-page" : ""}}>
-            @yield('content') 
+            @yield('content')
         </section>
     </main>
     <footer>

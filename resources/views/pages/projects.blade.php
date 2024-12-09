@@ -1,6 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Projects')
 @section('content')
+<script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
+<script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
+<script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
+<script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
+<script type="text/javascript" src={{ url('js/search.js') }} defer></script>
 
     <section class="searchBox">
         <form id="search-form" action="{{ route('projects') }}" method="GET">

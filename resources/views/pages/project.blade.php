@@ -1,6 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Project Details')
 @section('content')
+<script type="text/javascript" src={{ url('js/search.js') }} defer></script>
+<script src="{{ asset('js/modal.js') }}" defer></script>
+<script src="{{ asset('js/taskSearch.js') }}" defer></script>
+<script src="{{ asset('js/task.js') }}" defer></script>
+@if ($isCoordinator)
+    <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
+@endif
 
 <div class="project-header-bar header-bar">
         <div class="left-section">
@@ -61,38 +68,7 @@
 
 
 </div>
-<div id="side-bar">
-    <ul>
-        <li>
-            <a id="open-side-bar">
-                <i class="fa fa-bars fa-lg"></i>
-                <span class="nav-text">Home</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}">
-                <i class="fa fa-users fa-lg"></i>
-                <span class="nav-text">Members</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('project.timeline', ['project' => $project->id]) }}">
-                <i class="fa fa-history fa-lg"></i>
-                <span class="nav-text">History</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('project.forum', ['project' => $project->id]) }}">
-                <i class="fa fa-comments fa-lg"></i>
-                <span class="nav-text">Forum</span>
-            </a>
-            <a href="{{ route('project.taskManagement', ['project' => $project->id]) }}">
-                <i class="fa fa-clipboard-list fa-lg"></i>
-                <span class="nav-text">Task Management</span>
-            </a>
-        </li>
-    </ul>
-</div>
+@include('partials.sidebar', ['project' => $project, 'page' => 'project'])
 <div class="project-details">
     @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
 </div>

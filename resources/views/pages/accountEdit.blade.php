@@ -1,8 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Profile')
-
 @section('content')
+<script src={{ asset('js/register.js') }} defer></script>
+@if (Request::is('account/edit'))
+    <script src={{ asset('js/accountEdit.js') }} defer></script>
+@endif
 
 @if ($isAdminViewingFromAdmin)
     <div class="header-bar">

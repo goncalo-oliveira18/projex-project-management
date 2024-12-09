@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Profile')
-
 @section('content')
+<script src={{ asset('js/account.js') }} defer></script>
+
 <section id="account-info" class="profile-page">
     <div class="header-bar">
         @if(Request::is('project/*/projectMembers/*'))

@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+<script type="text/javascript" src={{ url('js/register.js') }} defer></script>
+
 <div class="form-box">
     @if ($isAdmin)
         <h2 class="form-title">Register a new ProjeX Account</h2>
