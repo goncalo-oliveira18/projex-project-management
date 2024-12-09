@@ -133,6 +133,8 @@ body {
   flex-wrap: wrap;
   margin: 0 auto;
   color: white;
+  max-width: 70%;
+
 }
 .footer .logo img {
   width: 120px;
@@ -148,7 +150,9 @@ body {
   color: var(--confirm-background);
 }
 
-
+.contacts h4, .contacts p {
+  margin: 0;
+}
 
 
 

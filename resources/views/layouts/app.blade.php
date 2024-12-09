@@ -235,6 +235,7 @@
 
             <div class="contacts">
                 <h4>Contacts</h4>
+                <p>projex@projex.com</p>
             </div>
         </div>
     </footer>

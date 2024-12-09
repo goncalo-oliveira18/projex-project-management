@@ -126,7 +126,7 @@
         <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST">
             @csrf
             @method('DELETE')
-            <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project</button>
+            <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project  </button>
         </form>
 
     </div>
