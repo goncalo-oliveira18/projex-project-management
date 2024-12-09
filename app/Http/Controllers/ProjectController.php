@@ -668,7 +668,7 @@ class ProjectController extends Controller
             'visibility' => 'required|in:public,private',
         ]);
 
-        $project->visibility = $validated['visibility'];
+        $project->ispublic = $validated['visibility'] === 'public';
         $project->save();
 
         $visibilityText = $project->isPublic ? 'public' : 'private';

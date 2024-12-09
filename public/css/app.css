@@ -1173,7 +1173,7 @@ input[type='text'].search:focus {
 #project-members{
   height: 100%;
 }
-#save-description, #cancel-edit-description {
+#save-description, #cancel-edit-description, #cancel-edit-privacy {
   background-color: var(--primary);
   border: none;
   color: white;
@@ -1197,7 +1197,7 @@ input[type='text'].search:focus {
   color: var(--error-primary);
 }
 
-#save-description:hover, #cancel-edit-description:hover  {
+#save-description:hover, #cancel-edit-description:hover, #cancel-edit-privacy:hover  {
   background-color: var(--secondary);
 }
 /*Login page*/
@@ -2353,8 +2353,6 @@ button[type="submit"].delete-account-button:hover {
 #privacy-settings button[type="submit"] {
   margin-top: 10px;
   margin-left: 5px;
-  padding: 8px 12px;
-  font-size: 1.1rem;
   transition: background-color 0.3s;
 }
 

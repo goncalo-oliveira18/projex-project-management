@@ -18,7 +18,7 @@
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
-        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*') || Request::is('project/*/settings'))
+        @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -44,53 +44,10 @@
         </script>
         <script src="{{ asset('js/utils.js') }}" defer></script>
         <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
-        @if (Request::is('register'))
-            <script type="text/javascript" src={{ url('js/register.js') }} defer>
-            </script>
-        @endif
-        @if (Request::is('account'))
-            <script src={{ asset('js/account.js') }} defer></script>
-        @endif
-        @if (Request::is('account/edit'))
-            <script src={{ asset('js/register.js') }} defer></script>
-            <script src={{ asset('js/accountEdit.js') }} defer></script>
-        @endif
-        @if (Request::is('account/manage/*'))
-            <script src={{ asset('js/register.js') }} defer></script>
-        @endif
-        @if (Request::is('projects'))
-            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
-            <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
-            <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-        @endif
-        @if (Request::is('admin'))
-            <script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/userSearch.js') }} defer></script>
-            <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-        @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*') && !Request::is('project/*/forum') && !Request::is('project/*/timeline') && !Request::is('project/*/taskManagement') && !Request::is('project/*/settings'))
-            <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-            <script src="{{ asset('js/modal.js') }}" defer></script>
-            <script src="{{ asset('js/taskSearch.js') }}" defer></script>
-            <script src="{{ asset('js/task.js') }}" defer></script>
+
+        @if (Request::is('project/*'))
             <script src="{{ asset('js/sideBar.js') }}" defer></script>
         @endif
-        @if (Request::is('project/*/projectMembers') && $isCoordinator && Request::is('project/*/settings') )
-            <script src="{{ asset('js/utils.js') }}" defer></script>
-            <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
-        @endif
-        @if (Request::is('project/*') && !Request::is('project/*/projectMembers') && !Request::is('project/*/projectMembers/*')  && !Request::is('project/*/forum')&& !Request::is('project/*/timeline')  && !Request::is('project/*/taskManagement') && $isCoordinator)
-            <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
-        @endif
-        @if (Request::is('project/*/forum') )
-            <script src="{{ asset('js/forum.js') }}" defer></script>
-        @endif
-        @if (Request::is('project/*/taskManagement') )
-            <script src="{{ asset('js/taskManagement.js') }}" defer></script>
-        @endif
-
     </head>
     <body>
     <main>
@@ -181,7 +138,7 @@
                                     <li>{{ Auth::user()->username }}</li>
                                     <li><a href="{{ url('/logout') }}">Logout</a></li>
                                     @if (Auth::user()->admin)
-                                        <li><a href="{{ url('/admin') }}">Admin</a></li>
+                                        <li><a href="{{ route('admin.users') }}">Admin</a></li>
                                     @endif
                                 </ul>
                             </nav>
@@ -216,7 +173,7 @@
             </section>
         @endif
         <section id="content" {{Request::is('project/*') ? "class=project-page" : ""}}>
-            @yield('content') 
+            @yield('content')
         </section>
     </main>
     </body>
