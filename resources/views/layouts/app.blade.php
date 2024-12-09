@@ -181,7 +181,7 @@
                                     <li>{{ Auth::user()->username }}</li>
                                     <li><a href="{{ url('/logout') }}">Logout</a></li>
                                     @if (Auth::user()->admin)
-                                        <li><a href="{{ url('/admin') }}">Admin</a></li>
+                                        <li><a href="{{ route('admin.users') }}">Admin</a></li>
                                     @endif
                                 </ul>
                             </nav>

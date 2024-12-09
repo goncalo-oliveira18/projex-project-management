@@ -153,6 +153,7 @@ class ProjectController extends Controller
     {
         $user = Auth::user();
         $search = $request->input('search', '');
+        $filter = $request->input('filter', '');
         $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
         try {
@@ -166,17 +167,19 @@ class ProjectController extends Controller
             return redirect()->back();
         }
 
-        $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
+        $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search, $filter) {
             if ($search) {
                 $query->whereRaw(
                     "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                     [$search]
-                )->orderBy('position')->get();
+                );
             }
-            else {
-                $query->orderBy('position')->get();
+            if ($filter) {
+                $query->where('priority', $filter);
             }
+            $query->orderBy('position');
         }])->where('position', '>', 0)->orderBy('position')->get();
+
 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
 
@@ -192,7 +195,7 @@ class ProjectController extends Controller
             $isMember = false;
         }
 
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)

@@ -19,8 +19,8 @@ class AdminController extends Controller
     {
         $search_users = $request->input('search_users', '');
         $search_projects = $request->input('search_projects', '');
-        $tab = $request->input('tab', 'users');
 
+        $tab = $request->input('tab', 'users');
         $users = collect();
         $blocked_users = collect();
         $projects = collect();
@@ -60,7 +60,6 @@ class AdminController extends Controller
             })
             ->paginate(10);
         }
-    
         return view('pages.admin', compact('users', 'blocked_users', 'projects', 'tab', 'search_users', 'search_projects', 'search'));
     }
     

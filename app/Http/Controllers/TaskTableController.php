@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\TaskTable;
 use App\Models\Project;
 use App\Models\Account;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 
@@ -53,7 +54,10 @@ class TaskTableController extends Controller{
             return redirect()->route('projects');
         }
         $search = $request->input('search', '');
-        $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search) {
+        $priority = $request->input('filter', null); // Fetch the priority filter
+        Log::info($priority);
+        Log::info($request);
+        $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search, $priority) {
             if ($search) {
                 $query->selectraw(
                     "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
@@ -61,8 +65,12 @@ class TaskTableController extends Controller{
                 )->whereRaw(
                     "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
                     [$search]
-                )->orderByDesc('rank')->get();
+                );
             }
+            if ($priority) {
+                $query->where('priority', $priority); // Apply priority filter
+            }
+            $query->orderByDesc('rank');
         }])->where('position', '>', 0)
             ->orderBy('position')
             ->limit(10)

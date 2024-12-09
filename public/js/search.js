@@ -2,85 +2,68 @@ let currentRequest = 0;
 
 document.addEventListener('DOMContentLoaded', function () {
     let debounceTimer;
-    const searchInput = document.getElementById('search-input');
-    if (searchInput) {
-        const resultsContainer = document.getElementById('results-container');
-        const searchAjaxUrl = resultsContainer.getAttribute('data-url');
-        const searchForm = document.getElementById('search-form');
+    const searchInput = document.querySelector('#search-input');
+    const filterSelect = document.querySelector('#filter-select'); // Optional filter
+    const resultsContainer = document.querySelector('#results-container');
+    const searchAjaxUrl = resultsContainer?.getAttribute('data-url');
+    const searchForm = document.querySelector('#search-form');
+    const clearInput = document.querySelector('#clear-input');
 
-        searchInput.addEventListener('input', function () {
-            const search = searchInput.value;
+    if (!searchInput || !resultsContainer || !searchAjaxUrl) return;
 
-            clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(() => {
-                if (search.length > 0) {
-                    currentRequest += 1;
-                    sendAjaxRequest('get', `${searchAjaxUrl}?search=${encodeURIComponent(search)}`, {}, searchHandler);
-                } else {
-                    resultsContainer.innerHTML = '';
-                }
-            }, 500);
-        });
+    const fetchResults = () => {
+        const search = searchInput.value;
+        const filter = filterSelect?.value || ''; // Use an empty string if filter is absent
 
-        // Prevent page reload on form submission
-        searchForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-
-            const search = searchInput.value;
-
-            if (search === '') {
-                window.location.href = window.location.origin + window.location.pathname;
-            }
-            else {
-                window.location.href = `${window.location.pathname}?search=${encodeURIComponent(search)}`;
-            }
-        });
-
-        searchInput.addEventListener('focus', function () {
-            resultsContainer.style.display = 'block';
-        });
-
-        document.addEventListener('mousedown', (event) => {
-            if (resultsContainer.style.display !== 'none' && !resultsContainer.contains(event.target) && event.target !== searchInput) {
-                resultsContainer.style.display = 'none';
-            }
-        });
-
-        if (resultsContainer.childElementCount >= 10) {
-            resultsContainer.innerHTML += `<a class="allResultsButton">
-                                                    <p>See all results</p>
-                                                </a>`;
-            const allResultsButton = resultsContainer.querySelector('.allResultsButton')
-            if (allResultsButton) {
-                allResultsButton.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const search = searchInput.value;
-
-                    if (search === '') {
-                        window.location.href = window.location.origin + window.location.pathname;
-                    }
-                    else {
-                        window.location.href = `${window.location.pathname}?search=${encodeURIComponent(search)}`;
-                    }
-                })
-            }
+        if (search.length === 0) {
+            resultsContainer.innerHTML = ''; // Clear results if search is empty
+            return;
         }
-    }
 
-    const clearInput = document.getElementById('clear-input');
-    const searchForm = document.getElementById('search-form');
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            currentRequest += 1;
+            const query = `?search=${encodeURIComponent(search)}${filter ? `&filter=${encodeURIComponent(filter)}` : ''}`;
+            sendAjaxRequest('get', `${searchAjaxUrl}${query}`, {}, searchHandler);
+        }, 500);
+    };
 
-    // Show or hide the clear button based on input value
-    searchInput.addEventListener('input', () => {
-        clearInput.style.display = searchInput.value ? 'block' : 'none';
+    searchInput.addEventListener('input', fetchResults);
+    filterSelect?.addEventListener('change', fetchResults); // Handle filter changes if present
+
+    searchForm?.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const search = searchInput.value.trim(); // Ensure no trailing spaces
+        const filter = filterSelect?.value || ''; // Get the filter value if it exists
+        const queryParams = new URLSearchParams();
+
+        if (search) queryParams.set('search', search); // Add search query only if it's not empty
+        if (filter) queryParams.set('filter', filter); // Add filter if it exists
+
+        // Redirect with the query parameters
+        window.location.href = `${window.location.pathname}?${queryParams.toString()}`;
     });
 
-    // Clear the input and trigger a search when the clear button is clicked
-    clearInput.addEventListener('click', () => {
-        searchInput.value = '';
-        clearInput.style.display = 'none';
+    searchInput.addEventListener('focus', () => {
+        resultsContainer.style.display = 'block';
+    });
 
-        // Trigger search with empty input
-        searchForm.submit();
+    document.addEventListener('mousedown', (event) => {
+        if (!resultsContainer.contains(event.target) && event.target !== searchInput) {
+            resultsContainer.style.display = 'none';
+        }
+    });
+
+    clearInput?.addEventListener('click', () => {
+        searchInput.value = '';
+        if (filterSelect) filterSelect.value = '';
+        resultsContainer.innerHTML = '';
+        clearInput.style.display = 'none';
+    });
+
+    // Toggle clear button visibility based on input
+    searchInput.addEventListener('input', () => {
+        clearInput.style.display = searchInput.value ? 'block' : 'none';
     });
 });
