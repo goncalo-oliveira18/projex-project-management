@@ -112,6 +112,11 @@ class ProjectPolicy
         return $this->coordinatorAccess($account, $project);
     }
 
+    public function updatePrivacy(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project);
+    }
+
     /**
      * Determine whether the user can post a message in the forum
      */

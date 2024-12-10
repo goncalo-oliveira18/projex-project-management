@@ -373,7 +373,7 @@ button[type="submit"]:hover {
     display: block;
     text-align: center;
     padding: 10px 20px;
-    background-color: #007BFF; /* Azul padrão */
+    background-color:var(--primary);
     color: white;
     text-decoration: none;
     border: none;
@@ -381,17 +381,18 @@ button[type="submit"]:hover {
     cursor: pointer;
     transition: background-color 0.3s ease;
 
-    font-family: inherit; /* Garante a mesma fonte que o container pai */
-    font-size: 16px; /* Tamanho uniforme */
-    font-weight: normal; /* Ajusta o peso da fonte */
+    font-family: inherit; 
+    font-size: 16px; 
+    font-weight: normal;
     line-height: 1.5;
 }
 
 button.btn-manage-members {
-    all: unset; /* Remove todos os estilos padrão */
+    all: unset;
     display: block;
     padding: 10px 20px;
-    background-color: #007BFF;
+    margin-top: 10px;
+    background-color: var(--primary);
     color: white;
     text-align: center;
     justify-content: center;

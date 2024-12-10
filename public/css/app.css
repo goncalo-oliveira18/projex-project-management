@@ -1263,7 +1263,7 @@ input[type='text'].search:focus {
 #project-members{
   height: 100%;
 }
-#save-description, #cancel-edit-description {
+#save-description, #cancel-edit-description, #cancel-edit-privacy {
   background-color: var(--primary);
   border: none;
   color: white;
@@ -1287,7 +1287,7 @@ input[type='text'].search:focus {
   color: var(--error-primary);
 }
 
-#save-description:hover, #cancel-edit-description:hover  {
+#save-description:hover, #cancel-edit-description:hover, #cancel-edit-privacy:hover  {
   background-color: var(--secondary);
 }
 /*Login page*/
@@ -1892,12 +1892,6 @@ form button.btn-manage-members {
   font-size: 14px;
 }
 
-form button.btn-manage-members{
-  background-color: #28a745;
-  color: #28a745;
-  font-size: 30px;
-}
-
 /* Toll tips */
 .tooltip:before {
   content: attr(data-text);
@@ -2410,4 +2404,79 @@ button[type="submit"].delete-account-button:hover {
     font-size: 0.9rem;
     line-height: 1.4;
   }
+}
+
+
+
+.settings-container h1 {
+  font-size: 3rem;
+  text-align: left;
+  color: #333;
+
+  margin: 20px auto;
+  padding: 20px;
+}
+
+#privacy-settings h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+#privacy-settings label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+#visibility {
+  width: 200px;
+  padding: 8px 12px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#visibility:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+#visibility option {
+  padding: 8px;
+}
+
+#privacy-settings button[type="submit"] {
+  margin-top: 10px;
+  margin-left: 5px;
+  transition: background-color 0.3s;
+}
+
+#privacy-settings button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.blocked-user-message {
+  background-color: #ffcccc; /* Cor de fundo vermelha */
+  border: 1px solid #ff0000;
+  padding: 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #d80000; 
+  text-align: center;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blocked-user-message i {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+.blocked-user-message p {
+  padding: 0px;
+  margin: 0px; 
+}
+
+.blocked-user-message strong {
+  font-weight: bold;
 }

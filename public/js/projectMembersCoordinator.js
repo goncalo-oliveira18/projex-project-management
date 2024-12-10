@@ -1,4 +1,20 @@
 document.addEventListener('DOMContentLoaded', function () {
+
+    const editPrivacyIcon = document.getElementById('edit-privacy-icon');
+    const privacyForm = document.querySelector('#privacy-settings form'); 
+    const cancelButton = document.getElementById('cancel-edit-privacy'); 
+    privacyForm.style.display = 'none';
+
+    editPrivacyIcon.addEventListener('click', function (e) {
+        e.preventDefault();
+        privacyForm.style.display = 'block'; 
+    });
+
+    cancelButton.addEventListener('click', function () {
+        privacyForm.style.display = 'none'; 
+        privacyDisplay.style.display = 'block'; 
+    });
+
     const descriptionDisplay = document.getElementById('description-display');
     const descriptionForm = document.getElementById('description-form');
     const descriptionInput = document.getElementById('description-input');
