@@ -194,8 +194,9 @@ class ProjectController extends Controller
             ]);
             $isMember = false;
         }
-
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
+        $forumMessages = $project->forumMessages()->get();
+        $projectMembers = $project->members;
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)

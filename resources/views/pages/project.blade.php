@@ -68,5 +68,34 @@
     @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
 </div>
 
+<div id="right-side-bar">
+    <!-- Forum Section -->
+    <div class="forum-section">
+        <p>Forum Messages</p>
+        <div class="forum-messages">
+            @foreach ($forumMessages as $message)
+                <div class="forum-message">
+                    <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
+                </div>
+            @endforeach
+        </div>
+        <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">View All Messages</a>
+    </div>
+
+    <!-- Project Members Section -->
+    <div class="members-section">
+        <p>Project Members</p>
+        <div class="members-list">
+            @foreach ($projectMembers as $member)
+                <div class="member-item">
+                    <img src="{{ $member->accountImage->image ?? '/assets/account/defaultUser.png' }}" alt="{{ $member->name }}" class="member-photo">
+                    <p class="member-name">{{ $member->name }}</p>
+                </div>
+            @endforeach
+        </div>
+        <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">View All Members</a>
+    </div>
+</div>
+
 
 @endsection
