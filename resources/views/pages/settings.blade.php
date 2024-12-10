@@ -100,7 +100,7 @@
 
         <div id="permissions-settings">
             <p>
-                <strong>Project Permissions:</strong>
+                <strong>Project´s Members Permissions:</strong>
                 @if($isCoordinator)
                     <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
                         <i class="fa fa-pencil"></i>

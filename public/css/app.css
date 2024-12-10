@@ -1272,6 +1272,9 @@ input[type='text'].search:focus {
   cursor: pointer;
   transition: background-color 0.3s;
 }
+#cancel-permissions-edit {
+  margin-bottom: 30px;
+}
 .remove-member-form, .pending-invitation{
   display: inline-block;
   float: right;
@@ -1287,7 +1290,7 @@ input[type='text'].search:focus {
   color: var(--error-primary);
 }
 
-#save-description:hover, #cancel-edit-description:hover, #cancel-edit-privacy:hover  {
+#save-description:hover, #cancel-edit-description:hover, #cancel-edit-privacy:hover, #cancel-permissions-edit:hover  {
   background-color: var(--secondary);
 }
 /*Login page*/
