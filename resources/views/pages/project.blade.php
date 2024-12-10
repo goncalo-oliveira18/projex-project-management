@@ -71,7 +71,7 @@
 <div id="right-side-bar">
     <!-- Forum Section -->
     <div class="forum-section">
-        <p>Forum Messages</p>
+        <h3>Forum Messages</h3>
         <div class="forum-messages">
             @foreach ($forumMessages as $message)
                 <div class="forum-message">
@@ -84,7 +84,7 @@
 
     <!-- Project Members Section -->
     <div class="members-section">
-        <p>Project Members</p>
+        <h3>Project Members</h3>
         <div class="members-list">
             @foreach ($projectMembers as $member)
                 <div class="member-item">

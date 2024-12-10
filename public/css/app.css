@@ -678,6 +678,7 @@ input[type="radio"]:checked.tab+label {
   -webkit-box-orient: vertical;
 }
 
+
 #createNewProject .create-project {
   text-decoration: none;
   color: black;
@@ -2111,9 +2112,35 @@ form button.btn-manage-members {
   padding-top: 7rem;
   overflow: hidden;
   transition: all 0.3s;
-  box-shadow: 4px 6px 0px 6px rgba(0.1, 0.1, 0.1, 0.1);
+  border-left: 1px solid #ddd;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
   z-index: 2;
+  padding-left: 15px;
 }
+
+#right-side-bar h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+#right-side-bar p {
+  font-size: small;
+  color: #333;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+#right-side-bar a {
+  font-size: 11px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
 
 #side-bar > ul {
   list-style: none;
@@ -2501,6 +2528,7 @@ button[type="submit"].delete-account-button:hover {
 
 .forum-section, .members-section {
   margin-bottom: 1.5rem;
+  margin-top: 3rem;
 }
 
 .forum-messages, .members-list {
