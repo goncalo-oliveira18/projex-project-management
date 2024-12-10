@@ -1263,7 +1263,7 @@ input[type='text'].search:focus {
 #project-members{
   height: 100%;
 }
-#save-description, #cancel-edit-description, #cancel-edit-privacy {
+#save-description, #cancel-edit-description, #cancel-edit-privacy, #cancel-permissions-edit {
   background-color: var(--primary);
   border: none;
   color: white;
@@ -2485,4 +2485,8 @@ button[type="submit"].delete-account-button:hover {
   list-style: disc;
   padding: 0;
   margin-left: 15px;
+}
+
+#permissions-form label{
+  font-weight: 500;
 }

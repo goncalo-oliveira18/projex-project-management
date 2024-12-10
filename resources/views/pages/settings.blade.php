@@ -98,8 +98,61 @@
 
         </div>
 
-        
+        <div id="permissions-settings">
+            <p>
+                <strong>Project Permissions:</strong>
+                @if($isCoordinator)
+                    <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
+                        <i class="fa fa-pencil"></i>
+                    </a>
+                @endif
+            </p>    
+            <ul>
+                @foreach ([
+                    'add_deadline_permission' => 'Add Deadlines',
+                    'create_task_permission' => 'Create Tasks',
+                    'edit_task_permission' => 'Edit Tasks',
+                    'assign_tasks_permission' => 'Assign Users to Tasks',
+                    'create_tasktable_permission' => 'Create Task Tables',
+                    'add_member_permission' => 'Add Members',
+                ] as $permission => $label)
+                @if ($project->$permission)
+                    <li>
+                        <span class="permission-label">
+                            {{ $label }}
+                        </span>
+                    </li>
+                @endif
+                @endforeach
+            </ul>
 
+            @if($isCoordinator)
+                <!-- Permission Edit Form (Initially Hidden) -->
+                <form id="permissions-form" action="{{ route('project.updatePermissions', ['project' => $project->id]) }}" method="POST" style="display: none;">
+                    @csrf
+                    @method('PUT')
+                    <p><strong>Edit Permissions:</strong></p>
+                    @foreach ([
+                        'add_deadline_permission' => 'Add Deadlines',
+                        'create_task_permission' => 'Create Tasks',
+                        'edit_task_permission' => 'Edit Tasks',
+                        'assign_tasks_permission' => 'Assign Users to Tasks',
+                        'create_tasktable_permission' => 'Create Task Tables',
+                        'add_member_permission' => 'Add Members',
+                    ] as $permission => $label)
+                        <div>
+                            <label for="{{ $permission }}">
+                                <input type="checkbox" id="{{ $permission }}" name="permissions[{{ $permission }}]" 
+                                    {{ $project->$permission ? 'checked' : '' }}>
+                                {{ $label }}
+                            </label>
+                        </div>
+                    @endforeach
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancel-permissions-edit">Cancel</button>
+                </form>
+            @endif
+        </div>
         @if ($isCoordinator)
                 <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
                     @csrf
@@ -120,4 +173,28 @@
 
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const editPermissionIcon = document.getElementById('edit-permission-icon');
+            const permissionsForm = document.getElementById('permissions-form');
+            const cancelPermissionsEdit = document.getElementById('cancel-permissions-edit');
+
+            if (editPermissionIcon) {
+                editPermissionIcon.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    permissionsForm.style.display = 'block';
+                });
+            }
+
+            if (cancelPermissionsEdit) {
+                cancelPermissionsEdit.addEventListener('click', function() {
+                    permissionsForm.style.display = 'none';
+                });
+            }
+        });
+    </script>
+
+
+
 @endsection
