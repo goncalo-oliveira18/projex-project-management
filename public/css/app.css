@@ -2480,3 +2480,9 @@ button[type="submit"].delete-account-button:hover {
 .blocked-user-message strong {
   font-weight: bold;
 }
+
+#permissions-settings ul {
+  list-style: disc;
+  padding: 0;
+  margin-left: 15px;
+}

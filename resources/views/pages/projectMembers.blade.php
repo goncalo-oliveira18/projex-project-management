@@ -11,7 +11,7 @@
         <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
     </div>        
 
-    @if($isCoordinator)
+    @if($isCoordinator || $project->add_member_permission)
     <div class="invite-user">
         <h3>Invite User</h3>
         <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">

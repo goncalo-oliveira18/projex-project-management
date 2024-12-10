@@ -3,7 +3,7 @@
         <div class="panel-header">
             <h2 class="taskTitleModal"></h2>
             <div class="panel-actions">
-                @if($isMember)
+                @if($isCoordinator || $project->edit_task_permission)
                     <a href="#" id="editTaskLink" class="icon-button">
                         <i class="fa fa-pencil"></i>
                     </a>
@@ -35,7 +35,7 @@
                 <section id="assignees">
                     <p>
                         <strong>Assignees:</strong>
-                        @if($isMember)
+                        @if($isCoordinator || $project->assign_tasks_permission)
                             <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
                                     <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
@@ -43,7 +43,7 @@
                         @endif
                     </p>
                     <div id="taskAssigneesPanel" class="assignees-list"></div>
-                    @if($isMember)
+                    @if($isCoordinator|| $project->assign_tasks_permission)
                         <ul id="taskAssignPanel" class="usersList">
                         </ul>
                     @endif
@@ -90,7 +90,7 @@
             </section>
         </div>
     </div>
-    @if($isMember)
+    @if($isCoordinator || $project->edit_task_permission)
         <!-- Edit Task Modal -->
         <div id="content-task-edit" class="panel-content">
             <div class="panel-header">
@@ -116,7 +116,7 @@
                         <textarea class="form-control" id="editTaskDescription" name="description"
                                   style="resize:none"></textarea>
                     </div>
-                    @if($isCoordinator)
+                    @if($isCoordinator || $project->add_deadline_permission)
 
                         <div class="task-attribute">
                             <label for="editTaskDeadlineDate" class="form-label">Deadline</label>

@@ -98,6 +98,8 @@
 
         </div>
 
+        
+
         @if ($isCoordinator)
                 <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
                     @csrf
@@ -109,7 +111,10 @@
                 </form>
 
             @endif
-    </div>
+        </div>
+
+
+
     </div>
 
 

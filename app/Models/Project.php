@@ -22,6 +22,11 @@ class Project extends Model
         'createDate',
         'finishDate',
         'project_coordinator_id',
+        'add_deadline_permission',
+        'create_task_permission',
+        'edit_task_permission',
+        'create_tasktable_permission',
+        'add_member_permission',
     ];
 
     protected $casts = [

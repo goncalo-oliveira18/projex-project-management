@@ -79,7 +79,13 @@ CREATE TABLE project (
     archived BOOLEAN NOT NULL DEFAULT FALSE,
     createDate DATE NOT NULL DEFAULT CURRENT_DATE CHECK (createDate <= CURRENT_DATE),
     finishDate DATE CHECK (finishDate IS NULL OR createDate < finishDate),
-    project_coordinator_id INT NOT NULL REFERENCES account(id)
+    project_coordinator_id INT NOT NULL REFERENCES account(id),
+    add_deadline_permission BOOLEAN NOT NULL DEFAULT FALSE,
+    create_task_permission BOOLEAN NOT NULL DEFAULT TRUE,
+    edit_task_permission BOOLEAN NOT NULL DEFAULT TRUE,
+    assign_tasks_permission BOOLEAN NOT NULL DEFAULT TRUE,
+    create_tasktable_permission BOOLEAN NOT NULL DEFAULT FALSE,
+    add_member_permission BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 
