@@ -1,4 +1,25 @@
 document.addEventListener('DOMContentLoaded', function () {
+
+        const editPrivacyIcon = document.getElementById('edit-privacy-icon');
+        const privacyForm = document.querySelector('#privacy-settings form'); // Seleciona o formulário dentro do container
+        const cancelButton = document.getElementById('cancel-edit-privacy'); 
+        // Inicialmente, o formulário está escondido
+        privacyForm.style.display = 'none';
+    
+        // Quando clicar no ícone do lápis
+        editPrivacyIcon.addEventListener('click', function (e) {
+            e.preventDefault();
+            privacyForm.style.display = 'block'; // Mostra o formulário
+        });
+    
+        // Quando clicar no botão "Cancel"
+        cancelButton.addEventListener('click', function () {
+            privacyForm.style.display = 'none'; // Esconde o formulário
+            privacyDisplay.style.display = 'block'; // Mostra o texto
+        });
+
+
+
     const descriptionDisplay = document.getElementById('description-display');
     const descriptionForm = document.getElementById('description-form');
     const descriptionInput = document.getElementById('description-input');

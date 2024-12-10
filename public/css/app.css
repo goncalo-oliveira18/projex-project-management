@@ -2360,3 +2360,30 @@ button[type="submit"].delete-account-button:hover {
   background-color: #0056b3;
 }
 
+.blocked-user-message {
+  background-color: #ffcccc; /* Cor de fundo vermelha */
+  border: 1px solid #ff0000;
+  padding: 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #d80000; 
+  text-align: center;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blocked-user-message i {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+.blocked-user-message p {
+  padding: 0px;
+  margin: 0px; 
+}
+
+.blocked-user-message strong {
+  font-weight: bold;
+}

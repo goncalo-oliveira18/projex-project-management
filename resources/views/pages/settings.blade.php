@@ -73,7 +73,7 @@
         <div id="privacy-settings">
             <p>
                 <strong>Privacy:</strong> 
-                {{ $project->isPublic ? 'Public' : 'Private' }}
+                {{ $project->ispublic ? 'Public' : 'Private' }}
                 @if($isCoordinator)
                     <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button">
                         <i class="fa fa-pencil"></i>
@@ -118,23 +118,5 @@
 @endsection
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const editPrivacyIcon = document.getElementById('edit-privacy-icon');
-    const privacyForm = document.querySelector('#privacy-settings form'); // Seleciona o formulário dentro do container
-    const cancelButton = document.getElementById('cancel-edit-privacy'); 
-    // Inicialmente, o formulário está escondido
-    privacyForm.style.display = 'none';
 
-    // Quando clicar no ícone do lápis
-    editPrivacyIcon.addEventListener('click', function (e) {
-        e.preventDefault();
-        privacyForm.style.display = 'block'; // Mostra o formulário
-    });
-
-    // Quando clicar no botão "Cancel"
-    cancelButton.addEventListener('click', function () {
-        privacyForm.style.display = 'none'; // Esconde o formulário
-        privacyDisplay.style.display = 'block'; // Mostra o texto
-    });
-});
 </script>
