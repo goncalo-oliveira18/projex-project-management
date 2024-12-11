@@ -2493,3 +2493,23 @@ button[type="submit"].delete-account-button:hover {
 #permissions-form label{
   font-weight: 500;
 }
+
+.search-container {
+  overflow: visible;
+  display: inline-block; 
+  position: relative;
+}
+
+.filter-dropdown {
+  display: inline-block;
+  z-index: 1000;
+  position: absolute;
+  top: 5px;
+  margin-left: 10px;
+}
+
+
+.filter-dropdown select {
+  width: 150px;
+  display: block;
+}
