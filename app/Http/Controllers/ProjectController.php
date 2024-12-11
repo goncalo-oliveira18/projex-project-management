@@ -196,7 +196,17 @@ class ProjectController extends Controller
         }
         $forumMessages = $project->forumMessages()->get();
         $projectMembers = $project->members;
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers]);
+
+        $association = $project->members->map(function ($member) {
+            return [
+                'name' => $member->name,
+                'forum_component' => $member->pivot->forum_component,
+                'analytics_component' => $member->pivot->analytics_component,
+                'members_component' => $member->pivot->members_component,
+                'productivity_component' => $member->pivot->productivity_component,
+            ];
+        });
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers, 'association' => $association,]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)
