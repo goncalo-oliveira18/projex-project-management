@@ -26,11 +26,6 @@ class TaskPolicy
         return (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
 
-    public function store(Account $account, Task $task)
-    {   
-        $project = $task->taskTable->getProject;    
-        return (($project->create_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
-    }
 
     public function coordinatorAccess(Account $account, Task $task){
         $coordinator = $task->taskTable->getProject->coordinator;
@@ -83,9 +78,7 @@ class TaskPolicy
         return ($task->taskTable->getProject->members->contains($account->id));
     }
 
-    /**
-     * Determine if the account can create a task.
-     */
+
 
 
     /**

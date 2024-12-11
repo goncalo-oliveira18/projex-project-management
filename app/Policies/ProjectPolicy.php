@@ -60,7 +60,7 @@ class ProjectPolicy
      */
     public function createTaskTable(Account $account, Project $project): bool
     {
-        return ($this->coordinatorAccess($account, $project) || ($project->create_taskTable_permission && $project->members->contains($account->id)));
+        return ($this->coordinatorAccess($account, $project) || ($project->create_tasktable_permission && $project->members->contains($account->id)));
     }
 
     /**
@@ -129,5 +129,13 @@ class ProjectPolicy
     public function postMessage(Account $account, Project $project): bool
     {
         return $this->memberAccess($account, $project);
+    }
+
+        /**
+     * Determine if the account can create a task.
+     */
+    public function createTask(Account $account, Project $project)
+    {   
+        return (($project->create_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
 }

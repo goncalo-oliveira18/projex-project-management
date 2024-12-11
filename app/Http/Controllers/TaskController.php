@@ -344,7 +344,7 @@ class TaskController extends Controller
     public function store(Request $request, TaskTable $taskTable)
     {
         try {
-            $this->authorize('create', $taskTable->getProject);
+            $this->authorize('createTask', $taskTable->getProject);
         }
         catch (\Exception $e) {
             if (request()->expectsJson()) {

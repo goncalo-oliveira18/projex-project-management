@@ -78,10 +78,12 @@
                                       style="resize:none"></textarea>
                         </div>
 
+                        @if($isCoordinator || $project->add_deadline_permission)
                         <div class="task-attribute">
                             <label for="createTaskDealineDate" class="form-label">Deadline</label>
                             <input type="date" class="form-control" id="createTaskDeadlineDate" name="deadline_date">
                         </div>
+                        @endif
 
                         <div class="task-attribute">
                             <label for="createTaskPriority" class="form-label">Priority</label>
