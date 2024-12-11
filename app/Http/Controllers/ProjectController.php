@@ -673,7 +673,13 @@ class ProjectController extends Controller
     {
         $this->authorize('view', $project); 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        return view('pages.settings', compact('project', 'isCoordinator'));
+        $user = Auth::user();
+        $userSettings = $project->members()
+        ->where('account', $user->id)
+        ->first()
+        ->pivot;
+
+        return view('pages.settings', compact('project', 'isCoordinator', 'userSettings'));
     }
 
     public function updatePrivacy(Request $request, Project $project)
@@ -705,6 +711,70 @@ class ProjectController extends Controller
         return redirect()->route('project.settings', ['project' => $project->id])
                         ->with('success', 'Privacy settings updated successfully.');
     }
+
+    public function updateSidebar(Request $request, $projectId)
+    {
+        $project = Project::findOrFail($projectId);
+
+        try {
+            $this->authorize('interact', $project);
+            $isMember = true;
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'You can´t edit this project´s layout.',
+            ]);
+            $isMember = false;
+        }
+        $user = Auth::user();
+        $settings = $request->only(['right_up_component', 'right_down_component']);
+
+        // Validação para evitar seleção duplicada
+        $validatedData = $request->validate([
+            'right_up_component' => 'required|in:forum_component,members_component,analytics_component,productivity_component',
+            'right_down_component' => 'required|in:forum_component,members_component,analytics_component,productivity_component|different:right_up_component',
+        ]);
+
+        // Obter o projeto e verificar a associação do usuário
+        if (!$project->members()->where('account', $user->id)->exists()) {
+            return redirect()->back()->with('error', 'You are not part of this project.');
+        }
+
+        // Atualizar os valores na tabela pivot
+        /*$project->members()->updateExistingPivot($user->id, [
+            'forum_component' => $validatedData['right_up_component'] === 'forum_component' ? 'RightUp' : 'None',
+            'members_component' => $validatedData['right_up_component'] === 'members_component' ? 'RightUp' : 'None',
+            'analytics_component' => $validatedData['right_up_component'] === 'analytics_component' ? 'RightUp' : 'None',
+            'productivity_component' => $validatedData['right_up_component'] === 'productivity_component' ? 'RightUp' : 'None',
+            'forum_component' => $validatedData['right_down_component'] === 'forum_component' ? 'RightDown' : 'None',
+            'members_component' => $validatedData['right_down_component'] === 'members_component' ? 'RightDown' : 'None',
+            'analytics_component' => $validatedData['right_down_component'] === 'analytics_component' ? 'RightDown' : 'None',
+            'productivity_component' => $validatedData['right_down_component'] === 'productivity_component' ? 'RightDown' : 'None',
+        ]);*/
+
+        $updateData = [
+            'forum_component' => 'None',
+            'members_component' => 'None',
+            'analytics_component' => 'None',
+            'productivity_component' => 'None',
+        ];
+
+        $updateData[$validatedData['right_up_component']] = 'RightUp';
+        $updateData[$validatedData['right_down_component']] = 'RightDown';
+    
+        // Atualizar os valores na tabela pivot
+        $project->members()->updateExistingPivot($user->id, $updateData);
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => "Sidebar updated successfully.",
+        ]);
+
+        return redirect()->route('project.show', ['project' => $projectId])
+            ->with('message', 'Sidebar updated successfully!');
+    }
+
 
 }
 

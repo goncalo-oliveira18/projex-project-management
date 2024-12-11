@@ -78,47 +78,55 @@
     @endphp
     @if ($hasRightComponents)
     @foreach ($association as $item)
-        @if ($item['forum_component'] === 'RightUp' || $item['forum_component'] === 'RightDown')
+        @if ($item['forum_component'] === 'RightUp' )
             <!-- Forum Section -->
-            <div class="forum-section">
-                <h3>Forum Messages</h3>
-                <div class="forum-messages">
-                    @foreach ($forumMessages as $message)
-                        <div class="forum-message">
-                            <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
-                        </div>
-                    @endforeach
-                </div>
-                <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">View All Messages</a>
-            </div>
+            @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
+
         @endif
 
-        @if ($item['members_component'] === 'RightUp' || $item['members_component'] === 'RightDown')
+        @if ($item['members_component'] === 'RightUp' )
             <!-- Project Members Section -->
-            <div class="members-section">
-                <h3>Project Members</h3>
-                <div class="members-list">
-                    @foreach ($projectMembers as $member)
-                        <div class="member-item">
-                            <img src="{{ $member->accountImage->image ?? '/assets/account/defaultUser.png' }}" alt="{{ $member->name }}" class="member-photo">
-                            <p class="member-name">{{ $member->name }}</p>
-                        </div>
-                    @endforeach
-                </div>
-                <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">View All Members</a>
-            </div>
+            @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
         @endif
 
-        @if ($item['analytics_component'] === 'RightUp' || $item['analytics_component'] === 'RightDown')
-            <!-- Project Members Section -->
+        @if ($item['analytics_component'] === 'RightUp' )
+            <!-- Analytics Section -->
             <div class="members-section">
                 <h3>Analytics</h3>
                
             </div>
         @endif
 
-        @if ($item['productivity_component'] === 'RightUp' || $item['productivity_component'] === 'RightDown')
+        @if ($item['productivity_component'] === 'RightUp' )
+            <!-- Productivity Section -->
+            <div class="members-section">
+                <h3>Productivity</h3>
+               
+            </div>
+        @endif
+    @endforeach
+    @foreach ($association as $item)
+        @if ($item['forum_component'] === 'RightDown')
+            <!-- Forum Section -->
+            @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
+
+        @endif
+
+        @if ($item['members_component'] === 'RightDown')
             <!-- Project Members Section -->
+            @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
+        @endif
+
+        @if ($item['analytics_component'] === 'RightDown')
+            <!-- Analytics Section -->
+            <div class="members-section">
+                <h3>Analytics</h3>
+               
+            </div>
+        @endif
+
+        @if ($item['productivity_component'] === 'RightDown')
+            <!-- Productivity Section -->
             <div class="members-section">
                 <h3>Productivity</h3>
                
@@ -126,30 +134,12 @@
         @endif
     @endforeach
     @else
-    <div class="forum-section">
-            <h3>Forum Messages</h3>
-            <div class="forum-messages">
-                @foreach ($forumMessages as $message)
-                    <div class="forum-message">
-                        <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
-                    </div>
-                @endforeach
-            </div>
-            <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">View All Messages</a>
-        </div>
+    
+    @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
 
-        <div class="members-section">
-            <h3>Project Members</h3>
-            <div class="members-list">
-                @foreach ($projectMembers as $member)
-                    <div class="member-item">
-                        <img src="{{ $member->accountImage->image ?? '/assets/account/defaultUser.png' }}" alt="{{ $member->name }}" class="member-photo">
-                        <p class="member-name">{{ $member->name }}</p>
-                    </div>
-                @endforeach
-            </div>
-            <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">View All Members</a>
-        </div>
+    @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
+
+        
     @endif
 
 </div>

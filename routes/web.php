@@ -105,6 +105,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
         Route::get('/project/{project}/settings', 'settings')->name('project.settings');
         Route::patch('/projects/{project}/privacy', 'updatePrivacy')->name('project.updatePrivacy');
+        Route::post('/project/{project}/update-components','updateSidebar')->name('project.updateSidebar');
+
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
