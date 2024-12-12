@@ -10,6 +10,7 @@
 
     @if($isCoordinator || $project->add_member_permission)
     <div class="invite-user">
+        <div id="project-container" data-project-id="{{ $project->id }}">
         <h3>Invite User</h3>
         <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
             <input type="hidden" name="_token" value="{{ csrf_token() }}">

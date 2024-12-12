@@ -12,6 +12,7 @@
         "laravel/sanctum": "^3.2",
         "laravel/tinker": "^2.8",
         "nyholm/psr7": "^1.8",
+        "pusher/pusher-php-server": "^7.2",
         "railsware/mailtrap-php": "^2.0",
         "symfony/http-client": "^7.1"
     },

@@ -29,7 +29,7 @@ class AccountController extends Controller
     {
         if(Auth::check()){
             $account = Auth::user(); 
-            $invitations = $account->invitations()->where('accepted', false)->get();
+            $invitations = $account->invitations()->where('accepted', false)->paginate(5);
             $notifications = $account->notifications()
                 ->where('checked', false)
                 ->orderBy('create_date', 'desc')
