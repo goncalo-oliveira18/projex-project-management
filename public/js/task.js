@@ -476,26 +476,6 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.disconnect();
     });
 
-    // Toggle the dropdown visibility when clicking the filter button
-    const filterBtn = document.getElementById('filter-btn');
-    const filterDropdown = document.getElementById('filter-select');
-
-    // Toggle the visibility of the dropdown when the filter icon is clicked
-    filterBtn.addEventListener('click', function () {
-        // Check if the dropdown is currently hidden or visible
-        if (filterDropdown.style.display === 'none' || filterDropdown.style.display === '') {
-            filterDropdown.style.display = 'block'; // Show the dropdown
-        } else {
-            filterDropdown.style.display = 'none'; // Hide the dropdown
-        }
-    });
-
-    // Optional: Close the dropdown if clicking outside
-    document.addEventListener('click', function (event) {
-        if (!filterBtn.contains(event.target) && !filterDropdown.contains(event.target)) {
-            filterDropdown.style.display = 'none'; // Hide the dropdown if clicking outside
-        }
-    });
 
 });
 
