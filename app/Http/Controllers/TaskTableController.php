@@ -129,11 +129,25 @@ class TaskTableController extends Controller{
         $taskTable = TaskTable::findOrFail($id);
         $project = $taskTable->project;
 
+        try {
+            $this->authorize('createTaskTable', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+        }
+
         if ($taskTable->tasks()->exists()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Cannot delete a task table with associated tasks.',
+            ]);
             return response()->json(['error' => 'Cannot delete a task table with associated tasks.'], 400);
         }
     
-    
+        
         DB::transaction(function () use ($taskTable, $project) {
             $taskTable->delete();
     

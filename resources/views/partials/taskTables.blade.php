@@ -135,30 +135,3 @@
         </div>
     @endif
 </section>
-
-<script>
-document.querySelectorAll('.remove-task-table').forEach(button => {
-    button.addEventListener('click', function () {
-        const taskTableId = this.dataset.id;
-
-        if (confirm('Are you sure you want to remove this task table?')) {
-            // Realize a requisição para remover a Task Table
-            fetch(`/taskTables/${taskTableId}`, {
-                method: 'DELETE',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                },
-            })
-                .then(response => {
-                    if (response.ok) {
-                        // Remova a Task Table da interface
-                        this.closest('.taskTable').remove();
-                    } else {
-                        alert('Failed to remove the task table.');
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-        }
-    });
-});
-</script>
