@@ -113,6 +113,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
+        Route::delete('/taskTables/{id}', 'destroy')->name('taskTable.destroy');
     })->where(['project' => '[0-9]+']);
     //Tasks
     Route::controller(TaskController::class)->group(function () {

@@ -871,12 +871,13 @@ input[type="radio"]:checked.tab+label {
   height: 100%;
 }
 
-.taskTable>h4 {
+.taskTable-header {
   position: relative;
   background-color: var(--primary);
   margin: 0;
-  text-align: center;
   align-content: center;
+  justify-content: center;
+  display: flex;
   height: 6rem;
   padding: 0 1.5rem;
   color: white;
@@ -886,6 +887,12 @@ input[type="radio"]:checked.tab+label {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
   border-top-left-radius: 12px; 
   border-top-right-radius: 12px;
+}
+
+.taskTable-header>h4 {
+  text-align: center;
+  align-content: center;
+  margin-top: 15px;
 }
 
 .taskList, .taskListView {
@@ -2647,3 +2654,22 @@ button[type="submit"].delete-account-button:hover {
       right: 10px;
   }
 } 
+
+.remove-task-table {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: #aaa;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.3s ease;
+  position: absolute;
+  right: 5px;
+  top: 0;
+}
+
+.remove-task-table:hover {
+  color: #333;
+  background: transparent;
+}
+
