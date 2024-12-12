@@ -60,7 +60,8 @@
                 <ul class="invitations-list">
                     @foreach($invitations as $invitation)
                         <li class="invitation-item">
-                            <p class="invitation-project">{{ $invitation->getProject->name }}</p>
+                            <p class="invitation-description">{{ $invitation->description }}</p>
+                            <p class="invitation-date">{{ $invitation->create_date->format('d M Y') }}</p>
                             <div class="invitation-actions">
                                 <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
                                     @csrf
@@ -76,8 +77,12 @@
                         </li>
                     @endforeach
                 </ul>
+                <div id="pag_invitations" class="pagination">
+                    {{ $invitations->links() }}
+                </div>
             @endif
         </div>
+
         <div class="notifications-section">
             <h2>Pending Notifications</h2>
             @if($notifications->isEmpty())
@@ -86,7 +91,7 @@
                 <ul class="notifications-list">
                     @foreach($notifications as $notification)
                         <li class="notification-item">
-                            <p class="notification-description">{{ $notification->description()}}</p>
+                            <p class="notification-description">{{ $notification->description() }}</p>
                             <p class="notification-date">{{ $notification->create_date->format('d M Y') }}</p>
                             <div class="notification-actions">
                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST">
@@ -98,8 +103,10 @@
                         </li>
                     @endforeach
                 </ul>
+                <div id="pag_notifications" class="pagination">
+                    {{ $notifications->links() }}
+                </div>
             @endif
-
         </div>
     @endif
 </section>

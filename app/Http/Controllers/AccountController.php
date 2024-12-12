@@ -33,7 +33,7 @@ class AccountController extends Controller
             $notifications = $account->notifications()
                 ->where('checked', false)
                 ->orderBy('create_date', 'desc')
-                ->get();
+                ->paginate(5);
             $city = $account->city ? City::find($account->city) : null;
             $country = $city ? Country::find($city->country) : null;
             $accountImage = $account->accountImage ?? null;
