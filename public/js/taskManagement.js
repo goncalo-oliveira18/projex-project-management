@@ -1,5 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const tableBody = document.querySelector('#tasks-prioritization-table tbody');
+    const tableBody = document.querySelector('#project-tasks-table tbody');
+    const deadlineHeader = document.querySelector('[data-sort-key="deadline"]');
+    const priorityHeader = document.querySelector('[data-sort-key="priority"]');
+
 
     // Extract tasks from table rows
     const extractTasks = () => {
@@ -29,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
 
         const taskRowsHTML = tasks.map((task, index) => `
-            <tr class="task-prioritization-item" data-task-id="${task.id}">
+            <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>${index + 1}</td>
                 <td>
-                    <a href="/project/${task.projectId}/task/${task.id}" class="task-link">
+                    <a href="/project/${task.projectId}/task/${task.id}" class="project-task-link">
                         ${task.name}
                     </a>
                 </td>
@@ -116,17 +119,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const updateDropdownIndicators = () => {
-        const headers = document.querySelectorAll('.sortable-header');
+        const headers = document.querySelectorAll('.project-tasks-sortable-header');
         headers.forEach(header => {
             const key = header.dataset.sortKey;
             const criterion = sortCriteria.find(c => c.key === key);
             // Remove existing indicators
-            const existingIndicator = header.querySelector('.sort-icon');
+            const existingIndicator = header.querySelector('.tasks-sort-icon');
             if (existingIndicator) existingIndicator.remove();
             if (criterion) {
                 // Create the icon for ascending or descending
                 const icon = document.createElement('i');
-                icon.classList.add('sort-icon', 'fa-solid');
+                icon.classList.add('tasks-sort-icon', 'fa-solid');
                 if (criterion.order === 'asc') {
                     icon.classList.add('fa-arrow-up-wide-short');
                 } else if (criterion.order === 'desc') {
@@ -146,11 +149,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     };
+    const checkIfAllTasksHaveSamePriority = (tasks) => {
+        const priorities = tasks.map(task => task.priority);
+        return new Set(priorities).size === 1; // All priorities are the same
+    };
 
-    document.querySelectorAll('.sortable-header').forEach(header => {
-        const dropdownButton = header.querySelector('.dropdown-button');
-        const dropdownMenu = header.querySelector('.dropdown-menu');
-        const closeButton = dropdownMenu.querySelector('.close-button');
+    const checkIfAllTasksHaveSameDeadline = (tasks) => {
+        const deadlines = tasks.map(task => task.deadline ? task.deadline.toISOString() : 'N/A');
+        return new Set(deadlines).size === 1; // All deadlines are the same
+    };
+
+    const updateSortButtonsVisibility = () => {
+        const tasks = extractTasks();
+
+        if (checkIfAllTasksHaveSamePriority(tasks)) {
+            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
+        } else {
+            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+        }
+
+        if (checkIfAllTasksHaveSameDeadline(tasks)) {
+            deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
+        } else {
+            deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+        }
+    };
+
+    // Call this function to initialize and check if buttons should be hidden
+    updateSortButtonsVisibility();
+
+    document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
+        const dropdownButton = header.querySelector('.tasks-dropdown-button');
+        const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
+        const closeButton = dropdownMenu.querySelector('.tasks-close-button');
         const options = dropdownMenu.querySelectorAll('li');
 
         dropdownButton.addEventListener('click', () => {
@@ -163,12 +194,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         options.forEach(option => {
             const order = option.dataset.sortOrder;
-            const removeSelection = option.querySelector('.remove-selection');
+            const removeSelection = option.querySelector('.tasks-remove-selection');
 
             option.addEventListener('click', () => {
                 // Remove "remove selection" cross from all options
                 options.forEach(opt => {
-                    const otherRemoveSelection = opt.querySelector('.remove-selection');
+                    const otherRemoveSelection = opt.querySelector('.tasks-remove-selection');
                     if (otherRemoveSelection) {
                         otherRemoveSelection.style.display = 'none';
                     }

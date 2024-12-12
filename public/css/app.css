@@ -1060,6 +1060,25 @@ input[type="radio"]:checked.tab+label {
 
 }
 
+
+.taskBody>p {
+  color: black;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: small;
+}
+
+.searchBox {
+  position: relative;
+  width: 30%;
+  margin: 0 auto;
+
+  form {
+    position: relative;
+    margin: 0;
+  }
+}
+
 .taskPriority {
   grid-area: priority;
   margin-left: 1rem;
@@ -1079,24 +1098,6 @@ input[type="radio"]:checked.tab+label {
 
 .taskPriority.Low {
   background-color: var(--priority-low);
-}
-
-.taskBody>p {
-  color: black;
-  margin: 0;
-  padding: 0.5rem 1rem;
-  font-size: small;
-}
-
-.searchBox {
-  position: relative;
-  width: 30%;
-  margin: 0 auto;
-
-  form {
-    position: relative;
-    margin: 0;
-  }
 }
 
 .clear-icon {
@@ -2172,83 +2173,6 @@ button[type="submit"].delete-account-button:hover {
 /* Suggestions Page */
 #suggestions-page {
   padding: 2rem;
-
-  .sort-control {
-    position: relative;
-    display: inline-block;
-  }
-
-  /* Dropdown menu styling */
-  .dropdown-menu {
-    position: absolute;
-    top: 30px;
-    left: 0;
-    background-color: white;
-    border: 1px solid var(--accent-tertiary);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    padding: 10px;
-    width: 150px;
-    z-index: 1000;
-    max-width: calc(100vw - 20px);
-    overflow-wrap: break-word;
-  }
-
-  /* Dropdown button styling */
-  .dropdown-button {
-    background: none;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--primary);
-  }
-
-  .dropdown-button:hover {
-    color: var(--secondary); /* Darker blue on hover */
-  }
-
-  /* Close button styling */
-  .dropdown-menu button.close-button {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    background: none;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--accent-secondary);
-    font-weight: bold;
-  }
-
-  .dropdown-menu button.close-button:hover {
-    color: var(--secondary); /* Darker blue */
-  }
-
-  /* Dropdown menu list styling */
-  .dropdown-menu ul {
-    list-style: none;
-    padding: 0;
-    margin: 10px 0; /* Ensure space between close button and list */
-  }
-
-  .dropdown-menu li {
-    margin: 10px 0;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  /* "Remove selection" cross styling */
-  .remove-selection {
-    color: grey;
-    cursor: pointer;
-    font-weight: bold;
-    margin-left: 10px;
-  }
-
-  .remove-selection:hover {
-    text-decoration: underline;
-  }
 }
 
 /* Suggestions header */
@@ -2256,6 +2180,102 @@ button[type="submit"].delete-account-button:hover {
   text-align: center;
   margin-bottom: 2rem;
 }
+
+/*Task Management Table and Project Table View*/
+/* Priority Colors */
+#project-tasks-table{
+  .priority-high {
+    color: var(--priority-high);
+  }
+
+  .priority-medium {
+    color: var(--priority-medium);
+  }
+
+  .priority-low {
+    color: var(--priority-low);
+  }
+}
+
+/* Task Sort Control Styling */
+.tasks-sort-control {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Menu Styling */
+.tasks-dropdown-menu {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  background-color: white;
+  border: 1px solid var(--accent-tertiary);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  width: 150px;
+  z-index: 1000;
+  max-width: calc(100vw - 20px);
+  overflow-wrap: break-word;
+}
+
+/* Dropdown Button Styling */
+.tasks-dropdown-button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.tasks-dropdown-button:hover {
+  color: var(--accent-secondary);
+  background-color: white;
+}
+
+/* Close Button Styling */
+.tasks-dropdown-menu button.tasks-close-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--accent-secondary);
+  font-weight: bold;
+}
+
+.tasks-dropdown-menu button.tasks-close-button:hover {
+  color: var(--secondary); /* Darker blue */
+}
+
+/* Dropdown Menu List Styling */
+.tasks-dropdown-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0; /* Space between close button and list */
+}
+
+.tasks-dropdown-menu li {
+  margin: 10px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Remove Selection Styling */
+.tasks-remove-selection {
+  color: grey;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.tasks-remove-selection:hover {
+  text-decoration: underline;
+}
+
 
 
 .page-description {
@@ -2366,21 +2386,6 @@ button[type="submit"].delete-account-button:hover {
   color: var(--text-secondary);
   font-size: 1.25rem;
   margin-top: 2rem;
-}
-
-/* Priority Colors */
-#tasks-prioritization-table{
-  .priority-high {
-    color: var(--priority-high);
-  }
-
-  .priority-medium {
-    color: var(--priority-medium);
-  }
-
-  .priority-low {
-    color: var(--priority-low);
-  }
 }
 
 
