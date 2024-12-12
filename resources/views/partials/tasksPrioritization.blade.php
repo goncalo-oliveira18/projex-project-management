@@ -9,8 +9,46 @@
                 <th>Name</th>
                 <th>Description</th>
                 <th>Start Date</th>
-                <th>Deadline</th>
-                <th>Priority</th>
+                <th class="sortable-header" data-sort-key="deadline">
+                    Deadline
+                    <div class="sort-control">
+                        <span class="sort-icon"></span>
+                        <button class="dropdown-button">⋮</button>
+                        <div class="dropdown-menu" style="display: none;">
+                            <button class="close-button">×</button>
+                            <ul>
+                                <li data-sort-order="asc">
+                                    Sort Ascending
+                                    <span class="remove-selection" style="display: none;">×</span>
+                                </li>
+                                <li data-sort-order="desc">
+                                    Sort Descending
+                                    <span class="remove-selection" style="display: none;">×</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </th>
+                <th class="sortable-header" data-sort-key="priority">
+                    Priority
+                    <div class="sort-control">
+                        <span class="sort-icon"></span>
+                        <button class="dropdown-button">⋮</button>
+                        <div class="dropdown-menu" style="display: none;">
+                            <button class="close-button">×</button>
+                            <ul>
+                                <li data-sort-order="asc">
+                                    Sort Ascending
+                                    <span class="remove-selection" style="display: none;">×</span>
+                                </li>
+                                <li data-sort-order="desc">
+                                    Sort Descending
+                                    <span class="remove-selection" style="display: none;">×</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </th>
             </tr>
             </thead>
             <tbody>

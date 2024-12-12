@@ -29,10 +29,6 @@
                 <i class="fa fa-comments fa-lg"></i>
                 <span class="nav-text">Forum</span>
             </a>
-            <a href="{{$page === 'suggestions' ? '' :  route('project.taskManagement', ['project' => $project->id]) }}" class="{{$page === 'suggestions' ? 'selected' : ''}}">
-                <i class="fa fa-clipboard-list fa-lg"></i>
-                <span class="nav-text">Suggestions</span>
-            </a>
         </li>
         <li>
             <a href="{{$page === 'settings' ? '' :  route('project.settings', ['project' => $project->id]) }}" class="{{$page === 'settings' ? 'selected' : ''}}">

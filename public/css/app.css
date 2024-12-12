@@ -2171,8 +2171,86 @@ button[type="submit"].delete-account-button:hover {
 /* Suggestions Page */
 #suggestions-page {
   padding: 2rem;
+
+  .sort-control {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Dropdown menu styling */
+  .dropdown-menu {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background-color: white;
+    border: 1px solid var(--accent-tertiary);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    width: 150px;
+    z-index: 1000;
+    max-width: calc(100vw - 20px);
+    overflow-wrap: break-word;
+  }
+
+  /* Dropdown button styling */
+  .dropdown-button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--primary);
+  }
+
+  .dropdown-button:hover {
+    color: var(--secondary); /* Darker blue on hover */
+  }
+
+  /* Close button styling */
+  .dropdown-menu button.close-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--accent-secondary);
+    font-weight: bold;
+  }
+
+  .dropdown-menu button.close-button:hover {
+    color: var(--secondary); /* Darker blue */
+  }
+
+  /* Dropdown menu list styling */
+  .dropdown-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0; /* Ensure space between close button and list */
+  }
+
+  .dropdown-menu li {
+    margin: 10px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* "Remove selection" cross styling */
+  .remove-selection {
+    color: grey;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+  }
+
+  .remove-selection:hover {
+    text-decoration: underline;
+  }
 }
 
+/* Suggestions header */
 .suggestions-header {
   text-align: center;
   margin-bottom: 2rem;

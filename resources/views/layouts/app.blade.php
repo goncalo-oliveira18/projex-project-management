@@ -136,6 +136,7 @@
                             @endif
                                 <ul class="dropdown-content">
                                     <li>{{ Auth::user()->username }}</li>
+                                    <li><a href="{{ route('account.taskManagement') }}">Task Hub</a></li>
                                     <li><a href="{{ url('/logout') }}">Logout</a></li>
                                     @if (Auth::user()->admin)
                                         <li><a href="{{ route('admin.users') }}">Admin</a></li>
