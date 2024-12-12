@@ -34,5 +34,11 @@
                 <span class="nav-text">Suggestions</span>
             </a>
         </li>
+        <li>
+            <a href="{{$page === 'settings' ? '' :  route('project.settings', ['project' => $project->id]) }}" class="{{$page === 'settings' ? 'selected' : ''}}">
+                <i class="fa fa-cog fa-lg"></i>
+                <span class="nav-text">Settings</span>
+            </a>
+        </li>
     </ul>
 </div>

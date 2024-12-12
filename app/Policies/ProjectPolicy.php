@@ -60,16 +60,16 @@ class ProjectPolicy
      */
     public function createTaskTable(Account $account, Project $project): bool
     {
-        return $this->coordinatorAccess($account, $project);
+        return ($this->coordinatorAccess($account, $project) || ($project->create_tasktable_permission && $project->members->contains($account->id)));
     }
-
 
     /**
      * Determine whether the user can update the model (including update Tasks).
      */
     public function update(Account $account, Project $project): bool
     {
-        return $this->memberAccess($account, $project);
+        
+        return (($project->create_task_permission && $this->memberAccess($account, $project)) || $this->coordinatorAccess($account, $project));
     }
 
     /**
@@ -77,7 +77,7 @@ class ProjectPolicy
      */
     public function sendInvite(Account $account, Project $project): bool
     {
-        return $this->coordinatorAccess($account, $project);
+        return ($this->coordinatorAccess($account, $project) || ($project->add_member_permission && $project->members->contains($account->id)));
     }
 
     /**
@@ -112,11 +112,30 @@ class ProjectPolicy
         return $this->coordinatorAccess($account, $project);
     }
 
+    public function changePermissions(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project);
+    }
+
+
+    public function updatePrivacy(Account $account, Project $project): bool
+    {
+        return $this->coordinatorAccess($account, $project);
+    }
+
     /**
      * Determine whether the user can post a message in the forum
      */
     public function postMessage(Account $account, Project $project): bool
     {
         return $this->memberAccess($account, $project);
+    }
+
+        /**
+     * Determine if the account can create a task.
+     */
+    public function createTask(Account $account, Project $project)
+    {   
+        return (($project->create_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
 }

@@ -11,6 +11,12 @@
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         @endif
     </div>
+    @if($account->blocked)
+            <div class="blocked-user-message">
+                <i class="fas fa-ban"></i>
+                <p><strong>User Blocked</strong></p>
+            </div>
+    @endif
     <div class="profile-container">
         <!-- Left Section: Profile Photo and Edit Button -->
         <div class="left-section">
@@ -39,7 +45,12 @@
             </ul>
         </div>
     </div>
+   
+    
     @if($account == Auth::user())
+
+        
+
         <!-- Invitations Section -->
         <div class="invitations-section">
             <h2>Pending Invitations</h2>

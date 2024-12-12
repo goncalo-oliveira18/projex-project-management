@@ -21,9 +21,11 @@ class TaskPolicy
      * Determine if the account can update the task.
      */
     public function update(Account $account, Task $task)
-    {
-        return ($task->taskTable->getProject->members->contains($account->id));
+    {   
+        $project = $task->taskTable->getProject;    
+        return (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
+
 
     public function coordinatorAccess(Account $account, Task $task){
         $coordinator = $task->taskTable->getProject->coordinator;
@@ -32,16 +34,17 @@ class TaskPolicy
 
     public function addDeadline(Account $account, Task $task)
     {
-        return $this->coordinatorAccess($account, $task);
+        $project = $task->taskTable->getProject;
+        return (($project->add_deadline_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }   
-
 
     /**
      * Determine if the account can delete the task.
      */
     public function delete(Account $account, Task $task)
     {
-        return ($task->taskTable->getProject->members->contains($account->id));
+        $project = $task->taskTable->getProject;    
+        return (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
 
     /**
@@ -50,6 +53,14 @@ class TaskPolicy
     public function completed(Account $account, Task $task)
     {
         return ($task->taskTable->getProject->members->contains($account->id));
+    }
+
+    /**
+     * Determine if a user can assign another user to a task
+     */
+    public function assign(Account $account, Task $task){
+        $project = $task->taskTable->getProject;    
+        return (($project->assign_tasks_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
     /**
      * Determine if the account can mark the task as uncompleted.
@@ -67,13 +78,8 @@ class TaskPolicy
         return ($task->taskTable->getProject->members->contains($account->id));
     }
 
-    /**
-     * Determine if the account can create a task.
-     */
-    public function store(Account $account, Task $task)
-    {
-        return ($task->taskTable->getProject->members->contains($account->id));
-    }
+
+
 
     /**
      * Determine if the account can change a task's accounts assignment

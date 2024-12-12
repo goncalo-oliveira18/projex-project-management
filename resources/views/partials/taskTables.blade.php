@@ -22,7 +22,7 @@
                         </li>
                     @endforelse
                 </ol>
-                @if($isMember)
+                @if($isCoordinator || $project->create_task_permission)
                     <div class="add-task tooltip left" data-text="Create a new task">
                         <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
                     </div>
@@ -33,13 +33,13 @@
     </div>
     @if($taskTables->isEmpty())
         <p>No task tables available for this project.</p>
-        @if($isCoordinator)
+        @if($isCoordinator || $project->create_tasktable_permission)
             <div class="openCreateTaskTable">
                 <a id="create-first-task-table" class="create-task-table">Create task table</a>
             </div>
         @endif
     @else
-        @if($isCoordinator)
+        @if($isCoordinator || $project->create_tasktable_permission)
             <div class="openCreateTaskTable">
                 <a id="create-task-table" class="create-task-table">+</a>
             </div>
@@ -51,7 +51,7 @@
     </div>
 
 
-    @if($isMember)
+    @if($isCoordinator || $project->create_task_permission)
         <!-- Create Task Modal -->
         <div id="createModal" class="modal">
             <div class="modal-content">
@@ -78,10 +78,12 @@
                                       style="resize:none"></textarea>
                         </div>
 
+                        @if($isCoordinator || $project->add_deadline_permission)
                         <div class="task-attribute">
                             <label for="createTaskDealineDate" class="form-label">Deadline</label>
                             <input type="date" class="form-control" id="createTaskDeadlineDate" name="deadline_date">
                         </div>
+                        @endif
 
                         <div class="task-attribute">
                             <label for="createTaskPriority" class="form-label">Priority</label>
@@ -101,7 +103,7 @@
     @endif
 
 
-    @if($isCoordinator)
+    @if($isCoordinator || $project->create_tasktable_permission)
         <!-- Create Task Table Modal -->
         <div id="createTaskTableModal" class="modal">
             <div class="modal-content">

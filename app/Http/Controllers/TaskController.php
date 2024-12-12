@@ -344,7 +344,7 @@ class TaskController extends Controller
     public function store(Request $request, TaskTable $taskTable)
     {
         try {
-            $this->authorize('update', $taskTable->getProject);
+            $this->authorize('createTask', $taskTable->getProject);
         }
         catch (\Exception $e) {
             if (request()->expectsJson()) {
@@ -573,7 +573,7 @@ class TaskController extends Controller
             return redirect()->back();
         }
         try {
-            $this->authorize('completed', $task);
+            $this->authorize('assign', $task);
         }
         catch (\Exception $e) {
             session()->flash('message', [

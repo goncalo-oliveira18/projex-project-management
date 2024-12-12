@@ -103,6 +103,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/project/{project}/timeline', 'showProjectTimelinePage')->where('project', '[0-9]+')->name('project.timeline');
         Route::get('/project/{project}/taskManagement', 'showTaskManagementPage')->where('project', '[0-9]+')->name('project.taskManagement');
         Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
+        Route::get('/project/{project}/settings', 'settings')->name('project.settings');
+        Route::patch('/projects/{project}/privacy', 'updatePrivacy')->name('project.updatePrivacy');
+        Route::put('/project/{project}/update-permissions', 'updatePermissions')->name('project.updatePermissions');
 
     });
     // TaskTables

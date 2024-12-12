@@ -657,4 +657,76 @@ class ProjectController extends Controller
 
         return response()->json(['status' => 'success']);
     }
+
+    public function settings(Project $project)
+    {
+        $this->authorize('view', $project); 
+        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
+        return view('pages.settings', compact('project', 'isCoordinator'));
+    }
+
+    public function updatePrivacy(Request $request, Project $project)
+    {
+        try {
+            $this->authorize('updatePrivacy', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Failed updating project privacy.'], 403);
+        }
+       
+        $validated = $request->validate([
+            'visibility' => 'required|in:public,private',
+        ]);
+
+        $project->ispublic = $validated['visibility'] === 'public';
+        $project->save();
+
+        $visibilityText = $project->isPublic ? 'public' : 'private';
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => "Privacy settings updated successfully. The project is now {$visibilityText}.",
+        ]);
+
+        return redirect()->route('project.settings', ['project' => $project->id])
+                        ->with('success', 'Privacy settings updated successfully.');
+    }
+
+    public function updatePermissions(Request $request, Project $project)
+    {
+        // Garantir que somente o coordenador pode editar
+        $this->authorize('changePermissions', $project);
+
+        // Lista de permissões disponíveis
+        $permissions = [
+            'add_deadline_permission',
+            'create_task_permission',
+            'edit_task_permission',
+            'assign_tasks_permission',
+            'create_tasktable_permission',
+            'add_member_permission',
+        ];
+
+        // Atualizar as permissões do projeto
+        foreach ($permissions as $permission) {
+            $project->$permission = $request->has("permissions.$permission");
+        }
+
+        $project->save();
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => "Members permissions updated successfully.",
+        ]);
+
+        return redirect()->route('project.settings', ['project' => $project->id])
+                        ->with('success', 'Permissions updated successfully.');
+    }
+    
+
 }
+
+
