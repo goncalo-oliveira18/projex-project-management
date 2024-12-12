@@ -11,13 +11,14 @@
     @if($isCoordinator || $project->add_member_permission)
     <div class="invite-user">
         <div id="project-container" data-project-id="{{ $project->id }}">
-        <h3>Invite User</h3>
-        <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
-            <input type="hidden" name="_token" value="{{ csrf_token() }}">
-            <label for="username/email">Invite User</label>
-            <input type="text" id="username/email" name="username/email" placeholder="Enter email" required>
-            <button type="submit">Send Invitation</button>
-        </form>
+            <h3>Invite User</h3>
+            <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                <label for="username/email">Invite User</label>
+                <input type="text" id="username/email" name="username/email" placeholder="Enter email" required>
+                <button type="submit">Send Invitation</button>
+            </form>
+        </div>
     </div>
     @endif
 

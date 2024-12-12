@@ -529,11 +529,15 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
-        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+        // Fetch all project events for chart data (without pagination)
+        $allProjectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+
+        // Paginate the events for the view
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->paginate(10);
 
         // Determine the date range
-        $minDate = $projectEvents->min('time'); // Use 'time' for min/max
-        $maxDate = $projectEvents->max('time');
+        $minDate = $allProjectEvents->min('time'); // Use 'time' for min/max
+        $maxDate = $allProjectEvents->max('time');
 
         $start = $minDate ? (new \DateTime($minDate))->setTime(0, 0) : new \DateTime();
         $end = $maxDate ? (new \DateTime($maxDate))->setTime(0, 0) : new \DateTime();
@@ -548,7 +552,7 @@ class ProjectController extends Controller
             $day = $date->format('Y-m-d');
             $eventsPerDay[] = [
                 'date' => $day,
-                'count' => $projectEvents->filter(function ($event) use ($day) {
+                'count' => $allProjectEvents->filter(function ($event) use ($day) {
                     // Group by date (ignoring time)
                     $eventDate = (new \DateTime($event->time))->format('Y-m-d');
                     return $eventDate === $day;
