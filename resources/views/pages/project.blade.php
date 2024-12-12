@@ -13,10 +13,11 @@
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
-        <section class ="searchBox">
+            <section class ="searchBox searchTasks">
             <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
-                <div class="search-container">
-                    <input
+                <div class="search-form-container">
+                    <div class="search-container">
+                        <input
                             type="text"
                             id="search-input"
                             class="search"
@@ -24,42 +25,55 @@
                             value="{{ $search ?? '' }}"
                             placeholder="Search tasks..."
                             autocomplete="off"
-                            style="padding-right: 30px;"
-                    >
-                    <i
+                        >
+                        <i
                             class="fa fa-times-circle clear-icon"
                             id="clear-input"
                             style="display: {{ $search ? 'block' : 'none' }};">
-                    </i>
-                </div>
-                <div class="filter-dropdown">
-                    <i id="filter-btn" class="fas fa-filter"></i>
-                    <select id="filter-select" name="filter" style="display: none;">
-                        <option value="">All Priorities</option>
-                        <option value="High" {{ $filter === 'High' ? 'selected' : '' }}>High</option>
-                        <option value="Medium" {{ $filter === 'Medium' ? 'selected' : '' }}>Medium</option>
-                        <option value="Low" {{ $filter === 'Low' ? 'selected' : '' }}>Low</option>
-                    </select>
-                </div>
+                        </i>
+                    </div>
+                    @php
+                        $priorities = ['High', 'Medium', 'Low'];
+                        $currentFilter = $filter ?? ''; // O filtro atual
+                        $options = array_merge(
+                            ['All Priorities'], // "All Priorities" sempre no início
+                            $currentFilter ? array_diff([$currentFilter], ['All Priorities']) : [],
+                            array_diff($priorities, [$currentFilter])
+                        );
+                    @endphp
 
+                    
+                    <div class="filter-dropdown">
+                        <select id="filter-select" name="filter">
+                            @foreach ($options as $option)
+                                <option 
+                                    value="{{ $option === 'All Priorities' ? '' : $option }}" 
+                                    {{ $currentFilter === $option || ($option === 'All Priorities' && !$currentFilter) ? 'selected' : '' }}
+                                >
+                                    {{ $option }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
             </form>
-            <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
-                @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
-                    <p>No results found for "{{ $search }}".</p>
-                @elseif ($search)
-                    @foreach ($taskTables as $taskTable)
-                        @foreach ($taskTable->tasks as $task)
-                            <li class="search-result">
-                                <a href="#" class="task-link" data-id="{{ $task->id }}">
-                                    <p class="result-name">{{ $task->name }}</p>
-                                    <p class="result-description">{{ $task->description }}</p>
-                                </a>
-                            </li>
+                <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
+                    @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
+                        <p>No results found for "{{ $search }}".</p>
+                    @elseif ($search)
+                        @foreach ($taskTables as $taskTable)
+                            @foreach ($taskTable->tasks as $task)
+                                <li class="search-result">
+                                    <a href="#" class="task-link" data-id="{{ $task->id }}">
+                                        <p class="result-name">{{ $task->name }}</p>
+                                        <p class="result-description">{{ $task->description }}</p>
+                                    </a>
+                                </li>
+                            @endforeach
                         @endforeach
-                    @endforeach
-                @endif
-            </ol>
-        </section>
+                    @endif
+                </ol>
+            </section>
 
 
 </div>

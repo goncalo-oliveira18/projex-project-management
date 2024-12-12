@@ -7,9 +7,6 @@
 @endif
 
 <section id="project-members">
-    <div class="header-bar">
-        <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
-    </div>        
 
     @if($isCoordinator || $project->add_member_permission)
     <div class="invite-user">
