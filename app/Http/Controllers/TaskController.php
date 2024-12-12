@@ -81,6 +81,7 @@ class TaskController extends Controller
             'project_members' => $projectMembers,
             'comments' => $comments,
             'project_events' => $projectEvents,
+            'project_id' => $task->getProject()->id,
         ]);
     }
 

@@ -9,7 +9,7 @@
                     @else
                         <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
                     @endif
-                    <p class="account-name">{{ $message->getAccount->name }}</p>
+                    <p class="account-name" onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $message->getAccount]) }}'">{{ $message->getAccount->name }}</p>
                 </div>
                 <p class="message-date">{{ $message->create_date->format('d M Y, H:i') }}</p>
             </div>

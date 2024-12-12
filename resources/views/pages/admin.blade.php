@@ -275,6 +275,9 @@
                         @endforeach
                     </tbody>
                 </table>
+                <div id="pag_projects" class="pagination">
+                    {{ $projects->appends(['tab' => 'projects', 'filter' => 'all'])->links() }}
+                </div>
             </div>
         </div>
     </div>
