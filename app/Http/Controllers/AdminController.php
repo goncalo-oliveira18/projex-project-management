@@ -36,6 +36,7 @@ class AdminController extends Controller
                     }
                 })
                 ->with('accountImage')
+                ->orderBy('id')
                 ->paginate(10, ['*'], 'all_users');
     
             $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)

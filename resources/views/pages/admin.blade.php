@@ -50,14 +50,19 @@
                 </form>
 
                 <div class="filter-dropdown">
-                    <i id="filter-btn" class="fas fa-filter"></i>
-                    <select id="filter-select" name="filter" style="display: none;">
-                        <option value="">All Priorities</option>
-                        <option value="High" {{ $filter === 'High' ? 'selected' : '' }}>High</option>
-                        <option value="Medium" {{ $filter === 'Medium' ? 'selected' : '' }}>Medium</option>
-                        <option value="Low" {{ $filter === 'Low' ? 'selected' : '' }}>Low</option>
-                    </select>
+                    <div class="filter-options">
+                        <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
+                            All Users
+                        </a>
+                        <a href="#" id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked'); return false;">
+                            Blocked Users
+                        </a>
+                    </div>
+                    <button id="filter-btn" class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                    </button>
                 </div>
+
 
                 <ol id="results-container" data-url="{{ route('users.search.ajax') }}">
                     @if ($search && $users->isEmpty())
