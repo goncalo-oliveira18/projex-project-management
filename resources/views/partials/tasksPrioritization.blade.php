@@ -18,7 +18,7 @@
                 <tr class="task-prioritization-item" data-task-id="{{ $task->id }}">
                     <td>{{ $index + 1 }}</td> <!-- Row Number -->
                     <td>
-                        <a href="{{ route('project.task.show', ['project' => $project->id, 'task' => $task->id]) }}" class="task-link">
+                        <a href="{{ route('project.task.show', ['project' => $task->getProject()->first()->id, 'task' => $task->id]) }}" class="task-link">
                             {{ $task->name }}
                         </a>
                     </td>

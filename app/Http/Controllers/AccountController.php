@@ -512,5 +512,34 @@ class AccountController extends Controller
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 
+    public function showTaskManagementPage(Request $request){
+        if(Auth::check()) {
+            $account = Auth::user();
+            $assignedTasks = $account->tasks()->get()->filter(function ($task) {
+                return is_null($task->finish_date);
+            });
+
+            // Compute summary data
+            $taskCount = $assignedTasks->count();
+            $startDates = $assignedTasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
+            $deadlineDates = $assignedTasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
+            $priorities = $assignedTasks->pluck('priority')->map(function ($priority) {
+                return $priority->value;
+            })->toArray();
+            $priorityCounts = array_merge(
+                ['High' => 0, 'Medium' => 0, 'Low' => 0],
+                array_count_values($priorities)
+            );
+            $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
+            $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
+            $assignedTasks = $assignedTasks->values();
+            return view('pages.taskManagement', compact( 'assignedTasks', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
+        }
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
+        return redirect()->back();
+    }
 
 }

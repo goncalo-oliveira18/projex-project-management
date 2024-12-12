@@ -596,41 +596,6 @@ class ProjectController extends Controller
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 
-    public function showTaskManagementPage(Request $request, Project $project){
-        $account = Auth::user();
-        try {
-            $this->authorize('view', $project);
-        }
-        catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Unauthorized action.',
-            ]);
-            return redirect()->back();
-        }
-        $assignedTasks = $account->tasks()->get()->filter(function ($task) use ($project) {
-            return is_null($task->finish_date) && $task->getProject()->id === $project->id;
-        });
-        $taskSortWeight = $project->members()
-            ->where('account.id', Auth::id())
-            ->first()?->pivot->task_sort_weight ?? 50;
-
-        // Compute summary data
-        $taskCount = $assignedTasks->count();
-        $startDates = $assignedTasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
-        $deadlineDates = $assignedTasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
-        $priorities = $assignedTasks->pluck('priority')->map(function ($priority) {
-            return $priority->value;
-        })->toArray();
-        $priorityCounts = array_merge(
-            ['High' => 0, 'Medium' => 0, 'Low' => 0],
-            array_count_values($priorities)
-        );
-        $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
-        $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
-        $assignedTasks = $assignedTasks->values();
-        return view('pages.taskManagement', compact('project', 'assignedTasks', 'taskSortWeight', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
-    }
     /*
      * Update the slider value from the bar in the Project Suggestions Page
      */

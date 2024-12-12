@@ -72,6 +72,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/account/update/{id?}', 'update')->where('id', '[0-9]+')->name('account.update');
         Route::put('/account/updatePassword/{id?}', 'updatePassword')->where('id', '[0-9]+')->name('account.update.password');
         Route::delete('/admin/users/{id}/delete', 'delete')->name('account.delete');
+        Route::get('/account/taskManagement', 'showTaskManagementPage')->name('account.taskManagement');
     });
 
     // Invitations
@@ -101,7 +102,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
         Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
         Route::get('/project/{project}/timeline', 'showProjectTimelinePage')->where('project', '[0-9]+')->name('project.timeline');
-        Route::get('/project/{project}/taskManagement', 'showTaskManagementPage')->where('project', '[0-9]+')->name('project.taskManagement');
         Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
         Route::get('/project/{project}/settings', 'settings')->name('project.settings');
         Route::patch('/projects/{project}/privacy', 'updatePrivacy')->name('project.updatePrivacy');
