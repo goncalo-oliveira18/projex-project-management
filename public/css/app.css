@@ -2496,20 +2496,75 @@ button[type="submit"].delete-account-button:hover {
 
 .search-container {
   overflow: visible;
-  display: inline-block; 
   position: relative;
 }
 
-.filter-dropdown {
-  display: inline-block;
-  z-index: 1000;
-  position: absolute;
-  top: 5px;
-  margin-left: 10px;
+
+.search-form-container {
+  display: flex;
+  align-items: center; /* Alinha verticalmente os itens no centro */
+  position: relative;
+}
+
+.search-container {
+  flex: 1; /* Faz a barra de pesquisa ocupar o espaço disponível */
+  position: relative; /* Para o ícone de limpar ser posicionado corretamente */
+}
+
+#search-input {
+  width: 100%; /* Garante que a barra de pesquisa preencha o contêiner */
+  padding-right: 100px; /* Espaço para o botão "X" e o filtro */
+  padding-left: 10px;
+  height: 36px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* Inclui padding e bordas no tamanho total */
 }
 
 
 .filter-dropdown select {
-  width: 150px;
-  display: block;
+  height: 30px;
+  width: 115px;
+  border: 1px solid #ccc;
+  border-radius: 2rem;
+  background-color: #fff;
+  font-size: 14px;
+  cursor: pointer;
 }
+
+.filter-dropdown{
+  position: absolute;
+    right: 5px;
+    top: 70%;
+    transform: translateY(-50%);
+}
+
+.filter-dropdown select:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+#clear-input{
+  right: 125px;
+}
+
+/* Responsividade opcional */
+@media (max-width: 768px) {
+  .search-form-container {
+      flex-direction: column;
+      align-items: stretch;
+  }
+
+  .filter-dropdown {
+      position: static;
+      transform: none;
+      margin-top: 10px;
+  }
+
+  #search-input {
+      padding-right: 40px; /* Ajustar espaço em telas menores */
+  }
+
+  .clear-icon {
+      right: 10px;
+  }
+} 

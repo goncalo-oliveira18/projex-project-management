@@ -49,15 +49,7 @@
                     </div>
                 </form>
 
-                <div class="filter-dropdown">
-                    <i id="filter-btn" class="fas fa-filter"></i>
-                    <select id="filter-select" name="filter" style="display: none;">
-                        <option value="">All Priorities</option>
-                        <option value="High" {{ $filter === 'High' ? 'selected' : '' }}>High</option>
-                        <option value="Medium" {{ $filter === 'Medium' ? 'selected' : '' }}>Medium</option>
-                        <option value="Low" {{ $filter === 'Low' ? 'selected' : '' }}>Low</option>
-                    </select>
-                </div>
+               
 
                 <ol id="results-container" data-url="{{ route('users.search.ajax') }}">
                     @if ($search && $users->isEmpty())

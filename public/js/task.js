@@ -895,5 +895,7 @@ function populateCommentsModal(comments) {
 
 }
 
-
+document.getElementById('filter-select').addEventListener('change', function () {
+    document.getElementById('search-form').submit();
+});
 
