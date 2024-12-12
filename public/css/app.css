@@ -124,7 +124,9 @@ body {
   margin-right: 10px;
 }
 
-
+.no-footer {
+  display: none;
+}
 .footer {
   background-color: #1f3549;
   display: flex;
@@ -133,11 +135,10 @@ body {
   flex-wrap: wrap;
   margin: 0 auto;
   color: white;
-  max-width: 70%;
-
+  max-height: 80px; ;
 }
 .footer .logo img {
-  width: 120px;
+  width: 80px;
   height: auto;
 }
 .links a {
