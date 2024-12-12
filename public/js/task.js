@@ -183,10 +183,11 @@ function handleModalVisibility(finishDate) {
     const editModal = document.getElementById('content-task-edit');
 
     if (document.getElementById('editTaskLink')) {
-        document.getElementById('editTaskLink').addEventListener('click', () => {
+        document.getElementById('editTaskLink').addEventListener('click', (e) => {
             //panel.style.display = 'none';
             //if (detailsModal) detailsModal.style.display = 'none';
             //if (editModal) editModal.style.display = 'block';
+            e.preventDefault();
 
             if (detailsModal) detailsModal.classList.remove('open-panel-anim');
             if (detailsModal) detailsModal.classList.add('close-panel-anim');
