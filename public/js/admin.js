@@ -20,31 +20,30 @@ function showTab(tab) {
     url.searchParams.set('tab', tab);
     window.history.replaceState({}, '', url);
 }
+function showTable(type) {
+    var allUsers = document.getElementById("all_users");
+    var blockedUsers = document.getElementById("blocked_users");
+    var pagAll = document.getElementById("pag_all");
+    var pagBlocked = document.getElementById("pag_blocked");
+
+    if (type === 'all') {
+        allUsers.style.display = "table";
+        pagAll.style.display = "block";
+        blockedUsers.style.display = "none";
+        pagBlocked.style.display = "none";
+    } else if (type === 'blocked') {
+        allUsers.style.display = "none";
+        pagAll.style.display = "none";
+        blockedUsers.style.display = "table";
+        pagBlocked.style.display = "block";
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('filter', type);
+    window.history.replaceState({}, '', url);
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     // Função para alternar entre as Tabs
-
-    function showTable(type) {
-        var allUsers = document.getElementById("all_users");
-        var blockedUsers = document.getElementById("blocked_users");
-        var pagAll = document.getElementById("pag_all");
-        var pagBlocked = document.getElementById("pag_blocked");
-
-        if (type === 'all') {
-            allUsers.style.display = "table";
-            pagAll.style.display = "block";
-            blockedUsers.style.display = "none";
-            pagBlocked.style.display = "none";
-        } else if (type === 'blocked') {
-            allUsers.style.display = "none";
-            pagAll.style.display = "none";
-            blockedUsers.style.display = "table";
-            pagBlocked.style.display = "block";
-        }
-        const url = new URL(window.location.href);
-        url.searchParams.set('filter', type);
-        window.history.replaceState({}, '', url);
-    }
-
 
     window.onload = function () {
         const urlParams = new URLSearchParams(window.location.search);

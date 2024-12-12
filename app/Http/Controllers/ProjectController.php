@@ -265,8 +265,9 @@ class ProjectController extends Controller
             ->with('account')  // Eager load the 'account' relationship
             ->get()
             ->pluck('account');
-        $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->get();
-        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts', 'account'));
+        $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->paginate(5);
+        $projectMembers = $project->members()->paginate(5);
+        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts', 'account', 'projectMembers'));
     }
 
     public function showMemberPage(Project $project, Account $member)

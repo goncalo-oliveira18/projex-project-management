@@ -17,7 +17,7 @@ body {
     color: var(--primary);
 }
 
-.project-members {
+.project-members, .invited-users{
     margin: 20px auto;
     padding: 20px;
     max-width: 90%;
@@ -25,28 +25,28 @@ body {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.project-members h3 {
+.project-members h3, .invited-users h3 {
     margin-bottom: 15px;
     color: var(--primary);
 }
 
-.project-members-table {
+.project-members-table, .invited-users-table {
     width: 100%;
     border-collapse: collapse;
     margin: 10px 0;
 }
 
 .project-members-table th,
-.project-members-table td {
+.project-members-table td, .invited-users-table th, .invited-users-table td {
     text-align: left;
     padding: 10px;
     border: 1px solid #ddd;
 }
-.project-members-table tr:hover {
+.project-members-table tr:hover, .invited-users-table tr:hover {
     background-color: #e9ecef;
 }
 
-.project-members-table th {
+.project-members-table th, .invited-users-table th {
     background-color: var(--primary);
     color: white;
 }
