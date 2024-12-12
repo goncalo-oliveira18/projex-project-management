@@ -13,6 +13,12 @@
             </a>
         </li>
         <li>
+            <a href="{{$page === 'projectTable' ? '' : route('project.table.show', ['project' => $project->id]) }}" class="{{$page === 'projectTable' ? 'selected' : ''}}">
+                <i class="fa fa-table-list"></i>
+                <span class="nav-text">Table View</span>
+            </a>
+        </li>
+        <li>
             <a href="{{$page === 'members' ? '' :  route('projectMembers.show', ['project' => $project->id]) }}" class="{{$page === 'members' ? 'selected' : ''}}">
                 <i class="fa fa-users fa-lg"></i>
                 <span class="nav-text">Members</span>

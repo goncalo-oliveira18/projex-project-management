@@ -79,7 +79,11 @@
 
 
 </div>
-@include('partials.sidebar', ['project' => $project, 'page' => 'project'])
+@if($tableView)
+    @include('partials.sidebar', ['project' => $project, 'page' => 'projectTable'])
+@else
+    @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
+@endif
 <div class="project-details">
     @if($tableView)
         @include('partials.projectTableView', ['taskTables' => $taskTables])
