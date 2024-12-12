@@ -9,6 +9,8 @@ use App\Models\Project;
 use App\Models\Account;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
+
 
 
 class TaskTableController extends Controller{
@@ -120,4 +122,49 @@ class TaskTableController extends Controller{
         ]);
         return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
     }
+
+    public function destroy( $id)
+    {
+        
+        $taskTable = TaskTable::findOrFail($id);
+        $project = $taskTable->project;
+
+        try {
+            $this->authorize('createTaskTable', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+        }
+
+        if ($taskTable->tasks()->exists()) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Cannot delete a task table with associated tasks.',
+            ]);
+            return response()->json(['error' => 'Cannot delete a task table with associated tasks.'], 400);
+        }
+    
+        
+        DB::transaction(function () use ($taskTable, $project) {
+            $taskTable->delete();
+    
+            // Atualiza as posições restantes
+            TaskTable::where('project', $project)
+                ->orderBy('position')
+                ->get()
+                ->each(function ($taskTable, $index) {
+                    $taskTable->update(['position' => $index]);
+                });
+        });
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Task Table deleted successfully.',
+        ]);
+        return response()->json(['message' => 'Task table deleted successfully.'], 200);
+
+    }
+
 }

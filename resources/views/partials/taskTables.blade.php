@@ -2,12 +2,15 @@
     <div id="taskTables">
         @forelse ($taskTables as $taskTable)
             <div class="taskTable">
-                <h4>{{ $taskTable->name }}</h4>
+                    <h4>{{ $taskTable->name }}</h4>
+                    <button class="remove-task-table" data-id="{{ $taskTable->id }}">
+                        <i class="fa fa-times"></i>
+                    </button>
                 <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
                     @forelse ($taskTable->tasks as $task)
                         <li class="task">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
-                                <section class="taskHead">
+                                <section class="taskHead"   >
                                     <p class="taskName">{{ $task->name }}</p>
                                     <p class="taskPriority {{ $task->priority }}">{{ $task->priority }}</p>
                                 </section>
