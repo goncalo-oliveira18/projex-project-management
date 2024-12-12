@@ -91,7 +91,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.task.show');
+        Route::get('/project/{project}/table/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.table.task.show');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
+        Route::get('/project/{project}/table', 'show')->where('project', '[0-9]+')->name('project.table.show');
         Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
         Route::get('/project/{project}/projectMembers/{member}', 'showMemberPage')->where('project', '[0-9]+')->where('member', '[0-9]+')->name('memberAccount.show');
         Route::put('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
@@ -112,6 +114,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(TaskTableController::class)->group(function () {
         Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
+        Route::get('/project/{project}/table/task-tables/search', 'searchAjax')->name('tableView.task.search.ajax');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
     })->where(['project' => '[0-9]+']);
     //Tasks

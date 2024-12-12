@@ -46,9 +46,6 @@
         @endif
     @endif
 
-    <div class="task-modal">
-        @include('partials.taskPanel', compact("isMember"))
-    </div>
 
 
     @if($isCoordinator || $project->create_task_permission)

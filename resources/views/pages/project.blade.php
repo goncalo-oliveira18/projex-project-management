@@ -14,7 +14,9 @@
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
             <section class ="searchBox searchTasks">
-            <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
+                <form id="search-form"
+                      action="{{ $tableView ? route('project.table.show', ['project' => $project->id]) : route('project.show', ['project' => $project->id]) }}"
+                      method="GET">
                 <div class="search-form-container">
                     <div class="search-container">
                         <input
@@ -34,9 +36,9 @@
                     </div>
                     @php
                         $priorities = ['High', 'Medium', 'Low'];
-                        $currentFilter = $filter ?? ''; // O filtro atual
+                        $currentFilter = $filter ?? ''; // Current filter
                         $options = array_merge(
-                            ['All Priorities'], // "All Priorities" sempre no início
+                            ['All Priorities'], // "All Priorities" always on top
                             $currentFilter ? array_diff([$currentFilter], ['All Priorities']) : [],
                             array_diff($priorities, [$currentFilter])
                         );
@@ -79,7 +81,14 @@
 </div>
 @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
 <div class="project-details">
-    @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
+    @if($tableView)
+        @include('partials.projectTableView', ['taskTables' => $taskTables])
+    @else
+        @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
+    @endif
+    <div class="task-modal">
+        @include('partials.taskPanel', compact("isMember"))
+    </div>
 </div>
 
 

@@ -194,8 +194,10 @@ class ProjectController extends Controller
             ]);
             $isMember = false;
         }
+        // Determine which partial to use based on the route
+        $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
 
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
+        return view('pages.project', compact(['user','project','projects','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView']));
     }
 
     public function removeAccountFromProject(Project $project, Account $user)
