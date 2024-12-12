@@ -1,38 +1,40 @@
 @extends('layouts.app')
 @section('title', 'Project Members')
 @section('content')
-@if ($isCoordinator )
-    <script src="{{ asset('js/utils.js') }}" defer></script>
-    <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
-@endif
-
-<section id="project-members">
-
-    @if($isCoordinator || $project->add_member_permission)
-    <div class="invite-user">
-        <h3>Invite User</h3>
-        <form method="POST" action="{{route('invitation.invite', ['project'=> $project->id ])}}"  id="invite-user-form">
-            <input type="hidden" name="_token" value="{{ csrf_token() }}">
-            <label for="username/email">Invite User</label>
-            <input type="text" id="username/email" name="username/email" placeholder="Enter email" required>
-            <button type="submit">Send Invitation</button>
-        </form>
-    </div>
+    @if ($isCoordinator)
+        <script src="{{ asset('js/utils.js') }}" defer></script>
+        <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
     @endif
 
-    <div class="project-members">
-        <h3>Project Members</h3>
-        <table id="project-members-table">
-            <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-            </tr>
-            </thead>
-            <tbody class = "project-members-rows">
-                @foreach ($project->members as $member)
+    <section id="project-members">
+
+        @if($isCoordinator || $project->add_member_permission)
+            <div class="invite-user">
+                <div id="project-container" data-project-id="{{ $project->id }}">
+                    <h3>Invite User</h3>
+                    <form method="POST" action="{{ route('invitation.invite', ['project'=> $project->id ]) }}" id="invite-user-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        <label for="username/email">Invite User</label>
+                        <input type="text" id="username/email" name="username/email" placeholder="Enter email" required>
+                        <button type="submit">Send Invitation</button>
+                    </form>
+                </div>
+            </div>
+        @endif
+
+        <div class="project-members">
+            <h3>Project Members</h3>
+            <table id="project-members-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+                </thead>
+                <tbody class="project-members-rows">
+                @foreach ($projectMembers as $member)
                     <tr>
-                        <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id,'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
+                        <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
                         <td>
                             {{ $member->email }}
                             @if($isCoordinator && $member->id != Auth::user()->id)
@@ -50,30 +52,45 @@
                         </td>
                     </tr>
                 @endforeach
-            </tbody>
-            <tbody class="invited-accounts-rows">
+                </tbody>
+            </table>
+            <div id="pag_invitations" class="pagination">
+                {{ $projectMembers->links() }}
+            </div>
+        </div>
+
+        <div class="invited-users">
+            <h3>Invited Users</h3>
+            <table id="invited-users-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+                </thead>
+                <tbody class="invited-accounts-rows">
                 @foreach ($invitedAccounts as $invited)
                     <tr>
                         <td>{{ $invited->name }}</td>
-                        <td>
-                            {{ $invited->email }}
-                            <p class="pending-invitation">Invitation Pending</p>
-                        </td>
+                        <td>{{ $invited->email }}</td>
                     </tr>
                 @endforeach
-            </tbody>
-        </table>
-    </div>
+                </tbody>
+            </table>
+            <div id="pag_invitedUsers" class="pagination">
+                {{ $invitedAccounts->links() }}
+            </div>
+        </div>
 
-    <div class="leaveProject-container">
-        <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project  </button>
-        </form>
+        <div class="leaveProject-container">
+            <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project</button>
+            </form>
+        </div>
 
-    </div>
-</section>
-@include('partials.sidebar', ['project' => $project, 'page' => 'members'])
+    </section>
+    @include('partials.sidebar', ['project' => $project, 'page' => 'members'])
 
 @endsection

@@ -1,49 +1,49 @@
-<section class="tasks-prioritization">
+<section class="project-tasks-management">
     @if(empty($assignedTasks))
         <p>No tasks found for this project.</p>
     @else
-        <table id="tasks-prioritization-table">
+        <table id="project-tasks-table">
             <thead>
             <tr>
                 <th>#</th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Start Date</th>
-                <th class="sortable-header" data-sort-key="deadline">
+                <th class="project-tasks-sortable-header" data-sort-key="deadline">
                     Deadline
-                    <div class="sort-control">
-                        <span class="sort-icon"></span>
-                        <button class="dropdown-button">⋮</button>
-                        <div class="dropdown-menu" style="display: none;">
-                            <button class="close-button">×</button>
+                    <div class="tasks-sort-control">
+                        <span class="tasks-sort-icon"></span>
+                        <button class="tasks-dropdown-button">⋮</button>
+                        <div class="tasks-dropdown-menu" style="display: none;">
+                            <button class="tasks-close-button">×</button>
                             <ul>
                                 <li data-sort-order="asc">
                                     Sort Ascending
-                                    <span class="remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
                                 </li>
                                 <li data-sort-order="desc">
                                     Sort Descending
-                                    <span class="remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
                                 </li>
                             </ul>
                         </div>
                     </div>
                 </th>
-                <th class="sortable-header" data-sort-key="priority">
+                <th class="project-tasks-sortable-header" data-sort-key="priority">
                     Priority
-                    <div class="sort-control">
-                        <span class="sort-icon"></span>
-                        <button class="dropdown-button">⋮</button>
-                        <div class="dropdown-menu" style="display: none;">
-                            <button class="close-button">×</button>
+                    <div class="tasks-sort-control">
+                        <span class="tasks-sort-icon"></span>
+                        <button class="tasks-dropdown-button">⋮</button>
+                        <div class="tasks-dropdown-menu" style="display: none;">
+                            <button class="tasks-close-button">×</button>
                             <ul>
                                 <li data-sort-order="asc">
                                     Sort Ascending
-                                    <span class="remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
                                 </li>
                                 <li data-sort-order="desc">
                                     Sort Descending
-                                    <span class="remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
                                 </li>
                             </ul>
                         </div>
@@ -53,7 +53,7 @@
             </thead>
             <tbody>
             @foreach($assignedTasks as $index => $task)
-                <tr class="task-prioritization-item" data-task-id="{{ $task->id }}">
+                <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
                     <td>{{ $index + 1 }}</td> <!-- Row Number -->
                     <td>
                         <a href="{{ route('project.task.show', ['project' => $task->getProject()->first()->id, 'task' => $task->id]) }}" class="task-link">

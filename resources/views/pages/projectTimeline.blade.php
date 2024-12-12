@@ -12,6 +12,9 @@
             <div class="timeline-details">
                 @include('partials.projectEvents', compact('projectEvents', 'project'))
             </div>
+            <div id="pag_projectEvents" class="pagination">
+                {{ $projectEvents->links() }}
+            </div>
         </div>
     </section>
     @include('partials.sidebar', ['project' => $project, 'page' => 'history'])

@@ -60,8 +60,7 @@
                 <ul class="invitations-list">
                     @foreach($invitations as $invitation)
                         <li class="invitation-item">
-                            <p class="invitation-description">{{ $invitation->description }}</p>
-                            <p class="invitation-date">{{ $invitation->create_date->format('d M Y') }}</p>
+                            <p class="invitation-project">{{ $invitation->getProject->name }}</p>
                             <div class="invitation-actions">
                                 <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
                                     @csrf
