@@ -7,7 +7,7 @@ const pusher = new Pusher(pusherAppKey, {
 // Main function to open task panel
 function openTaskPanel(data, taskId) {
     updateTaskDetails(data);
-    handleTaskAssignees(data.task.accounts);
+    handleTaskAssignees(data.task.accounts, data.project_id);
     updateTaskForms(taskId, data);
     handleModalVisibility(data.task.finish_date);
     initializePusher(taskId);
@@ -127,7 +127,7 @@ function updateTaskDetails(data) {
 }
 
 // Handle assignees section
-function handleTaskAssignees(accounts) {
+function handleTaskAssignees(accounts, projectId) {
     const taskAssignees = document.getElementById('taskAssigneesPanel');
     taskAssignees.innerHTML = '';
 
@@ -140,6 +140,20 @@ function handleTaskAssignees(accounts) {
             img.title = account.name;
             img.setAttribute('data-user-id', account.id);
             taskAssignees.appendChild(img);
+
+            const name = document.createElement('span');
+            name.className = "assignee-name";
+            name.textContent = account.name;
+            name.setAttribute('data-user-id', account.id);
+
+            img.addEventListener('click', function() {
+                redirectToProfile(account.id, projectId); 
+            });
+
+            name.addEventListener('click', function() {
+                redirectToProfile(account.id, projectId); 
+            });
+            
         });
     } else {
         const placeholder = document.createElement('p');
@@ -148,6 +162,13 @@ function handleTaskAssignees(accounts) {
         taskAssignees.appendChild(placeholder);
     }
 }
+
+//Redirect to profile page
+function redirectToProfile(userId, projectId) {
+    const profileUrl = `/project/${projectId}/projectMembers/${userId}`; // URL para o perfil
+    window.location.href = profileUrl;
+}
+
 
 // Update task-related form actions
 function updateTaskForms(taskId, data) {
