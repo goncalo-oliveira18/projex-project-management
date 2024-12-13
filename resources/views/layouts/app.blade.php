@@ -139,7 +139,7 @@
                                     <li><a href="{{ route('account.taskManagement') }}">Task Hub</a></li>
                                     <li><a href="{{ url('/logout') }}">Logout</a></li>
                                     @if (Auth::user()->admin)
-                                        <li><a href="{{ route('admin.users') }}">Admin</a></li>
+                                        <li><a href="{{ route('admin.accounts') }}">Admin</a></li>
                                     @endif
                                 </ul>
                             </nav>

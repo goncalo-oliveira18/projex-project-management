@@ -7,47 +7,18 @@
 <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
 <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
 
-    <section class="searchBox">
-        <form id="search-form" action="{{ route('projects') }}" method="GET">
-            <div class="search-container" style="position: relative;">
-                <input
-                        type="text"
-                        id="search-input"
-                        class="search"
-                        name="search"
-                        value="{{ $search ?? '' }}"
-                        placeholder="Search projects..."
-                        autocomplete="off"
-                        style="padding-right: 30px;"
-                >
-                <i
-                        class="fa fa-times-circle clear-icon"
-                        id="clear-input"
-                        style="display: {{ $search ? 'block' : 'none' }};">
-                </i>
-            </div>
-        </form>
-        <!-- Display the search query if it is not empty -->
-        @if (!empty($search))
-            <div class="search-query-display">
-                <p>Showing results for: <strong>{{ $search }}</strong></p>
-            </div>
-        @endif
-        <ol id="results-container" data-url="{{ route('projects.search.ajax') }}">
-            @if ($search && $projects->isEmpty())
-                <p>No results found for "{{ $search }}".</p>
-            @elseif ($search)
-                @foreach ($projects as $project)
-                    <li class="search-result">
-                        <a href="{{ route('project.show', ['project' => $project->id]) }}">
-                            <p class="result-name">{{ $project->name }}</p>
-                            <p class="result-description">{{ $project->description }}</p>
-                        </a>
-                    </li>
-                @endforeach
-            @endif
-        </ol>
-    </section>
+    @include('partials.searchBar', [
+    'formAction' => route('projects'),
+    'placeholder' => 'Search projects...',
+    'search' => $search ?? '',
+    'resultsUrl' => route('projects.search.ajax'),
+    'results' => $projects->map(fn($project) => [
+        'url' => route('project.show', ['project' => $project->id]),
+        'name' => $project->name,
+        'description' => $project->description,
+    ]),
+    ])
+
 
     <div id="all-projects">
         <input type="radio" id="tabMy" name="tab" class="tab" checked="checked"><label for="tabMy">My Projects</label>
