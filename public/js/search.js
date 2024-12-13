@@ -9,6 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchForm = document.querySelector('#search-form');
     const clearInput = document.querySelector('#clear-input');
 
+    filterSelect.addEventListener('change', function () {
+        document.getElementById('search-form').submit();
+    });
+
     if (!searchInput || !resultsContainer || !searchAjaxUrl) return;
 
     const fetchResults = () => {

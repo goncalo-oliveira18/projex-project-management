@@ -27,68 +27,29 @@
                 </form>
             </div>
 
-            <section class="searchBox searchUsers">
-                <form id="search-form" action="{{ route('admin.users') }}" method="GET">
-                    <input type="hidden" name="tab" value="users">
-                    <div class="search-box-input">
-                        <input
-                            type="text"
-                            id="search-input"
-                            class="search"
-                            name="search_users"
-                            value="{{ request()->input('search_users') ?? '' }}"
-                            placeholder="Search accounts..."
-                            autocomplete="off"
-                            style="padding-right: 30px;"
-                        >
-                        <i
-                                class="fa fa-times-circle clear-icon"
-                                id="clear-input"
-                                style="display: {{ request()->input('search_users') ? 'block' : 'none' }};">
-                        </i>
-                    </div>
-                </form>
-
-                <div class="filter-dropdown">
-                    <div class="filter-options">
-                        <a href="#" id="showUsersBtn" class="btn btn-success" onclick="showTable('all'); return false;">
-                            All Users
-                        </a>
-                        <a href="#" id="showBlockedUsersBtn" class="btn btn-success" onclick="showTable('blocked'); return false;">
-                            Blocked Users
-                        </a>
-                    </div>
-                    <button id="filter-btn" class="filter-btn">
-                        <i class="fas fa-filter"></i>
-                    </button>
-                </div>
-
-
-                <ol id="results-container" data-url="{{ route('users.search.ajax') }}">
-                    @if ($search && $users->isEmpty())
-                        <p>No results found for "{{ $search }}".</p>
-                    @elseif ($search)
-                        @foreach ($users as $user)
-                            <li class="search-result">
-                                <a href="/account/manage/{{ $user->id }}">
-                                    <p class="result-name">{{ $user->name }}</p>
-                                    <p class="result-email">{{ $user->email }}</p>
-                                </a>
-                            </li>
-                        @endforeach
-                    @endif
-                </ol>
-            </section>
+            @include('partials.searchBar', [
+                'formAction' => route('admin.accounts'),
+                'placeholder' => 'Search accounts...',
+                'search' => request()->input('search') ?? '',  // Get the current search query
+                'filters' => ['All Accounts', 'Blocked', 'Not Blocked'],  // The available filter options
+                'currentFilter' => $filter ?? '',
+                'resultsUrl' => route('users.search.ajax'),
+                'results' => $users->map(fn($user) => [
+                    'url' => route('account.show', ['user' => $user->id]),  // URL for each result
+                    'name' => $user->name,  // Display the name of the user
+                    'description' => $user->email,
+                ]),
+            ])
 
             <div class="dynamic-content">
-                <table id="all_users">
+                <table id="users_table">
                     <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Actions</th>
-                        </tr>
+                    <tr>
+                        <th>No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
                     </thead>
                     <tbody>
                     @if(!$users->isEmpty())
@@ -102,115 +63,57 @@
                                         <form action="{{ url('/account/manage', $user->id) }}" method="GET" style="display:inline;">
                                             <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
                                         </form>
-
-                                        
-                                    @endif
-                                    @if (!$user->admin)
-                                    <form action="{{ url('/admin/block', $user->id) }}" method="POST" style="display:inline;">
-                                        @csrf
-                                        @method('PATCH')
-                                        @if ($user->blocked)
-                                            <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
-                                        @else
-                                            <button type="submit" class="iconB"><i class="fas fa-lock"></i> Block</button>
-                                        @endif
-                                    </form>
                                     @endif
 
                                     @if (!$user->admin)
-                                    <form action="{{ route('account.delete', $user->id) }}" method="POST" style="display:inline;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="iconB"><i class="fas fa-trash-alt"></i> Delete</button>
-                                    </form>
+                                        <form action="{{ url('/admin/block', $user->id) }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            @method('PATCH')
+                                            @if ($user->blocked)
+                                                <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
+                                            @else
+                                                <button type="submit" class="iconB"><i class="fas fa-lock"></i>Block</button>
+                                            @endif
+                                        </form>
+                                    @endif
+
+                                    @if (!$user->admin)
+                                        <form action="{{ route('account.delete', $user->id) }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="iconB" onclick="return confirm('Are you sure you want to delete this user?')">
+                                                <i class="fas fa-trash-alt"></i> Delete
+                                            </button>
+                                        </form>
                                     @endif
                                 </td>
                             </tr>
                         @endforeach
+                    @else
+                        <tr>
+                            <td colspan="4" style="text-align: center;">No users found</td>
+                        </tr>
                     @endif
                     </tbody>
                 </table>
-
-                <table id="blocked_users">
-                <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                    @if($blocked_users->isEmpty())
-                        <tr>
-                            <td colspan="4" style="text-align: center;">No blocked users</td>
-                        </tr>
-                    @else
-                    @foreach ($blocked_users as $key => $blocked_user)
-                        <tr>
-                            <td>{{ $users->firstItem() + $key }}</td>
-                            <td>{{ $blocked_user->name }}</td>
-                            <td>{{ $blocked_user->email }}</td>
-                            <td>
-                                @if (!$user->admin)
-                                <form action="{{ url('/account/manage', $blocked_user->id) }}" method="GET" style="display:inline;">
-                                    @csrf
-                                    <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
-                                </form>
-
-                                
-                                @endif
-                                @if (!$user->admin)
-                                <form action="{{ url('/admin/block', $blocked_user->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('PATCH')
-                                        <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
-
-                                @endif
-                                </form>
-                                @if (!$user->admin)
-                                <form action="{{ route('account.delete', $user->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="iconB" onclick="return confirm('Are you sure you want to delete this user?')">
-                                        <i class="fas fa-trash-alt"></i> Delete
-                                    </button>
-                                    @endif
-                                </form>
-
-                                <!-- Botão para Deletar Usuário -->
-                            <!--  <form action="{{ url('/admin/delete', $user->id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
-                                </form> -->
-                            </td>
-                        </tr>
-                    @endforeach
-                    @endif
-                </tbody>
-            </table>
-
             </div>
 
             <div id="pag_all" class="pagination">
                 {{ $users->appends(request()->query() + ['filter' => 'all'], 'all_users')->links() }}
             </div>
-            <div id="pag_blocked" class="pagination">
-                {{ $blocked_users->appends(request()->query() + ['filter' => 'blocked'], 'blocked_users')->links() }}
-            </div>
+
         </div>
     </div>
 
     <!-- Conteúdo para Projects -->
-    <div id="projects-tab" class="tab-content" style="display:none;">
+    <div id="projects-tab" class="tab-content" style="display:block;">
         <div class="d-flex">
             <div class="admin-title">
                 <h1>Manage Projects</h1>
             </div>
 
             <section class="searchBox searchUsers">
-                <form id="search-form" action="{{ route('admin.users') }}" method="GET">
+                <form id="search-form" action="{{ route('admin.accounts') }}" method="GET">
                     <input type="hidden" name="tab" value="projects">
                     <div class="search-box-input">
                         <input

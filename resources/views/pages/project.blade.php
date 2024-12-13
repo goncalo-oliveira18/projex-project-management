@@ -14,70 +14,21 @@
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
-            <section class ="searchBox searchTasks">
-                <form id="search-form"
-                      action="{{ $tableView ? route('project.table.show', ['project' => $project->id]) : route('project.show', ['project' => $project->id]) }}"
-                      method="GET">
-                <div class="search-form-container">
-                    <div class="search-container">
-                        <input
-                            type="text"
-                            id="search-input"
-                            class="search"
-                            name="search"
-                            value="{{ $search ?? '' }}"
-                            placeholder="Search tasks..."
-                            autocomplete="off"
-                        >
-                        <i
-                            class="fa fa-times-circle clear-icon"
-                            id="clear-input"
-                            style="display: {{ $search ? 'block' : 'none' }};">
-                        </i>
-                    </div>
-                    @php
-                        $priorities = ['High', 'Medium', 'Low'];
-                        $currentFilter = $filter ?? ''; // Current filter
-                        $options = array_merge(
-                            ['All Priorities'], // "All Priorities" always on top
-                            $currentFilter ? array_diff([$currentFilter], ['All Priorities']) : [],
-                            array_diff($priorities, [$currentFilter])
-                        );
-                    @endphp
-
-                    
-                    <div class="filter-dropdown">
-                        <select id="filter-select" name="filter">
-                            @foreach ($options as $option)
-                                <option 
-                                    value="{{ $option === 'All Priorities' ? '' : $option }}" 
-                                    {{ $currentFilter === $option || ($option === 'All Priorities' && !$currentFilter) ? 'selected' : '' }}
-                                >
-                                    {{ $option }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </form>
-                <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
-                    @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
-                        <p>No results found for "{{ $search }}".</p>
-                    @elseif ($search)
-                        @foreach ($taskTables as $taskTable)
-                            @foreach ($taskTable->tasks as $task)
-                                <li class="search-result">
-                                    <a href="#" class="task-link" data-id="{{ $task->id }}">
-                                        <p class="result-name">{{ $task->name }}</p>
-                                        <p class="result-description">{{ $task->description }}</p>
-                                    </a>
-                                </li>
-                            @endforeach
-                        @endforeach
-                    @endif
-                </ol>
-            </section>
-
+        @include('partials.searchBar', [
+        'formAction' => $tableView
+            ? route('project.table.show', ['project' => $project->id])
+            : route('project.show', ['project' => $project->id]),
+        'placeholder' => 'Search tasks...',
+        'search' => $search ?? '',
+        'filters' => ['All Priorities', 'High', 'Medium', 'Low'],
+        'currentFilter' => $filter ?? '',
+        'resultsUrl' => route('task.search.ajax', ['project' => $project]),
+        'results' => $taskTables->flatMap(fn($taskTable) => $taskTable->tasks->map(fn($task) => [
+            'url' => '#',
+            'name' => $task->name,
+            'description' => $task->description,
+        ])),
+        ])
 
 </div>
 @if($tableView)

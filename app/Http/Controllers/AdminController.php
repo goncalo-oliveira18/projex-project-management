@@ -15,38 +15,37 @@ use Illuminate\Http\RedirectResponse;
 class AdminController extends Controller
 {
     //para admin
-    public function listUsers(Request $request)
+    public function listAccounts(Request $request)
     {
-        $search_users = $request->input('search_users', '');
+        $search_users = $request->input('search', '');
+        $filter = $request->input('filter', null);
         $search_projects = $request->input('search_projects', '');
 
         $tab = $request->input('tab', 'users');
-        $users = collect();
-        $blocked_users = collect();
+
         $projects = collect();
         $search = '';
-    
+
         if ($tab === 'users') {
             $projects = Project::orderBy('id', 'asc')->paginate(10);
-            $search = $search_users; 
-            $users = Account::where('id', '!=', 0)
-                ->where(function ($query) use ($search_users) {
-                    if ($search_users) {
-                        $query->where('name', 'ILIKE', '%' . $search_users . '%');
-                    }
-                })
-                ->with('accountImage')
-                ->orderBy('id')
-                ->paginate(10, ['*'], 'all_users');
-    
-            $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)
-                ->where(function ($query) use ($search_users) {
-                    if ($search_users) {
-                        $query->where('name', 'ILIKE', '%' . $search_users . '%');
-                    }
-                })
-                ->with('accountImage')
-                ->paginate(10, ['*'], 'blocked_users');
+            $query = Account::where('id', '!=', 0);  // Start the query to get users
+
+            // Apply search filter if there's a search term
+            if ($search_users) {
+                $query->where('name', 'ILIKE', '%' . $search_users . '%');
+            }
+
+            // Apply filter for blocked users
+            if ($filter === 'Blocked') {
+                $query->where('blocked', true);
+            } elseif ($filter === 'Not Blocked') {
+                $query->where('blocked', false);
+            }
+
+            // Get the users based on the filter and search criteria
+            $users = $query->with('accountImage')  // Optionally include related data like images
+            ->orderBy('id')  // Sort by ID or any other field
+            ->paginate(10);  // Paginate results
         } elseif ($tab === 'projects') {
             $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'all_users');
             $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
@@ -61,10 +60,8 @@ class AdminController extends Controller
             })
             ->paginate(10);
         }
-        return view('pages.admin', compact('users', 'blocked_users', 'projects', 'tab', 'search_users', 'search_projects', 'search'));
+        return view('pages.admin', compact('users', 'projects', 'tab', 'search_users', 'search_projects', 'search', 'filter'));
     }
-    
-
 
 
     public function searchAjax(Request $request)

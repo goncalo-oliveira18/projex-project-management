@@ -144,7 +144,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);
-    Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
+    Route::get('/admin', [AdminController::class, 'listAccounts'])->name('admin.accounts');
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
     Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');

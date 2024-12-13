@@ -57,8 +57,6 @@ class TaskTableController extends Controller{
         }
         $search = $request->input('search', '');
         $priority = $request->input('filter', null); // Fetch the priority filter
-        Log::info($priority);
-        Log::info($request);
         $tasks = $project->taskTables()->with(['tasks' => function ($query) use ($search, $priority) {
             if ($search) {
                 $query->selectraw(
