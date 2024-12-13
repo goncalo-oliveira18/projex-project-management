@@ -2677,3 +2677,38 @@ button[type="submit"].delete-account-button:hover {
       right: 10px;
   }
 } 
+
+
+.panel-headerB {
+  display: flex;
+  align-items: center; 
+  justify-content: space-between;
+}
+
+.panel-headerB h2 {
+  margin: 0; 
+  flex-grow: 1; 
+  text-align: center;
+  z-index: 1; 
+  grid-template-columns: auto 1fr auto;
+}
+
+.icon-buttonB {
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.icon-buttonB:hover{
+  background: none;
+  color:var(--accent-secondary)
+}
+
+.icon-buttonB i {
+  font-size: 16px; /* Tamanho do ícone */
+  pointer-events: auto; /* Garante que o clique registre no botão, não no ícone */
+}

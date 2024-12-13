@@ -93,7 +93,12 @@
     @if($isCoordinator || $project->edit_task_permission)
         <!-- Edit Task Modal -->
         <div id="content-task-edit" class="panel-content">
-            <div class="panel-header">
+            <div class="panel-headerB">
+                <div class= "backpanel" id = backToTaskPanel>
+                    <button class="icon-buttonB" id="backToTaskPanel">
+                        <i class="fa fa-arrow-left"></i>
+                    </button>
+</div>
                 <h2>Edit Task</h2>
                 <div class="panel-actions">
                     <button class="icon-button close-panel" id="closeEditModal">

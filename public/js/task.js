@@ -7,12 +7,12 @@ const pusher = new Pusher(pusherAppKey, {
 // Main function to open task panel
 function openTaskPanel(data, taskId) {
     updateTaskDetails(data);
-    handleTaskAssignees(data.task.accounts);
+    handleTaskAssignees(data.task.accounts, data.project_id);
     updateTaskForms(taskId, data);
     handleModalVisibility(data.task.finish_date);
     initializePusher(taskId);
     populateCommentsModal(data.comments);
-    populateUsersModal(taskId, data.project_members, data.task.accounts)
+    populateUsersModal(taskId, data.project_members, data.task.accounts, data.project_id);
 }
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
@@ -127,7 +127,7 @@ function updateTaskDetails(data) {
 }
 
 // Handle assignees section
-function handleTaskAssignees(accounts) {
+function handleTaskAssignees(accounts, projectId) {
     const taskAssignees = document.getElementById('taskAssigneesPanel');
     taskAssignees.innerHTML = '';
 
@@ -140,6 +140,20 @@ function handleTaskAssignees(accounts) {
             img.title = account.name;
             img.setAttribute('data-user-id', account.id);
             taskAssignees.appendChild(img);
+
+            const name = document.createElement('span');
+            name.className = "assignee-name";
+            name.textContent = account.name;
+            name.setAttribute('data-user-id', account.id);
+
+            img.addEventListener('click', function() {
+                redirectToProfile(account.id, projectId); 
+            });
+
+            name.addEventListener('click', function() {
+                redirectToProfile(account.id, projectId); 
+            });
+            
         });
     } else {
         const placeholder = document.createElement('p');
@@ -148,6 +162,13 @@ function handleTaskAssignees(accounts) {
         taskAssignees.appendChild(placeholder);
     }
 }
+
+//Redirect to profile page
+function redirectToProfile(userId, projectId) {
+    const profileUrl = `/project/${projectId}/projectMembers/${userId}`; // URL para o perfil
+    window.location.href = profileUrl;
+}
+
 
 // Update task-related form actions
 function updateTaskForms(taskId, data) {
@@ -181,6 +202,23 @@ function handleModalVisibility(finishDate) {
     const panel = document.getElementById('taskPanel');
     const detailsModal = document.getElementById('content-task-details');
     const editModal = document.getElementById('content-task-edit');
+    const backToTaskPanel = document.getElementById('backToTaskPanel');
+
+    if (backToTaskPanel) {
+        backToTaskPanel.addEventListener('click', () => {
+            // Alterna visibilidade entre os painéis
+            if (editModal) {
+                editModal.classList.remove('open-panel-anim');
+                editModal.classList.add('close-panel-anim');
+                editModal.style.display = 'none'; // Oculta o painel de edição
+            }
+            if (detailsModal) {
+                detailsModal.classList.remove('close-panel-anim');
+                detailsModal.classList.add('open-panel-anim');
+                detailsModal.style.display = 'block'; // Exibe o painel de detalhes
+            }
+        });
+    }
 
     if (document.getElementById('editTaskLink')) {
         document.getElementById('editTaskLink').addEventListener('click', (e) => {
@@ -688,7 +726,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
     }
 }
 
-function populateUsersModal(taskId, allUsers, assignedUsers) {
+function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
     const usersList = document.getElementById('taskAssignPanel');
     if (usersList) usersList.innerHTML = ''; // Clear previous content
 
@@ -716,6 +754,14 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
         checkbox.type = 'checkbox';
         checkbox.checked = assignedUsers.some(assigned => assigned.id === user.id);
 
+        // Redirect to user profile page
+        avatar.addEventListener('click', () => {
+            redirectToProfile(user.id, projectId);
+        });
+
+        label.addEventListener('click', () => {
+            redirectToProfile(user.id, projectId);
+        });
         // Toggle assignment
         checkbox.addEventListener('change', () => {
             if (checkbox.checked) {

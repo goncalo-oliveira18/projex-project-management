@@ -223,7 +223,7 @@
 }
 
 /* Modal Header */
-.modal-header, .panel-header {
+.modal-header {
     display: grid;
     flex-wrap: wrap-reverse;
     grid-template-areas: 'title title actions'
@@ -233,6 +233,20 @@
     border-bottom: 1px solid #e0e0e0;
     padding-bottom: 10px;
 }
+
+ .panel-header {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    flex-wrap: wrap-reverse;
+    grid-template-areas: 'title title actions'
+                        'priority date date';
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+
 
 .modal-header h2, .panel-header h2 {
     grid-area: title;

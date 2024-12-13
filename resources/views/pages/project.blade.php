@@ -43,7 +43,7 @@
         @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
     @endif
     <div class="task-modal">
-        @include('partials.taskPanel', compact("isMember"))
+        @include('partials.taskPanel', compact("isMember", "project"))
     </div>
 </div>
 
