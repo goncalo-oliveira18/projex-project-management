@@ -144,11 +144,12 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);
-    Route::get('/admin', [AdminController::class, 'listAccounts'])->name('admin.accounts');
+    Route::get('/admin/accounts', [AdminController::class, 'listAccounts'])->name('admin.accounts');
+    Route::get('/admin/projects', [AdminController::class, 'listProjects'])->name('admin.projects');
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
-    Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
-    Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('search.projects.ajax');
+    Route::get('/admin/accounts/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
+    Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('admin.projects.search.ajax');
     
     //Route::get('/admin/projects', [AdminController::class, 'searchProjects'])->name('admin.projects.search');
 

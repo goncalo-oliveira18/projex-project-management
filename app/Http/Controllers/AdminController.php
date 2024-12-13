@@ -17,50 +17,44 @@ class AdminController extends Controller
     //para admin
     public function listAccounts(Request $request)
     {
-        $search_users = $request->input('search', '');
+        $search = $request->input('search', '');
         $filter = $request->input('filter', null);
-        $search_projects = $request->input('search_projects', '');
+        $query = Account::where('id', '!=', 0);
 
-        $tab = $request->input('tab', 'users');
-
-        $projects = collect();
-        $search = '';
-
-        if ($tab === 'users') {
-            $projects = Project::orderBy('id', 'asc')->paginate(10);
-            $query = Account::where('id', '!=', 0);  // Start the query to get users
-
-            // Apply search filter if there's a search term
-            if ($search_users) {
-                $query->where('name', 'ILIKE', '%' . $search_users . '%');
-            }
-
-            // Apply filter for blocked users
-            if ($filter === 'Blocked') {
-                $query->where('blocked', true);
-            } elseif ($filter === 'Not Blocked') {
-                $query->where('blocked', false);
-            }
-
-            // Get the users based on the filter and search criteria
-            $users = $query->with('accountImage')  // Optionally include related data like images
-            ->orderBy('id')  // Sort by ID or any other field
-            ->paginate(10);  // Paginate results
-        } elseif ($tab === 'projects') {
-            $users = Account::where('id', '!=', 0)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'all_users');
-            $blocked_users = Account::where('id', '!=', 0)->where('blocked', true)->with('accountImage')->orderBy('id', 'asc')->paginate(10, ['*'], 'blocked_users');
-
-
-            $search = $search_projects;
-            $projects = Project::where(function ($query) use ($search_projects) {
-                if ($search_projects) {
-                    $query->where('name', 'ILIKE', '%' . $search_projects . '%')
-                          ->orWhere('description', 'ILIKE', '%' . $search_projects . '%');
-                }
-            })
-            ->paginate(10);
+        // Apply search filter if there's a search term
+        if ($search) {
+            $query->where('name', 'ILIKE', '%' . $search . '%');
         }
-        return view('pages.admin', compact('users', 'projects', 'tab', 'search_users', 'search_projects', 'search', 'filter'));
+        // Apply filter for blocked users
+        if ($filter === 'Blocked') {
+            $query->where('blocked', true);
+        } elseif ($filter === 'Not Blocked') {
+            $query->where('blocked', false);
+        }
+        // Get the users based on the filter and search criteria
+        $users = $query->with('accountImage')
+        ->orderBy('id')
+        ->paginate(10);
+        return view('pages.admin', compact('users', 'search', 'filter'));
+    }
+
+    public function listProjects(Request $request)
+    {
+        $search = $request->input('search', '');
+        $filter = $request->input('filter', null);
+        if (empty($search)) {
+            $projects = Project::paginate(10, ['*'], 'projects'); // Default query when no search
+        } else {
+            $projects = Project::selectRaw(
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                [$search]
+            )->orderByDesc('rank')
+                ->paginate(10, ['*'], 'projects'); // Paginated search results
+        }
+        return view('pages.admin', compact( 'projects', 'search', 'filter'));
     }
 
 
@@ -83,6 +77,7 @@ class AdminController extends Controller
                 ->orderBy('name', 'asc')
                 ->limit(10)
                 ->get();
+            Log::info($users);
             return response()->json(['users' => $users]);
         }
     }
@@ -98,13 +93,16 @@ class AdminController extends Controller
         }
         else{
             $search = $request->input('search', '');
-            $projects = Project::where(function ($query) use ($search) {
-                    $query->where('name', 'ILIKE', '%' . $search . '%')
-                        ->orWhere('descriprion', 'ILIKE', '%' . $search . '%');
-                })
-                ->orderBy('name', 'asc')
+            $projects = Project::selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                [$search]
+            )->orderByDesc('rank')
                 ->limit(10)
                 ->get();
+            Log::info($projects);
             return response()->json(['projects' => $projects]);
         }
     }

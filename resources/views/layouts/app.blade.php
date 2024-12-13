@@ -16,13 +16,14 @@
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
+
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
         @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-        @if (Request::is('admin'))
+        @if (Request::is('admin*'))
             <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
         @endif
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
