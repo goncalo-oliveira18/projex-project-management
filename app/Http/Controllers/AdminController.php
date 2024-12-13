@@ -72,7 +72,6 @@ class AdminController extends Controller
 
         $search = $request->input('search', '');
         $filter = $request->input('filter', null);
-        Log::info('Filter Value: ' . $filter);
 
         $query = Account::where('id', '!=', 0);
 
@@ -118,7 +117,6 @@ class AdminController extends Controller
             )->orderByDesc('rank')
                 ->limit(10)
                 ->get();
-            Log::info($projects);
             return response()->json(['projects' => $projects]);
         }
     }
