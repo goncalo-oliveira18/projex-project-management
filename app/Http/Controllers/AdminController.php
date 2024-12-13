@@ -23,7 +23,9 @@ class AdminController extends Controller
 
         // Apply search filter if there's a search term
         if ($search) {
-            $query->where('name', 'ILIKE', '%' . $search . '%');
+            $query->where('name', 'ILIKE', '%' . $search . '%')
+                ->orWhere('email', 'ILIKE', '%' . $search . '%')
+                ->orWhere('username', 'ILIKE', '%' . $search . '%');
         }
         // Apply filter for blocked users
         if ($filter === 'Blocked') {
@@ -67,20 +69,34 @@ class AdminController extends Controller
             ]);
             return redirect('/login');
         }
-        else{
-            $search = $request->input('search', '');
-            $users = Account::where('id', '!=', 0)
-                ->where(function ($query) use ($search) {
-                    $query->where('name', 'ILIKE', '%' . $search . '%')
-                        ->orWhere('email', 'ILIKE', '%' . $search . '%');
-                })
-                ->orderBy('name', 'asc')
-                ->limit(10)
-                ->get();
-            Log::info($users);
-            return response()->json(['users' => $users]);
+
+        $search = $request->input('search', '');
+        $filter = $request->input('filter', null);
+        Log::info('Filter Value: ' . $filter);
+
+        $query = Account::where('id', '!=', 0);
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'ILIKE', '%' . $search . '%')
+                    ->orWhere('email', 'ILIKE', '%' . $search . '%')
+                    ->orWhere('username', 'ILIKE', '%' . $search . '%');
+            });
         }
+
+        if ($filter === 'Blocked') {
+            $query->where('blocked', true);
+        } elseif ($filter === 'Not Blocked') {
+            $query->where('blocked', false);
+        }
+
+        $users = $query->orderBy('name', 'asc')
+            ->limit(10)
+            ->get();
+
+        return response()->json(['users' => $users]);
     }
+
 
     public function searchProjectsAjax(Request $request)
     {
