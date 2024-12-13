@@ -27,7 +27,12 @@
                 </i>
             </div>
         </form>
-
+        <!-- Display the search query if it is not empty -->
+        @if (!empty($search))
+            <div class="search-query-display">
+                <p>Showing results for: <strong>{{ $search }}</strong></p>
+            </div>
+        @endif
         <ol id="results-container" data-url="{{ route('projects.search.ajax') }}">
             @if ($search && $projects->isEmpty())
                 <p>No results found for "{{ $search }}".</p>
