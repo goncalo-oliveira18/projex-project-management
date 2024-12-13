@@ -12,7 +12,7 @@ function openTaskPanel(data, taskId) {
     handleModalVisibility(data.task.finish_date);
     initializePusher(taskId);
     populateCommentsModal(data.comments);
-    populateUsersModal(taskId, data.project_members, data.task.accounts)
+    populateUsersModal(taskId, data.project_members, data.task.accounts, data.project_id);
 }
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
@@ -709,7 +709,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
     }
 }
 
-function populateUsersModal(taskId, allUsers, assignedUsers) {
+function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
     const usersList = document.getElementById('taskAssignPanel');
     if (usersList) usersList.innerHTML = ''; // Clear previous content
 
@@ -737,6 +737,14 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
         checkbox.type = 'checkbox';
         checkbox.checked = assignedUsers.some(assigned => assigned.id === user.id);
 
+        // Redirect to user profile page
+        avatar.addEventListener('click', () => {
+            redirectToProfile(user.id, projectId);
+        });
+
+        label.addEventListener('click', () => {
+            redirectToProfile(user.id, projectId);
+        });
         // Toggle assignment
         checkbox.addEventListener('change', () => {
             if (checkbox.checked) {
