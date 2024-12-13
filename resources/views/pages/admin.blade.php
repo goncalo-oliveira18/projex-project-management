@@ -35,8 +35,8 @@
                             type="text"
                             id="search-input"
                             class="search"
-                            name="search_users"
-                            value="{{ request()->input('search_users') ?? '' }}"
+                            name="search"
+                            value="{{ request()->input('search') ?? '' }}"
                             placeholder="Search accounts..."
                             autocomplete="off"
                             style="padding-right: 30px;"
@@ -44,7 +44,7 @@
                         <i
                                 class="fa fa-times-circle clear-icon"
                                 id="clear-input"
-                                style="display: {{ request()->input('search_users') ? 'block' : 'none' }};">
+                                style="display: {{ request()->input('search') ? 'block' : 'none' }};">
                         </i>
                     </div>
                 </form>

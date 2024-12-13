@@ -17,7 +17,7 @@ class AdminController extends Controller
     //para admin
     public function listUsers(Request $request)
     {
-        $search_users = $request->input('search_users', '');
+        $search_users = $request->input('search', '');
         $search_projects = $request->input('search_projects', '');
 
         $tab = $request->input('tab', 'users');
