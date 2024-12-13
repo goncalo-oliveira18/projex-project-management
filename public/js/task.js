@@ -202,6 +202,23 @@ function handleModalVisibility(finishDate) {
     const panel = document.getElementById('taskPanel');
     const detailsModal = document.getElementById('content-task-details');
     const editModal = document.getElementById('content-task-edit');
+    const backToTaskPanel = document.getElementById('backToTaskPanel');
+
+    if (backToTaskPanel) {
+        backToTaskPanel.addEventListener('click', () => {
+            // Alterna visibilidade entre os painéis
+            if (editModal) {
+                editModal.classList.remove('open-panel-anim');
+                editModal.classList.add('close-panel-anim');
+                editModal.style.display = 'none'; // Oculta o painel de edição
+            }
+            if (detailsModal) {
+                detailsModal.classList.remove('close-panel-anim');
+                detailsModal.classList.add('open-panel-anim');
+                detailsModal.style.display = 'block'; // Exibe o painel de detalhes
+            }
+        });
+    }
 
     if (document.getElementById('editTaskLink')) {
         document.getElementById('editTaskLink').addEventListener('click', (e) => {
