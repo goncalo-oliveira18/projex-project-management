@@ -1,11 +1,16 @@
+
 <section id="project-middle">
     <div id="taskTables">
         @forelse ($taskTables as $taskTable)
             <div class="taskTable">
-                    <h4>{{ $taskTable->name }}</h4>
-                    <button class="remove-task-table" data-id="{{ $taskTable->id }}">
-                        <i class="fa fa-times"></i>
+                <h4>{{ $taskTable->name }}</h4>
+                <form action="/taskTables/{{ $taskTable->id }}" method="POST" class="remove-task-table confirmation">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    @method('DELETE')
+                    <button type="submit" class="icon-button confirm-action">
+                        <i class="fa fa-trash"></i>
                     </button>
+                </form>
                 <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
                     @forelse ($taskTable->tasks as $task)
                         <li class="task">

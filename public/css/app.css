@@ -948,7 +948,7 @@ input[type="radio"]:checked.tab+label {
   text-align: center;
   align-content: center;
   height: 6rem;
-  padding: 0 1.5rem;
+  padding: 0 5rem;
   color: white;
   white-space: nowrap;
   overflow: hidden;
@@ -958,24 +958,43 @@ input[type="radio"]:checked.tab+label {
   border-top-right-radius: 12px;
 }
 
-.remove-task-table {
-  background: transparent;
+form.remove-task-table {
+  background: var(--accent-secondary);
   border: none;
-  font-size: 16px;
-  color: #aaa;
+  border-radius: 1rem;
   cursor: pointer;
   padding: 5px;
-  transition: color 0.3s ease;
   position: absolute;
-  right: 5px;
+  right: 0;
   top: 0;
+  z-index: 2;
+  transform: translate(-1rem, calc(3rem - 50%));
+  align-content: center;
+  height: 3.5rem;
+  min-width: 3.5rem;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  button[type="submit"].icon-button {
+    height: auto;
+    font-size: 14px;
+    color: var(--accent-primary);
+    transition: all 0.3s ease;
+  }
+
+  .notification-progress {
+    bottom: 4px;
+  }
 }
 
-.remove-task-table:hover {
-  color: #333;
-  background: transparent;
+form.remove-task-table:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transform: translate(-1rem, calc(3rem - 50% - 4px));
+  background: var(--secondary);
+  button[type="submit"].icon-button {
+    color: white;
+  }
 }
-
 
 .taskList, .taskListView {
   overflow-y: auto;
