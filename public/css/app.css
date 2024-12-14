@@ -963,7 +963,6 @@ form.remove-task-table {
   border: none;
   border-radius: 1rem;
   cursor: pointer;
-  padding: 5px;
   position: absolute;
   right: 0;
   top: 0;
@@ -976,7 +975,9 @@ form.remove-task-table {
   transition: all 0.3s ease;
 
   button[type="submit"].icon-button {
-    height: auto;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
     font-size: 14px;
     color: var(--accent-primary);
     transition: all 0.3s ease;
