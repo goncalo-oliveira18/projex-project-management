@@ -613,12 +613,22 @@ input[type="radio"]:checked.tab+label {
   grid-row: 1 / -1;
 }
 
-#tabMy:checked~ul .My,
 #tabFav:checked~ul .Fav,
 #tabPub:checked~ul .Pub,
 #tabArchived:checked~ul .Archived {
+  display: block;
+}
+
+#tabMy:checked~ul .My {
+  display: flex;
+  flex-direction: column;
+}
+
+#myRecent {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  max-height: 19rem;
+  overflow: hidden;
 }
 
 .btn-project {
@@ -642,6 +652,55 @@ input[type="radio"]:checked.tab+label {
 .project-icon {
   height: 16rem;
   color: white;
+}
+
+.projects-table {
+  width: 100%;
+  padding: 1rem;
+  background-color: transparent;
+  margin: 0;
+}
+
+.projects-table:nth-child(2) {
+  padding: 0 1rem 1rem 1rem;
+  border-top: 3px solid var(--accent-quaternary);
+  margin: 1rem 0 0 0;
+}
+
+.projects-table tr {
+  color: black;
+  position: relative;
+}
+
+.projects-table th, .projects-table td {
+  padding: 1rem;
+  text-align: left;
+  border: solid var(--quaternary);
+  border-width: 5px 0 5px 0;
+}
+
+.projects-table th:last-child {
+  width: 0;
+}
+
+.projects-table th {
+  font-weight: bold;
+  padding-left: 10px;
+}
+
+.projects-table tbody tr {
+  background-color: var(--accent-primary);
+  transition: all 0.3s ease;
+  b.centered, b.centered:hover {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.projects-table tbody tr:hover {
+  background-color: white;
+  transform: translateY(-4px) scale(1.02);
+  cursor: pointer;
 }
 
 .project-info {
@@ -2476,8 +2535,8 @@ button[type="submit"].delete-account-button:hover {
 }
 
 .blocked-user-message p {
-  padding: 0px;
-  margin: 0px; 
+  padding: 0;
+  margin: 0;
 }
 
 .blocked-user-message strong {

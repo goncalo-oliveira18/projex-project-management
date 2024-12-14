@@ -99,6 +99,7 @@ CREATE TABLE project_member (
     members_component Layout NOT NULL DEFAULT 'None',
     productivity_component Layout NOT NULL DEFAULT 'None',
     task_sort_weight INT DEFAULT 50,
+    last_accessed TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (last_accessed <= CURRENT_TIMESTAMP),
     PRIMARY KEY (account, project)
 );
 

@@ -97,6 +97,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/project/{project}/removeFromFavorites', 'removeFromFavorites')->where('project', '[0-9]+')->name('project.removeFromFavorites');
         Route::put('/project/{project}/changeCoordinator/{account}', 'changeCoordinator')->where('project', '[0-9]+')->where('account', '[0-9]+')->name('project.changeCoordinator');
         Route::post('/project/{project}/changeDescription', 'changeDescription')->where('project', '[0-9]+')->name('project.changeDescription');
+        Route::put('/project/{project}/accessed', 'accessed')->where('project', '[0-9]+')->name('project.accessed');
         Route::get('/project/{project}/forum', 'showForumPage')->where('project', '[0-9]+')->name('project.forum');
         Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
         Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');

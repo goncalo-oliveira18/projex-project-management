@@ -38,6 +38,14 @@ class ProjectController extends Controller
                 [$search]
             )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
 
+            $recentProjects = Auth::user()->projects()->where('archived', false)->selectraw(
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                [$search]
+            )->orderByDesc('rank')->take(10)->get();
+
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
                 "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
                 [$search]
@@ -87,9 +95,10 @@ class ProjectController extends Controller
                 ->orderBy('id')
                 ->paginate(10, ['*'], 'archived_projects');
             $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-            $projects = Auth::user()->projects()->where('archived', false)->orderBy('id')->paginate(10, ['*'], 'my_projects');
+            $projects = Auth::user()->projects()->where('archived', false)->orderByDesc('pivot_last_accessed')->paginate(10, ['*'], 'my_projects');
+            $recentProjects = Auth::user()->projects()->where('archived', false)->orderByDesc('pivot_last_accessed')->take(10)->get();
         }
-        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects, 'archivedProjects' => $archivedProjects,'search' => $search]);
+        return view('pages.projects', ['projects' => $projects, 'recentProjects' => $recentProjects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects, 'archivedProjects' => $archivedProjects,'search' => $search]);
     }
 
     public function searchAjax(Request $request)
@@ -196,6 +205,27 @@ class ProjectController extends Controller
         }
 
         return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember]);
+    }
+
+    public function accessed($id)
+    {
+        try {
+            $project = Project::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return response()->json(['success' => false, 'error' => 'The requested project could not be found.'], 404);
+        }
+        try {
+            $this->authorize('interact', $project);
+        }
+        catch (\Exception $e) {
+            return response()->json(['success' => true], 200);
+        }
+        $project->members()->updateExistingPivot(Auth::user()->id, ['last_accessed' => now()]);
+        return response()->json(['success' => true], 200);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)

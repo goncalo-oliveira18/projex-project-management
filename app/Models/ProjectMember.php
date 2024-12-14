@@ -29,6 +29,7 @@ class ProjectMember extends Model
         'analytics_component', 
         'members_component', 
         'productivity_component',
+        'last_accessed',
     ];
 
     protected $casts = [
@@ -36,6 +37,7 @@ class ProjectMember extends Model
         'analytics_component' => Layout::class,
         'members_component' => Layout::class,
         'productivity_component' => Layout::class,
+        'last_accessed' => 'datetime',
     ];
 
     public function account()
