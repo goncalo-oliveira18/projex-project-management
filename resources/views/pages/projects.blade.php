@@ -36,7 +36,7 @@
                             <p>Create New Project</p>
                         </div>
                     </a>
-                    @if (count($projects) > 0)
+                    @if (count($recentProjects) > 0)
                         @foreach($recentProjects as $project)
                             <a href="/project/{{ $project->id }}" class="btn-project">
                                 <div
@@ -69,7 +69,7 @@
                                 <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
                                 <td>
                                     <div
-                                            class="{{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                            class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
                                             data-id="{{ $project->id }}"
                                     >
                                         <b class="centered">★</b>
@@ -86,97 +86,6 @@
                     {{ $projects->appends(request()->query() + ['tab' => 'my'], 'my_projects')->links() }}
                 </div>
             </li>
-            <li class="tab-content Fav">
-                @if (count($favouriteProjects) > 0)
-                    <table class="projects-table">
-                        <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Description</th>
-                            <th>Favourite</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($favouriteProjects as $project)
-                            <tr data-href="/project/{{ $project->id }}">
-                                <td><p class="project-name">{{ $project->name }}</p></td>
-                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
-                                <td>
-                                    <div class="favorite-project" data-id="{{ $project->id }}">
-                                        <b class="centered">★</b>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                @else
-                    <h2>Currently you have no favourite projects.</h2>
-                @endif
-                <div class="pagination">
-                    {{ $favouriteProjects->appends(request()->query() + ['tab' => 'favourite'], 'favourite_projects')->links() }}
-                </div>
-            </li>
-            <li class="tab-content Pub">
-                @if (count($publicProjects) > 0)
-                    <table class="projects-table">
-                        <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Description</th>
-                            <th>Favourite</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($publicProjects as $project)
-                            <tr data-href="/project/{{ $project->id }}">
-                                <td><p class="project-name">{{ $project->name }}</p></td>
-                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
-                                <td>
-                                    <div
-                                            class="{{ $project->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                            data-id="{{ $project->id }}"
-                                    >
-                                        <b class="centered">★</b>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                @else
-                    <h2>Currently there are no public projects.</h2>
-                @endif
-                <div class="pagination">
-                    {{ $publicProjects->appends(request()->query() + ['tab' => 'public'], 'public_projects')->links() }}
-                </div>
-            </li>
-            <li class="tab-content Archived">
-                @if (count($archivedProjects) > 0)
-                    <table class="projects-table">
-                        <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Description</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($archivedProjects as $project)
-                            <tr data-href="/project/{{ $project->id }}">
-                                <td><p class="project-name">{{ $project->name }}</p></td>
-                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                @else
-                    <h2>Currently you have no archived projects.</h2>
-                @endif
-                <div class="pagination">
-                    {{ $archivedProjects->appends(request()->query() + ['tab' => 'archived'], 'archived_projects')->links() }}
-                </div>
-            </li>
-
         </ul>
     </div>
 
@@ -216,46 +125,7 @@
         </div>
     </div>
 
-    <script>
-        window.onload = function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const tab = urlParams.get('tab') || 'my';
 
-            const pagMyLinks = document.querySelectorAll('.My .pagination a');
-            const pagFavLinks = document.querySelectorAll('.Fav .pagination a');
-            const pagPubLinks = document.querySelectorAll('.Pub .pagination a');
-            const pagArchivedLinks = document.querySelectorAll('.Archived .pagination a');
-            pagMyLinks.forEach(link => {
-                const url = new URL(link.href);
-                url.searchParams.set('tab', 'my');
-                link.href = url.toString();
-            });
-
-            pagFavLinks.forEach(link => {
-                const url = new URL(link.href);
-                url.searchParams.set('tab', 'favourite');
-                link.href = url.toString();
-            });
-
-            pagPubLinks.forEach(link => {
-                const url = new URL(link.href);
-                url.searchParams.set('tab', 'public');
-                link.href = url.toString();
-            });
-
-            pagArchivedLinks.forEach(link => {
-                const url = new URL(link.href);
-                url.searchParams.set('tab', 'archived');
-                link.href = url.toString();
-            });
-
-
-            if (tab === 'my') document.getElementById('tabMy').checked = true;
-            if (tab === 'favourite') document.getElementById('tabFav').checked = true;
-            if (tab === 'public') document.getElementById('tabPub').checked = true;
-            if (tab === 'archived') document.getElementById('tabArchived').checked = true;
-        };
-    </script>
 
 
 @endsection
