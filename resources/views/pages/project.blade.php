@@ -6,6 +6,7 @@
 <script src="{{ asset('js/taskSearch.js') }}" defer></script>
 <script src="{{ asset('js/task.js') }}" defer></script>
 <script src="{{ asset('js/deleteTasktable.js') }}" defer></script>
+<script src="{{ asset('js/project.js') }}" defer></script>
 @if ($isCoordinator || $project->create_tasktable_permission)
     <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
 @endif

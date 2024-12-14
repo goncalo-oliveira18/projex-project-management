@@ -30,26 +30,55 @@
 
         <ul>
             <li class="tab-content My">
-                <a id="createNewProject" class="btn-project">
-                    <div class="project-icon create-project">
-                        <p>Create New Project</p>
-                    </div>
-                </a>
+                <section id="myRecent">
+                    <a id="createNewProject" class="btn-project">
+                        <div class="project-icon create-project">
+                            <p>Create New Project</p>
+                        </div>
+                    </a>
+                    @if (count($projects) > 0)
+                        @foreach($recentProjects as $project)
+                            <a href="/project/{{ $project->id }}" class="btn-project">
+                                <div
+                                    class="project-icon {{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                    data-id="{{ $project->id }}"
+                                >
+                                    <b>★</b>
+                                </div>
+                                <div class="project-info">
+                                    <p class="project-name">{{ $project->name }}</p>
+                                    <p class="project-description">{{ $project->description }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    @endif
+                </section>
                 @if (count($projects) > 0)
-                    @foreach($projects as $project)
-                        <a href="/project/{{ $project->id }}" class="btn-project">
-                            <div
-                                class="project-icon {{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                data-id="{{ $project->id }}"
-                            >
-                                <b>★</b>
-                            </div>
-                            <div class="project-info">
-                                <p class="project-name">{{ $project->name }}</p>
-                                <p class="project-description">{{ $project->description }}</p>
-                            </div>
-                        </a>
-                    @endforeach
+                    <table class="projects-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Favourite</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($projects as $project)
+                            <tr data-href="/project/{{ $project->id }}">
+                                <td><p class="project-name">{{ $project->name }}</p></td>
+                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
+                                <td>
+                                    <div
+                                            class="{{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                            data-id="{{ $project->id }}"
+                                    >
+                                        <b class="centered">★</b>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
                 @else
                     <h2>Currently you have no projects.</h2>
                 @endif
@@ -59,17 +88,28 @@
             </li>
             <li class="tab-content Fav">
                 @if (count($favouriteProjects) > 0)
-                    @foreach($favouriteProjects as $project)
-                        <a href="/project/{{ $project->id }}" class="btn-project">
-                            <div class="project-icon favorite-project" data-id="{{ $project->id }}">
-                                <b>★</b>
-                            </div>
-                            <div class="project-info">
-                                <p class="project-name">{{ $project->name }}</p>
-                                <p class="project-description">{{ $project->description }}</p>
-                            </div>
-                        </a>
-                    @endforeach
+                    <table class="projects-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Favourite</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($favouriteProjects as $project)
+                            <tr data-href="/project/{{ $project->id }}">
+                                <td><p class="project-name">{{ $project->name }}</p></td>
+                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
+                                <td>
+                                    <div class="favorite-project" data-id="{{ $project->id }}">
+                                        <b class="centered">★</b>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
                 @else
                     <h2>Currently you have no favourite projects.</h2>
                 @endif
@@ -79,20 +119,31 @@
             </li>
             <li class="tab-content Pub">
                 @if (count($publicProjects) > 0)
-                    @foreach($publicProjects as $project)
-                        <a href="/project/{{ $project->id }}" class="btn-project">
-                            <div
-                                class="project-icon {{ $project->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                data-id="{{ $project->id }}"
-                            >
-                                <b>★</b>
-                            </div>
-                            <div class="project-info">
-                                <p class="project-name">{{ $project->name }}</p>
-                                <p class="project-description">{{ $project->description }}</p>
-                            </div>
-                        </a>
-                    @endforeach
+                    <table class="projects-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Favourite</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($publicProjects as $project)
+                            <tr data-href="/project/{{ $project->id }}">
+                                <td><p class="project-name">{{ $project->name }}</p></td>
+                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
+                                <td>
+                                    <div
+                                            class="{{ $project->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                            data-id="{{ $project->id }}"
+                                    >
+                                        <b class="centered">★</b>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
                 @else
                     <h2>Currently there are no public projects.</h2>
                 @endif
@@ -102,20 +153,22 @@
             </li>
             <li class="tab-content Archived">
                 @if (count($archivedProjects) > 0)
-                    @foreach($archivedProjects as $project)
-                        <a href="/project/{{ $project->id }}" class="btn-project">
-                            <div
-                                class="project-icon {{ $project->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                data-id="{{ $project->id }}"
-                            >
-                                <b>★</b>
-                            </div>
-                            <div class="project-info">
-                                <p class="project-name">{{ $project->name }}</p>
-                                <p class="project-description">{{ $project->description }}</p>
-                            </div>
-                        </a>
-                    @endforeach
+                    <table class="projects-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($archivedProjects as $project)
+                            <tr data-href="/project/{{ $project->id }}">
+                                <td><p class="project-name">{{ $project->name }}</p></td>
+                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
                 @else
                     <h2>Currently you have no archived projects.</h2>
                 @endif
