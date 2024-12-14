@@ -165,8 +165,7 @@ function handleTaskAssignees(accounts, projectId) {
 
 //Redirect to profile page
 function redirectToProfile(userId, projectId) {
-    const profileUrl = `/project/${projectId}/projectMembers/${userId}`; // URL para o perfil
-    window.location.href = profileUrl;
+    window.location.href = `/project/${projectId}/projectMembers/${userId}`; // URL para o perfil
 }
 
 
@@ -210,12 +209,10 @@ function handleModalVisibility(finishDate) {
             if (editModal) {
                 editModal.classList.remove('open-panel-anim');
                 editModal.classList.add('close-panel-anim');
-                editModal.style.display = 'none'; // Oculta o painel de edição
             }
             if (detailsModal) {
                 detailsModal.classList.remove('close-panel-anim');
                 detailsModal.classList.add('open-panel-anim');
-                detailsModal.style.display = 'block'; // Exibe o painel de detalhes
             }
         });
     }
