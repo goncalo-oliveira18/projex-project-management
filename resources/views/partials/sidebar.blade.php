@@ -42,5 +42,13 @@
                 <span class="nav-text">Settings</span>
             </a>
         </li>
+        @if($page === 'account')
+            <li>
+                <a href="{{ url()->current() }}" class="selected">
+                    <i class="fa fa-user fa-lg"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+            </li>
+        @endif
     </ul>
 </div>

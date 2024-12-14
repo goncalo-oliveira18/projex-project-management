@@ -6,10 +6,9 @@
     <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
 @endif
 
-<section id="project-members">
-    <div class="settings-container">
-        <h1>Settings</h1>
-        <div class="project-details-container">
+<section id="settings">
+        <h1 class="page-title">Settings</h1>
+        <div class="project-container">
             <h2 class="project-title">{{ $project->name }}</h2>
             <div id="project-description-container">
                 <strong>Description:</strong>
@@ -162,12 +161,6 @@
 
             @endif
         </div>
-
-
-
-    </div>
-
-
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
 

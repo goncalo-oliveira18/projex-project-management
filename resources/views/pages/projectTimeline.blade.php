@@ -2,10 +2,8 @@
 
 @section('content')
     <section id="timeline-page">
+        <h1 class="page-title">Project Timeline</h1>
         <div class="timeline-container">
-            <div class="timeline-header">
-                <h2>Project Timeline</h2>
-            </div>
             <div class="chart-container">
                 {!! $chart->render() !!}
             </div>

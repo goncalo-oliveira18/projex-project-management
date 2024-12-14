@@ -45,7 +45,10 @@
             </ul>
         </div>
     </div>
-   
+
+    @if(Request::is('project/*'))
+        @include('partials.sidebar', ['project' => $project, 'page' => 'account'])
+    @endif
     
     @if($account == Auth::user())
 

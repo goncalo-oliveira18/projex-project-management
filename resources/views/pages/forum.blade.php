@@ -4,10 +4,8 @@
 <script src="{{ asset('js/forum.js') }}" defer></script>
 
     <section class="forum-page">
-        <div class="forum-container">
-            <div class="forum-header">
-                <h2>Forum Messages</h2>
-            </div>
+        <h1 class="page-title">Forum Messages</h1>
+        <div class="project-container">
             <div class="forum-details">
                 @include('partials.forumMessages', ['messages' => $forumMessages])
             </div>

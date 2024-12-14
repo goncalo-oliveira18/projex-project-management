@@ -11,6 +11,7 @@
   --success-background: rgba(169, 232, 127, 0.66);
   --confirm-background: rgba(95, 219, 255, 0.66);
   --background: #ffffff;
+  --project-background: #f9f9f9;
   --primary: #4a6cf7;
   /*--secondary: #e3e3e3;*/
   --secondary: #3b5ad8;
@@ -524,6 +525,10 @@ main {
   align-content: center;
   overflow-y: auto;
 }
+#content.project-page {
+  align-content: start;
+  background-color: var(--project-background);
+}
 
 #all-projects {
   display: grid;
@@ -831,7 +836,7 @@ input[type="radio"]:checked.tab+label {
   flex-direction: column;
   margin-left: 6rem;
   height: calc(100dvh - 8rem - 6rem); /* window - header - header-bar*/
-  background-color: var(--background);
+  background-color: var(--project-background);
 }
 
 #projectName {
@@ -923,7 +928,7 @@ input[type="radio"]:checked.tab+label {
 
 #project-middle {
   position: relative;
-  background-color: var(--background);
+  background-color: var(--project-background);
   border-radius: 3.5rem 3.5rem 0 0;
   display: flex;
   flex-direction: row;
@@ -1393,10 +1398,6 @@ input[type='text'].search:focus {
 
 .modal-actions .icon-button:hover, .panel-actions .icon-button:hover, #project-members .projectMembersIcon:hover, #toggleAssignIcon {
   color: #0056b3;
-}
-/*Project Members Page */
-#project-members{
-  height: 100%;
 }
 #save-description, #cancel-edit-description, #cancel-edit-privacy, #cancel-permissions-edit {
   background-color: var(--primary);
@@ -2627,15 +2628,13 @@ button[type="submit"].delete-account-button:hover {
   }
 }
 
-
-
-.settings-container h1 {
-  font-size: 3rem;
+h1.page-title {
+  font-size: xx-large;
   text-align: left;
-  color: #333;
+  color: var(--text-secondary);
 
-  margin: 20px auto;
-  padding: 20px;
+  margin: 2rem 0 0 0;
+  padding: 2rem;
 }
 
 #privacy-settings h2 {
@@ -2719,23 +2718,27 @@ button[type="submit"].delete-account-button:hover {
 
 
 .search-form-container {
-  display: flex;
-  align-items: center; /* Alinha verticalmente os itens no centro */
   position: relative;
 }
 
 .search-container {
-  flex: 1; /* Faz a barra de pesquisa ocupar o espaço disponível */
-  position: relative; /* Para o ícone de limpar ser posicionado corretamente */
+  display: flex;
+  align-items: center;
+  position: relative;
 }
 
 #search-input {
+  flex-grow: 1;
   width: 100%; /* Garante que a barra de pesquisa preencha o contêiner */
-  padding-right: 100px; /* Espaço para o botão "X" e o filtro */
-  padding-left: 10px;
-  height: 36px;
+  padding-right: 3rem; /* Espaço para o botão "X" e o filtro */
+  padding-left: 1rem;
+  height: 4rem;
   border: 1px solid #ccc;
   box-sizing: border-box; /* Inclui padding e bordas no tamanho total */
+}
+
+#search-input.filter {
+  padding-right: 14rem;
 }
 
 
@@ -2754,29 +2757,6 @@ button[type="submit"].delete-account-button:hover {
   outline: none;
   border-color: #007bff;
 }
-
-/* Responsividade opcional */
-@media (max-width: 768px) {
-  .search-form-container {
-      flex-direction: column;
-      align-items: stretch;
-  }
-
-  .filter-dropdown {
-      position: static;
-      transform: none;
-      margin-top: 10px;
-  }
-
-  #search-input {
-      padding-right: 40px; /* Ajustar espaço em telas menores */
-  }
-
-  .clear-icon {
-      right: 10px;
-  }
-} 
-
 
 .panel-headerB {
   display: flex;
@@ -2810,4 +2790,141 @@ button[type="submit"].delete-account-button:hover {
 .icon-buttonB i {
   font-size: 16px; /* Tamanho do ícone */
   pointer-events: auto; /* Garante que o clique registre no botão, não no ícone */
+}
+
+.details-panel-body {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-areas: 'details right'
+                            'events right'
+                            'comments comments';
+  grid-template-columns: 1fr 26rem;
+  column-gap: 5rem;
+
+  #details {
+    grid-area: details;
+    margin-bottom: 2rem;
+  }
+  #panel-right {
+    grid-area: right;
+    display: flex;
+    flex-direction: column;
+    flex-basis: initial;
+    gap: 2rem;
+  }
+  #assignees {
+    padding: 1rem;
+    background-color: var(--accent-primary);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+
+    > p {
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+  #button-complete {
+    text-align: center;
+  }
+  #events {
+    grid-area: events;
+    margin-bottom: 2rem;
+  }
+  #comments {
+    grid-area: comments;
+  }
+  .description {
+    font-size: medium;
+    margin-bottom: 1rem;
+  }
+}
+
+.panel-content {
+  position: relative;
+  background: var(--background);
+  border-radius: 1rem;
+  padding: 2rem;
+  width: 80rem;
+  height: 100%;
+  max-width: 70%;
+  overflow: auto;
+  box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.4);
+  grid-area: content;
+}
+
+.event-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  margin-left: -7rem;
+  margin-right: 2rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px white;
+  background-color: var(--tertiary);
+  border-color: var(--background);
+}
+
+.project-container {
+  margin: 2rem auto;
+  padding: 2rem;
+  max-width: 90%;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: var(--background);
+}
+
+/* RESPONSIVENESS */
+
+/* TABLET VIEW */
+@media (max-width: 60em) {
+  .panel-content {
+    max-width: 90%;
+    width: min(90%, 80rem);
+  }
+  .details-panel-body {
+    grid-template-areas:
+        'details'
+        'right'
+        'events'
+        'comments';
+    grid-template-columns: 1fr;
+  }
+  .searchBox {
+    width: fit-content;
+  }
+  .header-bar h1 {
+    display: none;
+  }
+  .timeline {
+    margin: 2rem 1rem 0;
+  }
+  .list-group {
+    padding: 1rem 0 1rem 2rem;
+  }
+  .event-icon {
+    margin-right: 1rem;
+    margin-left: -5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .list-group-item {
+    display: block;
+    position: relative;
+  }
+}
+
+/* PHONE VIEW */
+@media (max-width: 30em) {
+  main {
+    display: none;
+  }
 }
