@@ -17,14 +17,20 @@
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
                                 <section class="taskHead"   >
                                     <p class="taskName">{{ $task->name }}</p>
-                                    <p class="taskPriority {{ $task->priority }}">{{ $task->priority }}</p>
+                                    <p class="taskPriority {{ $task->finish_date ? 'Completed' : $task->priority }}">{{ $task->finish_date ? 'Completed' : $task->priority }}</p>
                                 </section>
-                                <section class="taskBody">
-                                    <p>{{ $task->description }}</p>
-                                </section>
+                                @if(!$task->finish_date)
+                                    <section class="taskBody">
+                                        <p>{{ $task->description }}</p>
+                                    </section>
+                                @endif
                                 <section class="taskFooter">
-                                    <p class="date">{{ $task->finish_date ? $task->finish_date->format('Y-m-d') : ($task->deadline_date ? $task->deadline_date->format('Y-m-d') : 'No deadline') }}</p>
-                                    <p class="accounts">{{ $task->accounts->count() }} <i class="fa fa-user"></i></p>
+                                    <p class="date {{ $task->finish_date ? 'finished' : '' }}">
+                                        {{ $task->finish_date ? $task->finish_date->format('Y-m-d') : ($task->deadline_date ? $task->deadline_date->format('Y-m-d') : 'No deadline') }}
+                                    </p>
+                                    @if(!$task->finish_date)
+                                        <p class="accounts">{{ $task->accounts->count() }} <i class="fa fa-user"></i></p>
+                                    @endif
                                 </section>
                             </a>
                         </li>

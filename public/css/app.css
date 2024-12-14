@@ -23,6 +23,7 @@
   --border: #dee2e6;
   --text-secondary: rgba(33, 37, 41, 0.75);
   --tooltip: rgb(61, 68, 74);
+  --priority-completed: #18c8df;
   --priority-low: #2ecc71;
   --priority-medium: #f39c12;
   --priority-high: #e74c3c;
@@ -1142,15 +1143,15 @@ form.remove-task-table:hover {
   p {
     font-weight: bold;
     margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 
 .taskName {
   color: black;
   grid-area: name;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .taskName:hover {
@@ -1219,6 +1220,10 @@ form.remove-task-table:hover {
 
 .taskPriority.Low {
   background-color: var(--priority-low);
+}
+
+.taskPriority.Completed {
+  background-color: var(--priority-completed);
 }
 
 #search_buttons {
