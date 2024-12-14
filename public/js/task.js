@@ -385,6 +385,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeCreateTaskModalButton = document.getElementById('closeCreateModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
+    const taskDates = document.querySelectorAll('.taskFooter > .date');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
@@ -511,7 +512,17 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.disconnect();
     });
 
-
+    taskDates.forEach(date => {
+        if (!isNaN( new Date(date.textContent))) date.textContent = formatDate(date.textContent);
+        if (date.classList.contains('finished')) {
+            let strong = document.createElement("strong");
+            strong.textContent = 'Finish date: ';
+            const content = date.textContent;
+            date.textContent = '';
+            date.appendChild(strong);
+            date.append(content);
+        }
+    })
 });
 
 let tasks = document.querySelectorAll('.taskList > *');
