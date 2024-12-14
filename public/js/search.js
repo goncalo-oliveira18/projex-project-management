@@ -16,43 +16,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!searchInput || !resultsContainer || !searchAjaxUrl) return;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const activeTabFromUrl = urlParams.get('tab'); // Get the 'tab' parameter from the URL
-
-    if (activeTabFromUrl) {
-        const activeTabRadio = document.querySelector(`#${activeTabFromUrl}`);
-        if (activeTabRadio) {
-            activeTabRadio.checked = true; // Set the tab as checked based on URL
-        }
-    }
-
     const getActiveTab = () => {
         const activeRadio = document.querySelector('.tab:checked'); // Find the checked radio button
         return activeRadio ? activeRadio.id : null; // Return the ID of the active radio button
     };
 
-
-    const fetchResults = () => {
-        const search = searchInput.value;
-        const filter = filterSelect?.value || ''; // Use an empty string if filter is absent
-        const activeTab = getActiveTab();
-        if (search.length === 0) {
-            resultsContainer.innerHTML = ''; // Clear results if search is empty
-            return;
-        }
-
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-            currentRequest += 1;
-            const query = `?search=${encodeURIComponent(search)}${filter ? `&filter=${encodeURIComponent(filter)}` : ''}${activeTab ? `&tab=${encodeURIComponent(activeTab)}` : ''}`;
-            sendAjaxRequest('get', `${searchAjaxUrl}${query}`, {}, searchHandler);
-        }, 500);
-    };
-
-    searchInput.addEventListener('input', fetchResults);
-    filterSelect?.addEventListener('change', fetchResults); // Handle filter changes if present
-
-    function searchResults(){
+     function getQuery(){
         const search = searchInput.value.trim(); // Ensure no trailing spaces
         const filter = filterSelect?.value || ''; // Get the filter value if it exists
         const activeTab = getActiveTab();
@@ -61,12 +30,30 @@ document.addEventListener('DOMContentLoaded', function () {
         if (search) queryParams.set('search', search); // Add search query only if it's not empty
         if (filter) queryParams.set('filter', filter); // Add filter if it exists
         if (activeTab) queryParams.set('tab', activeTab); // Add tab if it exists
-        // Redirect with the query parameters
-        window.location.href = `${window.location.pathname}?${queryParams.toString()}`;
+        return queryParams.toString();
     }
+    const fetchResults = () => {
+        const search = searchInput.value;
+        // Clear results if the search input is empty
+        if (search.length === 0) {
+            resultsContainer.innerHTML = '';
+            return;
+        }
+        // Set a debounce timer to delay the AJAX request
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            currentRequest += 1; // Increment current request count
+            const queryUrl = `${searchAjaxUrl}?${getQuery()}`; // Construct the full query URL
+            sendAjaxRequest('get', queryUrl, {}, searchHandler); // Make the AJAX request
+        }, 500);
+    };
+
+    searchInput.addEventListener('input', fetchResults);
+    filterSelect?.addEventListener('change', fetchResults); // Handle filter changes if present
+
     searchForm?.addEventListener('submit', function (event) {
         event.preventDefault();
-        searchResults();
+        window.location.href = `${window.location.pathname}?${getQuery()}`;
     });
 
     searchInput.addEventListener('focus', () => {
@@ -84,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (filterSelect) filterSelect.value = '';
         resultsContainer.innerHTML = '';
         clearInput.style.display = 'none';
-        searchResults();
+        searchForm.submit();
     });
 
     // Toggle clear button visibility based on input
@@ -97,10 +84,10 @@ document.addEventListener('DOMContentLoaded', function () {
         tab.addEventListener('click', function () {
             // Check if the radio button is checked
             if (tab.checked) {
-                // Trigger search immediately after tab change
-                const activeRadio = document.querySelector('.tab:checked');
-                searchResults();
-
+                setTimeout(() => {
+                    const queryUrl = `${searchAjaxUrl}?${getQuery()}`; // Construct the full query URL
+                    sendAjaxRequest('get', queryUrl, {}, changedTab); // Make the AJAX request
+                }, 200);
             }
         });
     });

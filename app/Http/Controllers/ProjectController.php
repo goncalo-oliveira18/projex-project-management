@@ -22,73 +22,57 @@ use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
+    /*
+     * Auxiliary function according to the Active Tab and Search query
+     */
+    private function getProjectsByTabAndSearch($tab, $search)
+    {
+        $query = null;
+
+        if ($tab === "tabFav") {
+            $query = Auth::user()->projects()
+                ->wherePivot('is_favourite', true);
+        } elseif ($tab === "tabPub") {
+            $query = Project::where('ispublic', true);
+        } elseif ($tab === "tabArchived") {
+            $query = Project::where('archived', true);
+        } else {
+            $query = Auth::user()->projects()->where('archived', false);
+        }
+
+        if ($search) {
+            $query = $query->selectRaw(
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                [$search]
+            )->orderByDesc('rank');
+        }
+
+        return $query;
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function list(Request $request)
     {
         $search = $request->input('search', '');
-        Log::info($request);
-        $tab = $request->input('tab', '');
-        Log::info($tab);
-        $projects = [];
+        $tab = $request->input('tab', 'tabMy');
+
+        $recentProjects = Auth::user()->projects()
+            ->where('archived', false)
+            ->orderByDesc('pivot_last_accessed')
+            ->take(10)
+            ->get();
+
+        $query = $this->getProjectsByTabAndSearch($tab, $search);
+
         if ($search) {
-            $recentProjects = Auth::user()->projects()->where('archived', false)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                [$search]
-            )->whereRaw(
-                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                [$search]
-            )->orderByDesc('rank')->take(10)->get();
-           if($tab === "tabFav"){
-                $projects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                    [$search]
-                )->whereRaw(
-                    "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                    [$search]
-                )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
-            }
-            else if($tab === "tabPub"){
-                $projects = Project::where('ispublic', true)
-                    ->selectRaw(
-                        "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                        [$search]
-                    )
-                    ->whereRaw(
-                        "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                        [$search]
-                    )
-                    ->orderByDesc('rank')
-                    ->paginate(10, ['*'], 'public_projects');            }
-            else if($tab === "tabArchived"){
-                $projects = Project::where('archived', true)
-                    ->selectRaw(
-                        "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                        [$search]
-                    )
-                    ->whereRaw(
-                        "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                        [$search]
-                    )
-                    ->orderByDesc('rank')
-                    ->paginate(10, ['*'], 'archived_projects');
-            }
-            else{
-                $projects = Auth::user()->projects()->where('archived', false)->selectraw(
-                    "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                    [$search]
-                )->whereRaw(
-                    "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                    [$search]
-                )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
-            }
+            $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
         } else {
-            $recentProjects = Auth::user()->projects()->where('archived', false)->orderByDesc('pivot_last_accessed')->take(10)->get();
-            if($tab === "tabFav"){
-                $projects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-            }
-            else if($tab === "tabPub"){
+            if ($tab === "tabPub" || $tab === "tabArchived") {
                 $projects = DB::table('project')
                     ->leftJoin('project_member', function ($join) {
                         $join->on('project.id', '=', 'project_member.project')
@@ -97,47 +81,39 @@ class ProjectController extends Controller
                     ->select(
                         'project.*',
                         DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
-                    )
-                    ->where('ispublic', true)
-                    ->orderBy('project.id')
-                    ->paginate(10, ['*'], 'public_projects');
-            }
-            else if ($tab === "tabArchived"){
-                $projects = DB::table('project')
-                    ->leftJoin('project_member', function ($join) {
-                        $join->on('project.id', '=', 'project_member.project')
-                            ->where('project_member.account', '=', Auth::id());
-                    })
-                    ->select(
-                        'project.*',
-                        DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite'),
-                        'project_member.*'  // selecting columns from the project_member table
-                    )
-                    ->where('archived', true)
+                    );
+
+                if ($tab === "tabArchived") {
+                    $projects = $projects->select('project_member.*');
+                }
+
+                $projects = $projects->where($tab === "tabPub" ? 'ispublic' : 'archived', true)
                     ->orderBy('id')
-                    ->paginate(10, ['*'], 'archived_projects');
-            }
-            else{
-                $projects = Auth::user()->projects()->where('archived', false)->orderByDesc('pivot_last_accessed')->paginate(10, ['*'], 'my_projects');
+                    ->paginate(10, ['*'], "{$tab}_projects");
+            } else {
+                $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
             }
         }
-        return view('pages.projects', compact(['projects','recentProjects','search']));
+
+        return view('pages.projects', compact(['projects', 'recentProjects', 'search', 'tab']));
     }
+
 
     public function searchAjax(Request $request)
     {
-        $search = $request->input('search', '');
-        $projects = Auth::user()->projects()->selectraw(
-            "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-            [$search]
-        )->whereRaw(
-            "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-            [$search]
-        )->orderByDesc('rank')
-            ->limit(10)
+        $recentProjects = Auth::user()->projects()
+            ->where('archived', false)
+            ->orderByDesc('pivot_last_accessed')
+            ->take(10)
             ->get();
 
-        return response()->json(['projects' => $projects]);
+        $search = $request->input('search', '');
+        $tab = $request->input('tab', '');
+
+        $query = $this->getProjectsByTabAndSearch($tab, $search);
+        $projects = $query->get();
+
+        return response()->json(compact(['projects','recentProjects','tab','search']));
     }
 
     /**

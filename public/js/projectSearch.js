@@ -1,43 +1,156 @@
-function searchHandler() {
+function updateResultsContainer(data){
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('search-input');
-    const data = JSON.parse(this.responseText);
+    resultsContainer.innerHTML = '';
+    if (data.projects.length === 0) {
+        resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
+    } else {
+        // Slice the array to limit to the first 10 results
+        const limitedProjects = data.projects.slice(0, 10);
 
-    currentRequest -= 1;
+        limitedProjects.forEach(project => {
+            resultsContainer.innerHTML += `<li class="search-result">
+                                                <a href="/project/${project.id}">
+                                                    <p class="result-name">${project.name}</p>
+                                                    <p class="result-description">${project.description}</p>
+                                                </a>
+                                            </li>`;
+        });
 
-    if (currentRequest === 0) {
-        resultsContainer.innerHTML = '';
-        if (data.projects.length === 0) {
-            resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
-        } else {
-            data.projects.forEach(project => {
-                resultsContainer.innerHTML += `<li class="search-result">
-                                                    <a href="/project/${project.id}">
-                                                        <p class="result-name">${project.name}</p>
-                                                        <p class="result-description">${project.description}</p>
-                                                    </a>
-                                                </li>`;
-            });
+        // Add "See all results" button if there are more than 10 results
+        if (data.projects.length > 10) {
+            resultsContainer.innerHTML += `<a class="allResultsButton">
+                                                <p>See all results</p>
+                                            </a>`;
+            const allResultsButton = resultsContainer.querySelector('.allResultsButton');
+            if (allResultsButton) {
+                allResultsButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const search = searchInput.value;
 
-            if (data.projects.length >= 10) {
-                resultsContainer.innerHTML += `<a class="allResultsButton">
-                                                    <p>See all results</p>
-                                                </a>`;
-                const allResultsButton = resultsContainer.querySelector('.allResultsButton')
-                if (allResultsButton) {
-                    allResultsButton.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        const search = searchInput.value;
-
-                        if (search === '') {
-                            window.location.href = window.location.origin + window.location.pathname;
-                        }
-                        else {
-                            window.location.href = `${window.location.pathname}?search=${encodeURIComponent(search)}`;
-                        }
-                    })
-                }
+                    if (search === '') {
+                        window.location.href = window.location.origin + window.location.pathname;
+                    } else {
+                        window.location.href = `${window.location.pathname}?search=${encodeURIComponent(search)}`;
+                    }
+                });
             }
         }
     }
 }
+function searchHandler() {
+    const data = JSON.parse(this.responseText);
+    currentRequest -= 1;
+    if (currentRequest === 0) {
+        updateResultsContainer(data);
+    }
+}
+function changedTab() {
+    //Update the results container from the search bar
+    const data = JSON.parse(this.responseText);
+    updateResultsContainer(data);
+    const { projects, recentProjects, tab, pagination } = data;
+
+    // Update the URL with the selected tab if it's not already in the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (!urlParams.has('tab') || urlParams.get('tab') !== tab) {
+        // Add or update the 'tab' parameter in the URL
+        urlParams.set('tab', tab);
+        const newUrl = window.location.pathname + '?' + urlParams.toString();
+        history.pushState({ tab: tab }, '', newUrl);
+    }
+    // Clear recent projects container if needed
+    const recentProjectsContainer = document.getElementById('myRecent');
+    const projectsTable = document.querySelector('.projects-table');
+    const paginationContainer = document.querySelector('.pagination');
+    const tableSection = document.getElementById('projectsSection');
+
+    // Update recent projects
+    if (recentProjectsContainer) {
+        if (tab !== 'tabMy') {
+            recentProjectsContainer.style.display = 'none';
+        } else {
+            recentProjectsContainer.style.display = ''; // Ensure it's visible
+            recentProjectsContainer.innerHTML = `
+                <a id="createNewProject" class="btn-project">
+                    <div class="project-icon create-project">
+                        <p>Create New Project</p>
+                    </div>
+                </a>
+            `;
+
+            if (recentProjects.length > 0) {
+                recentProjects.forEach(project => {
+                    recentProjectsContainer.innerHTML += `
+                        <a href="/project/${project.id}" class="btn-project">
+                            <div class="project-icon ${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}"
+                                 data-id="${project.id}">
+                                <b>★</b>
+                            </div>
+                            <div class="project-info">
+                                <p class="project-name">${project.name}</p>
+                                <p class="project-description">${project.description}</p>
+                            </div>
+                        </a>
+                    `;
+                });
+            }
+        }
+    }
+    // Update projects table
+    if (projects.length > 0) {
+        // If the table doesn't exist, create it
+        if (!projectsTable) {
+            const tableMarkup = `
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Favourite</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            `;
+            tableSection.innerHTML = tableMarkup;
+        }
+        const projectsTableBody = document.querySelector('.projects-table tbody');
+        // Now populate the table
+        if (projectsTableBody) {
+            projectsTableBody.innerHTML = ''; // Clear previous rows
+
+            projects.forEach(project => {
+                projectsTableBody.innerHTML += `
+                    <tr data-href="/project/${project.id}">
+                        <td><p class="project-name">${project.name}</p></td>
+                        <td><p class="project-description">${project.description || '-'}</p></td>
+                        <td>
+                            <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}"
+                                 data-id="${project.id}">
+                                <b class="centered">★</b>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+    } else {
+        // If no projects exist, hide the table and show the message
+        if (projectsTable) {
+            projectsTable.remove(); // Remove the table if it exists
+        }
+        tableSection.innerHTML = `
+             <h2>No projects available.</h2>
+        `
+
+    }
+    if (paginationContainer) {
+        paginationContainer.innerHTML = pagination; // Replace pagination with the updated one from the server
+    }
+}
+
+
+
+

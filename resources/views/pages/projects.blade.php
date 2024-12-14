@@ -21,17 +21,15 @@
 
 
     <div id="all-projects">
-        <input type="radio" id="tabMy" name="tab" class="tab" checked="checked"><label for="tabMy">My Projects</label>
-        <input type="radio" id="tabFav" name="tab" class="tab"><label for="tabFav">Favourite</label>
-        <input type="radio" id="tabPub" name="tab" class="tab"><label for="tabPub">Public Projects</label>
-        <input type="radio" id="tabArchived" name="tab" class="tab"><label for="tabArchived">Archived Projects</label>
-
-
+        <input type="radio" id="tabMy" name="tab" class="tab" {{ !$tab || $tab === 'tabMy' ? 'checked' : '' }}><label for="tabMy">My Projects</label>
+        <input type="radio" id="tabFav" name="tab" class="tab" {{ $tab === 'tabFav' ? 'checked' : '' }}><label for="tabFav">Favourite</label>
+        <input type="radio" id="tabPub" name="tab" class="tab" {{ $tab === 'tabPub' ? 'checked' : '' }}><label for="tabPub">Public Projects</label>
+        <input type="radio" id="tabArchived" name="tab" class="tab" {{ $tab === 'tabArchived' ? 'checked' : '' }}><label for="tabArchived">Archived Projects</label>
 
         <ul>
             <li class="tab-content My">
-                <section id="myRecent">
-                    <a id="createNewProject" class="btn-project">
+                <section id="myRecent" style="{{ !$tab || $tab === 'tabMy' ? '' : 'display: none;' }}">
+                <a id="createNewProject" class="btn-project">
                         <div class="project-icon create-project">
                             <p>Create New Project</p>
                         </div>
@@ -53,37 +51,39 @@
                         @endforeach
                     @endif
                 </section>
-                @if (count($projects) > 0)
-                    <table class="projects-table">
-                        <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Description</th>
-                            <th>Favourite</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($projects as $project)
-                            <tr data-href="/project/{{ $project->id }}">
-                                <td><p class="project-name">{{ $project->name }}</p></td>
-                                <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
-                                <td>
-                                    <div
-                                            class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                            data-id="{{ $project->id }}"
-                                    >
-                                        <b class="centered">★</b>
-                                    </div>
-                                </td>
+                <section id="projectsSection">
+                    @if (count($projects) > 0)
+                        <table class="projects-table">
+                            <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Favourite</th>
                             </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                @else
-                    <h2>Currently you have no projects.</h2>
-                @endif
+                            </thead>
+                            <tbody>
+                            @foreach($projects as $project)
+                                <tr data-href="/project/{{ $project->id }}">
+                                    <td><p class="project-name">{{ $project->name }}</p></td>
+                                    <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
+                                    <td>
+                                        <div
+                                                class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                                data-id="{{ $project->id }}"
+                                        >
+                                            <b class="centered">★</b>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    @else
+                        <h2>No projects available.</h2>
+                   @endif
+                </section>
                 <div class="pagination">
-                    {{ $projects->appends(request()->query() + ['tab' => 'my'], 'my_projects')->links() }}
+                    {{ $projects->appends(request()->query())->links() }}
                 </div>
             </li>
         </ul>
