@@ -2221,6 +2221,7 @@ form button.btn-manage-members {
   .nav-text {
     display: table-cell;
     vertical-align:middle;
+    text-wrap: nowrap;
   }
 }
 
