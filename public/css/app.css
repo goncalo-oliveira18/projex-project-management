@@ -934,18 +934,12 @@ input[type="radio"]:checked.tab+label {
 }
 
 .taskTable {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 10px; 
   position: relative;
   background: none;
   min-width: 24rem;
   width: min-content;
   height: 100%;
-  margin-bottom: 20px;
 }
-
-
 
 .taskTable>h4 {
   position: relative;
