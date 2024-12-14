@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const filterSelect = document.querySelector('#filter-select'); // Optional filter
     const resultsContainer = document.querySelector('#results-container');
     const searchAjaxUrl = resultsContainer?.getAttribute('data-url');
+    const tabsContainer = document.querySelector('#tabs-container');
+    const tabsSearchAjaxUrl = tabsContainer?.getAttribute('data-url');
     const searchForm = document.querySelector('#search-form');
     const clearInput = document.querySelector('#clear-input');
     const tabs = document.querySelectorAll('.tab'); // Tab elements
@@ -85,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Check if the radio button is checked
             if (tab.checked) {
                 setTimeout(() => {
-                    const queryUrl = `${searchAjaxUrl}?${getQuery()}`; // Construct the full query URL
+                    const queryUrl = `${tabsSearchAjaxUrl}?${getQuery()}`; // Construct the full query URL
                     sendAjaxRequest('get', queryUrl, {}, changedTab); // Make the AJAX request
                 }, 200);
             }

@@ -50,7 +50,7 @@ function changedTab() {
     const data = JSON.parse(this.responseText);
     updateResultsContainer(data);
     const { projects, recentProjects, tab, pagination } = data;
-
+    console.log(pagination);
     // Update the URL with the selected tab if it's not already in the URL
     const urlParams = new URLSearchParams(window.location.search);
     if (!urlParams.has('tab') || urlParams.get('tab') !== tab) {
@@ -147,10 +147,7 @@ function changedTab() {
 
     }
     if (paginationContainer) {
-        paginationContainer.innerHTML = pagination; // Replace pagination with the updated one from the server
+        paginationContainer.innerHTML = pagination; // Replace the pagination HTML
     }
+
 }
-
-
-
-

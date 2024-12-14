@@ -89,6 +89,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
+        Route::get('/projects/tab/search', 'tabSearchAjax')->name('projects.tab.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.task.show');
         Route::get('/project/{project}/table/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.table.task.show');

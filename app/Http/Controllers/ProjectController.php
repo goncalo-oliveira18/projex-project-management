@@ -97,10 +97,22 @@ class ProjectController extends Controller
 
         return view('pages.projects', compact(['projects', 'recentProjects', 'search', 'tab']));
     }
-
-
     public function searchAjax(Request $request)
     {
+        $search = $request->input('search', '');
+        $tab = $request->input('tab', '');
+
+        $query = $this->getProjectsByTabAndSearch($tab, $search);
+        $projects = $query->get();
+
+        return response()->json(compact(['projects', 'tab', 'search']));
+    }
+    /*
+     * Dynamically get projects when tab changes in Projects Page
+     */
+    public function tabSearchAjax(Request $request)
+    {
+        Log::info("Tab search");
         $recentProjects = Auth::user()->projects()
             ->where('archived', false)
             ->orderByDesc('pivot_last_accessed')
@@ -111,10 +123,24 @@ class ProjectController extends Controller
         $tab = $request->input('tab', '');
 
         $query = $this->getProjectsByTabAndSearch($tab, $search);
-        $projects = $query->get();
+        $projects = $query->paginate(10);
 
-        return response()->json(compact(['projects','recentProjects','tab','search']));
+        // Set base URL and append all required query parameters
+        $projects->withPath(route('projects')) // Base route for pagination
+        ->appends([
+            'tab' => $tab, // Keep the tab parameter
+        ]);
+
+        $projects->setPageName("{$tab}_projects");
+
+        return response()->json([
+            'projects' => $projects->items(),
+            'recentProjects' => $recentProjects,
+            'tab' => $tab,
+            'pagination' => $projects->links()->render()
+        ]);
     }
+
 
     /**
      * Store a newly created resource in storage.

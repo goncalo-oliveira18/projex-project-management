@@ -21,11 +21,12 @@
 
 
     <div id="all-projects">
-        <input type="radio" id="tabMy" name="tab" class="tab" {{ !$tab || $tab === 'tabMy' ? 'checked' : '' }}><label for="tabMy">My Projects</label>
-        <input type="radio" id="tabFav" name="tab" class="tab" {{ $tab === 'tabFav' ? 'checked' : '' }}><label for="tabFav">Favourite</label>
-        <input type="radio" id="tabPub" name="tab" class="tab" {{ $tab === 'tabPub' ? 'checked' : '' }}><label for="tabPub">Public Projects</label>
-        <input type="radio" id="tabArchived" name="tab" class="tab" {{ $tab === 'tabArchived' ? 'checked' : '' }}><label for="tabArchived">Archived Projects</label>
-
+        <div id="tabs-container" data-url="{{route('projects.tab.search.ajax') }}">
+            <input type="radio" id="tabMy" name="tab" class="tab" {{ !$tab || $tab === 'tabMy' ? 'checked' : '' }}><label for="tabMy">My Projects</label>
+            <input type="radio" id="tabFav" name="tab" class="tab" {{ $tab === 'tabFav' ? 'checked' : '' }}><label for="tabFav">Favourite</label>
+            <input type="radio" id="tabPub" name="tab" class="tab" {{ $tab === 'tabPub' ? 'checked' : '' }}><label for="tabPub">Public Projects</label>
+            <input type="radio" id="tabArchived" name="tab" class="tab" {{ $tab === 'tabArchived' ? 'checked' : '' }}><label for="tabArchived">Archived Projects</label>
+        </div>
         <ul>
             <li class="tab-content My">
                 <section id="myRecent" style="{{ !$tab || $tab === 'tabMy' ? '' : 'display: none;' }}">
