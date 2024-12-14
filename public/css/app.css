@@ -1195,12 +1195,19 @@ input[type="radio"]:checked.tab+label {
   background-color: var(--priority-low);
 }
 
-.clear-icon {
+#search_buttons {
   position: absolute;
-  right: 10px;
+  display: flex;
+  align-items: center;
+  right: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
+}
+
+.clear-icon {
+  width: min-content;
   font-size: 16px;
+  margin-right: 0.5rem;
   color: #aaa;
   display: none;
 }
@@ -2702,29 +2709,19 @@ button[type="submit"].delete-account-button:hover {
 
 
 .filter-dropdown select {
-  height: 30px;
-  width: 115px;
-  border: 1px solid #ccc;
+  height: 3rem;
+  width: 11rem;
+  margin: 0;
+  border: 1px solid var(--border);
   border-radius: 2rem;
-  background-color: #fff;
-  font-size: 14px;
+  background-color: var(--background);
+  font-size: small;
   cursor: pointer;
-}
-
-.filter-dropdown{
-  position: absolute;
-    right: 5px;
-    top: 70%;
-    transform: translateY(-50%);
 }
 
 .filter-dropdown select:focus {
   outline: none;
   border-color: #007bff;
-}
-
-#clear-input{
-  right: 125px;
 }
 
 /* Responsividade opcional */

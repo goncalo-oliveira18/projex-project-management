@@ -10,35 +10,40 @@
                         value="{{ $search ?? '' }}"
                         placeholder="{{ $placeholder ?? 'Search...' }}"
                         autocomplete="off"
-                        style="padding-right: 30px;"
+                        @if (!empty($filters))
+                            style="padding-right: 14rem;"
+                        @else
+                            style="padding-right: 3rem;"
+                        @endif
                 >
-                <i
-                        class="fa fa-times-circle clear-icon"
-                        id="clear-input"
-                        style="display: {{ $search ? 'block' : 'none' }};">
-                </i>
+                <aside id="search_buttons">
+                    <i
+                            class="fa fa-times-circle clear-icon"
+                            id="clear-input"
+                            style="display: {{ $search ? 'block' : 'none' }};">
+                    </i>
+                    {{-- Optional Filter Dropdown --}}
+                    @if (!empty($filters))
+                        <div class="filter-dropdown">
+                            @php
+                                $currentFilter = $currentFilter ?? $filters[0]; // Default to the first filter in the list if no current filter is set
+                                $options = $filters;
+                            @endphp
+
+                            <select id="filter-select" name="filter">
+                                @foreach ($options as $option)
+                                    <option
+                                            value="{{ $option === 'All Priorities' ? '' : $option }}"
+                                            {{ $currentFilter === $option || ($option === 'All Priorities' && !$currentFilter) ? 'selected' : '' }}
+                                    >
+                                        {{ $option }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
+                </aside>
             </div>
-
-            {{-- Optional Filter Dropdown --}}
-            @if (!empty($filters))
-                <div class="filter-dropdown">
-                    @php
-                        $currentFilter = $currentFilter ?? $filters[0]; // Default to the first filter in the list if no current filter is set
-                        $options = $filters;
-                    @endphp
-
-                    <select id="filter-select" name="filter">
-                        @foreach ($options as $option)
-                            <option
-                                    value="{{ $option === 'All Priorities' ? '' : $option }}"
-                                    {{ $currentFilter === $option || ($option === 'All Priorities' && !$currentFilter) ? 'selected' : '' }}
-                            >
-                                {{ $option }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-            @endif
         </div>
     </form>
 
