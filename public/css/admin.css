@@ -164,7 +164,6 @@ table tr:hover {
 
 .filter-dropdown {
     position: relative;
-    height: 0;
 }
 
 .filter-dropdown:hover .filter-options {

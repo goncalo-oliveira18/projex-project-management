@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
       currAction.classList.add("confirm-action")
       clearInterval(interval)
       currAction.parentElement.removeChild(progressBar)
-      currAction.style.width = "auto"
+      // currAction.style.width = "auto"
     }
   }
 

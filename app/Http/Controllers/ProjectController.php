@@ -209,7 +209,7 @@ class ProjectController extends Controller
             if ($filter) {
                 $query->where('priority', $filter);
             }
-            $query->orderBy('position');
+            $query->with(['accounts.accountImage'])->orderBy('position');
         }])->where('position', '>', 0)->orderBy('position')->get();
 
 

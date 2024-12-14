@@ -125,16 +125,20 @@ class TaskTableController extends Controller{
     {
         
         $taskTable = TaskTable::findOrFail($id);
-        $project = $taskTable->project;
+        $projectId = $taskTable->project;
+        $project = Project::find($projectId);
+
 
         try {
             $this->authorize('createTaskTable', $project);
+            
         }
         catch (\Exception $e) {
             session()->flash('message', [
                 'type' => 'error',
                 'text' => 'Unauthorized action.',
             ]);
+            return redirect()->back();
         }
 
         if ($taskTable->tasks()->exists()) {
@@ -146,11 +150,11 @@ class TaskTableController extends Controller{
         }
     
         
-        DB::transaction(function () use ($taskTable, $project) {
+        DB::transaction(function () use ($taskTable, $projectId) {
             $taskTable->delete();
     
             // Atualiza as posições restantes
-            TaskTable::where('project', $project)
+            TaskTable::where('project', $projectId)
                 ->orderBy('position')
                 ->get()
                 ->each(function ($taskTable, $index) {
