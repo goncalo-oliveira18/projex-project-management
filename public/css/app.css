@@ -1004,7 +1004,7 @@ form.remove-task-table:hover {
   margin: 1rem 0 0 0;
   background-color: var(--background);
   border: 1px solid var(--border);
-  padding: 1rem;
+  padding: 1rem 1rem 5rem 1rem;
   border-radius: 0 0 1rem 1rem;
   list-style: none;
   box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
@@ -1172,6 +1172,19 @@ form.remove-task-table:hover {
 
 .taskBody>p {
   color: black;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: small;
+}
+
+.taskFooter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.taskFooter>p {
+  color: var(--text-secondary);
   margin: 0;
   padding: 0.5rem 1rem;
   font-size: small;

@@ -13,7 +13,7 @@
                 </form>
                 <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
                     @forelse ($taskTable->tasks as $task)
-                        <li class="task">
+                        <li class="task {{ $task->finish_date ? 'completed' : '' }}">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
                                 <section class="taskHead"   >
                                     <p class="taskName">{{ $task->name }}</p>
@@ -21,6 +21,10 @@
                                 </section>
                                 <section class="taskBody">
                                     <p>{{ $task->description }}</p>
+                                </section>
+                                <section class="taskFooter">
+                                    <p class="date">{{ $task->finish_date ? $task->finish_date->format('Y-m-d') : ($task->deadline_date ? $task->deadline_date->format('Y-m-d') : 'No deadline') }}</p>
+                                    <p class="accounts">{{ $task->accounts->count() }} <i class="fa fa-user"></i></p>
                                 </section>
                             </a>
                         </li>
