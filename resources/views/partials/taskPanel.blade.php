@@ -44,8 +44,9 @@
                     </p>
                     <div id="taskAssigneesPanel" class="assignees-list"></div>
                     @if($isCoordinator|| $project->assign_tasks_permission)
-                        <div>
+                        <div class="search-bar-container" >
                             <input type="text" id="userSearch" placeholder="Search users..." class="search-bar" style="display: none;">
+                            <span id="clearSearch" class="clear-search" style="display: none;">&times;</span>
                             <p id="noUsersMessage" style="display: none;">No users found</p>
                             <ul id="taskAssignPanel" class="usersList">
                             </ul>
@@ -150,3 +151,26 @@
     @endif
 </div>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
+
+    // Quando o usuário começar a digitar, mostrar o "x"
+    searchInput.addEventListener('input', function () {
+        if (searchInput.value.length > 0) {
+            clearSearch.style.display = 'block';  // Mostrar o "x"
+        } else {
+            clearSearch.style.display = 'none';   // Esconder o "x" se o campo estiver vazio
+        }
+    });
+
+    // Quando o usuário clicar no "x", limpar o campo de pesquisa
+    clearSearch.addEventListener('click', function () {
+        searchInput.value = '';  // Limpar o valor
+        clearSearch.style.display = 'none';  // Esconder o "x"
+        // Aqui você pode também reexibir a lista de usuários, se necessário
+    });
+});
+
+</script>

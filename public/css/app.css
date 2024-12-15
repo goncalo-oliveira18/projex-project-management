@@ -2943,3 +2943,23 @@ table {
     display: none;
   }
 }
+
+.clear-search {
+  position: absolute;
+  right: 2rem;
+  top: 2rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: #888;
+  display: none;
+}
+
+.search-bar {
+  position: relative;
+  padding-right: 30px;
+}
+
+.search-bar-container {
+  position: relative;
+}
