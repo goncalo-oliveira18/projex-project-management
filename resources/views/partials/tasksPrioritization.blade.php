@@ -6,6 +6,7 @@
             <thead>
             <tr>
                 <th>#</th>
+                <th>Project</th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Start Date</th>
@@ -55,6 +56,11 @@
             @foreach($assignedTasks as $index => $task)
                 <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
                     <td>{{ $index + 1 }}</td> <!-- Row Number -->
+                    <td>
+                        <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}" class="task-link">
+                            {{ $task->getProject()->name }}
+                        </a>
+                    </td>
                     <td>
                         <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}" class="task-link">
                             {{ $task->name }}
