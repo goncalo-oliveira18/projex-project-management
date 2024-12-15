@@ -572,6 +572,7 @@ input[type="radio"].tab {
 input[type="radio"]:checked.tab+label {
   cursor: default;
   margin-right: 0;
+  border: 1px solid var(--quaternary);
   border-radius: 1rem 0 0 1rem;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
   background: var(--quaternary);
@@ -2861,6 +2862,9 @@ h1.page-title {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   background-color: var(--background);
 }
+table {
+  display: table;
+}
 
 /* RESPONSIVENESS */
 
@@ -2926,6 +2930,7 @@ h1.page-title {
     text-overflow: clip;
     line-height: 3rem;
     height: 5rem;
+    text-align: center;
   }
   .tab+label:first-line, input[type="radio"]:checked.tab+label:first-line {
     color: black;
