@@ -270,14 +270,15 @@ body {
     right: 0.8rem;
     background-color: red;
     color: white;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    width: 1em;
-    height: 1em;
+    border-radius: 1.5rem;
+    font-size: calc(1.5rem - 2px);
+    min-width: 1.5rem;
+    height: 1.5rem;
     font-weight: bold;
-    line-height: 1;
-    display: inline-block;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
   }
 
   .invitations-dropdown, .notifications-dropdown {
