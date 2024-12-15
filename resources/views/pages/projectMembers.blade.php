@@ -15,7 +15,7 @@
                     <form method="POST" action="{{ route('invitation.invite', ['project'=> $project->id ]) }}" id="invite-user-form">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <label for="username/email">Invite User</label>
-                        <input type="text" id="username/email" name="username/email" placeholder="Enter email" required>
+                        <input type="text" id="username/email" name="username/email" placeholder="Enter Username or E-mail" required>
                         <button type="submit">Send Invitation</button>
                     </form>
                 </div>
