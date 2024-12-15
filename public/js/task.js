@@ -197,14 +197,19 @@ function updateTaskForms(taskId, data) {
 }
 
 // Handle modal visibility based on task completion
-function handleModalVisibility(finishDate) {
+function handleModalVisibility(finishDate, taskId) {
     const panel = document.getElementById('taskPanel');
     const detailsModal = document.getElementById('content-task-details');
     const editModal = document.getElementById('content-task-edit');
     const backToTaskPanel = document.getElementById('backToTaskPanel');
+    const noUsersMessagee = document.getElementById('noUsersMessage');
+            if (noUsersMessagee) {
+                noUsersMessagee.style.display = 'none';  // Esconde a mensagem
+            }
 
     if (backToTaskPanel) {
         backToTaskPanel.addEventListener('click', () => {
+            
             // Alterna visibilidade entre os painéis
             if (editModal) {
                 editModal.classList.remove('open-panel-anim');
@@ -254,11 +259,19 @@ function handleModalVisibility(finishDate) {
     panel.classList.add('fade-in-modal');
     panel.style.display = 'grid'
     const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const userSearch = document.getElementById('userSearch');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     const openAssignIcon = document.getElementById('openAssignIcon');
     if (taskAssignPanel) taskAssignPanel.style.display = 'none';
-    if (closeAssignIcon) closeAssignIcon.style.display='none'
-    if (openAssignIcon) openAssignIcon.style.display = 'inline';
+    if (closeAssignIcon) closeAssignIcon.style.display='none';
+    if(userSearch){
+        userSearch.value = ''; 
+        userSearch.style.display='none';
+    } 
+    if (openAssignIcon) {
+        userSearch.value = ''; 
+        openAssignIcon.style.display = 'inline';
+    }
 
 }
 
@@ -311,6 +324,7 @@ function setupCloseModal(buttonId, modalElement) {
             stopListening();
         });
     }
+    
 }
 function handleFormSubmit(form, reset = false) {
     form.addEventListener('submit', function (e) {
@@ -377,6 +391,8 @@ document.addEventListener('DOMContentLoaded', function () {
         detectTaskInURL();
     });
 
+    
+
     const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
@@ -386,7 +402,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
     const taskDates = document.querySelectorAll('.taskFooter > .date');
-    const userSearch = document.getElementById('userSearch');
+    
     const userList = document.getElementById('userList');
     const noUsersMessage = document.getElementById('noUsersMessage');
 
@@ -436,6 +452,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const toggleAssignIcon = document.getElementById('toggleAssignIcon');
     const openAssignIcon = document.getElementById('openAssignIcon');
     const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const userSearch = document.getElementById('userSearch');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     // Toggle dropdown and icons
     if (toggleAssignIcon) {
@@ -447,11 +464,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 // Hide dropdown and show "user-plus" icon
                 taskAssignPanel.style.display = 'none';
                 userSearch.style.display = 'none';
+                userSearch.value = '';  // Limpa o valor da pesquisa
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
+                const noUsersMessage = document.getElementById('noUsersMessage');
+                if (noUsersMessage) {
+                    noUsersMessage.style.display = 'none';  // Esconde a mensagem
+                }
             } else {
                 // Show dropdown and show "times" icon
                 taskAssignPanel.style.display = 'block';
+                if (noUsersMessage) {
+                    noUsersMessage.style.display = 'none';  // Esconde a mensagem
+                }
+                userSearch.value = ''; 
                 userSearch.style.display = 'block';
                 openAssignIcon.style.display = 'none';
                 closeAssignIcon.style.display = 'inline';
