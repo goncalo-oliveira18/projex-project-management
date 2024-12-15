@@ -28,7 +28,7 @@
             <input type="radio" id="tabArchived" name="tab" class="tab" {{ $tab === 'tabArchived' ? 'checked' : '' }}><label for="tabArchived">Archived Projects</label>
         </div>
         <ul>
-            <li class="tab-content My">
+            <li class="tab-content">
                 <section id="myRecent" style="{{ !$tab || $tab === 'tabMy' ? '' : 'display: none;' }}">
                 <a id="createNewProject" class="btn-project">
                         <div class="project-icon create-project">

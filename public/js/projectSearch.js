@@ -95,6 +95,18 @@ function changedTab() {
                     `;
                 });
             }
+
+            const openCreateProjectModalButton = document.getElementById('createNewProject');
+            const createProjectModal = document.getElementById('createProjectModal');
+            console.log(openCreateProjectModalButton)
+            // Open modal
+            openCreateProjectModalButton.addEventListener('click', () => {
+                createProjectModal.classList.remove('fade-out-modal');
+                createProjectModal.classList.add('fade-in-modal');
+                createProjectModal.firstElementChild.classList.remove('close-modal-anim');
+                createProjectModal.firstElementChild.classList.add('open-modal-anim');
+                createProjectModal.style.display = 'flex';
+            });
         }
     }
     // Update projects table

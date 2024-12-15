@@ -612,17 +612,6 @@ input[type="radio"]:checked.tab+label {
   grid-row: 1 / -1;
 }
 
-#tabFav:checked~ul .Fav,
-#tabPub:checked~ul .Pub,
-#tabArchived:checked~ul .Archived {
-  display: block;
-}
-
-#tabMy:checked~ul .My {
-  display: flex;
-  flex-direction: column;
-}
-
 #myRecent {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
@@ -737,6 +726,7 @@ input[type="radio"]:checked.tab+label {
 }
 
 #createNewProject .create-project {
+  cursor: pointer;
   text-decoration: none;
   color: black;
   display: block;

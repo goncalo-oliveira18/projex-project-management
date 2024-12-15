@@ -37,7 +37,7 @@ class ProjectController extends Controller
         } elseif ($tab === "tabArchived") {
             $query = Project::where('archived', true);
         } else {
-            $query = Auth::user()->projects()->where('archived', false);
+            $query = Auth::user()->projects()->where('archived', false)->orderByDesc('pivot_last_accessed');
         }
 
         if ($search) {
