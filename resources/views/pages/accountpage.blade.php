@@ -55,8 +55,8 @@
         
 
         <!-- Invitations Section -->
-        <div class="invitations-section">
-            <h2>Pending Invitations</h2>
+        <div class="project-container invitations-section">
+            <h2 class="project-title">Pending Invitations</h2>
             @if($invitations->isEmpty())
                 <p class="no-invitations">You have no pending invitations.</p>
             @else
@@ -85,8 +85,8 @@
             @endif
         </div>
 
-        <div class="notifications-section">
-            <h2>Pending Notifications</h2>
+        <div class="project-container notifications-section">
+            <h2 class="project-title">Pending Notifications</h2>
             @if($notifications->isEmpty())
                 <p class="no-invitations">You have no pending notifications.</p>
             @else
