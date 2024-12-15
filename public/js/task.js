@@ -260,6 +260,7 @@ function handleModalVisibility(finishDate, taskId) {
     panel.style.display = 'grid'
     const closeAssignIcon = document.getElementById('closeAssignIcon');
     const userSearch = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     const openAssignIcon = document.getElementById('openAssignIcon');
     if (taskAssignPanel) taskAssignPanel.style.display = 'none';
@@ -268,6 +269,9 @@ function handleModalVisibility(finishDate, taskId) {
         userSearch.value = ''; 
         userSearch.style.display='none';
     } 
+    if (clearSearch) {
+        clearSearch.style.display = 'none';
+    }
     if (openAssignIcon) {
         userSearch.value = ''; 
         openAssignIcon.style.display = 'inline';
@@ -453,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const openAssignIcon = document.getElementById('openAssignIcon');
     const closeAssignIcon = document.getElementById('closeAssignIcon');
     const userSearch = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     // Toggle dropdown and icons
     if (toggleAssignIcon) {
@@ -464,6 +469,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 // Hide dropdown and show "user-plus" icon
                 taskAssignPanel.style.display = 'none';
                 userSearch.style.display = 'none';
+                clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
                 const noUsersMessage = document.getElementById('noUsersMessage');
@@ -494,6 +500,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 userSearch.value = ''; 
                 userSearch.style.display = 'block';
+                clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'none';
                 closeAssignIcon.style.display = 'inline';
             }
@@ -516,9 +523,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
             if (visibleUsersCount === 0) {
-                noUsersMessage.style.display = 'block'; // Mostra a mensagem
+                if (taskAssignPanel) taskAssignPanel.style.display = 'none';
+                if (noUsersMessage) noUsersMessage.style.display = 'block';
             } else {
-                noUsersMessage.style.display = 'none'; // Oculta a mensagem
+                if (taskAssignPanel) taskAssignPanel.style.display = 'block';
+                if (noUsersMessage) noUsersMessage.style.display = 'none'; 
             }   
         });
         }
@@ -807,6 +816,8 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
 function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
     const usersList = document.getElementById('taskAssignPanel');
     if (usersList) usersList.innerHTML = ''; // Clear previous content
+
+
 
     allUsers.forEach(user => {
         //Unkown user cannot be assigned
