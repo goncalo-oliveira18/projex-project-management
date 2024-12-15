@@ -93,7 +93,7 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all invitations...</a>
+                                    <a href="{{ route('account.show') }}#invitations" class="see-all-invitations">See all invitations...</a>
                                 @endif
                             </div>
                         </div>
@@ -120,7 +120,7 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all notifications...</a>
+                                    <a href="{{ route('account.show') }}#notifications" class="see-all-invitations">See all notifications...</a>
                                 @endif
                             </div>
                         </div>
