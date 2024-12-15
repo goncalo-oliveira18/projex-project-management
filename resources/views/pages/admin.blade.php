@@ -22,12 +22,12 @@
             <a href="{{ route('admin.accounts') }}"
                class="admin-tab-button {{ request()->routeIs('admin.accounts') ? 'active' : '' }}"
                id="accounts-tab">
-                Users
+                <i class="fas fa-users-gear"></i> Users
             </a>
             <a href="{{ route('admin.projects') }}"
                class="admin-tab-button {{ request()->routeIs('admin.projects') ? 'active' : '' }}"
                id="projects-tab">
-                Projects
+                <i class="fas fa-gears"></i> Projects
             </a>
         </div>
     </div>
