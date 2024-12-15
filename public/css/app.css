@@ -2650,6 +2650,18 @@ h1.page-title {
   box-sizing: border-box; /* Inclui padding e bordas no tamanho total */
 }
 
+#userSearch {
+  margin-top: 10px;
+  width: 100%; /* Garante que a barra de pesquisa preencha o contêiner */
+  padding-right: 3rem; /* Espaço para o botão "X" e o filtro */
+  padding-left: 1rem;
+  height: 4rem;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* Inclui padding e bordas no tamanho total */
+  border-radius: 2rem;
+  background-color: var(--tertiary);
+}
+
 #search-input.filter {
   padding-right: 14rem;
 }

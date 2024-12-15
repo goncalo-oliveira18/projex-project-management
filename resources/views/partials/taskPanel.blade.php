@@ -44,8 +44,12 @@
                     </p>
                     <div id="taskAssigneesPanel" class="assignees-list"></div>
                     @if($isCoordinator|| $project->assign_tasks_permission)
-                        <ul id="taskAssignPanel" class="usersList">
-                        </ul>
+                        <div>
+                            <input type="text" id="userSearch" placeholder="Search users..." class="search-bar" style="display: none;">
+                            <p id="noUsersMessage" style="display: none;">No users found</p>
+                            <ul id="taskAssignPanel" class="usersList">
+                            </ul>
+                        </div>
                     @endif
                 </section>
                 <section id="button-complete">
@@ -145,3 +149,4 @@
         </div>
     @endif
 </div>
+

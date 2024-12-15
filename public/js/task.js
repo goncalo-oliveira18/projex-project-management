@@ -386,6 +386,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
     const taskDates = document.querySelectorAll('.taskFooter > .date');
+    const userSearch = document.getElementById('userSearch');
+    const userList = document.getElementById('userList');
+    const noUsersMessage = document.getElementById('noUsersMessage');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
@@ -438,20 +441,46 @@ document.addEventListener('DOMContentLoaded', function () {
     if (toggleAssignIcon) {
         toggleAssignIcon.addEventListener('click', () => {
             const isDropdownVisible = taskAssignPanel.style.display === 'block';
+            const userSearch = document.getElementById('userSearch');
 
             if (isDropdownVisible) {
                 // Hide dropdown and show "user-plus" icon
                 taskAssignPanel.style.display = 'none';
+                userSearch.style.display = 'none';
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
             } else {
                 // Show dropdown and show "times" icon
                 taskAssignPanel.style.display = 'block';
+                userSearch.style.display = 'block';
                 openAssignIcon.style.display = 'none';
                 closeAssignIcon.style.display = 'inline';
             }
         });
     }
+
+    if(userSearch){
+            userSearch.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            const users = taskAssignPanel.querySelectorAll('li'); // Itens da lista de usuários
+            let visibleUsersCount = 0;
+
+            users.forEach(user => {
+                const userName = user.textContent.toLowerCase(); // Nome do usuário no item
+                if (userName.includes(query)) {
+                    user.style.display = ''; // Mostra o usuário
+                    visibleUsersCount++;
+                } else {
+                    user.style.display = 'none'; // Oculta o usuário
+                }
+            });
+            if (visibleUsersCount === 0) {
+                noUsersMessage.style.display = 'block'; // Mostra a mensagem
+            } else {
+                noUsersMessage.style.display = 'none'; // Oculta a mensagem
+            }   
+        });
+        }
 
     // Handle form submission for Create Task
     if (createTaskForm) handleFormSubmit(createTaskForm, true);
