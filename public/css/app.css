@@ -1377,11 +1377,10 @@ input[type='text'].search:focus {
   }
 }
 
-.project-header-bar {
+.search-header-bar {
   justify-content: space-between;
   margin-top: 1rem;
-  margin-left: 6rem;
-  width: calc(100% - 6rem);
+  width: auto;
 }
 
 .modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon{
@@ -1759,7 +1758,7 @@ input[type='text'].search:focus {
   font-size: 22px;
 }
 
-.project-header-bar .button-container .btn-manage-members {
+.search-header-bar .button-container .btn-manage-members {
   background-color: var(--primary);
   color: #ffffff;
   border: none;
@@ -1775,7 +1774,7 @@ input[type='text'].search:focus {
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-.project-header-bar .btn-manage-members:hover {
+.search-header-bar .btn-manage-members:hover {
   background-color: #0056b3;
 }
 

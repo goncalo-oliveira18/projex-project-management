@@ -6,7 +6,7 @@
 <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
 <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
 <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-
+<div class="search-header-bar header-bar">
     @include('partials.searchBar', [
     'formAction' => route('projects'),
     'placeholder' => 'Search projects...',
@@ -18,7 +18,7 @@
         'description' => $project->description,
     ]),
     ])
-
+</div>
 
     <div id="all-projects">
         <div id="tabs-container" data-url="{{route('projects.tab.search.ajax') }}">

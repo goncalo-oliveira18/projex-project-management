@@ -2,6 +2,7 @@ function updateResultsContainer(data){
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('search-input');
     resultsContainer.innerHTML = '';
+    if (searchInput.value.length === 0) return;
     if (data.projects.length === 0) {
         resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
     } else {

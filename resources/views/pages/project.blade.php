@@ -11,7 +11,7 @@
     <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
 @endif
 
-<div class="project-header-bar header-bar">
+<div class="search-header-bar header-bar">
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
