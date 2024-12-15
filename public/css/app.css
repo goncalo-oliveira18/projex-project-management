@@ -532,36 +532,17 @@ main {
 
 #all-projects {
   display: grid;
-  grid-template-areas: 'My content'
-    'Fav content'
-    'Pub content'
-    'Archived content'
+  grid-template-areas: 'Tabs content'
     'nothing content';
   grid-template-columns: 20rem 1fr;
-  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-rows: auto 1fr;
   width: 80%;
   min-height: 80%;
   margin: 2rem auto;
 }
 
-#tabMy,
-#tabMy+label {
-  grid-area: My;
-}
-
-#tabFav,
-#tabFav+label {
-  grid-area: Fav;
-}
-
-#tabPub,
-#tabPub+label {
-  grid-area: Pub;
-}
-
-#tabArchived,
-#tabArchived+label {
-  grid-area: Archived;
+#tabs-container {
+  grid-area: Tabs;
 }
 
 input[type="radio"].tab {
@@ -1702,6 +1683,7 @@ input[type='text'].search:focus {
   justify-content: center;
   bottom: 1rem;
   width: 100%;
+  left: 0;
 }
 
 /* TASK TABLE */
@@ -2918,6 +2900,51 @@ h1.page-title {
   .list-group-item {
     display: block;
     position: relative;
+  }
+  #all-projects {
+    grid-template-areas: 'Tabs nothing'
+    'content content';
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 6rem 1fr;
+    min-width: 80%;
+    width: fit-content;
+    max-width: 90%;
+    min-height: 80%;
+    margin: 2rem auto;
+  }
+  #tabs-container {
+    display: flex;
+    flex-direction: row;
+  }
+  .tab+label {
+    padding: 1rem;
+    color: transparent;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-bottom: 0;
+    overflow: hidden;
+    text-overflow: clip;
+    line-height: 3rem;
+    height: 5rem;
+  }
+  .tab+label:first-line, input[type="radio"]:checked.tab+label:first-line {
+    color: black;
+  }
+  .tab+label:not(:last-child) {
+    margin-right: 1rem;
+  }
+  input[type="radio"]:checked.tab+label {
+    color: transparent;
+    margin-bottom: 0;
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    height: 8rem;
+  }
+  input[type="radio"]:checked.tab+label:not(:last-child) {
+    margin-right: 1rem;
+  }
+  #all-projects > ul {
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
   }
 }
 

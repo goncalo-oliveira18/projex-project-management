@@ -189,6 +189,7 @@
                     <a href="{{ route('main.page') }}">Home Page</a>
                     <br>
                     <a href="{{ route('aboutUs.page') }}"> About ProjeX </a>
+                    <br>
                     <a href="/mainFeatures"></a>
                 </div>
 
