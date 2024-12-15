@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (filterSelect) filterSelect.value = '';
         resultsContainer.innerHTML = '';
         clearInput.style.display = 'none';
-        searchForm.submit();
+        window.location.href = `${window.location.pathname}?${getQuery()}`;
     });
 
     // Toggle clear button visibility based on input

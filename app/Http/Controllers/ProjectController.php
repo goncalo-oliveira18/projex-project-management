@@ -94,7 +94,7 @@ class ProjectController extends Controller
                 $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
             }
         }
-
+    Log::info($tab);
         return view('pages.projects', compact(['projects', 'recentProjects', 'search', 'tab']));
     }
     public function searchAjax(Request $request)
