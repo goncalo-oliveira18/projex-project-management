@@ -3,9 +3,9 @@ body {
     color: #595959;
 }
 
-.project-title {
-    margin-bottom: 10px;
-    font-size: 24px;
+.container-title {
+    margin-bottom: 2rem;
+    font-size: x-large;
     color: var(--primary);
 }
 

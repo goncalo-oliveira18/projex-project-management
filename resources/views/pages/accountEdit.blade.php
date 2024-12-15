@@ -101,10 +101,10 @@
         @endif
     </form>
 
-    <form method="POST" action="{{ route('account.delete', $account->id) }}" onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.')">
+    <form method="POST" action="{{ route('account.delete', $account->id) }}" class="delete">
     {{ csrf_field() }}
     {{ method_field('DELETE') }}
-    <button type="submit" class="delete-account-button">Delete Account</button>
+    <button type="submit" class="delete-account-button confirm-action">Delete Account </button>
 </form>
 </div>
 

@@ -77,9 +77,9 @@
                                     <p>No new invitations.</p>
                                 @else
                                     @foreach ($headerInvitations as $invitation)
-                                        <div class="invitation-item">
+                                        <div class="container-list-item invitation-item">
                                             <p>{{ $invitation->getProject->name }}</p>
-                                            <div class="invitation-actions">
+                                            <div class="accept-actions">
                                                 <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST" class="accept-form">
                                                     @csrf
                                                     @method('PATCH')
@@ -93,7 +93,7 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all Invitations...</a>
+                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all invitations...</a>
                                 @endif
                             </div>
                         </div>
@@ -109,9 +109,9 @@
                                     <p>No new Notifications.</p>
                                 @else
                                     @foreach ($headerNotifications as $notification)
-                                        <div class="notification-item">
+                                        <div class="container-list-item notification-item">
                                             <p>{{ $notification->description() }}</p>
-                                            <div class="notification-actions">
+                                            <div class="accept-actions">
                                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST" class="decline-form">
                                                     @csrf
                                                     @method('PATCH')

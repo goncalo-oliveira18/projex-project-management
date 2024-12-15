@@ -51,14 +51,22 @@ function changedTab() {
     const data = JSON.parse(this.responseText);
     updateResultsContainer(data);
     const { projects, recentProjects, tab, pagination } = data;
-    // Update the URL with the selected tab if it's not already in the URL
+
     const urlParams = new URLSearchParams(window.location.search);
-    if (!urlParams.has('tab') || urlParams.get('tab') !== tab) {
-        // Add or update the 'tab' parameter in the URL
-        urlParams.set('tab', tab);
-        const newUrl = window.location.pathname + '?' + urlParams.toString();
-        history.pushState({ tab: tab }, '', newUrl);
+    // Remove any tab-specific parameters not relevant to the selected tab
+    for (const key of urlParams.keys()) {
+        if (key.startsWith('tab') && key !== 'tab') {
+            urlParams.delete(key);
+        }
     }
+
+    // Update the 'tab' parameter to the newly selected tab
+    urlParams.set('tab', tab);
+
+    const newUrl = window.location.pathname + '?' + urlParams.toString();
+    // Push the new URL state to the history
+    history.pushState({ tab: tab }, '', newUrl);
+
     // Clear recent projects container if needed
     const recentProjectsContainer = document.getElementById('myRecent');
     const projectsTable = document.querySelector('.projects-table');

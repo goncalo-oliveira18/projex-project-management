@@ -8,22 +8,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const channel = pusher.subscribe(`projeX`);
 
-    // Helper function to manage dropdown size
-    function manageDropdownSize(dropdownSelector, maxItems = 3) {
-        const dropdown = document.querySelector(dropdownSelector);
-        const items = dropdown ? dropdown.querySelectorAll('.invitation-item, .notification-item') : [];
-        if (items.length > maxItems) {
-            items[items.length - 1].remove(); // Remove the last item if limit exceeded
-        }
-    }
     channel.bind('invited-to-project', function (data) {
         // Check if the invitation is for the logged-in user
         if (data.account_id === window.userId) {
             // Update the invitations list dynamically
             const invitationItem = `
-                <li class="invitation-item">
+                <li class="container-list-item invitation-item">
                     <p class="invitation-project">${data.project_name}</p>
-                    <div class="invitation-actions">
+                    <div class="accept-actions">
                         <form action="/invitation/${data.invitation_id}/accept" method="POST" class="accept-form">
                       <input type="hidden" name="_method" value="PATCH"> 
                       <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
@@ -73,10 +65,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }).format(notificationDate);
             // Update the notifications list dynamically
             const notificationItem = `
-                <li class="notification-item">
+                <li class="container-list-item notification-item">
                     <p class="notification-description">${data.notification_description}</p>
                     <p class="notification-date">${formattedDate}</p>
-                    <div class="notification-actions">
+                    <div class="accept-actions">
                         <form action="/notification/${data.notification_id}/check" method="POST" class="accept-form">
                           <input type="hidden" name="_method" value="PATCH"> 
                           <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
