@@ -270,14 +270,15 @@ body {
     right: 0.8rem;
     background-color: red;
     color: white;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    width: 1em;
-    height: 1em;
+    border-radius: 1.5rem;
+    font-size: calc(1.5rem - 2px);
+    min-width: 1.5rem;
+    height: 1.5rem;
     font-weight: bold;
-    line-height: 1;
-    display: inline-block;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
   }
 
   .invitations-dropdown, .notifications-dropdown {
@@ -305,7 +306,7 @@ body {
     padding-top: 1rem;
   }
 
-  .notification-item p {
+  .container-list-item p {
     margin: 0;
     font-size: small;
   }
@@ -1863,7 +1864,13 @@ input[type='text'].search:focus {
   animation: progress 3s 0s linear;
 }
 
-.confirmation {
+.delete .notification-progress {
+  background: linear-gradient(to right, var(--error-background), var(--background));
+  animation: progress 3s 0s linear;
+  bottom: 14px;
+}
+
+.confirmation, .delete {
   border-radius: 0.5rem;
   position: relative;
   margin: 0;
@@ -2280,6 +2287,7 @@ button[type="submit"].delete-account-button {
   width: 100%;
   text-transform: uppercase;
   transition: background-color 0.3s;
+  margin-top: 1.5rem;
 }
 button[type="submit"].delete-account-button:hover {
   background-color: #d43838;
