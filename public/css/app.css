@@ -738,7 +738,7 @@ input[type="radio"]:checked.tab+label {
 
 .project-name {
   font-weight: bold;
-  font-size: small;
+  font-size: medium;
   margin: 0;
   overflow-wrap: break-word;
   display: -webkit-box;
@@ -750,7 +750,7 @@ input[type="radio"]:checked.tab+label {
 }
 
 .project-description {
-  font-size: x-small;
+  font-size: small;
   margin: 0;
   overflow-wrap: break-word;
   display: -webkit-box;
