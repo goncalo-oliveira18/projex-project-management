@@ -365,6 +365,10 @@ body {
 
 }
 
+#pag_invitations, #pag_notifications {
+  margin-top: 2rem;
+}
+
 .round-photo {
   width: 100%;
   height: 100%;
