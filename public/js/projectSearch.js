@@ -51,7 +51,6 @@ function changedTab() {
     const data = JSON.parse(this.responseText);
     updateResultsContainer(data);
     const { projects, recentProjects, tab, pagination } = data;
-    console.log(pagination);
     // Update the URL with the selected tab if it's not already in the URL
     const urlParams = new URLSearchParams(window.location.search);
     if (!urlParams.has('tab') || urlParams.get('tab') !== tab) {
@@ -134,6 +133,13 @@ function changedTab() {
                         </td>
                     </tr>
                 `;
+            });
+            // OPEN PROJECT FROM PROJECT TABLE
+            let projectsTR = document.querySelectorAll('.projects-table > tbody > tr');
+            projectsTR.forEach(project => {
+                project.addEventListener('click', function () {
+                    window.location.href = project.getAttribute('data-href');
+                });
             });
         }
 
