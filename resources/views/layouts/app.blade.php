@@ -137,11 +137,11 @@
                             @endif
                                 <ul class="dropdown-content">
                                     <li>{{ Auth::user()->username }}</li>
-                                    <li><a href="{{ route('account.taskManagement') }}">Task Hub</a></li>
-                                    <li><a href="{{ url('/logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Logout</a></li>
+                                    <li><a href="{{ route('account.taskManagement') }}"><i class="fas fa-list-check"></i> Task Hub</a></li>
                                     @if (Auth::user()->admin)
-                                        <li><a href="{{ route('admin.accounts') }}">Admin</a></li>
+                                        <li><a href="{{ route('admin.accounts') }}"><i class="fas fa-screwdriver-wrench"></i> Admin</a></li>
                                     @endif
+                                    <li><a href="{{ url('/logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Logout</a></li>
                                 </ul>
                             </nav>
                         </div>
