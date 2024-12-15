@@ -464,13 +464,28 @@ document.addEventListener('DOMContentLoaded', function () {
                 // Hide dropdown and show "user-plus" icon
                 taskAssignPanel.style.display = 'none';
                 userSearch.style.display = 'none';
-                userSearch.value = '';  // Limpa o valor da pesquisa
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
                 const noUsersMessage = document.getElementById('noUsersMessage');
                 if (noUsersMessage) {
                     noUsersMessage.style.display = 'none';  // Esconde a mensagem
                 }
+                const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
+                const taskId = match ? match[1] : null;
+                sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                    const data = JSON.parse(this.responseText);
+                    if (this.status >= 200 && this.status < 300) {
+                        populateUsersModal(taskId, data.project_members, data.task.accounts, data.project_id);
+                    }
+                    else{
+                        if (data.error) {
+                            createToastNotification(false, data.error);
+                        } else {
+                            createToastNotification(false, "Unknown error");
+                        }
+                        removeTaskFromUrl();
+                    }
+                }, true);
             } else {
                 // Show dropdown and show "times" icon
                 taskAssignPanel.style.display = 'block';
