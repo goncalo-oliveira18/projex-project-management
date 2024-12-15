@@ -3,7 +3,7 @@
 @section('content')
 <script src={{ asset('js/account.js') }} defer></script>
 
-<section id="account-info" class="profile-page">
+<section id="account-info">
     <div class="header-bar">
         @if(Request::is('project/*/projectMembers/*'))
             <a href="{{ route('projectMembers.show', $project->id) }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project</h1></a>
