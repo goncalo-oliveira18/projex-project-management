@@ -9,7 +9,7 @@
 <section id="settings">
         <h1 class="page-title">Settings</h1>
         <div class="project-container">
-            <h2 class="project-title">{{ $project->name }}</h2>
+            <h2 class="container-title">{{ $project->name }}</h2>
             <div id="project-description-container">
                 <strong>Description:</strong>
                 @if($isCoordinator)

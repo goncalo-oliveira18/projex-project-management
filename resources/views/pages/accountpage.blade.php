@@ -56,15 +56,15 @@
 
         <!-- Invitations Section -->
         <div class="project-container invitations-section">
-            <h2 class="project-title">Pending Invitations</h2>
+            <h2 class="container-title">Pending Invitations</h2>
             @if($invitations->isEmpty())
                 <p class="no-invitations">You have no pending invitations.</p>
             @else
-                <ul class="invitations-list">
+                <ul class="container-list invitations-list">
                     @foreach($invitations as $invitation)
-                        <li class="invitation-item">
+                        <li class="container-list-item invitation-item">
                             <p class="invitation-project">{{ $invitation->getProject->name }}</p>
-                            <div class="invitation-actions">
+                            <div class="accept-actions">
                                 <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
@@ -86,16 +86,16 @@
         </div>
 
         <div class="project-container notifications-section">
-            <h2 class="project-title">Pending Notifications</h2>
+            <h2 class="container-title">Pending Notifications</h2>
             @if($notifications->isEmpty())
                 <p class="no-invitations">You have no pending notifications.</p>
             @else
-                <ul class="notifications-list">
+                <ul class="container-list notifications-list">
                     @foreach($notifications as $notification)
-                        <li class="notification-item">
+                        <li class="container-list-item notification-item">
                             <p class="notification-description">{{ $notification->description() }}</p>
-                            <p class="notification-date">{{ $notification->create_date->format('d M Y') }}</p>
-                            <div class="notification-actions">
+                            <p class="notification-date">{{ $notification->create_date->format('d M Y, H:i') }}</p>
+                            <div class="accept-actions">
                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST">
                                     @csrf
                                     @method('PATCH')

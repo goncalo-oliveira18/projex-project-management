@@ -116,9 +116,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (data.account_id === window.userId) {
       // Create new invitation item
       const invitationItem = `
-          <div class="invitation-item">
+          <div class="container-list-item invitation-item">
               <p>${data.project_name}</p>
-              <div class="invitation-actions">
+              <div class="accept-actions">
                   <form action="/invitation/${data.invitation_id}/accept" method="GET" class="accept-form">
                       <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
                       <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
@@ -164,9 +164,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (data.account_id === window.userId) {
       // Create a new notification item
       const notificationItem = `
-            <div class="notification-item">
+            <div class="container-list-item notification-item">
                 <p>${data.notification_description}</p>
-                <div class="notification-actions">
+                <div class="accept-actions">
                     <form action="/notification/${data.notification_id}/check" method="POST" class="decline-form">
                         <input type="hidden" name="_method" value="PATCH"> 
                         <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
