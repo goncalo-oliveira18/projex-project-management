@@ -882,6 +882,7 @@ input[type="radio"]:checked.tab+label {
 }
 
 #create-task-table {
+  z-index: 2;
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
@@ -918,6 +919,10 @@ input[type="radio"]:checked.tab+label {
   height: 100%;
   max-height: 100dvh;
   padding: 2rem;
+}
+
+#project-middle:has(.openCreateTaskTable) > :first-child {
+  padding-right: 5rem;
 }
 
 .taskTable {
