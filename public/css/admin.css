@@ -4,13 +4,6 @@ body {
 
 }
 
-h1 {
-    margin: 20px;
-    font-size: 30px;
-    color: var(--primary);
-    text-align: center;
-}
-
 #content .d-flex{
     flex-grow: 0;
     align-items: center;

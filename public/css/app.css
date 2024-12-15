@@ -1329,6 +1329,7 @@ input[type='text'].search:focus {
   display: flex;
   align-items: center;
   padding: 1rem 2rem;
+  min-height: 3.8rem;
 }
 
 .header-bar h1 {
@@ -2500,52 +2501,6 @@ button[type="submit"].delete-account-button:hover {
   margin-top: 2rem;
 }
 
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  #suggestions-page {
-    padding: 1.5rem;
-    font-size: 1rem;
-  }
-
-  .tasks-prioritization table {
-    font-size: 1rem;
-  }
-
-  .priority-indicator {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .priority-indicator span {
-    margin-bottom: 0.25rem;
-  }
-
-  .tasks-prioritization th,
-  .tasks-prioritization td {
-    padding: 0.75rem;
-  }
-
-  .suggestions-header h2 {
-    font-size: 1.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .priority-slider-container input[type="range"] {
-    width: 100%;
-  }
-
-  .tasks-prioritization th,
-  .tasks-prioritization td {
-    font-size: 0.875rem;
-    padding: 0.5rem;
-  }
-
-  .page-description {
-    font-size: 1rem;
-  }
-}
 /* Suggestions Section */
 #suggestions-content {
   margin-top: 2rem;
@@ -2584,25 +2539,6 @@ button[type="submit"].delete-account-button:hover {
   font-size: 1rem;
   margin-right: 0.5rem;
   vertical-align: middle;
-}
-
-@media (max-width: 768px) {
-  #suggestions-content {
-    padding: 1rem;
-  }
-
-  #suggestions-content strong {
-    font-size: 1rem;
-  }
-
-  #suggestions-content ul {
-    margin-top: 0.5rem;
-  }
-
-  #suggestions-content li {
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
 }
 
 h1.page-title {
