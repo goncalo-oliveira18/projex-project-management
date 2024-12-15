@@ -6,11 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Extract tasks from table rows
     const extractTasks = () => {
-        return Array.from(tableBody.querySelectorAll('tr'))
+        const tasks = Array.from(tableBody.querySelectorAll('tr'))
             .filter(row => !row.classList.contains('summary-row'))
             .map(row => {
-                const deadlineText = row.children[4].textContent.trim();
-                const priorityText = row.children[5].textContent.trim();
+                const deadlineText = row.children[5].textContent.trim();
+                const priorityText = row.children[6].textContent.trim();
                 const priorityMap = {
                     'High': 3,
                     'Medium': 2,
@@ -18,13 +18,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
                 return {
                     id: row.dataset.taskId,
-                    name: row.children[1].textContent.trim(),
-                    description: row.children[2].textContent.trim(),
-                    startDate: new Date(row.children[3].textContent.trim()),
+                    projectName: row.children[1].textContent.trim(),
+                    name: row.children[2].textContent.trim(),
+                    description: row.children[3].textContent.trim(),
+                    startDate: new Date(row.children[4].textContent.trim()),
                     deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
                     priority: priorityMap[priorityText] || 0 // Default to 0 if not found
                 };
+                
             });
+        console.log('Extracted Tasks:', tasks);
+        return tasks;
+
     };
 
     const renderTasks = (tasks) => {
@@ -34,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const taskRowsHTML = tasks.map((task, index) => `
             <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>${index + 1}</td>
+                <td>${task.projectName}</td>
                 <td>
                     <a href="/project/${task.projectId}/task/${task.id}" class="project-task-link">
                         ${task.name}
@@ -180,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
         const dropdownButton = header.querySelector('.tasks-dropdown-button');
+        console.log('Dropdown Button:', dropdownButton);
         const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
         const closeButton = dropdownMenu.querySelector('.tasks-close-button');
         const options = dropdownMenu.querySelectorAll('li');
@@ -197,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const removeSelection = option.querySelector('.tasks-remove-selection');
 
             option.addEventListener('click', () => {
+                console.log('Sort option clicked:', option); 
                 // Remove "remove selection" cross from all options
                 options.forEach(opt => {
                     const otherRemoveSelection = opt.querySelector('.tasks-remove-selection');
