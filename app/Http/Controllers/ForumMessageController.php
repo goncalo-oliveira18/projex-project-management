@@ -76,7 +76,7 @@ class ForumMessageController extends Controller
         // Trigger the PostedMessage event
         event(new PostedMessage($message->id));
 
-        return response()->json(['success' => 'Message posted successfully'], 200);
+        return redirect()->back()->with('success', 'Message posted successfully');
     }
 
 
