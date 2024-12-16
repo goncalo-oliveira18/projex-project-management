@@ -1,8 +1,5 @@
 <div id="projects-tab" class="tab-content.active">
     <div class="d-flex">
-        <div class="admin-title">
-            <h1>Manage Projects</h1>
-        </div>
 
         @include('partials.searchBar', [
          'formAction' => route('admin.projects'),

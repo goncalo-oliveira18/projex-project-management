@@ -23,7 +23,7 @@
         @endif
 
         <h1 class="page-title">Project Members</h1>
-        <div class="project-members">
+        <div class="project-container">
             <table id="project-members-table">
                 <thead>
                 <tr>
@@ -60,7 +60,7 @@
         </div>
 
         <h1 class="page-title">Invited Users</h1>
-        <div class="invited-users">
+        <div class="project-container">
             <table id="invited-users-table">
                 <thead>
                 <tr>

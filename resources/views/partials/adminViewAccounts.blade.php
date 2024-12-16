@@ -1,11 +1,8 @@
 <div id="users-tab" class="tab-content.active">
     <div class="d-flex">
-        <div class="admin-title add-user">
-            <h1>Manage Users</h1>
-            <form method="GET" action="{{ route('register') }}">
-                <button type="submit" class="addUser">Add User</button>
-            </form>
-        </div>
+        <form method="GET" action="{{ route('register') }}">
+            <button type="submit" class="addUser"><i class="fas fa-user-plus"></i> Add User</button>
+        </form>
 
         @include('partials.searchBar', [
             'formAction' => route('admin.accounts'),
@@ -58,10 +55,10 @@
                                 @endif
 
                                 @if (!$user->admin)
-                                    <form action="{{ route('account.delete', $user->id) }}" method="POST" style="display:inline;">
+                                    <form action="{{ route('account.delete', $user->id) }}" class="delete" method="POST" style="display:inline-block;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="iconB" onclick="return confirm('Are you sure you want to delete this user?')">
+                                        <button type="submit" class="iconB confirm-action">
                                             <i class="fas fa-trash-alt"></i> Delete
                                         </button>
                                     </form>

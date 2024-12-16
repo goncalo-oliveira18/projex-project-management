@@ -1432,7 +1432,7 @@ input[type='text'].search:focus {
   color: darkgrey;
   margin: 0;
 }
-.project-members > #project-members-table .remove-member-form > button{
+#project-members-table .remove-member-form > button{
   background: none;
   border: none;
   cursor: pointer;
@@ -2563,8 +2563,9 @@ h1.page-title {
   text-align: left;
   color: var(--text-secondary);
 
-  margin: 2rem 0 0 0;
-  padding: 2rem;
+  margin: 2rem auto 0;
+  padding: 2rem 0;
+  max-width: 90%;
 }
 
 #privacy-settings h2 {
@@ -2819,6 +2820,10 @@ h1.page-title {
   border-radius: 1rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   background-color: var(--background);
+}
+
+.project-container .pagination {
+  justify-content: center;
 }
 table {
   display: table;

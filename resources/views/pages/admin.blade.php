@@ -16,6 +16,7 @@
         <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
     </div>
 
+    <h1 class="page-title">Administer</h1>
     <!-- Tabs for Users and Projects -->
     <div id="admin-tabs-container">
         <div class="admin-tabs">
