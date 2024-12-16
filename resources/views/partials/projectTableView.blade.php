@@ -7,6 +7,7 @@
             <thead>
             <tr>
                 <th>#</th>
+                <th></th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Start Date</th>
@@ -58,6 +59,7 @@
                 @foreach($taskTable->tasks as $task)
                     <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
                         <td>{{ $globalIndex++ }}</td>
+                        <td></td>
                         <td>
                             <a href="#" class="project-task-link" data-id="{{ $task->id }}">
                                 {{ $task->name }}
