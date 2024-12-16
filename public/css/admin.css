@@ -218,21 +218,25 @@ button.iconB:disabled {
 .admin-tabs {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 1rem;
     padding: 1rem;
+    margin: 0 auto;
+    width: fit-content;
+    border-radius: 10rem;
+    background-color: var(--accent-primary);
 }
 
 .admin-tab-button {
-    background: var(--primary);
+    background: var(--accent-primary);
     align-content: center;
-    color: var(--tertiary);
+    color: var(--text-secondary);
     border: none;
     padding: 1rem;
-    width: min(12rem, 40%);
+    width: 12rem;
     font-size: medium;
     text-align: center;
     cursor: pointer;
-    border-radius: 1rem;
+    border-radius: 10rem;
     transition: all 0.3s ease;
     transform: scale(0.9);
 }
@@ -240,16 +244,15 @@ button.iconB:disabled {
 .admin-tab-button.active {
     cursor: default;
     font-weight: bold;
-    background: var(--secondary);
-    color: var(--background);
+    background: var(--quaternary);
+    color: black;
     transform: scale(1);
-    border: 0.5rem solid var(--accent-secondary);
 }
 
 .admin-tab-button:not(.active):hover {
-    background: var(--accent-secondary);
-    color: var(--background);
-    transform: scale(1.1);
+    background: var(--accent-quaternary);
+    color: black;
+    transform: scale(1);
 }
 
 /* Form and Image Centering */
