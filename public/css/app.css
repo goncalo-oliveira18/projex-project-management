@@ -1397,6 +1397,19 @@ input[type='text'].search:focus {
   width: auto;
 }
 
+.search-admin {
+  position: relative;
+}
+
+.search-admin > .add-user {
+  position: absolute;
+  left: calc(65% + 1rem);
+}
+
+.add-user > button[type="submit"] {
+  margin: 0;
+}
+
 .modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon{
   background: none;
   border: none;
@@ -2913,6 +2926,17 @@ table {
   }
   #all-projects > ul {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  }
+  .search-admin > .add-user {
+    left: calc(50% + 17rem);
+  }
+  .add-user > button[type="submit"] {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 2rem;
+  }
+  .add-user > button[type="submit"] > span {
+    display: none;
   }
 }
 

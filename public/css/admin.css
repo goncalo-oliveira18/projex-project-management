@@ -4,11 +4,6 @@ body {
 
 }
 
-#content .d-flex{
-    flex-grow: 0;
-    align-items: center;
-}
-
 .dynamic-content {
     flex-grow: 1;
     overflow-y: auto; 
@@ -33,20 +28,6 @@ body {
     padding: 0 15px;
 }
 
-.add-user{
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.add-user form{
-    margin-top: 10px;
-    margin-bottom: 0;
-    padding-bottom: 0;
-    align-self: center;
-}
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -65,20 +46,6 @@ table th, table td {
 
 #users_table td:last-child, #users_table th:last-child {
     width: fit-content;
-}
-
-.d-flex {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    position: relative;
-    width: 100%;
 }
 
 table th {
