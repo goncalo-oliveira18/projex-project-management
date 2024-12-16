@@ -2844,8 +2844,54 @@ h1.page-title {
 .project-container .pagination {
   justify-content: center;
 }
+
 table {
   display: table;
+}
+
+table tr:nth-child(even) {
+  background-color: var(--accent-primary);
+}
+
+#users_table th:last-child {
+  width: 38rem;
+}
+
+table tbody tr:hover {
+  background-color: var(--quaternary);
+}
+
+button[type="submit"].iconB {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: small;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: transparent;
+  margin: 0;
+  transition: all 0.2s ease;
+}
+
+button[type="submit"].iconB i {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+button[type="submit"].iconB:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-quaternary);
+  color: black;
+}
+
+.delete-user button[type="submit"].iconB:hover {
+  background-color: var(--error-background);
+  border-color: var(--accent-quaternary);
+  color: black;
+}
+
+button[type="submit"].iconB:hover > i {
+  color: black;
 }
 
 /* RESPONSIVENESS */
@@ -2943,6 +2989,34 @@ table {
   }
   .add-user > button[type="submit"] > span {
     display: none;
+  }
+  .delete-user {
+    min-width: 4rem;
+    width: min-content;
+  }
+  .delete-user > button[type="submit"].iconB {
+    width: 100%;
+  }
+  button[type="submit"].iconB {
+    width: 4rem;
+    height: 4rem;
+    justify-content: center;
+  }
+  button[type="submit"].iconB > span {
+    display: none;
+  }
+  button[type="submit"].iconB > i {
+    font-size: medium;
+    color: var(--text-secondary);
+  }
+  #users_table th:last-child {
+    width: min-content;
+  }
+  #users_table td:last-child {
+    min-height: 4.6rem;
+  }
+  #users_table td {
+    overflow-wrap: anywhere;
   }
 }
 

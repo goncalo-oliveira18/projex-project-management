@@ -13,7 +13,7 @@
         ])
     </div>
 
-    <div class="dynamic-content">
+    <div class="project-container">
         <table id="all_projects">
             <thead>
             <tr>
@@ -32,7 +32,7 @@
                     <td>
                         <form action="{{ route('project.show', $project->id) }}" method="GET" style="display:inline;">
                             <button type="submit" class="iconB">
-                                <i class="fas fa-info-circle"></i> Details
+                                <i class="fas fa-info-circle"></i><span>Details</span>
                             </button>
                         </form>
                     </td>
@@ -40,8 +40,8 @@
             @endforeach
             </tbody>
         </table>
-    </div>
-    <div class="pagination">
-        {{ $projects->links() }}
+        <div class="pagination">
+            {{ $projects->links() }}
+        </div>
     </div>
 </div>

@@ -39,28 +39,22 @@
                         <td>
                             @if (!$user->admin)
                                 <form action="{{ url('/account/manage', $user->id) }}" method="GET" style="display:inline;">
-                                    <button type="submit" class="iconB"><i class="fas fa-edit"></i>Edit</button>
+                                    <button type="submit" class="iconB"><i class="fas fa-edit"></i><span>Edit</span></button>
                                 </form>
-                            @endif
-
-                            @if (!$user->admin)
                                 <form action="{{ url('/admin/block', $user->id) }}" method="POST" style="display:inline;">
                                     @csrf
                                     @method('PATCH')
                                     @if ($user->blocked)
-                                        <button type="submit" class="iconB"><i class="fas fa-lock-open"></i>Unblock</button>
+                                        <button type="submit" class="iconB"><i class="fas fa-lock-open"></i><span>Unblock</span></button>
                                     @else
-                                        <button type="submit" class="iconB"><i class="fas fa-lock"></i>Block</button>
+                                        <button type="submit" class="iconB"><i class="fas fa-lock"></i><span>Block</span></button>
                                     @endif
                                 </form>
-                            @endif
-
-                            @if (!$user->admin)
                                 <form action="{{ route('account.delete', $user->id) }}" class="delete-user" method="POST" style="display:inline-block;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="iconB confirm-action">
-                                        <i class="fas fa-trash-alt"></i> Delete
+                                        <i class="fas fa-trash-alt"></i><span>Delete</span>
                                     </button>
                                 </form>
                             @endif
