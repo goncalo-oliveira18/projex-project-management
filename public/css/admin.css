@@ -28,38 +28,19 @@ body {
     padding: 0 15px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: var(--background);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    margin: 0;
-}
-
 table th, table td {
     padding: 1rem;
-    text-align: left;
-    border: 1px solid var(--border);
 }
 
-#users_table td:last-child, #users_table th:last-child {
-    width: fit-content;
-}
-
-table th {
-    background-color: var(--accent-secondary);
-    color: #fff;
-    font-weight: bold;
-    padding-left: 10px;
+#users_table th:last-child {
+    width: 38rem;
 }
 
 table tr:nth-child(even) {
-    background-color: #f2f2f2;
+    background-color: var(--accent-primary);
 }
 
-table tr:hover {
+#users_table tbody tr:hover {
     background-color: var(--quaternary);
 }
 
@@ -136,18 +117,15 @@ table tr:hover {
 
 
 button.iconB {
-    display: inline-flex; 
-    align-items: center; 
-    gap: 0.4rem; 
-    font-size: 1.25rem; 
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: small;
     color: var(--text-secondary);
-    border: 1px solid #ccc; 
-    background: transparent; 
-    padding: 0.3rem 0.6rem; 
-    border-radius: 4px;
-    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
     margin: 0;
-    transition: all 0.2s ease; 
+    transition: all 0.2s ease;
 }
 
 button.iconB i {
@@ -161,8 +139,14 @@ button.iconB:hover {
     color: black;
 }
 
+.delete-user button.iconB:hover {
+    background-color: var(--error-background);
+    border-color: var(--accent-quaternary);
+    color: black;
+}
+
 button.iconB:hover i {
-    color: #333; 
+    color: black;
 }
 
 button.iconB:focus {
