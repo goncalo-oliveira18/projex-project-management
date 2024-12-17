@@ -13,7 +13,23 @@ function openTaskPanel(data, taskId) {
     initializePusher(taskId);
     populateCommentsModal(data.comments);
     populateUsersModal(taskId, data.project_members, data.task.accounts, data.project_id);
+    if (data.is_deleted) {
+        hideDeletedTaskActions();
+    }
 }
+// Hide actions for deleted tasks
+function hideDeletedTaskActions() {
+    const actionsToHide = document.querySelectorAll('.panel-actions .icon-button, #toggleAssignIcon, #editTaskLink, #deleteTaskForm');
+    actionsToHide.forEach(action => {
+        action.style.display = 'none';
+    });
+
+    const completeButtons = document.querySelectorAll('#markCompletedForm, #markUncompletedForm');
+    completeButtons.forEach(button => {
+        button.style.display = 'none';
+    });
+}
+
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
     history.pushState(null, '', newUrl);
@@ -395,7 +411,8 @@ document.addEventListener('DOMContentLoaded', function () {
         detectTaskInURL();
     });
 
-    
+    //Function to handle the search bar behavior relative to searching accounts for task assignments
+    setupAssignUsersSearch();
 
     const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
@@ -507,31 +524,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-
-    if(userSearch){
-            userSearch.addEventListener('input', function () {
-            const query = this.value.toLowerCase();
-            const users = taskAssignPanel.querySelectorAll('li'); // Itens da lista de usuários
-            let visibleUsersCount = 0;
-
-            users.forEach(user => {
-                const userName = user.textContent.toLowerCase(); // Nome do usuário no item
-                if (userName.includes(query)) {
-                    user.style.display = ''; // Mostra o usuário
-                    visibleUsersCount++;
-                } else {
-                    user.style.display = 'none'; // Oculta o usuário
-                }
-            });
-            if (visibleUsersCount === 0) {
-                if (taskAssignPanel) taskAssignPanel.style.display = 'none';
-                if (noUsersMessage) noUsersMessage.style.display = 'block';
-            } else {
-                if (taskAssignPanel) taskAssignPanel.style.display = 'block';
-                if (noUsersMessage) noUsersMessage.style.display = 'none'; 
-            }   
-        });
-        }
 
     // Handle form submission for Create Task
     if (createTaskForm) handleFormSubmit(createTaskForm, true);
@@ -1012,3 +1004,57 @@ function populateCommentsModal(comments) {
 
 }
 
+function setupAssignUsersSearch() {
+    const userSearch = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
+
+    if (userSearch) {
+        userSearch.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            const users = taskAssignPanel.querySelectorAll('li'); // Items in the user list
+            let visibleUsersCount = 0;
+
+            users.forEach(user => {
+                const userName = user.textContent.toLowerCase(); // Name of the user in the list item
+                if (userName.includes(query)) {
+                    user.style.display = ''; // Show the user
+                    visibleUsersCount++;
+                } else {
+                    user.style.display = 'none'; // Hide the user
+                }
+            });
+            if (visibleUsersCount === 0) {
+                if (taskAssignPanel) taskAssignPanel.style.display = 'none';
+                if (noUsersMessage) noUsersMessage.style.display = 'block';
+            } else {
+                if (taskAssignPanel) taskAssignPanel.style.display = 'block';
+                if (noUsersMessage) noUsersMessage.style.display = 'none';
+            }
+        });
+    }
+
+    // When the user starts typing, show the "x" button
+    userSearch.addEventListener('input', function () {
+        if (userSearch.value.length > 0) {
+            clearSearch.style.display = 'block';  // Show the "x" button
+        } else {
+            clearSearch.style.display = 'none';   // Hide the "x" button if the field is empty
+        }
+    });
+
+    // When the user clicks the "x" button, clear the search field
+    clearSearch.addEventListener('click', function () {
+        userSearch.value = '';  // Clear the input value
+        clearSearch.style.display = 'none';  // Hide the "x" button
+
+        // Show all users again
+        const users = taskAssignPanel.querySelectorAll('li');
+        users.forEach(user => {
+            user.style.display = ''; // Show all users
+        });
+
+        // Reset the visibility of the taskAssignPanel and noUsersMessage
+        if (taskAssignPanel) taskAssignPanel.style.display = 'block';
+        if (noUsersMessage) noUsersMessage.style.display = 'none';
+    });
+}

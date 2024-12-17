@@ -67,7 +67,6 @@ class TaskController extends Controller
                 ? $comment->getAccount->accountImage->image
                 : '/assets/account/defaultUser.png';
         });
-        $project = $task->taskTable->getProject;
         $projectEvents = $task->projectEvents()->get()->map(function($projectEvent) {
             return [
                 'account_in_description' => $projectEvent->accountInDescription(),
@@ -83,6 +82,7 @@ class TaskController extends Controller
             'comments' => $comments,
             'project_events' => $projectEvents,
             'project_id' => $task->getProject()->id,
+            'is_deleted' => $task->taskTable->position === 0,
         ]);
     }
 
