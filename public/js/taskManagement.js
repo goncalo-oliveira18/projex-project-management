@@ -45,8 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${task.name}
                     </a>
                 </td>
-                <td>${task.description}</td>
-                <td>${formatDate(task.startDate)}</td>
+                <td class="hide-tablet">${task.description}</td>
+                <td class="hide-tablet">${formatDate(task.startDate)}</td>
                 <td>${task.deadline ? formatDate(task.deadline) : 'N/A'}</td>
                 <td>
                     ${task.priority === 3 ? '<i class="fa-solid fa-flag priority-high"></i> High' :

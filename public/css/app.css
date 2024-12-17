@@ -2502,7 +2502,18 @@ button[type="submit"].delete-account-button:hover {
 
 .summary-row {
   font-weight: bold;
-  text-align: center;
+}
+
+.summary-row > :first-child {
+  column-span: all;
+}
+
+.summary-row:hover {
+  background-color: transparent;
+}
+
+.project-tasks-management {
+  min-width: 60rem;
 }
 
 .no-tasks-message {
@@ -2807,6 +2818,7 @@ h1.page-title {
 }
 
 .project-container {
+  overflow-x: auto;
   margin: 2rem auto;
   padding: 2rem;
   max-width: 90%;
@@ -2992,6 +3004,9 @@ button[type="submit"].iconB:hover > i {
   }
   #users_table td {
     overflow-wrap: anywhere;
+  }
+  .hide-tablet {
+    display: none;
   }
 }
 

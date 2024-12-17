@@ -8,8 +8,8 @@
                 <th>#</th>
                 <th>Project</th>
                 <th>Name</th>
-                <th>Description</th>
-                <th>Start Date</th>
+                <th class="hide-tablet">Description</th>
+                <th class="hide-tablet">Start Date</th>
                 <th class="project-tasks-sortable-header" data-sort-key="deadline">
                     Deadline
                     <div class="tasks-sort-control">
@@ -64,8 +64,8 @@
                             {{ $task->name }}
                         </a>
                     </td>
-                    <td>{{ $task->description }}</td>
-                    <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td class="hide-tablet">{{ $task->description }}</td>
+                    <td class="hide-tablet">{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
                     <td>
                         @if($task->deadline_date)
                             {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
@@ -85,8 +85,11 @@
                 </tr>
             @endforeach
             <tr class="summary-row">
-                <td colspan="4">{{ $taskCount }} tasks</td>
-                <td>{{ $startDateRange }}</td>
+                <td></td>
+                <td></td>
+                <td>{{ $taskCount }} tasks</td>
+                <td class="hide-tablet"></td>
+                <td class="hide-tablet">{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
                 <td>
                     <i class="fa-solid fa-flag priority-high"></i> {{ $priorityCounts['High'] }}
