@@ -34,19 +34,20 @@
 </div>
 @if($tableView)
     @include('partials.sidebar', ['project' => $project, 'page' => 'projectTable'])
-@else
-    @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
-@endif
-<div class="project-details">
-    @if($tableView)
-        @include('partials.projectTableView')
-    @else
-        @include('partials.taskTables')
-    @endif
+    @include('partials.projectTableView')
     <div class="task-modal">
         @include('partials.taskPanel', compact("isMember", "project"))
     </div>
-</div>
+@else
+    @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
+    <div class="project-details">
+        @include('partials.taskTables')
+        <div class="task-modal">
+            @include('partials.taskPanel', compact("isMember", "project"))
+        </div>
+    </div>
+@endif
+
 
 
 @endsection

@@ -2343,7 +2343,11 @@ button[type="submit"].delete-account-button:hover {
 }
 
 .project-tasks-sortable-header {
-  width: 12rem;
+  width: 16rem;
+}
+
+.project-tasks-sortable-header:last-child {
+  width: 14rem;
 }
 
 /* Dropdown Menu Styling */
@@ -2838,6 +2842,10 @@ table {
 
 table tr:nth-child(even) {
   background-color: var(--accent-primary);
+}
+
+#users_table {
+  min-width: 40rem;
 }
 
 #users_table th:last-child {

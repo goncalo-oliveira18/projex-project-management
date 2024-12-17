@@ -25,7 +25,7 @@
             <tr>
                 <th>No</th>
                 <th>Name</th>
-                <th>Email</th>
+                <th class="hide-tablet">Email</th>
                 <th>Actions</th>
             </tr>
             </thead>
@@ -35,7 +35,7 @@
                     <tr>
                         <td>{{ $users->firstItem() + $key }}</td>
                         <td>{{ $user->name }}</td>
-                        <td>{{ $user->email }}</td>
+                        <td class="hide-tablet">{{ $user->email }}</td>
                         <td>
                             @if (!$user->admin)
                                 <form action="{{ url('/account/manage', $user->id) }}" method="GET" style="display:inline;">
