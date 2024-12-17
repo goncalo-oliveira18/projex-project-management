@@ -87,7 +87,7 @@ class ForumMessageController extends Controller
      */
     public function edit(string $id)
     {
-        //
+
     }
 
     /**
@@ -95,7 +95,38 @@ class ForumMessageController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $account = Auth::user();
+
+        try {
+            $message = ForumMessage::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested message could not be found.',
+            ]);
+            return response()->json(['error' => 'The requested message could not be found.'], 404);
+        }
+
+        if($account->id !== $message->account) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Unauthorized action'], 401);
+        }
+
+        $request->validate([
+            'message' => 'required|string|max:255'
+        ]);
+
+        $message->update(['content' => $request->message]);
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Message updated successfully.',
+        ]);
+
+        return redirect()->back();
     }
 
     /**
@@ -103,8 +134,17 @@ class ForumMessageController extends Controller
      */
     public function destroy(string $id)
     {
-        $message = ForumMessage::findOrFail($id);
         $account = Auth::user();
+
+        try {
+            $message = ForumMessage::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested message could not be found.',
+            ]);
+            return response()->json(['error' => 'The requested message could not be found.'], 404);
+        }
 
         if($account->id !== $message->account) {
             session()->flash('message', [
