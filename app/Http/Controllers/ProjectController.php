@@ -94,7 +94,6 @@ class ProjectController extends Controller
                 $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
             }
         }
-    Log::info($tab);
         return view('pages.projects', compact(['projects', 'recentProjects', 'search', 'tab']));
     }
     public function searchAjax(Request $request)
@@ -112,7 +111,6 @@ class ProjectController extends Controller
      */
     public function tabSearchAjax(Request $request)
     {
-        Log::info("Tab search");
         $recentProjects = Auth::user()->projects()
             ->where('archived', false)
             ->orderByDesc('pivot_last_accessed')

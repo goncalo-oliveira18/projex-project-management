@@ -7,16 +7,18 @@ function encodeForAjax(data) {
 
 function sendAjaxRequest(method, url, data, handler, json = false) {
   let request = new XMLHttpRequest();
-
   request.open(method, url, true);
   request.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
-  if(!json)request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-  else{
+  if (!json) {
+    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    request.send(encodeForAjax(data));
+  } else {
     request.setRequestHeader('Content-Type', 'application/json');
     request.setRequestHeader('Accept', 'application/json');
+    request.send(JSON.stringify(data));
   }
+
   request.addEventListener('load', handler);
-  request.send(encodeForAjax(data));
 }
 
 const formatDate = (date) => {

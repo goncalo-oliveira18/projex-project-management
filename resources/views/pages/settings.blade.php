@@ -3,7 +3,7 @@
 @section('content')
 @if ($isCoordinator )
     <script src="{{ asset('js/utils.js') }}" defer></script>
-    <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
+    <script src="{{ asset('js/projectSettingsCoordinator.js') }}" defer></script>
 @endif
 
 <section id="settings">
