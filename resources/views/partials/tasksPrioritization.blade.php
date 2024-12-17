@@ -87,11 +87,9 @@
             <tr class="summary-row">
                 <td></td>
                 <td></td>
-                <td>{{ $taskCount }} tasks</td>
+                <td>{{ $projectCount }} {{ $projectCount == 1 ? 'project' : 'projects' }}</td>
                 <td class="hide-tablet"></td>
                 <td class="hide-tablet">{{ $startDateRange }}</td>
-                <td colspan="4">{{ $projectCount }} {{ $projectCount == 1 ? 'project' : 'projects' }}</td>
-                <td>{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
                 <td>
                     <i class="fa-solid fa-flag priority-high"></i> {{ $priorityCounts['High'] }}
