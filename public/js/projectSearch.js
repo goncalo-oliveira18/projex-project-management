@@ -106,7 +106,6 @@ function changedTab() {
 
             const openCreateProjectModalButton = document.getElementById('createNewProject');
             const createProjectModal = document.getElementById('createProjectModal');
-            console.log(openCreateProjectModalButton)
             // Open modal
             openCreateProjectModalButton.addEventListener('click', () => {
                 createProjectModal.classList.remove('fade-out-modal');
@@ -117,6 +116,7 @@ function changedTab() {
             });
         }
     }
+
     // Update projects table
     if (projects.length > 0) {
         // If the table doesn't exist, create it
@@ -127,7 +127,7 @@ function changedTab() {
                         <tr>
                             <th>Name</th>
                             <th>Description</th>
-                            <th>Favourite</th>
+                            <!-- Favourite column can be added here based on the active tab -->
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -135,25 +135,52 @@ function changedTab() {
             `;
             tableSection.innerHTML = tableMarkup;
         }
+
         const projectsTableBody = document.querySelector('.projects-table tbody');
+        const projectsTableHeader = document.querySelector('.projects-table thead tr');
+
+        // Conditionally add/remove the "Favourite" column based on the tab
+        if (tab === 'tabFav' || tab === 'tabMy') {
+            if (!projectsTableHeader.querySelector('th:nth-child(3)')) {
+                const favHeader = document.createElement('th');
+                favHeader.innerText = 'Favourite';
+                projectsTableHeader.appendChild(favHeader);
+            }
+        } else {
+            const favHeader = projectsTableHeader.querySelector('th:nth-child(3)');
+            if (favHeader) {
+                favHeader.remove(); // Remove the Favourite column header
+            }
+        }
+
         // Now populate the table
         if (projectsTableBody) {
             projectsTableBody.innerHTML = ''; // Clear previous rows
 
             projects.forEach(project => {
-                projectsTableBody.innerHTML += `
-                    <tr data-href="/project/${project.id}">
-                        <td><p class="project-name">${project.name}</p></td>
-                        <td><p class="project-description">${project.description || '-'}</p></td>
-                        <td>
-                            <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}"
-                                 data-id="${project.id}">
-                                <b class="centered">★</b>
-                            </div>
-                        </td>
-                    </tr>
+                const row = document.createElement('tr');
+                row.setAttribute('data-href', `/project/${project.id}`);
+
+                row.innerHTML = `
+                    <td><p class="project-name">${project.name}</p></td>
+                    <td><p class="project-description">${project.description || '-'}</p></td>
                 `;
+
+                // Conditionally add the Favourite column data
+                if (tab === 'tabFav' || tab === 'tabMy') {
+                    const favCell = document.createElement('td');
+                    favCell.innerHTML = `
+                        <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}" 
+                             data-id="${project.id}">
+                            <b class="centered">★</b>
+                        </div>
+                    `;
+                    row.appendChild(favCell);
+                }
+
+                projectsTableBody.appendChild(row);
             });
+
             // OPEN PROJECT FROM PROJECT TABLE
             let projectsTR = document.querySelectorAll('.projects-table > tbody > tr');
             projectsTR.forEach(project => {
@@ -170,11 +197,10 @@ function changedTab() {
         }
         tableSection.innerHTML = `
              <h2>No projects available.</h2>
-        `
-
+        `;
     }
+
     if (paginationContainer) {
         paginationContainer.innerHTML = pagination; // Replace the pagination HTML
     }
-
 }

@@ -1,3 +1,7 @@
+const getActiveTab = () => {
+    const activeRadio = document.querySelector('.tab:checked'); // Find the checked radio button
+    return activeRadio ? activeRadio.id : null; // Return the ID of the active radio button
+};
 document.addEventListener('DOMContentLoaded', function () {
     const notFavouriteButtons = document.querySelectorAll('.not-favorite-project > b');
     const favouriteButtons = document.querySelectorAll('.favorite-project > b');
@@ -20,11 +24,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     };
 
-    notFavouriteButtons.forEach(favourite => {
-        favourite.addEventListener('click', handleFavouriteClick);
-    });
+    const tab = getActiveTab();
+    if(tab !== "tabPub" && tab !== "tabArchived"){
+        notFavouriteButtons.forEach(favourite => {
+            favourite.addEventListener('click', handleFavouriteClick);
+        });
 
-    favouriteButtons.forEach(favourite => {
-        favourite.addEventListener('click', handleNotFavouriteClick);
-    })
+        favouriteButtons.forEach(favourite => {
+            favourite.addEventListener('click', handleNotFavouriteClick);
+        })
+    }
 });

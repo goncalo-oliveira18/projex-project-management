@@ -59,7 +59,9 @@
                             <tr>
                                 <th>Name</th>
                                 <th>Description</th>
-                                <th>Favourite</th>
+                                    <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
+                                        <th>Favourite</th>
+                                    <?php endif; ?>
                             </tr>
                             </thead>
                             <tbody>
@@ -67,14 +69,16 @@
                                 <tr data-href="/project/{{ $project->id }}">
                                     <td><p class="project-name">{{ $project->name }}</p></td>
                                     <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
-                                    <td>
-                                        <div
-                                                class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                                data-id="{{ $project->id }}"
-                                        >
-                                            <b class="centered">★</b>
-                                        </div>
-                                    </td>
+                                    <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
+                                        <td>
+                                            <div
+                                                    class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
+                                                    data-id="{{ $project->id }}"
+                                            >
+                                                <b class="centered">★</b>
+                                            </div>
+                                        </td>
+                                    <?php endif; ?>
                                 </tr>
                             @endforeach
                             </tbody>
