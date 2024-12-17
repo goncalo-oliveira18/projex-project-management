@@ -432,6 +432,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     detectTaskInURL();
     taskLinks.forEach(link => {
+        console.log(link);
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskId = this.dataset.id;

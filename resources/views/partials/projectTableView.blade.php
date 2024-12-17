@@ -60,7 +60,7 @@
                     <td>{{ $tasksPaginated->perPage() * ($tasksPaginated->currentPage() - 1) + $globalIndex }}</td>
                     <td></td>
                     <td>
-                        <a href="#" class="project-task-link" data-id="{{ $task->id }}">
+                        <a href="#" class="task-link" data-id="{{ $task->id }}">
                             {{ $task->name }}
                         </a>
                     </td>

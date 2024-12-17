@@ -188,7 +188,6 @@ class ProjectController extends Controller
         $user = Auth::user();
         $search = $request->input('search', '');
         $filter = $request->input('filter', '');
-        $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
         try {
             $this->authorize('view', $project);
@@ -261,10 +260,10 @@ class ProjectController extends Controller
             $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
             // Return the view with all the relevant data
             return view('pages.project', compact(
-                'user','project','projects','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts'
+                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts'
             ));
         }
-        return view('pages.project', compact(['user','project','projects','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView']));
+        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView']));
     }
 
     public function accessed($id)
