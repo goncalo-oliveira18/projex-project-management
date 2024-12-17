@@ -3,7 +3,7 @@
         <div class="panel-header">
             <h2 class="taskTitleModal"></h2>
             <div class="panel-actions">
-                @if($isCoordinator || $project->edit_task_permission)
+                @if($isCoordinator || ($project->edit_task_permission && $isMember))
                     <a href="#" id="editTaskLink" class="icon-button">
                         <i class="fa fa-pencil"></i>
                     </a>
@@ -35,7 +35,7 @@
                 <section id="assignees">
                     <p>
                         <strong>Assignees:</strong>
-                        @if($isCoordinator || $project->assign_tasks_permission)
+                        @if($isCoordinator || ($project->assign_tasks_permission && $isMember))
                             <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
                                     <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
@@ -43,7 +43,7 @@
                         @endif
                     </p>
                     <div id="taskAssigneesPanel" class="assignees-list"></div>
-                    @if($isCoordinator|| $project->assign_tasks_permission)
+                    @if($isCoordinator|| ($project->assign_tasks_permission && $isMember))
                         <div class="search-bar-container" >
                             <input type="text" id="userSearch" placeholder="Search users..." class="search-bar" style="display: none;">
                             <span id="clearSearch" class="clear-search" style="display: none;">&times;</span>
@@ -95,7 +95,7 @@
             </section>
         </div>
     </div>
-    @if($isCoordinator || $project->edit_task_permission)
+    @if($isCoordinator || ($project->edit_task_permission && $isMember))
         <!-- Edit Task Modal -->
         <div id="content-task-edit" class="panel-content">
             <div class="panel-headerB">

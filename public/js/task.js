@@ -481,12 +481,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (toggleAssignIcon) {
         toggleAssignIcon.addEventListener('click', () => {
             const isDropdownVisible = taskAssignPanel.style.display === 'block';
-            const userSearch = document.getElementById('userSearch');
 
             if (isDropdownVisible) {
                 // Hide dropdown and show "user-plus" icon
                 taskAssignPanel.style.display = 'none';
-                userSearch.style.display = 'none';
+                if(userSearch)userSearch.style.display = 'none';
                 clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
@@ -516,8 +515,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (noUsersMessage) {
                     noUsersMessage.style.display = 'none';  // Esconde a mensagem
                 }
-                userSearch.value = ''; 
-                userSearch.style.display = 'block';
+                if(userSearch)userSearch.value = '';
+                if(userSearch)userSearch.style.display = 'block';
                 clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'none';
                 closeAssignIcon.style.display = 'inline';
@@ -1031,30 +1030,30 @@ function setupAssignUsersSearch() {
                 if (noUsersMessage) noUsersMessage.style.display = 'none';
             }
         });
-    }
-
-    // When the user starts typing, show the "x" button
-    userSearch.addEventListener('input', function () {
-        if (userSearch.value.length > 0) {
-            clearSearch.style.display = 'block';  // Show the "x" button
-        } else {
-            clearSearch.style.display = 'none';   // Hide the "x" button if the field is empty
-        }
-    });
-
-    // When the user clicks the "x" button, clear the search field
-    clearSearch.addEventListener('click', function () {
-        userSearch.value = '';  // Clear the input value
-        clearSearch.style.display = 'none';  // Hide the "x" button
-
-        // Show all users again
-        const users = taskAssignPanel.querySelectorAll('li');
-        users.forEach(user => {
-            user.style.display = ''; // Show all users
+        // When the user starts typing, show the "x" button
+        userSearch.addEventListener('input', function () {
+            if (userSearch.value.length > 0) {
+                clearSearch.style.display = 'block';  // Show the "x" button
+            } else {
+                clearSearch.style.display = 'none';   // Hide the "x" button if the field is empty
+            }
         });
 
-        // Reset the visibility of the taskAssignPanel and noUsersMessage
-        if (taskAssignPanel) taskAssignPanel.style.display = 'block';
-        if (noUsersMessage) noUsersMessage.style.display = 'none';
-    });
+        // When the user clicks the "x" button, clear the search field
+        clearSearch.addEventListener('click', function () {
+            userSearch.value = '';  // Clear the input value
+            clearSearch.style.display = 'none';  // Hide the "x" button
+
+            // Show all users again
+            const users = taskAssignPanel.querySelectorAll('li');
+            users.forEach(user => {
+                user.style.display = ''; // Show all users
+            });
+
+            // Reset the visibility of the taskAssignPanel and noUsersMessage
+            if (taskAssignPanel) taskAssignPanel.style.display = 'block';
+            if (noUsersMessage) noUsersMessage.style.display = 'none';
+        });
+    }
+
 }
