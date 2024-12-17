@@ -1,5 +1,5 @@
 <section class="project-tasks-management">
-    @if(empty($assignedTasks))
+    @if($assignedTasksPaginated->isEmpty())
         <p>No tasks found for this project.</p>
     @else
         <table id="project-tasks-table">
@@ -53,7 +53,7 @@
             </tr>
             </thead>
             <tbody>
-            @foreach($assignedTasks as $index => $task)
+            @foreach($assignedTasksPaginated as $index => $task)
                 <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
                     <td>{{ $index + 1 }}</td> <!-- Row Number -->
                     <td>
@@ -87,7 +87,7 @@
                 </tr>
             @endforeach
             <tr class="summary-row">
-                <td colspan="4">{{ $taskCount }} tasks</td>
+                <td colspan="4">{{ $projectCount }} {{ $projectCount == 1 ? 'project' : 'projects' }}</td>
                 <td>{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
                 <td>
@@ -98,5 +98,8 @@
             </tr>
             </tbody>
         </table>
+        <div id="pag_tasks" class="pagination">
+            {{ $assignedTasksPaginated->links() }}
+        </div>
     @endif
 </section>
