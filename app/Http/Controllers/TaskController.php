@@ -186,26 +186,26 @@ class TaskController extends Controller
      */
     public function delete($id)
     {
-        DB::transaction(function () use ($id) {
-            try {
-                $task = Task::findOrFail($id);
-            } catch (\Exception $e) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'The requested task could not be found.',
-                ]);
-                return redirect()->back();
-            }
-            try {
-                $this->authorize('delete', $task);
-            }
-            catch (\Exception $e) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Unauthorized action.',
-                ]);
-                return redirect()->back();
-            }
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('delete', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        DB::transaction(function () use ($task) {
             $oldTaskTableId = $task->task_table;
             $oldPosition = $task->position;
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
