@@ -174,9 +174,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 40px;
+  padding: 0 4rem;
   color: black;
-  gap: 100px;
+  gap: 10rem;
   width: 100%;
 }
 
@@ -3034,6 +3034,18 @@ button[type="submit"].iconB:hover > i {
   }
   .hide-tablet {
     display: none;
+  }
+  .project-intro {
+    gap: 0;
+  }
+  .intro-image img {
+    display: none;
+  }
+  .intro-text {
+    max-width: 90%;
+  }
+  .intro-text .button-container {
+    justify-content: center;
   }
 }
 
