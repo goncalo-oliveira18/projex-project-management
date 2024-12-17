@@ -1,5 +1,5 @@
 <section class="project-tasks-management">
-    @if($assignedTasksPaginated->isEmpty())
+    @if(empty($assignedTasksPaginated))
         <p>No tasks found for this project.</p>
     @else
         <table id="project-tasks-table">
@@ -8,16 +8,15 @@
                 <th>#</th>
                 <th>Project</th>
                 <th>Name</th>
-                <th>Description</th>
-                <th>Start Date</th>
+                <th class="hide-tablet">Description</th>
+                <th class="hide-tablet">Start Date</th>
                 <th class="project-tasks-sortable-header" data-sort-key="deadline">
                     Deadline
                     <div class="tasks-sort-control">
                         <span class="tasks-sort-icon"></span>
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
-                            <button class="tasks-close-button">×</button>
-                            <ul>
+                            <ul class="dropdown-content">
                                 <li data-sort-order="asc">
                                     Sort Ascending
                                     <span class="tasks-remove-selection" style="display: none;">×</span>
@@ -36,8 +35,7 @@
                         <span class="tasks-sort-icon"></span>
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
-                            <button class="tasks-close-button">×</button>
-                            <ul>
+                            <ul class="dropdown-content">
                                 <li data-sort-order="asc">
                                     Sort Ascending
                                     <span class="tasks-remove-selection" style="display: none;">×</span>
@@ -66,8 +64,8 @@
                             {{ $task->name }}
                         </a>
                     </td>
-                    <td>{{ $task->description }}</td>
-                    <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td class="hide-tablet">{{ $task->description }}</td>
+                    <td class="hide-tablet">{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
                     <td>
                         @if($task->deadline_date)
                             {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
@@ -87,6 +85,11 @@
                 </tr>
             @endforeach
             <tr class="summary-row">
+                <td></td>
+                <td></td>
+                <td>{{ $taskCount }} tasks</td>
+                <td class="hide-tablet"></td>
+                <td class="hide-tablet">{{ $startDateRange }}</td>
                 <td colspan="4">{{ $projectCount }} {{ $projectCount == 1 ? 'project' : 'projects' }}</td>
                 <td>{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
