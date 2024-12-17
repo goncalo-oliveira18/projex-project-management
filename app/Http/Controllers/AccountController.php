@@ -400,6 +400,10 @@ class AccountController extends Controller
     {     
         $user = Account::findOrFail($id);
 
+        if ($user->admin) {
+            return redirect()->back()->with('error', 'Cannot delete an administrator.');
+        }
+
         if ($user->email === 'unknown@example.com') {
             return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
         }
@@ -563,5 +567,16 @@ class AccountController extends Controller
         return redirect()->back();
     }
 
+    public function searchUsers(Request $request)
+    {
+        $query = $request->input('query');
+
+        $users = Account::where('name', 'LIKE', "%{$query}%")
+                    ->orWhere('email', 'LIKE', "%{$query}%")
+                    ->take(10)
+                    ->get();
+
+        return response()->json($users);
+    }
 
 }

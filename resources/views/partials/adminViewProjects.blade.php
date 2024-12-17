@@ -1,4 +1,4 @@
-<div id="projects-tab" class="tab-content.active">
+<div id="projects-tab" class="tab-content.active relative">
     <div class="search-header-bar header-bar">
         @include('partials.searchBar', [
             'formAction' => route('admin.projects'),
@@ -19,7 +19,7 @@
             <tr>
                 <th>No</th>
                 <th>Title</th>
-                <th>Description</th>
+                <th class="hide-tablet">Description</th>
                 <th>Actions</th>
             </tr>
             </thead>
@@ -28,7 +28,7 @@
                 <tr>
                     <td>{{ $projects->firstItem() + $key }}</td>
                     <td>{{ $project->name }}</td>
-                    <td>{{ Str::limit($project->description, 50) }}</td>
+                    <td class="hide-tablet">{{ Str::limit($project->description, 50) }}</td>
                     <td>
                         <form action="{{ route('project.show', $project->id) }}" method="GET" style="display:inline;">
                             <button type="submit" class="iconB">

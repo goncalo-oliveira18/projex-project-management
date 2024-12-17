@@ -61,6 +61,7 @@ Route::controller(AccountController::class)->group(function () {
     Route::post('/forgot-password', 'sendRecoverPasswordMail');
     Route::get('/reset-password/{token}', 'showResetPasswordForm')->name('password.reset');
     Route::post('/reset-password', 'resetPassword')->name('password.update');
+    Route::get('/search-users','searchUsers')->name('users.search');
 });
 
 //Routes that require authentication

@@ -312,6 +312,8 @@ body {
 
   .notification-item {
     padding-top: 1rem;
+    display: flex;
+    align-items: center;
   }
 
   .container-list-item p {
@@ -2343,7 +2345,21 @@ button[type="submit"].delete-account-button:hover {
 }
 
 .project-tasks-sortable-header {
-  width: 12rem;
+  width: 16rem;
+}
+
+.project-tasks-sortable-header:last-child {
+  width: 14rem;
+}
+
+.relative {
+  position: relative;
+}
+
+.relative .project-container div.pagination {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -1.5rem);
 }
 
 /* Dropdown Menu Styling */
@@ -2840,6 +2856,10 @@ table tr:nth-child(even) {
   background-color: var(--accent-primary);
 }
 
+#users_table {
+  min-width: 40rem;
+}
+
 #users_table th:last-child {
   width: 38rem;
 }
@@ -3035,4 +3055,29 @@ button[type="submit"].iconB:hover > i {
 
 .search-bar-container {
   position: relative;
+}
+
+.suggestions-box {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  width: calc(100% - 2px);
+  z-index: 10;
+}
+
+.suggestion-item {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+}
+
+.no-results {
+  padding: 8px 10px;
+  color: #888;
 }

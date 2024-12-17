@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Project Members')
 @section('content')
+<script src="{{ asset('js/invite.js') }}" defer></script>
     @if ($isCoordinator)
         <script src="{{ asset('js/utils.js') }}" defer></script>
         <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
@@ -15,7 +16,8 @@
                     <form method="POST" action="{{ route('invitation.invite', ['project'=> $project->id ]) }}" id="invite-user-form">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <label for="username/email">Invite User</label>
-                        <input type="text" id="username/email" name="username/email" placeholder="Enter Username or E-mail" required>
+                        <input type="text" id="username-email" name="username-email" placeholder="Enter Username or E-mail" required>
+                        <div id="suggestions" class="suggestions-box"></div>
                         <button type="submit">Send Invitation</button>
                     </form>
                 </div>
