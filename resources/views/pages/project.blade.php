@@ -5,6 +5,7 @@
 <script src="{{ asset('js/modal.js') }}" defer></script>
 <script src="{{ asset('js/taskSearch.js') }}" defer></script>
 <script src="{{ asset('js/task.js') }}" defer></script>
+<script src="{{ asset('js/taskManagement.js') }}" defer></script>
 @if ($isCoordinator)
     <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
 @endif
@@ -101,7 +102,7 @@
             <!-- Productivity Section -->
             <div class="members-section">
                 <h3>Productivity</h3>
-               
+                @include('partials.productivityComponent', compact('projectEvents', 'project'))
             </div>
         @endif
     @endforeach
@@ -121,7 +122,7 @@
             <!-- Analytics Section -->
             <div class="members-section">
                 <h3>Analytics</h3>
-               
+                @include('partials.analyticsComponent', compact('projectEvents', 'project'))
             </div>
         @endif
 
@@ -129,7 +130,7 @@
             <!-- Productivity Section -->
             <div class="members-section">
                 <h3>Productivity</h3>
-               
+                @include('partials.productivityComponent', ['assignedTasks' => $assignedTasks])
             </div>
         @endif
     @endforeach

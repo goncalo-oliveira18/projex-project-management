@@ -208,8 +208,23 @@ class ProjectController extends Controller
         });
 
         $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
-
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers, 'association' => $association, 'projectEvents' => $projectEvents,]);
+        $assignedTasks = $user->tasks()->get()->filter(function ($task) use ($project) {
+            return is_null($task->finish_date) && $task->getProject()->id === $project->id;
+        });
+        $assignedTasks = $assignedTasks->values();
+        $taskCount = $assignedTasks->count();
+        $startDates = $assignedTasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
+        $deadlineDates = $assignedTasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
+        $priorities = $assignedTasks->pluck('priority')->map(function ($priority) {
+            return $priority->value;
+        })->toArray();
+        $priorityCounts = array_merge(
+            ['High' => 0, 'Medium' => 0, 'Low' => 0],
+            array_count_values($priorities)
+        );
+        $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
+        $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers, 'association' => $association, 'projectEvents' => $projectEvents, 'assignedTasks' => $assignedTasks, 'taskCount' => $taskCount, 'startDateRange' => $startDateRange, 'deadlineRange' => $deadlineRange, 'priorityCounts' => $priorityCounts]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)

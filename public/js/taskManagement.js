@@ -1,153 +1,224 @@
-const normalizeDeadline = (deadline, minDeadline, maxDeadline) => {
-    if (!deadline) return 1; // Null deadlines are treated as the latest possible deadline
-    return (deadline.getTime() - minDeadline.getTime()) / (maxDeadline.getTime() - minDeadline.getTime());
-}
-const generateSuggestions = (tasks) => {
-    // Generate suggestions based on the established order
-    let suggestions = `<strong>Top Recommendations:</strong><ul>`;
-
-    if (tasks.length > 0) {
-        const topTask = tasks[0]; // The highest-priority task based on the current order
-        suggestions += `<li><strong>Start with:</strong> ${topTask.name}. ${
-            topTask.priority === 3
-                ? 'This is a high-priority task.'
-                : topTask.deadline
-                    ? `It has a deadline of  ${formatDate(topTask.deadline)}.`
-                    : 'It is an important task based on your preferences.'
-        }</li>`;
-    }
-
-    if (tasks.length > 1) {
-        const nextTasks = tasks.slice(1, 4); // Next 3 tasks to follow
-        if (nextTasks.length) {
-            suggestions += `<li><strong>Next tasks to focus on:</strong> ${nextTasks.map(task => task.name).join(', ')}.</li>`;
-        }
-    }
-
-    // Check for overdue tasks
-    const overdueTasks = tasks.filter(task => task.deadline && new Date(task.deadline) < new Date());
-    if (overdueTasks.length > 0) {
-        suggestions += `<li><strong>Attention:</strong> ${overdueTasks.map(task => task.name).join(', ')} are overdue. Address them immediately!</li>`;
-    }
-
-    // Check for tasks with high priority further down the list
-    const highPriorityLater = tasks.slice(3).filter(task => task.priority === 3);
-    if (highPriorityLater.length > 0) {
-        suggestions += `<li><strong>Plan ahead:</strong> These high-priority tasks are coming up: ${highPriorityLater.map(task => task.name).join(', ')}. Prepare to handle them soon.</li>`;
-    }
-
-    if (tasks.length === 0) {
-        suggestions += `<li>No specific recommendations. There are no tasks available.</li>`;
-    }
-
-    suggestions += `</ul>`;
-    return suggestions;
-};
 document.addEventListener('DOMContentLoaded', () => {
-    const slider = document.getElementById('priority-slider');
-    const tableBody = document.querySelector('#tasks-prioritization-table tbody');
-    let saveTimeout;
+    const tableBody = document.querySelector('#project-tasks-table tbody');
+    const deadlineHeader = document.querySelector('[data-sort-key="deadline"]');
+    const priorityHeader = document.querySelector('[data-sort-key="priority"]');
 
-    // Fetch the task data from the table rows
-    const tasks = Array.from(tableBody.querySelectorAll('tr'))
-        .filter(row => !row.classList.contains('summary-row'))
-        .map(row => {
-            const deadlineText = row.children[4].textContent.trim();
-            const priorityText = row.children[5].textContent.trim();
-            const priorityMap = {
-                'High': 3,
-                'Medium': 2,
-                'Low': 1
-            };
-            return {
-                id: row.dataset.taskId,
-                name: row.children[1].textContent.trim(),
-                description: row.children[2].textContent.trim(),
-                startDate: new Date(row.children[3].textContent.trim()),
-                deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
-                priority: priorityMap[priorityText] || 0 // Default to 0 if not found
-            };
-        });
 
-    // Generate and update suggestions
-    const suggestionsContent = document.getElementById('suggestions-content');
-    suggestionsContent.innerHTML = generateSuggestions(tasks);
+    // Extract tasks from table rows
+    const extractTasks = () => {
+        const tasks = Array.from(tableBody.querySelectorAll('tr'))
+            .filter(row => !row.classList.contains('summary-row'))
+            .map(row => {
+                const deadlineText = row.children[5].textContent.trim();
+                const priorityText = row.children[6].textContent.trim();
+                const priorityMap = {
+                    'High': 3,
+                    'Medium': 2,
+                    'Low': 1
+                };
+                return {
+                    id: row.dataset.taskId,
+                    projectName: row.children[1].textContent.trim(),
+                    name: row.children[2].textContent.trim(),
+                    description: row.children[3].textContent.trim(),
+                    startDate: new Date(row.children[4].textContent.trim()),
+                    deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
+                    priority: priorityMap[priorityText] || 0 // Default to 0 if not found
+                };
+                
+            });
+        return tasks;
 
-    slider.addEventListener('input', () => {
-        clearTimeout(saveTimeout);
-        const sliderValue = slider.value;
+    };
 
-        const deadlines = tasks.map(task => task.deadline).filter(Boolean); // Exclude nulls
-        const minDeadline = deadlines.length ? new Date(Math.min(...deadlines.map(d => d.getTime()))) : new Date();
-        const maxDeadline = deadlines.length ? new Date(Math.max(...deadlines.map(d => d.getTime()))) : new Date();
-
-        // Sort tasks based on slider value
-        const sortedTasks = [...tasks].sort((a, b) => {
-            const weightPriority = sliderValue / 100; // Convert slider value to weight (0.0 - 1.0)
-            const weightDeadline = 1 - weightPriority;
-
-            // Normalize deadlines
-            const normalizedDeadlineA = normalizeDeadline(a.deadline, minDeadline, maxDeadline);
-            const normalizedDeadlineB = normalizeDeadline(b.deadline, minDeadline, maxDeadline);
-
-            const scoreA = (weightDeadline * (1 - normalizedDeadlineA)) + (weightPriority * a.priority);
-            const scoreB = (weightDeadline * (1 - normalizedDeadlineB)) + (weightPriority * b.priority);
-
-            // Sort by combined score (higher score first)
-            return scoreB - scoreA;
-        });
-
-        // Extract the summary row HTML
+    const renderTasks = (tasks) => {
         const summaryRow = tableBody.querySelector('.summary-row');
         const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
-        const projectId = slider.dataset.projectId;
 
-        // Rebuild the table rows based on the sorted order
-        const taskRowsHTML = sortedTasks.map((task, index) => `
-              <tr class="task-prioritization-item" data-task-id="${task.id}">
+        const taskRowsHTML = tasks.map((task, index) => `
+            <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>${index + 1}</td>
+                <td>${task.projectName}</td>
                 <td>
-                            <a href="/project/${projectId}/task/${task.id}" class="task-link">
-                ${task.name}
-            </a>
+                    <a href="/project/${task.projectId}/task/${task.id}" class="project-task-link">
+                        ${task.name}
+                    </a>
                 </td>
-                <td>${task.description}</td>
-                <td>${formatDate(task.startDate)}</td>
+                <td class="hide-tablet">${task.description}</td>
+                <td class="hide-tablet">${formatDate(task.startDate)}</td>
                 <td>${task.deadline ? formatDate(task.deadline) : 'N/A'}</td>
                 <td>
-                    ${task.priority === 3 ? ' <i class="fa-solid fa-flag priority-high"></i>  High'
-                    : task.priority === 2 ? ' <i class="fa-solid fa-flag priority-medium"></i> Medium'
-                    : ' <i class="fa-solid fa-flag priority-low"></i> Low'}
+                    ${task.priority === 3 ? '<i class="fa-solid fa-flag priority-high"></i> High' :
+            task.priority === 2 ? '<i class="fa-solid fa-flag priority-medium"></i> Medium' :
+                '<i class="fa-solid fa-flag priority-low"></i> Low'}
                 </td>
             </tr>
         `).join('');
 
-        // Update the table body: add task rows and reappend the summary row
         tableBody.innerHTML = taskRowsHTML + summaryHTML;
+    };
 
-        // Generate and update suggestions
-        suggestionsContent.innerHTML = generateSuggestions(sortedTasks);
+    const sortTasks = (tasks, sortCriteria) => {
+        return [...tasks].sort((a, b) => {
+            for (const { key, order } of sortCriteria) {
+                let comparison = 0;
 
-        // Delay saving the value of the slider by 1 second after the last input
-        saveTimeout = setTimeout(() => {
-            const sliderValue = slider.value;
+                if (key === 'deadline') {
+                    const aHasDeadline = !!a.deadline;
+                    const bHasDeadline = !!b.deadline;
 
-            fetch(`/project/${projectId}/update-slider-value`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({
-                    weight: sliderValue
-                })
-            })
-                .then(response => {
-                    if (!response.ok) {
-                        console.error('Failed to save slider value');
+                    if (!aHasDeadline && bHasDeadline) return 1; // No deadline goes to the bottom
+                    if (aHasDeadline && !bHasDeadline) return -1; // No deadline goes to the bottom
+                    if (aHasDeadline && bHasDeadline) {
+                        comparison = a.deadline - b.deadline; // Compare deadlines
                     }
-                })
-                .catch(err => console.error('Error saving slider value:', err));
-        }, 1000);
+                } else if (key === 'priority') {
+                    comparison = -a.priority + b.priority; // Compare priorities
+                }
+
+                if (comparison !== 0) return order === 'asc' ? comparison : -comparison;
+            }
+            return 0;
+        });
+    };
+
+    const sortCriteria = [];
+
+    const handleSort = (key, order) => {
+        const existingCriterionIndex = sortCriteria.findIndex(c => c.key === key);
+
+        if (existingCriterionIndex >= 0) {
+            // If the same key is clicked, toggle the order (asc/desc)
+            const existingCriterion = sortCriteria[existingCriterionIndex];
+            existingCriterion.order = existingCriterion.order === 'asc' ? 'desc' : 'asc';
+        } else {
+            // If it's a new sorting criterion, add it with the given order
+            if (order && order !== 'remove') {
+                sortCriteria.push({ key, order });
+            }
+        }
+
+        // Extract tasks, sort them, and render
+        const tasks = extractTasks();
+        const sortedTasks = sortTasks(tasks, sortCriteria);
+        renderTasks(sortedTasks);
+
+        // Update the UI indicators
+        updateDropdownIndicators();
+    };
+
+    const removeSortCriterion = (key) => {
+        // Remove the sorting criterion for the given key
+        const indexToRemove = sortCriteria.findIndex(c => c.key === key);
+        if (indexToRemove >= 0) {
+            sortCriteria.splice(indexToRemove, 1);
+        }
+
+        // Extract tasks, sort them, and render
+        const tasks = extractTasks();
+        const sortedTasks = sortTasks(tasks, sortCriteria);
+        renderTasks(sortedTasks);
+
+        // Update the UI indicators
+        updateDropdownIndicators();
+    };
+
+    const updateDropdownIndicators = () => {
+        const headers = document.querySelectorAll('.project-tasks-sortable-header');
+        headers.forEach(header => {
+            const key = header.dataset.sortKey;
+            const criterion = sortCriteria.find(c => c.key === key);
+            // Remove existing indicators
+            const existingIndicator = header.querySelector('.tasks-sort-icon');
+            if (existingIndicator) existingIndicator.remove();
+            if (criterion) {
+                // Create the icon for ascending or descending
+                const icon = document.createElement('i');
+                icon.classList.add('tasks-sort-icon', 'fa-solid');
+                if (criterion.order === 'asc') {
+                    icon.classList.add('fa-arrow-up-wide-short');
+                } else if (criterion.order === 'desc') {
+                    icon.classList.add('fa-arrow-down-short-wide');
+                }
+
+                // If there are multiple sorting criteria, add position indicator inside the icon
+                if (sortCriteria.length > 1) {
+                    const position = document.createElement('span');
+                    position.classList.add('sort-position');
+                    position.textContent = ` ${sortCriteria.indexOf(criterion) + 1}`; // Position number
+                    icon.appendChild(position);  // Append the position inside the icon
+                }
+
+                // Append the icon to the header
+                header.appendChild(icon);
+            }
+        });
+    };
+    const checkIfAllTasksHaveSamePriority = (tasks) => {
+        const priorities = tasks.map(task => task.priority);
+        return new Set(priorities).size === 1; // All priorities are the same
+    };
+
+    const checkIfAllTasksHaveSameDeadline = (tasks) => {
+        const deadlines = tasks.map(task => task.deadline ? task.deadline.toISOString() : 'N/A');
+        return new Set(deadlines).size === 1; // All deadlines are the same
+    };
+
+    const updateSortButtonsVisibility = () => {
+        const tasks = extractTasks();
+
+        if (checkIfAllTasksHaveSamePriority(tasks)) {
+            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
+        } else {
+            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+        }
+
+        if (checkIfAllTasksHaveSameDeadline(tasks)) {
+            deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
+        } else {
+            deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+        }
+    };
+
+    // Call this function to initialize and check if buttons should be hidden
+    updateSortButtonsVisibility();
+
+    document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
+        const dropdownButton = header.querySelector('.tasks-dropdown-button');
+        const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
+        const options = dropdownMenu.querySelectorAll('li');
+
+        dropdownButton.addEventListener('click', () => {
+            dropdownMenu.style.display = dropdownMenu.style.display === 'none' ? 'block' : 'none';
+        });
+        options.forEach(option => {
+            const order = option.dataset.sortOrder;
+            const removeSelection = option.querySelector('.tasks-remove-selection');
+
+            option.addEventListener('click', () => {
+                // Remove "remove selection" cross from all options
+                options.forEach(opt => {
+                    const otherRemoveSelection = opt.querySelector('.tasks-remove-selection');
+                    if (otherRemoveSelection) {
+                        otherRemoveSelection.style.display = 'none';
+                    }
+                });
+
+                // Handle sorting and display cross for the current selection
+                handleSort(header.dataset.sortKey, order);
+                dropdownMenu.style.display = 'none';
+                if (removeSelection) {
+                    removeSelection.style.display = 'inline';
+                }
+            });
+
+            // Handle "remove selection" click
+            removeSelection.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent triggering the option click
+                removeSortCriterion(header.dataset.sortKey); // Remove sorting criterion
+                dropdownMenu.style.display = 'none';
+                removeSelection.style.display = 'none';
+            });
+        });
     });
 });

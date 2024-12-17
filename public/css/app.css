@@ -3083,7 +3083,7 @@ button[type="submit"].iconB:hover > i {
 }
 
 #right-side-bar a {
-  font-size: 11px;
+  font-size: 8px;
   margin-bottom: 10px;
   border-bottom: 1px solid #ddd;
   padding-bottom: 5px;
@@ -3257,3 +3257,72 @@ button[type="submit"].iconB:hover > i {
   text-align: left;
   padding-left: 30px; /* Empurra a data para alinhar com o texto */
 }
+
+/* Container principal */
+.sidebar-tasks {
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-left: 1px solid #ddd;
+  overflow-y: auto;
+  max-height: 100vh;
+  font-size: 0.85rem;
+}
+
+/* Mensagem quando não há tarefas */
+.no-tasks {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* Tabela compacta */
+.sidebar-tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sidebar-tasks-table th,
+.sidebar-tasks-table td {
+  padding: 6px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.sidebar-tasks-table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+.sidebar-task-item:hover {
+  background-color: #f5f5f5;
+}
+
+.sidebar-task-link {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.sidebar-task-link:hover {
+  text-decoration: underline;
+}
+
+/* Prioridade */
+.sidebar-priority-high {
+  color: #dc3545; /* Vermelho */
+}
+
+.sidebar-priority-medium {
+  color: #ffc107; /* Amarelo */
+}
+
+.sidebar-priority-low {
+  color: #28a745; /* Verde */
+}
+
+/* Linha de resumo */
+.sidebar-summary-row {
+  font-weight: bold;
+  background-color: #f0f0f0;
+}
+
