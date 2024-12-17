@@ -1,4 +1,4 @@
-<div id="users-tab" class="tab-content.active">
+<div id="users-tab" class="tab-content.active relative">
 
     <div class="search-header-bar header-bar search-admin">
         @include('partials.searchBar', [

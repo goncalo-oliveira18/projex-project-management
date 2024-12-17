@@ -1,5 +1,5 @@
 <script src="{{ asset('js/taskManagement.js') }}" defer></script>
-<div>
+<div class="relative">
     <div class="project-container">
         <section class="project-tasks-management">
             @if(empty($taskTables))

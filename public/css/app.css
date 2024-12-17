@@ -312,6 +312,8 @@ body {
 
   .notification-item {
     padding-top: 1rem;
+    display: flex;
+    align-items: center;
   }
 
   .container-list-item p {
@@ -2348,6 +2350,16 @@ button[type="submit"].delete-account-button:hover {
 
 .project-tasks-sortable-header:last-child {
   width: 14rem;
+}
+
+.relative {
+  position: relative;
+}
+
+.relative .project-container div.pagination {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -1.5rem);
 }
 
 /* Dropdown Menu Styling */
