@@ -3,7 +3,7 @@
 @section('content')
 @if ($isCoordinator )
     <script src="{{ asset('js/utils.js') }}" defer></script>
-    <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
+    <script src="{{ asset('js/projectSettingsCoordinator.js') }}" defer></script>
 @endif
 
 <section id="settings">
@@ -96,7 +96,7 @@
 
         <div id="permissions-settings">
             <p>
-                <strong>Project´s Members Permissions:</strong>
+                <strong>Project Members Permissions:</strong>
                 @if($isCoordinator)
                     <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
                         <i class="fa fa-pencil"></i>

@@ -73,7 +73,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/account/update/{id?}', 'update')->where('id', '[0-9]+')->name('account.update');
         Route::put('/account/updatePassword/{id?}', 'updatePassword')->where('id', '[0-9]+')->name('account.update.password');
         Route::delete('/admin/users/{id}/delete', 'delete')->name('account.delete');
-        Route::get('/account/taskManagement', 'showTaskManagementPage')->name('account.taskManagement');
+        Route::get('/account/taskHub', 'showTaskHubPage')->name('account.taskHub');
     });
 
     // Invitations

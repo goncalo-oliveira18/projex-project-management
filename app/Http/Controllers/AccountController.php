@@ -512,18 +512,29 @@ class AccountController extends Controller
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 
-    public function showTaskManagementPage(Request $request){
-        if(Auth::check()) {
+    public function showTaskHubPage(Request $request)
+    {
+        if (Auth::check()) {
             $account = Auth::user();
-            $assignedTasks = $account->tasks()->get()->filter(function ($task) {
-                return is_null($task->finish_date);
-            });
 
-            // Compute summary data
-            $taskCount = $assignedTasks->count();
-            $startDates = $assignedTasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
-            $deadlineDates = $assignedTasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
-            $priorities = $assignedTasks->pluck('priority')->map(function ($priority) {
+            // Get all assigned tasks where finish_date is null
+            $assignedTasksAll = $account->tasks()
+                ->whereNull('finish_date')
+                ->whereHas('taskTable', function ($query) {
+                    $query->where('position', '!=', 0);
+                })
+                ->get();
+
+            // Compute summary data based on all tasks (not just the current page)
+            $projects = $assignedTasksAll->map(function($task) {
+                return $task->getProject();
+            })->unique('id');  // Get distinct projects
+
+            $projectCount = $projects->count();  // Count distinct projects
+
+            $startDates = $assignedTasksAll->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
+            $deadlineDates = $assignedTasksAll->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
+            $priorities = $assignedTasksAll->pluck('priority')->map(function ($priority) {
                 return $priority->value;
             })->toArray();
             $priorityCounts = array_merge(
@@ -532,9 +543,19 @@ class AccountController extends Controller
             );
             $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
             $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
-            $assignedTasks = $assignedTasks->values();
-            return view('pages.taskManagement', compact( 'assignedTasks', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
+
+            $assignedTasksPaginated = $account->tasks()
+                ->whereNull('finish_date')
+                ->whereHas('taskTable', function ($query) {
+                    $query->where('position', '!=', 0);
+                })
+                ->orderBy('start_date', 'desc') // Order by start_date descending
+                ->paginate(10);
+
+
+            return view('pages.taskHub', compact('assignedTasksPaginated', 'projectCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
         }
+
         session()->flash('message', [
             'type' => 'error',
             'text' => 'Unauthorized action.',

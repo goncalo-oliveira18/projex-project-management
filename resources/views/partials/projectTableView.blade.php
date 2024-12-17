@@ -55,38 +55,50 @@
             </thead>
             <tbody>
             @php $globalIndex = 1; @endphp
-            @foreach($taskTables as $taskTable)
-                @foreach($taskTable->tasks as $task)
-                    <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
-                        <td>{{ $globalIndex++ }}</td>
-                        <td></td>
-                        <td>
-                            <a href="#" class="project-task-link" data-id="{{ $task->id }}">
-                                {{ $task->name }}
-                            </a>
-                        </td>
-                        <td>{{ $task->description }}</td>
-                        <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
-                        <td>
-                            @if($task->deadline_date)
-                                {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
-                            @else
-                                N/A
-                            @endif
-                        </td>
-                        <td>
-                            @if($task->priority->value === 'High')
-                                <i class="fa-solid fa-flag priority-high"></i> High
-                            @elseif($task->priority->value === 'Medium')
-                                <i class="fa-solid fa-flag priority-medium"></i> Medium
-                            @elseif($task->priority->value === 'Low')
-                                <i class="fa-solid fa-flag priority-low"></i> Low
-                            @endif
-                        </td>
-                    </tr>
-                @endforeach
+            @foreach($tasksPaginated as $task)
+                <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
+                    <td>{{ $tasksPaginated->perPage() * ($tasksPaginated->currentPage() - 1) + $globalIndex }}</td>
+                    <td></td>
+                    <td>
+                        <a href="#" class="task-link" data-id="{{ $task->id }}">
+                            {{ $task->name }}
+                        </a>
+                    </td>
+                    <td>{{ $task->description }}</td>
+                    <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td>
+                        @if($task->deadline_date)
+                            {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
+                        @else
+                            N/A
+                        @endif
+                    </td>
+                    <td>
+                        @if($task->priority->value === 'High')
+                            <i class="fa-solid fa-flag priority-high"></i> High
+                        @elseif($task->priority->value === 'Medium')
+                            <i class="fa-solid fa-flag priority-medium"></i> Medium
+                        @elseif($task->priority->value === 'Low')
+                            <i class="fa-solid fa-flag priority-low"></i> Low
+                        @endif
+                    </td>
+                </tr>
+                @php $globalIndex++; @endphp
             @endforeach
+            <tr class="summary-row">
+                <td colspan="4"></td>
+                <td>{{ $startDateRange }}</td>
+                <td>{{ $deadlineRange }}</td>
+                <td>
+                    <i class="fa-solid fa-flag priority-high"></i> {{ $priorityCounts['High'] }}
+                    <i class="fa-solid fa-flag priority-medium"></i> {{ $priorityCounts['Medium'] }}
+                    <i class="fa-solid fa-flag priority-low"></i> {{ $priorityCounts['Low'] }}
+                </td>
+            </tr>
             </tbody>
         </table>
+        <div id="pag_tasks" class="pagination">
+            {{ $tasksPaginated->links() }}
+        </div>
     @endif
 </section>

@@ -67,7 +67,6 @@ class TaskController extends Controller
                 ? $comment->getAccount->accountImage->image
                 : '/assets/account/defaultUser.png';
         });
-        $project = $task->taskTable->getProject;
         $projectEvents = $task->projectEvents()->get()->map(function($projectEvent) {
             return [
                 'account_in_description' => $projectEvent->accountInDescription(),
@@ -83,6 +82,7 @@ class TaskController extends Controller
             'comments' => $comments,
             'project_events' => $projectEvents,
             'project_id' => $task->getProject()->id,
+            'is_deleted' => $task->taskTable->position === 0,
         ]);
     }
 
@@ -186,26 +186,26 @@ class TaskController extends Controller
      */
     public function delete($id)
     {
-        DB::transaction(function () use ($id) {
-            try {
-                $task = Task::findOrFail($id);
-            } catch (\Exception $e) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'The requested task could not be found.',
-                ]);
-                return redirect()->back();
-            }
-            try {
-                $this->authorize('delete', $task);
-            }
-            catch (\Exception $e) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Unauthorized action.',
-                ]);
-                return redirect()->back();
-            }
+        try {
+            $task = Task::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested task could not be found.',
+            ]);
+            return redirect()->back();
+        }
+        try {
+            $this->authorize('delete', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        DB::transaction(function () use ($task) {
             $oldTaskTableId = $task->task_table;
             $oldPosition = $task->position;
             $deletedTasksTable = TaskTable::where('project', $task->taskTable->project)
@@ -368,16 +368,11 @@ class TaskController extends Controller
             DB::transaction(function () use ($validatedData, $taskTable) {
                 // Determine the new position within a serialized transaction
                 $pos = $taskTable->tasks()->max('position') + 1;
-
                 $task = new Task();
+                $task->fill($validatedData);
                 $task->task_table = $taskTable->id;
-                $task->name = $validatedData['name'];
-                $task->description = $validatedData['description'];
-                $task->deadline_date = $validatedData['deadline_date'];
-                $task->priority = $validatedData['priority'];
                 $task->position = $pos;
                 $task->save();
-
                 // Create a corresponding project event
                 ProjectEvent::create([
                     'account' => Auth::user()->id,
@@ -390,7 +385,6 @@ class TaskController extends Controller
                 'type' => 'success',
                 'text' => 'Task created successfully.',
             ]);
-
             return response()->json(['success' => true, 'message' => 'Task created successfully.']);
         } catch (\Exception $e) {
             if (request()->expectsJson()) {

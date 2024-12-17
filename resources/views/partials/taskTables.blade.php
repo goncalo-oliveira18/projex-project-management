@@ -4,13 +4,15 @@
         @forelse ($taskTables as $taskTable)
             <div class="taskTable">
                 <h4>{{ $taskTable->name }}</h4>
-                <form action="/taskTables/{{ $taskTable->id }}" method="POST" class="remove-task-table confirmation">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                    @method('DELETE')
-                    <button type="submit" class="icon-button confirm-action">
-                        <i class="fa fa-trash"></i>
-                    </button>
-                </form>
+                @if($isCoordinator)
+                    <form action="/taskTables/{{ $taskTable->id }}" method="POST" class="remove-task-table confirmation">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @method('DELETE')
+                        <button type="submit" class="icon-button confirm-action">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                @endif
                 <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
                     @forelse ($taskTable->tasks as $task)
                         <li class="task {{ $task->finish_date ? 'completed' : '' }}">
@@ -40,7 +42,7 @@
                         </li>
                     @endforelse
                 </ol>
-                @if($isCoordinator || $project->create_task_permission)
+                @if($isCoordinator || ($project->create_task_permission && $isMember))
                     <div class="add-task tooltip left" data-text="Create a new task">
                         <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
                     </div>
@@ -51,13 +53,13 @@
     </div>
     @if($taskTables->isEmpty())
         <p>No task tables available for this project.</p>
-        @if($isCoordinator || $project->create_tasktable_permission)
+        @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
                 <a id="create-first-task-table" class="create-task-table">Create task table</a>
             </div>
         @endif
     @else
-        @if($isCoordinator || $project->create_tasktable_permission)
+        @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
                 <a id="create-task-table" class="create-task-table">+</a>
             </div>
@@ -66,7 +68,7 @@
 
 
 
-    @if($isCoordinator || $project->create_task_permission)
+    @if($isCoordinator || ($project->create_task_permission && $isMember))
         <!-- Create Task Modal -->
         <div id="createModal" class="modal">
             <div class="modal-content">
@@ -118,7 +120,7 @@
     @endif
 
 
-    @if($isCoordinator || $project->create_tasktable_permission)
+    @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
         <!-- Create Task Table Modal -->
         <div id="createTaskTableModal" class="modal">
             <div class="modal-content">

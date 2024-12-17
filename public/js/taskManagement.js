@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
                 
             });
-        console.log('Extracted Tasks:', tasks);
         return tasks;
 
     };
@@ -45,8 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${task.name}
                     </a>
                 </td>
-                <td>${task.description}</td>
-                <td>${formatDate(task.startDate)}</td>
+                <td class="hide-tablet">${task.description}</td>
+                <td class="hide-tablet">${formatDate(task.startDate)}</td>
                 <td>${task.deadline ? formatDate(task.deadline) : 'N/A'}</td>
                 <td>
                     ${task.priority === 3 ? '<i class="fa-solid fa-flag priority-high"></i> High' :
@@ -186,25 +185,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
         const dropdownButton = header.querySelector('.tasks-dropdown-button');
-        console.log('Dropdown Button:', dropdownButton);
         const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
-        const closeButton = dropdownMenu.querySelector('.tasks-close-button');
         const options = dropdownMenu.querySelectorAll('li');
 
         dropdownButton.addEventListener('click', () => {
             dropdownMenu.style.display = dropdownMenu.style.display === 'none' ? 'block' : 'none';
         });
-
-        closeButton.addEventListener('click', () => {
-            dropdownMenu.style.display = 'none';
-        });
-
         options.forEach(option => {
             const order = option.dataset.sortOrder;
             const removeSelection = option.querySelector('.tasks-remove-selection');
 
             option.addEventListener('click', () => {
-                console.log('Sort option clicked:', option); 
                 // Remove "remove selection" cross from all options
                 options.forEach(opt => {
                     const otherRemoveSelection = opt.querySelector('.tasks-remove-selection');
