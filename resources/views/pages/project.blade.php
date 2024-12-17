@@ -93,7 +93,7 @@
             <!-- Analytics Section -->
             <div class="members-section">
                 <h3>Analytics</h3>
-               
+                @include('partials.analyticsComponent', compact('projectEvents', 'project'))
             </div>
         @endif
 

@@ -206,7 +206,10 @@ class ProjectController extends Controller
                 'productivity_component' => $member->pivot->productivity_component,
             ];
         });
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers, 'association' => $association,]);
+
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+
+        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers, 'association' => $association, 'projectEvents' => $projectEvents,]);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)

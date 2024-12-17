@@ -9,7 +9,7 @@
             @endforeach
         </div>
         @if($isMember)
-            <div class="forum-form">
+            <div class="forum-form-component">
                 <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
                     @csrf
                     <textarea name="messageContent" id="messageContent" rows="4" placeholder="Message..." required></textarea>
