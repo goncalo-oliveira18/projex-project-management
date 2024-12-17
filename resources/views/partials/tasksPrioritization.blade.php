@@ -16,8 +16,7 @@
                         <span class="tasks-sort-icon"></span>
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
-                            <button class="tasks-close-button">×</button>
-                            <ul>
+                            <ul class="dropdown-content">
                                 <li data-sort-order="asc">
                                     Sort Ascending
                                     <span class="tasks-remove-selection" style="display: none;">×</span>
@@ -36,8 +35,7 @@
                         <span class="tasks-sort-icon"></span>
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
-                            <button class="tasks-close-button">×</button>
-                            <ul>
+                            <ul class="dropdown-content">
                                 <li data-sort-order="asc">
                                     Sort Ascending
                                     <span class="tasks-remove-selection" style="display: none;">×</span>

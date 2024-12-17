@@ -188,17 +188,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const dropdownButton = header.querySelector('.tasks-dropdown-button');
         console.log('Dropdown Button:', dropdownButton);
         const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
-        const closeButton = dropdownMenu.querySelector('.tasks-close-button');
         const options = dropdownMenu.querySelectorAll('li');
 
         dropdownButton.addEventListener('click', () => {
             dropdownMenu.style.display = dropdownMenu.style.display === 'none' ? 'block' : 'none';
         });
-
-        closeButton.addEventListener('click', () => {
-            dropdownMenu.style.display = 'none';
-        });
-
         options.forEach(option => {
             const order = option.dataset.sortOrder;
             const removeSelection = option.querySelector('.tasks-remove-selection');

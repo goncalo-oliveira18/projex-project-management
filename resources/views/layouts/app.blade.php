@@ -136,7 +136,7 @@
                                 </a>
                             @endif
                                 <ul class="dropdown-content">
-                                    <li>{{ Auth::user()->username }}</li>
+                                    <li class="username">{{ Auth::user()->username }}</li>
                                     <li><a href="{{ route('account.taskManagement') }}"><i class="fas fa-list-check"></i> Task Hub</a></li>
                                     @if (Auth::user()->admin)
                                         <li><a href="{{ route('admin.accounts') }}"><i class="fas fa-screwdriver-wrench"></i> Admin</a></li>
