@@ -105,7 +105,7 @@
         <form method="POST" action="{{ route('account.delete', $account->id) }}" class="delete">
             {{ csrf_field() }}
             {{ method_field('DELETE') }}
-            <button type="submit" class="delete-account-button confirm-action">Dele te Account </button>
+            <button type="submit" class="delete-account-button confirm-action">Delete Account </button>
         </form>
     @endif
 </div>

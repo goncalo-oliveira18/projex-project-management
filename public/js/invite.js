@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const inputField = document.getElementById('username-email');
     const suggestionsBox = document.getElementById('suggestions');
 
+    if (!inputField || !suggestionsBox) return;
+    
     inputField.addEventListener('input', function () {
         const query = inputField.value.trim().toLowerCase(); // Converte a consulta para minúsculas
 
