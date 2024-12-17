@@ -520,6 +520,9 @@ class AccountController extends Controller
             // Get all assigned tasks where finish_date is null
             $assignedTasksAll = $account->tasks()
                 ->whereNull('finish_date')
+                ->whereHas('taskTable', function ($query) {
+                    $query->where('position', '!=', 0);
+                })
                 ->get();
 
             // Compute summary data based on all tasks (not just the current page)
@@ -543,7 +546,12 @@ class AccountController extends Controller
 
             $assignedTasksPaginated = $account->tasks()
                 ->whereNull('finish_date')
-                ->paginate(10);  // Paginate tasks for the current page
+                ->whereHas('taskTable', function ($query) {
+                    $query->where('position', '!=', 0);
+                })
+                ->orderBy('start_date', 'desc') // Order by start_date descending
+                ->paginate(10);
+
 
             return view('pages.taskHub', compact('assignedTasksPaginated', 'projectCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
         }

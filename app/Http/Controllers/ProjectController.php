@@ -233,10 +233,11 @@ class ProjectController extends Controller
 
             // Retrieve all the tasks for the project through the task tables
             $tasksPaginated = Task::whereHas('taskTable', function ($query) use ($project) {
-                $query->where('name', '!=', 'Deleted tasks')
+                $query->where('position', '!=', '0')
                     ->where('project', $project->id);
             })
                 ->whereNull('finish_date') // Filter tasks with no finish date
+                ->orderBy('start_date', 'desc') // Order by start_date descending
                 ->paginate(10); // Paginate results (10 per page)
 
             // Retrieve all the tasks for the project through the task tables
