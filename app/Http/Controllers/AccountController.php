@@ -542,4 +542,16 @@ class AccountController extends Controller
         return redirect()->back();
     }
 
+    public function searchUsers(Request $request)
+    {
+        $query = $request->input('query');
+
+        $users = Account::where('name', 'LIKE', "%{$query}%")
+                    ->orWhere('email', 'LIKE', "%{$query}%")
+                    ->take(10)
+                    ->get();
+
+        return response()->json($users);
+    }
+
 }

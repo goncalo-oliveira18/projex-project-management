@@ -3046,3 +3046,28 @@ button[type="submit"].iconB:hover > i {
 .search-bar-container {
   position: relative;
 }
+
+.suggestions-box {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  width: calc(100% - 2px);
+  z-index: 10;
+}
+
+.suggestion-item {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+}
+
+.no-results {
+  padding: 8px 10px;
+  color: #888;
+}
