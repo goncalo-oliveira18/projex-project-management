@@ -39,9 +39,9 @@
 @endif
 <div class="project-details">
     @if($tableView)
-        @include('partials.projectTableView', ['taskTables' => $taskTables])
+        @include('partials.projectTableView')
     @else
-        @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
+        @include('partials.taskTables')
     @endif
     <div class="task-modal">
         @include('partials.taskPanel', compact("isMember", "project"))

@@ -230,7 +230,40 @@ class ProjectController extends Controller
         }
         // Determine which partial to use based on the route
         $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
+        if ($tableView) {
 
+            // Retrieve all the tasks for the project through the task tables
+            $tasksPaginated = Task::whereHas('taskTable', function ($query) use ($project) {
+                $query->where('name', '!=', 'Deleted tasks')
+                    ->where('project', $project->id);
+            })
+                ->whereNull('finish_date') // Filter tasks with no finish date
+                ->paginate(10); // Paginate results (10 per page)
+
+            // Retrieve all the tasks for the project through the task tables
+            $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
+                $query->where('name', '!=', 'Deleted tasks')
+                    ->where('project', $project->id);
+            })
+                ->whereNull('finish_date')->get();
+
+            // Compute summary data
+            $startDates = $tasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
+            $deadlineDates = $tasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
+            $priorities = $tasks->pluck('priority')->map(function ($priority) {
+                return $priority->value;
+            })->toArray();
+            $priorityCounts = array_merge(
+                ['High' => 0, 'Medium' => 0, 'Low' => 0],
+                array_count_values($priorities)
+            );
+            $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
+            $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
+            // Return the view with all the relevant data
+            return view('pages.project', compact(
+                'user','project','projects','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts'
+            ));
+        }
         return view('pages.project', compact(['user','project','projects','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView']));
     }
 

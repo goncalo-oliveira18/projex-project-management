@@ -55,7 +55,7 @@
             <tbody>
             @foreach($assignedTasksPaginated as $index => $task)
                 <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
-                    <td>{{ $index + 1 }}</td> <!-- Row Number -->
+                    <td>{{ $assignedTasksPaginated->perPage() * ($assignedTasksPaginated->currentPage() - 1) + $index + 1 }}</td>
                     <td>
                         <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}" class="task-link">
                             {{ $task->getProject()->name }}

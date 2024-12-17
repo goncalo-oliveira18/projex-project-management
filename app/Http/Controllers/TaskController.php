@@ -368,16 +368,11 @@ class TaskController extends Controller
             DB::transaction(function () use ($validatedData, $taskTable) {
                 // Determine the new position within a serialized transaction
                 $pos = $taskTable->tasks()->max('position') + 1;
-
                 $task = new Task();
+                $task->fill($validatedData);
                 $task->task_table = $taskTable->id;
-                $task->name = $validatedData['name'];
-                $task->description = $validatedData['description'];
-                $task->deadline_date = $validatedData['deadline_date'];
-                $task->priority = $validatedData['priority'];
                 $task->position = $pos;
                 $task->save();
-
                 // Create a corresponding project event
                 ProjectEvent::create([
                     'account' => Auth::user()->id,
@@ -390,7 +385,6 @@ class TaskController extends Controller
                 'type' => 'success',
                 'text' => 'Task created successfully.',
             ]);
-
             return response()->json(['success' => true, 'message' => 'Task created successfully.']);
         } catch (\Exception $e) {
             if (request()->expectsJson()) {
