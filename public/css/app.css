@@ -1994,8 +1994,8 @@ input[type='text'].search:focus {
   margin-bottom: 20px;
 }
 .forum-messages {
-  margin-bottom: 20px;
-  max-height: 500px;
+  margin-bottom: 2rem;
+  max-height: 44dvh;
   max-width: 80vw;
   overflow-y: auto;
   display: block;
