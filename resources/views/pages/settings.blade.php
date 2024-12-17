@@ -150,11 +150,10 @@
             @endif
         </div>
         @if ($isCoordinator)
-                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
+                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn-manage-members"
-                            onclick="return confirm('Are you sure you want to {{ $project->archived ? 'unarchive' : 'archive' }} this project?')">
+                    <button type="submit" class="btn-manage-members confirm-action"  style="position: relative;">
                         {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
                     </button>
                 </form>

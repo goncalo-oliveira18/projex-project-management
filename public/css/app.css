@@ -1894,6 +1894,7 @@ input[type='text'].search:focus {
   bottom: -2px;
   transform: scaleX(0);
   transform-origin: left;
+  z-index: 2;
 }
 
 .error .notification-progress {
@@ -1919,13 +1920,17 @@ input[type='text'].search:focus {
   bottom: 14px;
 }
 
-.delete-user .notification-progress {
+.archive .notification-progress {
   background: linear-gradient(to right, var(--error-background), var(--background));
   animation: progress 3s 0s linear;
-  bottom: 6px;
+  bottom: 7px;
 }
 
-.confirmation, .delete, .delete-user {
+.archive{
+  position: relative;
+}
+
+.confirmation, .delete, .delete-user, .archive {
   border-radius: 0.5rem;
   position: relative;
   margin: 0;
@@ -2071,6 +2076,8 @@ input[type='text'].search:focus {
 
 form button.btn-manage-members {
   font-size: 14px;
+  text-transform: uppercase;
+  position: relative;
 }
 
 /* Toll tips */

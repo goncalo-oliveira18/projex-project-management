@@ -85,7 +85,8 @@ document.addEventListener('DOMContentLoaded', function () {
         action.innerHTML += "Are you sure?"
         action.classList.add("wait")
         action.parentElement.appendChild(progressBar)
-        action.style.width = "100%"
+        const buttonWidth = action.offsetWidth - 5; // Pega a largura real do botão
+        progressBar.style.width = `${buttonWidth}px`;
         await new Promise(r => setTimeout(r, 300))
         action.classList.remove("wait")
         action.classList.remove("confirm-action")
