@@ -87,7 +87,7 @@
                 </tr>
             @endforeach
             <tr class="summary-row">
-                <td colspan="3">{{ $taskCount }} tasks</td>
+                <td colspan="4">{{ $taskCount }} tasks</td>
                 <td>{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
                 <td>
