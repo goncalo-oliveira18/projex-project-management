@@ -85,6 +85,16 @@
                 </tr>
                 @php $globalIndex++; @endphp
             @endforeach
+            <tr class="summary-row">
+                <td colspan="4"></td>
+                <td>{{ $startDateRange }}</td>
+                <td>{{ $deadlineRange }}</td>
+                <td>
+                    <i class="fa-solid fa-flag priority-high"></i> {{ $priorityCounts['High'] }}
+                    <i class="fa-solid fa-flag priority-medium"></i> {{ $priorityCounts['Medium'] }}
+                    <i class="fa-solid fa-flag priority-low"></i> {{ $priorityCounts['Low'] }}
+                </td>
+            </tr>
             </tbody>
         </table>
         <div id="pag_tasks" class="pagination">
