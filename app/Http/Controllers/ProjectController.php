@@ -130,7 +130,6 @@ class ProjectController extends Controller
         ]);
 
         $projects->setPageName("{$tab}_projects");
-
         return response()->json([
             'projects' => $projects->items(),
             'recentProjects' => $recentProjects,
