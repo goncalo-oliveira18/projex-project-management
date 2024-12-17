@@ -1,4 +1,4 @@
-<div id="projects-tab" class="tab-content.active">
+<div id="projects-tab" class="tab-content.active relative">
     <div class="search-header-bar header-bar">
         @include('partials.searchBar', [
             'formAction' => route('admin.projects'),
