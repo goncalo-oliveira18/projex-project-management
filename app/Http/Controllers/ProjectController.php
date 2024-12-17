@@ -537,7 +537,7 @@ class ProjectController extends Controller
             'description' => 'nullable|string|max:500',
         ]);
         $project->update(['description' => $request->description]);
-        return response()->json(['success' => true, 'message' => 'Project description changed successfully']);
+        return response()->json(['success' => true, 'message' => 'Project description changed successfully', 'new_description' => $request->description]);
     }
 
     public function showForumPage(Request $request, $projectId)
