@@ -10,6 +10,7 @@ use App\Models\ForumMessage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use App\Events\DeletedMessage;
 
 class ForumMessageController extends Controller
 {
@@ -102,6 +103,28 @@ class ForumMessageController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $message = ForumMessage::findOrFail($id);
+        $account = Auth::user();
+
+        if($account->id !== $message->account) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Unauthorized action'], 401);
+        }
+
+        $message->delete();
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Message deleted successfully.',
+        ]);
+
+        // Trigger the DeletedMessage event
+        event(new DeletedMessage($id));
+
+        return redirect()->back();
     }
+
 }

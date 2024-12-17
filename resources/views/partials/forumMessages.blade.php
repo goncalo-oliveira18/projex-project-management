@@ -16,6 +16,17 @@
             <div class="message-content">
                 <p>{{ $message->content }}</p>
             </div>
+            @if($message->getAccount->id === Auth::id())
+            <div class="Delete Message">
+                <form action="{{ route('forum.delete', ['message' => $message->id]) }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="icon-button confirm-action">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+                @endif
         </section>
     @endforeach
 </section>

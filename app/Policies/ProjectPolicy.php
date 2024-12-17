@@ -21,7 +21,7 @@ class ProjectPolicy
     public function publicAccess(Account $account, Project $project){
         return ($project->archived || $project->ispublic || $this->memberAccess($account, $project) || $account->admin);
     }
-    
+
 
     public function coordinatorAccess(Account $account, Project $project){
         if ($project->archived) {
@@ -68,7 +68,7 @@ class ProjectPolicy
      */
     public function update(Account $account, Project $project): bool
     {
-        
+
         return (($project->create_task_permission && $this->memberAccess($account, $project)) || $this->coordinatorAccess($account, $project));
     }
 
@@ -135,7 +135,8 @@ class ProjectPolicy
      * Determine if the account can create a task.
      */
     public function createTask(Account $account, Project $project)
-    {   
+    {
         return (($project->create_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
+
 }
