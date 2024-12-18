@@ -2008,8 +2008,8 @@ input[type='text'].search:focus {
 /* Forum Page*/
 .forum-container {
   max-width: 80vw;
-  margin: 0 auto;
-  padding: 20px;
+  margin-top: 0.7rem;
+  padding: 10px;
   background-color: #f9f9f9;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -2018,13 +2018,7 @@ input[type='text'].search:focus {
   text-align: center;
   margin-bottom: 20px;
 }
-.forum-messages {
-  margin-bottom: 2rem;
-  max-height: 44dvh;
-  max-width: 80vw;
-  overflow-y: auto;
-  display: block;
-}
+
 .message-item {
   border-bottom: 1px solid var(--border);
   padding: 1rem;
@@ -3167,10 +3161,9 @@ button[type="submit"].iconB:hover > i {
   padding-left: 15px;
 }
 
-#right-side-bar h3 {
-  font-size: 18px;
+#right-side-bar a {
+  font-size: 2rem;
   color: #333;
-  margin-bottom: 10px;
   border-bottom: 1px solid #ddd;
   padding-bottom: 5px;
 }
@@ -3180,25 +3173,22 @@ button[type="submit"].iconB:hover > i {
   color: #333;
   margin-bottom: 10px;
   border-bottom: 1px solid #ddd;
-  padding-bottom: 5px;
 }
 
-#right-side-bar a {
-  font-size: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 5px;
+.members-list {
+  max-height: 24rem;
+  height: 50%;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 0.7rem;
 }
 
 .forum-messages {
-  margin-bottom: 20px;
-  max-height: 500px;
-  max-width: 80vw;
-  overflow-y: auto;
-  display: block;
-}
-.forum-messages, .members-list {
-  max-height: 24rem;
+  max-height: 15rem;
   height: 50%;
   overflow-y: auto;
   margin-bottom: 0.5rem;
@@ -3220,8 +3210,8 @@ button[type="submit"].iconB:hover > i {
 }
 
 .forum-section, .members-section {
-  margin-bottom: 1.5rem;
-  margin-top: 3rem;
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
 }
 
 .member-photo {
@@ -3299,6 +3289,7 @@ button[type="submit"].iconB:hover > i {
   border-left: 1px solid #ddd;
   overflow-y: auto;
   max-height: 24rem;
+  margin-top: 0.7rem;
 }
 
 /* Mensagem de eventos vazios */
@@ -3434,5 +3425,14 @@ button[type="submit"].iconB:hover > i {
   border-radius: 5px;
   border-left: 1px solid #ddd;
   overflow-y: auto;
+  overflow-x: hidden;
   max-height: 24rem;
+  margin-top: 0.7rem;
+}
+
+tbody tr.sidebar-task-item a.sidebar-task-link{
+  font-size: 8px !important; 
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
 }

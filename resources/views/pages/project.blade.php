@@ -76,7 +76,7 @@
         @if ($item['analytics_component'] === 'RightUp' )
             <!-- Analytics Section -->
             <div class="members-section">
-                <h3>Analytics</h3>
+                <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">History</a>
                 @include('partials.analyticsComponent', compact('projectEvents', 'project'))
             </div>
         @endif
@@ -84,7 +84,7 @@
         @if ($item['productivity_component'] === 'RightUp' )
             <!-- Productivity Section -->
             <div class="members-section">
-                <h3>Productivity</h3>
+                <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
                 @include('partials.productivityComponent', compact('projectEvents', 'project'))
             </div>
         @endif
@@ -104,7 +104,7 @@
             @if ($item['analytics_component'] === 'RightDown')
                 <!-- Analytics Section -->
                 <div class="members-section">
-                    <h3>Analytics</h3>
+                    <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">History</a>
                     @include('partials.analyticsComponent', compact('projectEvents', 'project'))
                 </div>
             @endif
@@ -112,7 +112,7 @@
             @if ($item['productivity_component'] === 'RightDown')
                 <!-- Productivity Section -->
                 <div class="members-section">
-                    <h3>Productivity</h3>
+                    <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
                     @include('partials.productivityComponent', ['assignedTasks' => $assignedTasks])
                 </div>
             @endif

@@ -1,5 +1,5 @@
 <div class="forum-section">
-    <h3>Forum Messages</h3>
+    <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">Forum Messages</a>
     <div class="forum-container">
         <div class="forum-messages">
             @foreach ($forumMessages as $message)
@@ -18,5 +18,4 @@
             </div>
         @endif
     </div>
-    <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">View All Messages</a>
 </div>
