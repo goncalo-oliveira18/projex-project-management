@@ -60,7 +60,7 @@
                                 <th>Name</th>
                                 <th>Description</th>
                                     <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
-                                        <th>Favourite</th>
+                                        <th class="favourites">Favourite</th>
                                     <?php endif; ?>
                             </tr>
                             </thead>

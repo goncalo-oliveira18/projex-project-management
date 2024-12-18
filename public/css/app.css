@@ -711,7 +711,7 @@ input[type="radio"]:checked.tab+label {
   border-width: 5px 0 5px 0;
 }
 
-.projects-table th:last-child {
+.projects-table th.favourites {
   width: 0;
 }
 
@@ -815,7 +815,7 @@ input[type="radio"]:checked.tab+label {
   font-size: medium;
   z-index: 4;
   pointer-events: all;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
 }
 
 .not-favorite-project:not(.create-project) b:hover {
@@ -834,7 +834,7 @@ input[type="radio"]:checked.tab+label {
   font-size: x-large;
   z-index: 4;
   pointer-events: all;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
 }
 
 .favorite-project:not(.create-project) b:hover {
