@@ -3169,10 +3169,14 @@ button[type="submit"].iconB:hover > i {
 }
 
 #right-side-bar p {
-  font-size: small;
+  font-size: 1.1rem;
   color: #333;
   margin-bottom: 10px;
   border-bottom: 1px solid #ddd;
+}
+
+.send-button{
+  max-height: 3rem;
 }
 
 .members-list {
@@ -3188,6 +3192,8 @@ button[type="submit"].iconB:hover > i {
 }
 
 .forum-messages {
+  display: flex;
+  flex-direction: column-reverse;
   max-height: 15rem;
   height: 50%;
   overflow-y: auto;
@@ -3446,4 +3452,12 @@ tbody tr.project-tasks-item a.project-task-link{
 
 .component-config{
   max-width: 20rem;
+}
+
+
+
+
+#forumMessageForm{
+  display: flex;
+  gap: 5px;
 }

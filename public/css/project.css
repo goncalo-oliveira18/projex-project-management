@@ -274,6 +274,8 @@ textarea#messageContent {
     width: 100%;
     margin: 0;
     resize: none;
+    max-height: 3rem;
+    font-size: 1.1rem;
 }
 #commentForm button {
     width: 40%;
