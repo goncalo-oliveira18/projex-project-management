@@ -21,8 +21,8 @@ class RegisterController extends Controller
      * Display a register form.
      */
     public function showRegistrationForm(): View
-    {   
-        $countries = Country::all();
+    {
+        $countries = Country::orderBy('name', 'asc')->get();
         $isAdmin = false;
         if(Auth::check() && Auth::user()->admin){
             $isAdmin = true;

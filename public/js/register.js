@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         xhr.onload = function () {
             if (xhr.status === 200) {
                 const cities = JSON.parse(xhr.responseText);
-                citySelect.innerHTML = '<option value="default">Select a city</option>';
+                citySelect.innerHTML = '<option value="">Select a city</option>';
 
                 // Populate city options
                 cities.forEach(city => {
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (selectedCityId) {
                     citySelect.value = selectedCityId;
                 } else {
-                    citySelect.value = "default";
+                    citySelect.value = "";
                 }
 
             } else {

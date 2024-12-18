@@ -50,7 +50,7 @@ class AccountController extends Controller
     public function showEditAccountPage()
     {
         if (Auth::check()) {
-            $countries = Country::all();
+            $countries = Country::orderBy('name', 'asc')->get();
 
             $account = Auth::user();
             $account_city = $account->city;
@@ -68,7 +68,9 @@ class AccountController extends Controller
             }
             $cities = null;
             if ($account_country !== null) {
-                $cities = City::where('country', $account_country)->get();
+                $cities = City::where('country', $account_country)
+                    ->orderBy('name', 'asc')
+                    ->get();
             }
             $isAdminViewingFromAdmin = false;
             return view('pages.accountEdit', compact('account', 'countries', 'cities', 'isAdminViewingFromAdmin', "account_city", "account_country"));
@@ -148,6 +150,7 @@ class AccountController extends Controller
     // Update the account information
     public function update(Request $request)
     {
+        Log::info($request);
         if(Auth::check()){
             if (Auth::user()->admin) {
                 $userId = $request->input('user_id');

@@ -8,7 +8,7 @@
 
 @if ($isAdminViewingFromAdmin)
     <div class="header-bar">
-        <a href="{{ route('admin.users') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Admin Page</h1></a>
+        <a href="{{ route('admin.accounts') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Admin Page</h1></a>
     </div>
 @else
     <div class="header-bar">
@@ -30,8 +30,8 @@
             @if(Auth::user()->admin)
                 <input type="hidden" name="user_id" value="{{ $account->id }}">
             @endif
-
-            <div class="profile-photo-container">
+        <input type="hidden" id="user_country" value="{{ $account_country }}">
+        <div class="profile-photo-container">
                 <div class="profile-photo">
                     @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
                         <img src="{{ $account->accountImage->image }}" alt="Profile Picture">

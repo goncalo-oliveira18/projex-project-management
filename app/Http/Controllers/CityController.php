@@ -13,12 +13,10 @@ class CityController extends Controller
     public function getCitiesByCountry($countryId)
     {
         try {
-            /*\DB::enableQueryLog();
-            $cities = City::where('country', $countryId)->get();
-            \Log::info(\DB::getQueryLog());
-            \Log::info('Cities: ' . $cities->toJson());
-            */
-            $cities = City::where('country', $countryId)->get();
+            $cities = City::where('country', $countryId)
+                ->orderBy('name', 'asc')
+                ->get();
+
             return response()->json($cities);
         } catch (\Exception $e) {
             session()->flash('message', [
