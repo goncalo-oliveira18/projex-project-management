@@ -2269,6 +2269,9 @@ form button.btn-manage-members {
   > *:not(#side-bar) {
     margin-left: 6rem;
   }
+  > *:not(#right-side-bar) {
+    margin-right: 20rem;
+  }
 }
 
 #side-bar {
