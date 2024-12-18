@@ -150,7 +150,6 @@ class AccountController extends Controller
     // Update the account information
     public function update(Request $request)
     {
-        Log::info($request);
         if(Auth::check()){
             if (Auth::user()->admin) {
                 $userId = $request->input('user_id');

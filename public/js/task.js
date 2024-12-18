@@ -163,13 +163,13 @@ function handleTaskAssignees(accounts, projectId) {
             name.setAttribute('data-user-id', account.id);
 
             img.addEventListener('click', function() {
-                redirectToProfile(account.id, projectId); 
+                redirectToProfile(account.id, projectId);
             });
 
             name.addEventListener('click', function() {
-                redirectToProfile(account.id, projectId); 
+                redirectToProfile(account.id, projectId);
             });
-            
+
         });
     } else {
         const placeholder = document.createElement('p');
@@ -225,7 +225,7 @@ function handleModalVisibility(finishDate, taskId) {
 
     if (backToTaskPanel) {
         backToTaskPanel.addEventListener('click', () => {
-            
+
             // Alterna visibilidade entre os painéis
             if (editModal) {
                 editModal.classList.remove('open-panel-anim');
@@ -282,14 +282,14 @@ function handleModalVisibility(finishDate, taskId) {
     if (taskAssignPanel) taskAssignPanel.style.display = 'none';
     if (closeAssignIcon) closeAssignIcon.style.display='none';
     if(userSearch){
-        userSearch.value = ''; 
+        userSearch.value = '';
         userSearch.style.display='none';
-    } 
+    }
     if (clearSearch) {
         clearSearch.style.display = 'none';
     }
     if (openAssignIcon) {
-        userSearch.value = ''; 
+        userSearch.value = '';
         openAssignIcon.style.display = 'inline';
     }
 
@@ -344,7 +344,7 @@ function setupCloseModal(buttonId, modalElement) {
             stopListening();
         });
     }
-    
+
 }
 function handleFormSubmit(form, reset = false) {
     form.addEventListener('submit', function (e) {
@@ -423,7 +423,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
     const taskDates = document.querySelectorAll('.taskFooter > .date');
-    
+
     const userList = document.getElementById('userList');
     const noUsersMessage = document.getElementById('noUsersMessage');
 
@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    
+
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
             closeAllModals();
@@ -449,7 +449,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     detectTaskInURL();
     taskLinks.forEach(link => {
-        console.log(link);
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskId = this.dataset.id;
@@ -457,6 +456,7 @@ document.addEventListener('DOMContentLoaded', function () {
             addTaskToUrl(taskId);
         });
     });
+
 
     taskTableLinks.forEach(link => {
         link.addEventListener('click', function (e) {

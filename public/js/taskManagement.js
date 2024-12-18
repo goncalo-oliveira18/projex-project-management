@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(row => {
                 const deadlineText = row.children[5].textContent.trim();
                 const priorityText = row.children[6].textContent.trim();
+                const projectAnchor = row.querySelector('.table-project-link') || null;
+                const taskAnchor = row.querySelector('.table-task-link') || null;
                 const priorityMap = {
                     'High': 3,
                     'Medium': 2,
@@ -23,9 +25,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     description: row.children[3].textContent.trim(),
                     startDate: new Date(row.children[4].textContent.trim()),
                     deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
-                    priority: priorityMap[priorityText] || 0 // Default to 0 if not found
+                    priority: priorityMap[priorityText] || 0, // Default to 0 if not found
+                    projectLink: projectAnchor ? projectAnchor.href : null,
+                    taskLink: taskAnchor ? taskAnchor.href : null
                 };
-                
+
             });
         return tasks;
 
@@ -38,11 +42,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const taskRowsHTML = tasks.map((task, index) => `
             <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>${index + 1}</td>
-                <td>${task.projectName}</td>
                 <td>
-                    <a href="/project/${task.projectId}/task/${task.id}" class="project-task-link">
-                        ${task.name}
-                    </a>
+                    ${task.projectLink
+                        ? `<a href="${task.projectLink}" class="table-project-link">${task.projectName}</a>`
+                        : task.projectName}
+                </td>
+                <td>
+                    ${task.taskLink
+                            ? `<a href="${task.taskLink}" class="table-task-link">${task.name}</a>`
+                            : `<a href="#" class="task-link" data-id=${task.id}>${task.name}</a>`}
+                       
                 </td>
                 <td class="hide-tablet">${task.description}</td>
                 <td class="hide-tablet">${formatDate(task.startDate)}</td>
@@ -56,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
 
         tableBody.innerHTML = taskRowsHTML + summaryHTML;
+        activateTaskLinks();
     };
 
     const sortTasks = (tasks, sortCriteria) => {
@@ -222,3 +232,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+//Function that links each task to opening the task panel
+function activateTaskLinks(){
+    const taskLinks = document.querySelectorAll('.task-link');
+    taskLinks.forEach(link => {
+        console.log(link);
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const taskId = this.dataset.id;
+            getTaskInformation(taskId);
+            addTaskToUrl(taskId);
+        });
+    });
+}

@@ -55,14 +55,22 @@
                 <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
                     <td>{{ $assignedTasksPaginated->perPage() * ($assignedTasksPaginated->currentPage() - 1) + $index + 1 }}</td>
                     <td>
-                        <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}" class="task-link">
-                            {{ $task->getProject()->name }}
-                        </a>
+                        @if($task->getProject())
+                            <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}" class="table-project-link">
+                                {{ $task->getProject()->name }}
+                            </a>
+                        @else
+                            <span class="table-project-link">Unknown Project</span>
+                        @endif
                     </td>
                     <td>
-                        <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}" class="task-link">
-                            {{ $task->name }}
-                        </a>
+                        @if($task->id)
+                            <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}" class="table-task-link ">
+                                {{ $task->name }}
+                            </a>
+                        @else
+                            <span class="table-task-link">Unnamed Task</span>
+                        @endif
                     </td>
                     <td class="hide-tablet">{{ $task->description }}</td>
                     <td class="hide-tablet">{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
