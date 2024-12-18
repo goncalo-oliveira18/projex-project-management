@@ -11,41 +11,43 @@
                     @endif
                     <p class="account-name" onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $message->getAccount]) }}'">{{ $message->getAccount->name }}</p>
                 </div>
-                <p class="message-date">{{ $message->create_date->format('d M Y, H:i') }}</p>
+
             </div>
+
+            <p class="message-date">{{ $message->create_date->format('d M Y, H:i') }}</p>
+
             <div class="message-content">
                 <p>{{ $message->content }}</p>
             </div>
 
-
             @if($message->getAccount->id === Auth::id())
-                <div class="edit-message">
-                    <a href="#" class="editMessageButton"  data-message-id="{{ $message->id }}">
-                        <i class="fa fa-pencil"></i>
-                    </a>
+                <div class ="message-actions">
+                    <div class="edit-message">
+                        <a href="#" class="editMessageButton" id="edit-message" data-message-id="{{ $message->id }}">
+                            Edit
+                        </a>
+                    </div>
+
+                    <div class="Delete-Message">
+                        <form action="{{ route('forum.delete', ['message' => $message->id]) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="confirm-action" id="deleteMessageButton">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             @endif
 
             @if($message->getAccount->id === Auth::id())
-                <form class="edit-message-form" style="display: none;" action="{{ route('forum.edit', ['message' => $message->id]) }}" method="POST">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            <form class="edit-message-form" style="display: none;" action="{{ route('forum.edit', ['message' => $message->id]) }}" method="POST">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
-                    <textarea class="message-input" name="message" rows="2" style="width: 100%;" required>{{ $message->content }}</textarea>
-                    <button type="submit" class="saveMessageButton">Save</button>
-                    <button type="button" class="cancelEditMessage">Cancel</button>
-                </form>
-            @endif
-
-            @if($message->getAccount->id === Auth::id())
-                <div class="Delete Message">
-                    <form action="{{ route('forum.delete', ['message' => $message->id]) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="icon-button confirm-action">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                </div>
+                <textarea class="message-input" name="message" rows="1"  required>{{ $message->content }}</textarea>
+                <button type="submit" class="saveMessageButton">Save</button>
+                <button type="button" class="cancelEditMessage">Cancel</button>
+            </form>
             @endif
 
 
@@ -53,85 +55,4 @@
     @endforeach
 </section>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const editMessageButton = document.querySelectorAll('.editMessageButton');
-        const cancelButton = document.querySelectorAll('.cancelEditMessage');
 
-        editMessageButton.forEach(button => {
-            button.addEventListener('click', function (event) {
-                event.preventDefault();
-
-                // Find corresponding edit form
-                const messageItem = this.closest('.message-item');
-                const editForm = messageItem.querySelector('.edit-message-form');
-                const messageContent = messageItem.querySelector('.message-content');
-
-                messageContent.style.display = 'none';
-                editForm.style.display = 'block';
-            });
-        });
-        cancelButton.forEach(button=> {
-            button.addEventListener('click', function (event) {
-                event.preventDefault();
-                const messageItem = this.closest('.message-item');
-                const editForm = messageItem.querySelector('.edit-message-form');
-                const messageContent = messageItem.querySelector('.message-content');
-                messageContent.style.display = 'block';
-                editForm.style.display = 'none';
-            });
-        });
-
-        //Handle Submission
-        document.addEventListener('DOMContentLoaded', function () {
-            const editForm = document.querySelectorAll('.edit-message-form');
-
-            editForm.forEach(form => {
-                form.addEventListener('submit', function (event) {
-                    event.preventDefault();
-
-                    const messageItem = this.closest('.message-item');
-                    const messageText = messageItem.querySelector('.message-text');
-                    const editForm = this;
-
-                    // Prepare data
-                    const formE = event.target;
-                    const formData = new FormData(formE);
-
-
-                    // Send AJAX request using the custom function
-                    sendAjaxRequest(
-                        'POST',
-                        formE.action,
-                        //data,
-                        Object.fromEntries(formData.entries()),
-                        function () {
-                            //const response = JSON.parse(this.responseText);
-                        if (this.status === 200) {
-
-                            const messageDispaly = document.querySelector('.message-content');
-                            messageDispaly.innerText = formData.get('content').trim();
-
-                            formE.style.display ='none';
-                            document.querySelector('.messageContent').style.display = 'block';
-
-                            //createToastNotification(true, response.message);
-
-                        }  else if (this.status === 422) {
-                        // Show validation errors if any
-                        if (response.errors) {
-                            showValidationErrors(form, response.errors);
-                        }
-
-                    }  else {
-                            console.error('An unexpected error occurred:', this.responseText);
-                            createToastNotification(false, 'An unexpected error occurred. Please try again.');
-                        }
-                    },
-                        true
-                    );
-                });
-            });
-        });
-    });
-</script>
