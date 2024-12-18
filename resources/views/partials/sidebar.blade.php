@@ -1,4 +1,10 @@
 <div id="side-bar">
+    <div class="sidebar-button">
+        <a id="open-side-bar-mobile">
+            <i class="fa fa-bars fa-lg"></i>
+            <span class="nav-text"></span>
+        </a>
+    </div>
     <ul>
         <li>
             <a id="open-side-bar">

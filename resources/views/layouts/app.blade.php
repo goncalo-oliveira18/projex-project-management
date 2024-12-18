@@ -174,7 +174,7 @@
                 </article>
             </section>
         @endif
-        <section id="content" {{Request::is('project/*') ? "class=project-page" : ""}}>
+        <section id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (Request::is('account/taskHub') ? 'align-start' : '')}}">
             @yield('content')
         </section>
         <footer>

@@ -564,9 +564,13 @@ main {
   align-content: center;
   overflow-y: auto;
 }
+
 #content.project-page {
-  align-content: start;
   background-color: var(--project-background);
+}
+
+#content.align-start {
+  align-content: start;
 }
 
 #all-projects {
@@ -2265,37 +2269,54 @@ form button.btn-manage-members {
   padding: 2rem 0;
   margin: 0;
   justify-content: center;
-  li {
-    position: relative;
-    margin: 0;
-    width: max-content;
-
-    i {
-      min-width: 3rem;
-      max-width: 3rem;
-      text-align: center;
-    }
-    a {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding: 1rem;
-      margin: 0.5rem;
-      width: 5rem;
-      border-radius: 1rem;
-      color: #606c76;
-      transition: all 0.3s;
-
-      span {
-        font-size: large;
-      }
-    }
-  }
   .nav-text {
     display: table-cell;
     vertical-align:middle;
     white-space: nowrap;
   }
+}
+
+
+#side-bar > ul li, #side-bar .sidebar-button {
+  position: relative;
+  margin: 0;
+  width: max-content;
+
+  i {
+    min-width: 3rem;
+    max-width: 3rem;
+    text-align: center;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    margin: 0.5rem;
+    width: 5rem;
+    border-radius: 1rem;
+    color: #606c76;
+    transition: all 0.3s;
+
+    span {
+      font-size: large;
+    }
+  }
+}
+
+#side-bar .sidebar-button {
+  display: none;
+  margin-top: 1rem;
+  position: absolute;
+  z-index: -1;
+}
+
+#side-bar .sidebar-button a#open-side-bar-mobile {
+  margin-left: 0;
+  background-color: var(--accent-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 0 2rem 2rem 0;
+  height: 4.6rem;
 }
 
 #side-bar a:hover, #side-bar a.selected {
@@ -3051,8 +3072,61 @@ button[type="submit"].iconB:hover > i {
 
 /* PHONE VIEW */
 @media (max-width: 30em) {
-  main {
+  h1 {
+    font-size: 4rem;
+  }
+  .form-box {
+    width: 90%;
+  }
+  #myRecent {
+    max-height: 15rem;
+  }
+  .project-icon {
+    height: 12rem;
+  }
+  .create-project p {
+    padding-bottom: 1rem;
+  }
+  .not-favorite-project:not(.create-project) b {
+    top: 2px;
+    font-size: x-large;
+  }
+  .searchBox {
+    width: 90%;
+  }
+  .search-admin .searchBox {
+    width: calc(90% - 4rem);
+    margin-right: calc(4% + 4rem);
+  }
+  .search-admin > .add-user {
+    left: auto;
+    right: 4%;
+  }
+  .project-info .project-description {
     display: none;
+  }
+  .not-favorite-project:not(.create-project) b:hover {
+    right: 10px;
+  }
+  #side-bar {
+    width: 0;
+    overflow: visible;
+  }
+  #side-bar > ul {
+    overflow: hidden;
+    background-color: var(--accent-primary);
+  }
+  #side-bar .sidebar-button {
+    display: block;
+  }
+  .project-page > *:not(#side-bar):not(.header-bar) {
+    margin-left: unset;
+  }
+  .project-page #account-info .header-bar {
+    margin-left: 6rem;
+  }
+  h1.page-title {
+    width: fit-content;
   }
 }
 
