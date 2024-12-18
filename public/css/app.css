@@ -2091,16 +2091,14 @@ input[type='text'].search:focus {
 .forum-form {
   margin-top: 20px;
 }
-.forum-form textarea {
+.forum-form-component textarea {
   width: 100%;
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
   resize: none;
 }
-.forum-form button {
-  margin-top: 10px;
-  padding: 10px 20px;
+.forum-form-component button {
   background-color: #007bff;
   color: white;
   border: none;
@@ -3536,10 +3534,21 @@ tbody tr.project-tasks-item a.project-task-link{
   max-width: 20rem;
 }
 
-
-
-
 #forumMessageForm{
   display: flex;
   gap: 5px;
+}
+
+textarea#messageContent {
+  width: 100%;
+  margin: 0;
+  resize: none;
+}
+
+.forum-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: none;
 }
