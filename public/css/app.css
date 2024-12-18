@@ -548,7 +548,8 @@ a {
 
 input[type=text]:focus,
 input[type=email]:focus,
-input[type=password]:focus {
+input[type=password]:focus,
+textarea:focus {
   border-color: var(--primary);
 }
 
@@ -1417,7 +1418,7 @@ input[type='text'].search:focus {
   margin: 0;
 }
 
-.modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon{
+.modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon, .message-actions .icon-button {
   background: none;
   border: none;
   line-height: normal;
@@ -1429,7 +1430,7 @@ input[type='text'].search:focus {
   margin-left: 10px;
 }
 
-.modal-actions .icon-button:hover, .panel-actions .icon-button:hover, #project-members .projectMembersIcon:hover, #toggleAssignIcon {
+.modal-actions .icon-button:hover, .panel-actions .icon-button:hover, #project-members .projectMembersIcon:hover, #toggleAssignIcon:hover, .message-actions .icon-button:hover {
   color: #0056b3;
 }
 #save-description, #cancel-edit-description, #cancel-edit-privacy, #cancel-permissions-edit {
@@ -1532,7 +1533,7 @@ input[type='text'].search:focus {
   form {
     margin: 0;
 
-    > a.btn {
+    > *.btn {
       text-decoration: none;
       font-weight: normal;
       width: 100%;
@@ -1544,7 +1545,7 @@ input[type='text'].search:focus {
       transition: background-color 0.3s;
     }
 
-    > a.btn:hover {
+    > *.btn:hover {
       color: white;
       background-color: var(--secondary);
       border-color: var(--secondary);
@@ -2008,45 +2009,11 @@ input[type='text'].search:focus {
   border-bottom: 1px solid var(--border);
   padding: 1rem;
   display: grid;
-  gap: 10px;
-  grid-template-columns: 3fr 1fr;
-  grid-template-rows: auto auto;
+  grid-template-areas: 'img header'
+                        'img content'
+                        'actions actions';
+  grid-template-columns: auto 1fr;
   transition: all 0.3s;
-}
-.message-date {
-  grid-column: 2 / 3;
-  grid-row: 1;
-  font-size: 12px;
-  color: #666;
-  text-align: right;
-  padding-right: 2rem;
-}
-.message-actions {
-  grid-column: 2 / 3;
-  grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end; /* Align buttons to the right */
-  gap: 5px;
-}
-
-.message-actions a,
-.message-actions form {
-  padding-right: 2rem;
-  display: block;
-  margin: 0;
-}
-
-#deleteMessageButton, .edit-message{
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--secondary);
-  display: flex;
-  align-items: center;
-}
-#deleteMessageButton:hover, .edit-message:hover {
-  color: var(--text-secondary);
 }
 
 .message-item:hover {
@@ -2055,16 +2022,18 @@ input[type='text'].search:focus {
   border-radius: 1rem;
 }
 
-.message-header {
-  grid-column: 1 / 2;
-  grid-row: 1;
-  display: flex;
 
+.message-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  grid-area: header;
+
   * {
     margin: 0;
   }
 }
+
 .account-info {
   display: flex;
   align-items: center;
@@ -2084,11 +2053,17 @@ input[type='text'].search:focus {
   font-size: 12px;
 }
 .message-content {
-  grid-column: 1 / 2;
-  margin-top: 1rem;
+  margin: 0 0 0 1rem;
   overflow-wrap: anywhere;
   text-wrap: normal;
-  padding-left: 2rem;
+  grid-area: content;
+}
+.message-actions {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-area: actions;
 }
 .forum-form {
   margin-top: 20px;
