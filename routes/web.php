@@ -138,6 +138,8 @@ Route::middleware('auth')->group(function () {
     });
     Route::controller(ForumMessageController::class)->group(function(){
         Route::post('/project/{project}/forum', 'store')->where('project', '[0-9]+')->name('forum.store');
+        Route::delete('/forum/{message}', 'destroy')->where('forumMessage', '[0-9]+')->name('forum.delete');
+        Route::post('/forum/{message}/edit', 'update')->where('forumMessage', '[0-9]+')->name('forum.edit');
     });
     Route::controller(CommentController::class)->group(function(){
         Route::post('/task/{taskId}/comment', 'store')->where('taskId', '[0-9]+')->name('comment.store');

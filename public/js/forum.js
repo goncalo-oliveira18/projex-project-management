@@ -89,3 +89,84 @@ document.addEventListener('DOMContentLoaded', function () {
     observer.observe(forumMessagesContainer, { childList: true });
 
 });
+document.addEventListener('DOMContentLoaded', function () {
+    const editMessageButton = document.querySelectorAll('.editMessageButton');
+    const cancelButton = document.querySelectorAll('.cancelEditMessage');
+
+    editMessageButton.forEach(button => {
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            // Find corresponding edit form
+            const messageItem = this.closest('.message-item');
+            const editForm = messageItem.querySelector('.edit-message-form');
+            const messageContent = messageItem.querySelector('.message-content');
+
+            messageContent.style.display = 'none';
+            editForm.style.display = 'block';
+        });
+    });
+    cancelButton.forEach(button=> {
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            const messageItem = this.closest('.message-item');
+            const editForm = messageItem.querySelector('.edit-message-form');
+            const messageContent = messageItem.querySelector('.message-content');
+            messageContent.style.display = 'block';
+            editForm.style.display = 'none';
+        });
+    });
+
+    //Handle Submission
+    document.addEventListener('DOMContentLoaded', function () {
+        const editForm = document.querySelectorAll('.edit-message-form');
+
+        editForm.forEach(form => {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const messageItem = this.closest('.message-item');
+                const messageText = messageItem.querySelector('.message-text');
+                const editForm = this;
+
+                // Prepare data
+                const formE = event.target;
+                const formData = new FormData(formE);
+
+
+                // Send AJAX request using the custom function
+                sendAjaxRequest(
+                    'POST',
+                    formE.action,
+                    //data,
+                    Object.fromEntries(formData.entries()),
+                    function () {
+                        //const response = JSON.parse(this.responseText);
+                        //const response = JSON.parse(formE.responseText);
+                        if (this.status === 200) {
+                            //const response = JSON.parse(this.responseText);
+                            const messageDispaly = document.querySelector('.message-content');
+                            messageDispaly.innerText = formData.get('content').trim();
+
+                            formE.style.display ='none';
+                            document.querySelector('.messageContent').style.display = 'block';
+
+                            //createToastNotification(true, response.message);
+
+                        }  else if (this.status === 422) {
+                            // Show validation errors if any
+                            if (response.errors) {
+                                showValidationErrors(form, response.errors);
+                            }
+
+                        }  else {
+                            console.error('An unexpected error occurred:', this.responseText);
+                            createToastNotification(false, 'An unexpected error occurred. Please try again.');
+                        }
+                    },
+                    true
+                );
+            });
+        });
+    });
+});

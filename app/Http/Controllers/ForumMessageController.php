@@ -10,6 +10,7 @@ use App\Models\ForumMessage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use App\Events\DeletedMessage;
 
 class ForumMessageController extends Controller
 {
@@ -86,7 +87,7 @@ class ForumMessageController extends Controller
      */
     public function edit(string $id)
     {
-        //
+
     }
 
     /**
@@ -94,7 +95,38 @@ class ForumMessageController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $account = Auth::user();
+
+        try {
+            $message = ForumMessage::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested message could not be found.',
+            ]);
+            return response()->json(['error' => 'The requested message could not be found.'], 404);
+        }
+
+        if($account->id !== $message->account) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Unauthorized action'], 401);
+        }
+
+        $request->validate([
+            'message' => 'required|string|max:255'
+        ]);
+
+        $message->update(['content' => $request->message]);
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Message updated successfully.',
+        ]);
+
+        return redirect()->back();
     }
 
     /**
@@ -102,6 +134,37 @@ class ForumMessageController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $account = Auth::user();
+
+        try {
+            $message = ForumMessage::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested message could not be found.',
+            ]);
+            return response()->json(['error' => 'The requested message could not be found.'], 404);
+        }
+
+        if($account->id !== $message->account) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Unauthorized action'], 401);
+        }
+
+        $message->delete();
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Message deleted successfully.',
+        ]);
+
+        // Trigger the DeletedMessage event
+        event(new DeletedMessage($id));
+
+        return redirect()->back();
     }
+
 }
