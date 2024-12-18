@@ -55,7 +55,6 @@ Route::controller(LoginController::class)->group(function () {
     Route::post('/login', 'authenticate');
     Route::get('/logout', 'logout')->name('logout');
 });
-// Forgot password
 Route::controller(AccountController::class)->group(function () {
     Route::get('/forgot-password', 'showForgotPasswordForm')->name('forgot.password.show');
     Route::post('/forgot-password', 'sendRecoverPasswordMail');

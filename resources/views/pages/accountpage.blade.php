@@ -88,7 +88,7 @@
         <div id="notifications" class="project-container notifications-section">
             <h2 class="container-title">Pending Notifications</h2>
             @if($notifications->isEmpty())
-                <p class="no-invitations">You have no pending notifications.</p>
+                <p class="no-notifications">You have no pending notifications.</p>
             @else
                 <ul class="container-list notifications-list">
                     @foreach($notifications as $notification)

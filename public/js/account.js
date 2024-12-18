@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (invitationsList) {
                 invitationsList.insertAdjacentHTML('afterbegin', invitationItem);
             } else {
-                // If the list doesn't exist (meaning it's the first invitation), create it
+                // If it's the first invitation), create the invitations list
                 const invitationsSection = document.querySelector('.invitations-section');
                 const newInvitationsList = document.createElement('ul');
                 newInvitationsList.classList.add('invitations-list');
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 invitationsSection.appendChild(newInvitationsList);
             }
 
-            // Optionally, update or remove the "No invitations" message if it's shown
+            // Remove the "No invitations" message if it's shown
             const noInvitationsMessage = document.querySelector('.no-invitations');
             if (noInvitationsMessage) {
                 noInvitationsMessage.remove();
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (notificationsList) {
                 notificationsList.insertAdjacentHTML('afterbegin', notificationItem);
             } else {
-                // If the list doesn't exist (meaning it's the first notification), create it
+                // If it's the first notification, create the notification list
                 const notificationsSection = document.querySelector('.notifications-section');
                 const newnotificationsList = document.createElement('ul');
                 newnotificationsList.classList.add('notifications-list');
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 notificationsSection.appendChild(newnotificationsList);
             }
 
-            // Optionally, update or remove the "No notifications" message if it's shown
+            // Remove the "No notifications" message if it's shown
             const noNotificationsMessage = document.querySelector('.no-notifications');
             if (noNotificationsMessage) {
                 noNotificationsMessage.remove();
