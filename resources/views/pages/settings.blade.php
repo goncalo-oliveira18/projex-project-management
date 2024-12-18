@@ -66,7 +66,7 @@
                 </div>
             @endif
         
-        <div id="privacy-settings">
+            <div id="privacy-settings">
             <p>
                 <strong>Privacy:</strong> 
                 {{ $project->ispublic ? 'Public' : 'Private' }}
@@ -92,9 +92,9 @@
 
             @endif
 
-        </div>
+            </div>
 
-        <div id="permissions-settings">
+            <div id="permissions-settings">
             <p>
                 <strong>Project Members Permissions:</strong>
                 @if($isCoordinator)
@@ -148,8 +148,8 @@
                     <button type="button" id="cancel-permissions-edit">Cancel</button>
                 </form>
             @endif
-        </div>
-        @if ($isCoordinator)
+            </div>
+            @if ($isCoordinator)
                 <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
                     @csrf
                     @method('PATCH')
@@ -159,8 +159,6 @@
                 </form>
 
             @endif
-    </div>
-    </div>
 
     <div class="project-details-container">
         <h3>Customize Right Side bar</h3>
@@ -204,7 +202,9 @@
             <button type="submit" class="btn">Save</button>
         </form>
 
+        </div>
 
+    </div>
     </div>
 
 

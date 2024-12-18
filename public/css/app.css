@@ -2401,7 +2401,7 @@ button[type="submit"].delete-account-button:hover {
 
 /* Dropdown Button Styling */
 .tasks-dropdown-button {
-  background-color: var(--background);
+  background-color: transparent;
   border: none;
   font-size: medium;
   color: var(--primary);
@@ -3236,13 +3236,6 @@ button[type="submit"].iconB:hover > i {
   text-decoration: underline;
 }
 
-.project-details-container h3{
-  margin-bottom: 20px;
-  font-size: 24px;
-  color: black;
-  font-weight: 200;
-}
-
 .timeline {
   margin: 0;
   padding: 0;
@@ -3435,4 +3428,22 @@ tbody tr.sidebar-task-item a.sidebar-task-link{
   color: #333;
   border-bottom: 1px solid #ddd;
   padding-bottom: 5px;
+}
+
+tbody tr.project-tasks-item a.project-task-link{
+  font-size: 8px !important; 
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.project-details-container h3{
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: var(--primary);
+  font-weight: 200;
+}
+
+.component-config{
+  max-width: 20rem;
 }
