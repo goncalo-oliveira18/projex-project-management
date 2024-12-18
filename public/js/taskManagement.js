@@ -133,6 +133,17 @@ document.addEventListener('DOMContentLoaded', () => {
         updateDropdownIndicators();
     };
 
+    //CLose the dropdowns if there is a click outside of it
+    const handleOutsideClick = (event) => {
+        document.querySelectorAll('.tasks-dropdown-menu').forEach(menu => {
+            if (!menu.contains(event.target) && !menu.previousElementSibling.contains(event.target)) {
+                menu.style.display = 'none'; // Close the menu
+            }
+        });
+    };
+
+    document.addEventListener('click', handleOutsideClick);
+
     const updateDropdownIndicators = () => {
         const headers = document.querySelectorAll('.project-tasks-sortable-header');
         headers.forEach(header => {
