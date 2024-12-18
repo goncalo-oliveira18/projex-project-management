@@ -56,4 +56,12 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(err => console.error('Error:', err));
     });
+
+    // OPEN PROJECT FROM PROJECT TABLE
+    const projects = document.querySelectorAll('.projects-table > tbody > tr');
+    projects.forEach(project => {
+        project.addEventListener('click', function () {
+            window.location.href = project.getAttribute('data-href');
+        });
+    });
 });

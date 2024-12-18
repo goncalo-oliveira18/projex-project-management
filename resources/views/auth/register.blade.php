@@ -10,7 +10,7 @@
         <h2 class="form-title">Register your ProjeX Account</h2>
     @endif
     <input type="hidden" id="user_country" value="">
-    <form method="POST" action="{{ Auth::check() && Auth::user()->admin ? route('admin.users') : route('register') }}">
+    <form method="POST" action="{{ Auth::check() && Auth::user()->admin ? route('admin.accounts') : route('register') }}">
         {{ csrf_field() }}
 
         <label for="username">Username</label>
@@ -89,7 +89,7 @@
             <a class="btn" href="{{ route('login') }}">Login</a>
         @endif
         @if (Auth::check() && Auth::user()->admin)
-            <a class="btn" href="{{ route('admin.users') }}">Go back</a>
+            <a class="btn" href="{{ route('admin.accounts') }}">Go back</a>
         @endif
     </form>
 </div>

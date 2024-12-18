@@ -5,71 +5,54 @@
 <script src="{{ asset('js/modal.js') }}" defer></script>
 <script src="{{ asset('js/taskSearch.js') }}" defer></script>
 <script src="{{ asset('js/task.js') }}" defer></script>
-<script src="{{ asset('js/taskManagement.js') }}" defer></script>
+<script src="{{ asset('js/project.js') }}" defer></script>
+<script src="{{ asset('js/deleteTasktable.js') }}" defer></script>
+
 @if ($isCoordinator)
     <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
 @endif
 
-<div class="project-header-bar header-bar">
+<div class="search-header-bar header-bar">
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
-        <section class ="searchBox">
-            <form id="search-form" action="{{ route('project.show', ['project' => $project->id]) }}" method="GET">
-                <div class="search-container">
-                    <input
-                            type="text"
-                            id="search-input"
-                            class="search"
-                            name="search"
-                            value="{{ $search ?? '' }}"
-                            placeholder="Search tasks..."
-                            autocomplete="off"
-                            style="padding-right: 30px;"
-                    >
-                    <i
-                            class="fa fa-times-circle clear-icon"
-                            id="clear-input"
-                            style="display: {{ $search ? 'block' : 'none' }};">
-                    </i>
-                </div>
-                <div class="filter-dropdown">
-                    <i id="filter-btn" class="fas fa-filter"></i>
-                    <select id="filter-select" name="filter" style="display: none;">
-                        <option value="">All Priorities</option>
-                        <option value="High" {{ $filter === 'High' ? 'selected' : '' }}>High</option>
-                        <option value="Medium" {{ $filter === 'Medium' ? 'selected' : '' }}>Medium</option>
-                        <option value="Low" {{ $filter === 'Low' ? 'selected' : '' }}>Low</option>
-                    </select>
-                </div>
-
-            </form>
-            <ol id="results-container" data-url="{{ route('task.search.ajax', ['project' => $project]) }}">
-                @if ($search && ($taskTables->isEmpty() || $taskTables->every(fn($taskTable) => $taskTable->tasks->isEmpty())))
-                    <p>No results found for "{{ $search }}".</p>
-                @elseif ($search)
-                    @foreach ($taskTables as $taskTable)
-                        @foreach ($taskTable->tasks as $task)
-                            <li class="search-result">
-                                <a href="#" class="task-link" data-id="{{ $task->id }}">
-                                    <p class="result-name">{{ $task->name }}</p>
-                                    <p class="result-description">{{ $task->description }}</p>
-                                </a>
-                            </li>
-                        @endforeach
-                    @endforeach
-                @endif
-            </ol>
-        </section>
-
+        @include('partials.searchBar', [
+        'formAction' => $tableView
+            ? route('project.table.show', ['project' => $project->id])
+            : route('project.show', ['project' => $project->id]),
+        'placeholder' => 'Search tasks...',
+        'search' => $search ?? '',
+        'filters' => ['All Priorities', 'High', 'Medium', 'Low'],
+        'currentFilter' => $filter ?? '',
+        'resultsUrl' => route('task.search.ajax', ['project' => $project]),
+        'results' => $taskTables->flatMap(fn($taskTable) => $taskTable->tasks->map(fn($task) => [
+            'url' => '#',
+            'name' => $task->name,
+            'description' => $task->description,
+        ])),
+        ])
 
 </div>
-@include('partials.sidebar', ['project' => $project, 'page' => 'project'])
-<div class="project-details">
-    @include('partials.taskTables', ['taskTables' => $taskTables, 'isMember' => $isMember])
-</div>
 
-<div id="right-side-bar">
+
+@if($tableView)
+    <script src="{{asset('js/taskManagement.js') }}" defer></script>
+
+    @include('partials.sidebar', ['project' => $project, 'page' => 'projectTable'])
+    @include('partials.projectTableView')
+
+    <div class="task-modal">
+        @include('partials.taskPanel', compact("isMember", "project"))
+    </div>
+@else
+    @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
+    <div class="project-details">
+        @include('partials.taskTables')
+        <div class="task-modal">
+            @include('partials.taskPanel', compact("isMember", "project"))
+        </div>
+    </div>
+    <div id="right-side-bar">
     @php
         // Verifica se há algum componente com RightUp ou RightDown
         $hasRightComponents = $association->contains(function ($item) {
@@ -105,45 +88,47 @@
                 @include('partials.productivityComponent', compact('projectEvents', 'project'))
             </div>
         @endif
-    @endforeach
-    @foreach ($association as $item)
-        @if ($item['forum_component'] === 'RightDown')
-            <!-- Forum Section -->
-            @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
+        @endforeach
+        @foreach ($association as $item)
+            @if ($item['forum_component'] === 'RightDown')
+                <!-- Forum Section -->
+                @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
 
-        @endif
+            @endif
 
-        @if ($item['members_component'] === 'RightDown')
-            <!-- Project Members Section -->
-            @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
-        @endif
+            @if ($item['members_component'] === 'RightDown')
+                <!-- Project Members Section -->
+                @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
+            @endif
 
-        @if ($item['analytics_component'] === 'RightDown')
-            <!-- Analytics Section -->
-            <div class="members-section">
-                <h3>Analytics</h3>
-                @include('partials.analyticsComponent', compact('projectEvents', 'project'))
-            </div>
-        @endif
+            @if ($item['analytics_component'] === 'RightDown')
+                <!-- Analytics Section -->
+                <div class="members-section">
+                    <h3>Analytics</h3>
+                    @include('partials.analyticsComponent', compact('projectEvents', 'project'))
+                </div>
+            @endif
 
-        @if ($item['productivity_component'] === 'RightDown')
-            <!-- Productivity Section -->
-            <div class="members-section">
-                <h3>Productivity</h3>
-                @include('partials.productivityComponent', ['assignedTasks' => $assignedTasks])
-            </div>
-        @endif
-    @endforeach
-    @else
-    
-    @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
+            @if ($item['productivity_component'] === 'RightDown')
+                <!-- Productivity Section -->
+                <div class="members-section">
+                    <h3>Productivity</h3>
+                    @include('partials.productivityComponent', ['assignedTasks' => $assignedTasks])
+                </div>
+            @endif
+        @endforeach
+        @else
+        
+        @include('partials.forumMessagesComponent', ['project' => $project, 'forumMessages' => $forumMessages])
 
-    @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
+        @include('partials.membersComponent', ['project' => $project, 'projectMembers' => $projectMembers])
 
         
     @endif
 
 </div>
+@endif
+
 
 
 

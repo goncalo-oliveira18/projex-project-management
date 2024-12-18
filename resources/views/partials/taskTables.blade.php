@@ -1,18 +1,38 @@
+
 <section id="project-middle">
     <div id="taskTables">
         @forelse ($taskTables as $taskTable)
             <div class="taskTable">
                 <h4>{{ $taskTable->name }}</h4>
+                @if($isCoordinator)
+                    <form action="/taskTables/{{ $taskTable->id }}" method="POST" class="remove-task-table confirmation">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @method('DELETE')
+                        <button type="submit" class="icon-button confirm-action">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                @endif
                 <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
                     @forelse ($taskTable->tasks as $task)
-                        <li class="task">
+                        <li class="task {{ $task->finish_date ? 'completed' : '' }}">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
-                                <section class="taskHead">
+                                <section class="taskHead"   >
                                     <p class="taskName">{{ $task->name }}</p>
-                                    <p class="taskPriority {{ $task->priority }}">{{ $task->priority }}</p>
+                                    <p class="taskPriority {{ $task->finish_date ? 'Completed' : $task->priority }}">{{ $task->finish_date ? 'Completed' : $task->priority }}</p>
                                 </section>
-                                <section class="taskBody">
-                                    <p>{{ $task->description }}</p>
+                                @if(!$task->finish_date)
+                                    <section class="taskBody">
+                                        <p>{{ $task->description }}</p>
+                                    </section>
+                                @endif
+                                <section class="taskFooter">
+                                    <p class="date {{ $task->finish_date ? 'finished' : '' }}">
+                                        {{ $task->finish_date ? $task->finish_date->format('Y-m-d') : ($task->deadline_date ? $task->deadline_date->format('Y-m-d') : 'No deadline') }}
+                                    </p>
+                                    @if(!$task->finish_date)
+                                        <p class="accounts">{{ $task->accounts->count() }} <i class="fa fa-user"></i></p>
+                                    @endif
                                 </section>
                             </a>
                         </li>
@@ -22,7 +42,7 @@
                         </li>
                     @endforelse
                 </ol>
-                @if($isMember)
+                @if($isCoordinator || ($project->create_task_permission && $isMember))
                     <div class="add-task tooltip left" data-text="Create a new task">
                         <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
                     </div>
@@ -33,25 +53,22 @@
     </div>
     @if($taskTables->isEmpty())
         <p>No task tables available for this project.</p>
-        @if($isCoordinator)
+        @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
                 <a id="create-first-task-table" class="create-task-table">Create task table</a>
             </div>
         @endif
     @else
-        @if($isCoordinator)
+        @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
                 <a id="create-task-table" class="create-task-table">+</a>
             </div>
         @endif
     @endif
 
-    <div class="task-modal">
-        @include('partials.taskPanel', compact("isMember"))
-    </div>
 
 
-    @if($isMember)
+    @if($isCoordinator || ($project->create_task_permission && $isMember))
         <!-- Create Task Modal -->
         <div id="createModal" class="modal">
             <div class="modal-content">
@@ -78,10 +95,12 @@
                                       style="resize:none"></textarea>
                         </div>
 
+                        @if($isCoordinator || $project->add_deadline_permission)
                         <div class="task-attribute">
                             <label for="createTaskDealineDate" class="form-label">Deadline</label>
                             <input type="date" class="form-control" id="createTaskDeadlineDate" name="deadline_date">
                         </div>
+                        @endif
 
                         <div class="task-attribute">
                             <label for="createTaskPriority" class="form-label">Priority</label>
@@ -101,7 +120,7 @@
     @endif
 
 
-    @if($isCoordinator)
+    @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
         <!-- Create Task Table Modal -->
         <div id="createTaskTableModal" class="modal">
             <div class="modal-content">

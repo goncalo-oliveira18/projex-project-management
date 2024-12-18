@@ -7,16 +7,18 @@ function encodeForAjax(data) {
 
 function sendAjaxRequest(method, url, data, handler, json = false) {
   let request = new XMLHttpRequest();
-
   request.open(method, url, true);
   request.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
-  if(!json)request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-  else{
+  if (!json) {
+    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    request.send(encodeForAjax(data));
+  } else {
     request.setRequestHeader('Content-Type', 'application/json');
     request.setRequestHeader('Accept', 'application/json');
+    request.send(JSON.stringify(data));
   }
+
   request.addEventListener('load', handler);
-  request.send(encodeForAjax(data));
 }
 
 const formatDate = (date) => {
@@ -83,7 +85,8 @@ document.addEventListener('DOMContentLoaded', function () {
         action.innerHTML += "Are you sure?"
         action.classList.add("wait")
         action.parentElement.appendChild(progressBar)
-        action.style.width = "100%"
+        const buttonWidth = action.offsetWidth - 5; // Pega a largura real do botão
+        progressBar.style.width = `${buttonWidth}px`;
         await new Promise(r => setTimeout(r, 300))
         action.classList.remove("wait")
         action.classList.remove("confirm-action")
@@ -98,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
       currAction.classList.add("confirm-action")
       clearInterval(interval)
       currAction.parentElement.removeChild(progressBar)
-      currAction.style.width = "auto"
+      // currAction.style.width = "auto"
     }
   }
 
@@ -116,9 +119,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (data.account_id === window.userId) {
       // Create new invitation item
       const invitationItem = `
-          <div class="invitation-item">
+          <div class="container-list-item invitation-item">
               <p>${data.project_name}</p>
-              <div class="invitation-actions">
+              <div class="accept-actions">
                   <form action="/invitation/${data.invitation_id}/accept" method="GET" class="accept-form">
                       <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
                       <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
@@ -164,9 +167,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (data.account_id === window.userId) {
       // Create a new notification item
       const notificationItem = `
-            <div class="notification-item">
+            <div class="container-list-item notification-item">
                 <p>${data.notification_description}</p>
-                <div class="notification-actions">
+                <div class="accept-actions">
                     <form action="/notification/${data.notification_id}/check" method="POST" class="decline-form">
                         <input type="hidden" name="_method" value="PATCH"> 
                         <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">

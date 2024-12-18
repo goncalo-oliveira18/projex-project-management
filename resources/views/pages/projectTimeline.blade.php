@@ -2,18 +2,16 @@
 
 @section('content')
     <section id="timeline-page">
-        <div class="header-bar">
-            <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
-        </div>
-        <div class="timeline-container">
-            <div class="timeline-header">
-                <h2>Project Timeline</h2>
-            </div>
+        <h1 class="page-title">Project Timeline</h1>
+        <div class="project-container">
             <div class="chart-container">
                 {!! $chart->render() !!}
             </div>
             <div class="timeline-details">
                 @include('partials.projectEvents', compact('projectEvents', 'project'))
+            </div>
+            <div id="pag_projectEvents" class="pagination">
+                {{ $projectEvents->links() }}
             </div>
         </div>
     </section>

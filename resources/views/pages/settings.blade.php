@@ -3,17 +3,13 @@
 @section('content')
 @if ($isCoordinator )
     <script src="{{ asset('js/utils.js') }}" defer></script>
-    <script src="{{ asset('js/projectMembersCoordinator.js') }}" defer></script>
+    <script src="{{ asset('js/projectSettingsCoordinator.js') }}" defer></script>
 @endif
 
-<section id="project-members">
-    <div class="header-bar">
-        <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
-    </div>
-    <div class="settings-container">
-        <h1>Settings</h1>
-        <div class="project-details-container">
-            <h2 class="project-title">{{ $project->name }}</h2>
+<section id="settings">
+        <h1 class="page-title">Settings</h1>
+        <div class="project-container">
+            <h2 class="container-title">{{ $project->name }}</h2>
             <div id="project-description-container">
                 <strong>Description:</strong>
                 @if($isCoordinator)
@@ -98,12 +94,66 @@
 
         </div>
 
+        <div id="permissions-settings">
+            <p>
+                <strong>Project Members Permissions:</strong>
+                @if($isCoordinator)
+                    <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
+                        <i class="fa fa-pencil"></i>
+                    </a>
+                @endif
+            </p>    
+            <ul>
+                @foreach ([
+                    'add_deadline_permission' => 'Add Deadlines',
+                    'create_task_permission' => 'Create Tasks',
+                    'edit_task_permission' => 'Edit Tasks',
+                    'assign_tasks_permission' => 'Assign Users to Tasks',
+                    'create_tasktable_permission' => 'Create Task Tables',
+                    'add_member_permission' => 'Add Members',
+                ] as $permission => $label)
+                @if ($project->$permission)
+                    <li>
+                        <span class="permission-label">
+                            {{ $label }}
+                        </span>
+                    </li>
+                @endif
+                @endforeach
+            </ul>
+
+            @if($isCoordinator)
+                <!-- Permission Edit Form (Initially Hidden) -->
+                <form id="permissions-form" action="{{ route('project.updatePermissions', ['project' => $project->id]) }}" method="POST" style="display: none;">
+                    @csrf
+                    @method('PUT')
+                    <p><strong>Edit Permissions:</strong></p>
+                    @foreach ([
+                        'add_deadline_permission' => 'Add Deadlines',
+                        'create_task_permission' => 'Create Tasks',
+                        'edit_task_permission' => 'Edit Tasks',
+                        'assign_tasks_permission' => 'Assign Users to Tasks',
+                        'create_tasktable_permission' => 'Create Task Tables',
+                        'add_member_permission' => 'Add Members',
+                    ] as $permission => $label)
+                        <div>
+                            <label for="{{ $permission }}">
+                                <input type="checkbox" id="{{ $permission }}" name="permissions[{{ $permission }}]" 
+                                    {{ $project->$permission ? 'checked' : '' }}>
+                                {{ $label }}
+                            </label>
+                        </div>
+                    @endforeach
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancel-permissions-edit">Cancel</button>
+                </form>
+            @endif
+        </div>
         @if ($isCoordinator)
-                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;">
+                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn-manage-members"
-                            onclick="return confirm('Are you sure you want to {{ $project->archived ? 'unarchive' : 'archive' }} this project?')">
+                    <button type="submit" class="btn-manage-members confirm-action"  style="position: relative;">
                         {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
                     </button>
                 </form>
@@ -160,4 +210,28 @@
 
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const editPermissionIcon = document.getElementById('edit-permission-icon');
+            const permissionsForm = document.getElementById('permissions-form');
+            const cancelPermissionsEdit = document.getElementById('cancel-permissions-edit');
+
+            if (editPermissionIcon) {
+                editPermissionIcon.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    permissionsForm.style.display = 'block';
+                });
+            }
+
+            if (cancelPermissionsEdit) {
+                cancelPermissionsEdit.addEventListener('click', function() {
+                    permissionsForm.style.display = 'none';
+                });
+            }
+        });
+    </script>
+
+
+
 @endsection

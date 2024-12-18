@@ -4,13 +4,8 @@
 <script src="{{ asset('js/forum.js') }}" defer></script>
 
     <section class="forum-page">
-        <div class="header-bar">
-            <a href="{{route('project.show', ['project' => $project->id])}}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project Page</h1></a>
-        </div>
-        <div class="forum-container">
-            <div class="forum-header">
-                <h2>Forum Messages</h2>
-            </div>
+        <h1 class="page-title">Forum Messages</h1>
+        <div class="project-container">
             <div class="forum-details">
                 @include('partials.forumMessages', ['messages' => $forumMessages])
             </div>

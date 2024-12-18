@@ -61,6 +61,7 @@ Route::controller(AccountController::class)->group(function () {
     Route::post('/forgot-password', 'sendRecoverPasswordMail');
     Route::get('/reset-password/{token}', 'showResetPasswordForm')->name('password.reset');
     Route::post('/reset-password', 'resetPassword')->name('password.update');
+    Route::get('/search-users','searchUsers')->name('users.search');
 });
 
 //Routes that require authentication
@@ -72,11 +73,12 @@ Route::middleware('auth')->group(function () {
         Route::put('/account/update/{id?}', 'update')->where('id', '[0-9]+')->name('account.update');
         Route::put('/account/updatePassword/{id?}', 'updatePassword')->where('id', '[0-9]+')->name('account.update.password');
         Route::delete('/admin/users/{id}/delete', 'delete')->name('account.delete');
+        Route::get('/account/taskHub', 'showTaskHubPage')->name('account.taskHub');
     });
 
     // Invitations
     Route::controller(InvitationController::class)->group(function () {
-        Route::get('/invitation/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
+        Route::patch('/invitation/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitation/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
     });
@@ -88,31 +90,36 @@ Route::middleware('auth')->group(function () {
     Route::controller(ProjectController::class)->group(function () {
         Route::get('/projects', 'list')->name('projects');
         Route::get('/projects/search', 'searchAjax')->name('projects.search.ajax');
+        Route::get('/projects/tab/search', 'tabSearchAjax')->name('projects.tab.search.ajax');
         Route::post('/projects', 'store')->name('projects.store');
         Route::get('/project/{project}/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.task.show');
+        Route::get('/project/{project}/table/task/{task}', 'show')->where('project', '[0-9]+')->where('task', '[0-9]*')->name('project.table.task.show');
         Route::get('/project/{project}', 'show')->where('project', '[0-9]+')->name('project.show');
+        Route::get('/project/{project}/table', 'show')->where('project', '[0-9]+')->name('project.table.show');
         Route::get('/project/{project}/projectMembers', 'showProjectMembers')->where('project', '[0-9]+')->name('projectMembers.show');
         Route::get('/project/{project}/projectMembers/{member}', 'showMemberPage')->where('project', '[0-9]+')->where('member', '[0-9]+')->name('memberAccount.show');
         Route::put('/project/{project}/addToFavorites', 'addToFavourites')->where('project', '[0-9]+')->name('project.addToFavorites');
         Route::put('/project/{project}/removeFromFavorites', 'removeFromFavorites')->where('project', '[0-9]+')->name('project.removeFromFavorites');
         Route::put('/project/{project}/changeCoordinator/{account}', 'changeCoordinator')->where('project', '[0-9]+')->where('account', '[0-9]+')->name('project.changeCoordinator');
         Route::post('/project/{project}/changeDescription', 'changeDescription')->where('project', '[0-9]+')->name('project.changeDescription');
+        Route::put('/project/{project}/accessed', 'accessed')->where('project', '[0-9]+')->name('project.accessed');
         Route::get('/project/{project}/forum', 'showForumPage')->where('project', '[0-9]+')->name('project.forum');
         Route::delete('/projects/{project}/members/{user}', 'removeAccountFromProject')->name('project.removeAccount');
         Route::patch('/projects/{project}/toggle-archive',  'toggleArchive')->name('projects.toggleArchive');
         Route::get('/project/{project}/timeline', 'showProjectTimelinePage')->where('project', '[0-9]+')->name('project.timeline');
-        Route::get('/project/{project}/taskManagement', 'showTaskManagementPage')->where('project', '[0-9]+')->name('project.taskManagement');
         Route::post('/project/{project}/update-slider-value', 'updateSliderValue')->name('slider.update');
         Route::get('/project/{project}/settings', 'settings')->name('project.settings');
         Route::patch('/projects/{project}/privacy', 'updatePrivacy')->name('project.updatePrivacy');
+        Route::put('/project/{project}/update-permissions', 'updatePermissions')->name('project.updatePermissions');
         Route::post('/project/{project}/update-components','updateSidebar')->name('project.updateSidebar');
-
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {
         Route::get('/project/{project}/task-tables', 'show')->name('taskTables.show');
         Route::get('/project/{project}/task-tables/search', 'searchAjax')->name('task.search.ajax');
+        Route::get('/project/{project}/table/task-tables/search', 'searchAjax')->name('tableView.task.search.ajax');
         Route::post('/project/{project}/task-tables', 'store')->name('taskTable.store');
+        Route::delete('/taskTables/{id}', 'destroy')->name('taskTable.destroy');
     })->where(['project' => '[0-9]+']);
     //Tasks
     Route::controller(TaskController::class)->group(function () {
@@ -140,11 +147,12 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::post('/admin', [RegisterController::class, 'register']);
-    Route::get('/admin', [AdminController::class, 'listUsers'])->name('admin.users');
+    Route::get('/admin/accounts', [AdminController::class, 'listAccounts'])->name('admin.accounts');
+    Route::get('/admin/projects', [AdminController::class, 'listProjects'])->name('admin.projects');
     Route::patch('/admin/block/{id}', [AdminController::class, 'blockAccount'])->where('id', '[0-9]+')->name('admin.block');
     Route::get('/account/manage/{id}', [AccountController::class, 'manageAccount'])->where('id', '[0-9]+')->name('manageAccount.show');
-    Route::get('/admin/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
-    Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('search.projects.ajax');
+    Route::get('/admin/accounts/search',  [AdminController::class,'searchAjax'])->name('users.search.ajax');
+    Route::get('/admin/projects/search', [AdminController::class, 'searchProjectsAjax'])->name('admin.projects.search.ajax');
     
     //Route::get('/admin/projects', [AdminController::class, 'searchProjects'])->name('admin.projects.search');
 

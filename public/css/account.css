@@ -1,20 +1,8 @@
-/* Profile Page */
-.profile-page {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f9f9f9;
-}
-
 /* Blue Header Bar */
 .profile-header-bar {
     background-color:var(--accent-secondary) ;
-    color: #ffffff;
-    padding: 20px 40px;
+    color: var(--background);
+    padding: 2rem 4rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -38,19 +26,19 @@
 .profile-container {
     display: flex;
     flex-direction: row;
-    width: 100%;
-    padding: 1rem 2rem 0 2rem;
-    align-items: flex-start;
+    gap: 2rem;
+    width: 90%;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 /* Left Section: Profile Photo and Edit Button */
 .left-section {
-    flex: 0.3;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-right: 10px;
-    padding-top: 5px;
     text-align: center;
 }
 
@@ -90,15 +78,15 @@
 
 /* Right Section: User Info */
 .right-section {
-    flex: 0.7;
-    padding-left: 20px;
-    padding-top: 20px;
+    flex-grow: 1;
+    min-width: 60%;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
 }
 
 .contact-info {
     list-style: none;
-    padding-left: 40px;
-    padding-bottom: 20px;
+    padding-left: 4rem;
     margin: 0;
 }
 
@@ -113,63 +101,53 @@
     font-size: 1.5rem;
 }
 
-/* Invitations and Notifications Sections */
-.invitations-section, .notifications-section {
-    margin-top: 40px;
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    width: 60%;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+.no-invitations, .no-notifications {
+    font-size: medium;
+    color: var(--text-secondary);
+    margin: 0;
 }
+
+.container-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.container-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--accent-primary);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.notification-item {
+    padding-top: 3rem;
+}
+
+.container-list-item:last-of-type {
+    margin-bottom: 0;
+}
+
 .invitations-section, .notifications-section {
-    h2 {
-        font-size: 2rem;
-        font-weight: bold;
-        margin-bottom: 20px;
-        color: var(--primary);
-    }
 
-    .no-invitations, .no-notifications {
-        font-size: 1.2rem;
-        color: #555;
-        margin: 10px 0;
-    }
-
-    .invitations-list, .notifications-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .invitation-item, .notification-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #f9f9f9;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        padding: 10px 20px;
-        margin-bottom: 15px;
-        transition: transform 0.2s ease-in-out;
-    }
-
-    .invitation-item:hover, .notification-item:hover {
+    .container-list-item:hover {
         transform: scale(1.02);
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
 
     .invitation-project, .notification-description {
-        font-size: 1.4rem;
-        font-weight: 500;
-        color: #333;
+        font-size: medium;
+        color: black;
         margin: 0;
     }
 
-    .invitation-actions, .notifications-actions {
+    .accept-actions {
         display: flex;
         gap: 10px;
     }
@@ -180,6 +158,7 @@
         font-size: 1.5rem;
         width: 40px;
         height: 40px;
+        margin: 0;
         border-radius: 50%;
         display: flex;
         justify-content: center;
@@ -211,103 +190,12 @@
     }
 }
 .notification-date {
-    color: grey;
-    font-size: 0.9em;
-}
-
-/* Edit Profile page */
-#edit-profile {
-    position: relative;
-    font-family: 'Inter', sans-serif;
-    background-color: #f9f9f9;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    justify-content: flex-start;
-    min-height: 100vh;
-}
-
-/* Header Bar */
-.header-bar {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    padding: 20px;
-}
-
-.header-bar h1 {
-    font-size: 2rem;
+    color: var(--text-secondary);
+    font-size: small;
     margin: 0;
-    padding-left: 10px;
-}
-
-.header-bar .back-arrow {
-    color: #333;
-    font-size: 1.5rem;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-}
-
-.header-bar .back-arrow:hover {
-    color: var(--primary);
-}
-
-/* Tabs */
-#profile-tabs-container {
     position: absolute;
-    display: flex;
-    justify-content: center;
-    width: min-content;
-    margin: 0.5rem 0 0 0;
-}
-#profile-tabs-container[data-adminView="1"] {
-    display: none;
-}
-
-.profile-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px;
-}
-
-.profile-tab-button {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    font-size: 1rem;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-.profile-tab-button.active {
-    background: #0056b3;
-}
-
-.profile-tab-button:hover {
-    background: #0056b3;
-}
-
-/* Form and Image Centering */
-.profile-tab-content {
-    padding: 20px;
-    text-align: center;
-    width: 100%;
-    max-width: 600px;
-}
-
-.profile-tab-content form {
-    display: none;
-    margin: 0 auto; /* Centers the form */
-    text-align: center;
-}
-
-.profile-tab-content form.active {
-    display: block;
+    top: 0.5rem;
+    left: 1rem;
 }
 
 /* Profile Photo and Upload Button */
@@ -318,201 +206,3 @@
     align-items: center;
     margin: 20px auto;
 }
-
-.project {
-    background-color: #ffffff;
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.project h3 {
-    font-size: 20px;
-    color: #106af1;
-    margin-bottom: 10px;
-}
-
-.project h4 {
-    font-size: 15px;
-    color: #666;
-    margin-bottom: 10px;
-}
-.project h5 {
-    font-size: 15px;
-    color: #000000;
-    margin-bottom: 15px;
-}
-
-.task_table_column ul{
-    font-size: 12px; 
-    list-style: disc;
-    color: #000000;
-}
-
-div.task-name{
-    padding-right: 0;
-    color: #000000;
-}
-
-.project li p {
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 10px;
-}
-
-.task_table_wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
-    gap: 10px;
-    padding: 10px;
-}
-
-.task_table_column {
-    border: 1px solid #ccc;
-    padding: 10px;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    background-color: #f9f9f9;
-    border-radius: 5px;
-    font-size: 15px;
-}
-
-
-.project form button {
-    height: 25px;
-    color: white;
-    border: none;
-    margin-bottom: 0;
-    margin-top: 5px;
-    font-size: 8px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    text-align: center;
-}
-
-.project-name {
-    display: flex; 
-    justify-content: space-between;
-}
-
-
-.project-name h3 {
-    font-size: 25px;
-    margin: 0; 
-}
-
-.project-name form button {
-    margin: 0;
-    line-height: 1;
-    padding: 0 10px;
-    height: 30px; 
-    display: flex; 
-    align-items: center;
-    justify-content: center;
-}
-
-.project form button:hover {
-    background-color: #6a6363;
-}
-
-.project .task-table {
-    margin-top: 15px;
-}
-
-.task_table{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px; 
-    list-style-type: none; 
-    padding: 0;
-}
-
-.project .task-table strong {
-    font-size: 18px;
-    margin-bottom: 10px;
-    display: block;
-}
-
-.project .task-table li {
-    font-size: 16px;
-    color: #555;
-    margin-left: 20px;
-    position: relative;
-}
-
-.project .task-table li form button {
-    color: white;
-    border: none;
-    padding: 10px;
-    font-size: 12px;
-    border-radius: 5px;
-    cursor: pointer;
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: background-color 0.3s;
-}
-
-.project .task-table li form button:hover {
-    background-color: #6a6363;
-}
-
-.project .task-table li.no-tasks, .project .no-task-tables {
-    font-style: italic;
-    color: #888;
-}
-
-button[onclick] {
-    cursor: pointer;
-}
-
-.user-info p {
-    color: #555;
-    margin: 10px 0;
-}
-
-.task-item {
-    display: flex;
-     margin-bottom: 10px; 
-    font-size: 12px;
-    list-style: none; 
-    position: relative;
-    padding-left: 20px; 
-}
-
-.task-item::before {
-    content: "•"; 
-    position: absolute;
-    left: 0; 
-    color: black; 
-    font-size: 16px; 
-    line-height: 1; 
-}
-
-.task-name {
-    flex-grow: 1;
-}
-
-.remove-task-form {
-    margin-left: 5px;
-    width: 50px;
-}
-
-button.delete-button {
-    font-size: 12px; 
-    padding: 2px 6px; 
-    color: white; 
-    border: none; 
-    border-radius: 4px; 
-    cursor: pointer; 
-}
-
-.delete-button:hover {
-    background-color: #6a6363; 
-}
-

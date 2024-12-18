@@ -1,29 +1,72 @@
-<section class="tasks-prioritization">
-    @if(empty($assignedTasks))
+<script src="{{asset('js/taskManagement.js') }}" defer></script>
+<section class="project-tasks-management">
+    @if(empty($assignedTasksPaginated))
         <p>No tasks found for this project.</p>
     @else
-        <table id="tasks-prioritization-table">
+        <table id="project-tasks-table">
             <thead>
             <tr>
                 <th>#</th>
+                <th>Project</th>
                 <th>Name</th>
-                <th>Description</th>
-                <th>Start Date</th>
-                <th>Deadline</th>
-                <th>Priority</th>
+                <th class="hide-tablet">Description</th>
+                <th class="hide-tablet">Start Date</th>
+                <th class="project-tasks-sortable-header" data-sort-key="deadline">
+                    Deadline
+                    <div class="tasks-sort-control">
+                        <span class="tasks-sort-icon"></span>
+                        <button class="tasks-dropdown-button">⋮</button>
+                        <div class="tasks-dropdown-menu" style="display: none;">
+                            <ul class="dropdown-content">
+                                <li data-sort-order="asc">
+                                    Sort Ascending
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                </li>
+                                <li data-sort-order="desc">
+                                    Sort Descending
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </th>
+                <th class="project-tasks-sortable-header" data-sort-key="priority">
+                    Priority
+                    <div class="tasks-sort-control">
+                        <span class="tasks-sort-icon"></span>
+                        <button class="tasks-dropdown-button">⋮</button>
+                        <div class="tasks-dropdown-menu" style="display: none;">
+                            <ul class="dropdown-content">
+                                <li data-sort-order="asc">
+                                    Sort Ascending
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                </li>
+                                <li data-sort-order="desc">
+                                    Sort Descending
+                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </th>
             </tr>
             </thead>
             <tbody>
-            @foreach($assignedTasks as $index => $task)
-                <tr class="task-prioritization-item" data-task-id="{{ $task->id }}">
-                    <td>{{ $index + 1 }}</td> <!-- Row Number -->
+            @foreach($assignedTasksPaginated as $index => $task)
+                <tr class="project-tasks-item" data-task-id="{{ $task->id }}">
+                    <td>{{ $assignedTasksPaginated->perPage() * ($assignedTasksPaginated->currentPage() - 1) + $index + 1 }}</td>
                     <td>
-                        <a href="{{ route('project.task.show', ['project' => $project->id, 'task' => $task->id]) }}" class="task-link">
+                        <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}" class="task-link">
+                            {{ $task->getProject()->name }}
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}" class="task-link">
                             {{ $task->name }}
                         </a>
                     </td>
-                    <td>{{ $task->description }}</td>
-                    <td>{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td class="hide-tablet">{{ $task->description }}</td>
+                    <td class="hide-tablet">{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
                     <td>
                         @if($task->deadline_date)
                             {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
@@ -43,8 +86,11 @@
                 </tr>
             @endforeach
             <tr class="summary-row">
-                <td colspan="3">{{ $taskCount }} tasks</td>
-                <td>{{ $startDateRange }}</td>
+                <td></td>
+                <td></td>
+                <td>{{ $projectCount }} {{ $projectCount == 1 ? 'project' : 'projects' }}</td>
+                <td class="hide-tablet"></td>
+                <td class="hide-tablet">{{ $startDateRange }}</td>
                 <td>{{ $deadlineRange }}</td>
                 <td>
                     <i class="fa-solid fa-flag priority-high"></i> {{ $priorityCounts['High'] }}
@@ -54,5 +100,8 @@
             </tr>
             </tbody>
         </table>
+        <div id="pag_tasks" class="pagination">
+            {{ $assignedTasksPaginated->links() }}
+        </div>
     @endif
 </section>

@@ -8,5 +8,4 @@
             </div>
         @endforeach
     </div>
-    <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">View All Members</a>
 </div>

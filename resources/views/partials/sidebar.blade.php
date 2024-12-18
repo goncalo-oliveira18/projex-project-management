@@ -13,6 +13,12 @@
             </a>
         </li>
         <li>
+            <a href="{{$page === 'projectTable' ? '' : route('project.table.show', ['project' => $project->id]) }}" class="{{$page === 'projectTable' ? 'selected' : ''}}">
+                <i class="fa fa-table-list"></i>
+                <span class="nav-text">Table View</span>
+            </a>
+        </li>
+        <li>
             <a href="{{$page === 'members' ? '' :  route('projectMembers.show', ['project' => $project->id]) }}" class="{{$page === 'members' ? 'selected' : ''}}">
                 <i class="fa fa-users fa-lg"></i>
                 <span class="nav-text">Members</span>
@@ -29,10 +35,6 @@
                 <i class="fa fa-comments fa-lg"></i>
                 <span class="nav-text">Forum</span>
             </a>
-            <a href="{{$page === 'suggestions' ? '' :  route('project.taskManagement', ['project' => $project->id]) }}" class="{{$page === 'suggestions' ? 'selected' : ''}}">
-                <i class="fa fa-clipboard-list fa-lg"></i>
-                <span class="nav-text">Suggestions</span>
-            </a>
         </li>
         <li>
             <a href="{{$page === 'settings' ? '' :  route('project.settings', ['project' => $project->id]) }}" class="{{$page === 'settings' ? 'selected' : ''}}">
@@ -40,5 +42,13 @@
                 <span class="nav-text">Settings</span>
             </a>
         </li>
+        @if($page === 'account')
+            <li>
+                <a href="{{ url()->current() }}" class="selected">
+                    <i class="fa fa-user fa-lg"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+            </li>
+        @endif
     </ul>
 </div>

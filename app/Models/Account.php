@@ -84,7 +84,7 @@ class Account extends Authenticatable implements CanResetPassword
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'project_member', 'account', 'project')
-                    ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component');
+                    ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component', 'last_accessed');
     }
 
     public function tasks()

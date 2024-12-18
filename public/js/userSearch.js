@@ -7,6 +7,7 @@ function searchHandler() {
 
     if (currentRequest === 0) {
         resultsContainer.innerHTML = '';
+        if (searchInput.value.length === 0) return;
         if (data.users.length === 0) {
             resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
         } else {

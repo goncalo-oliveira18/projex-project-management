@@ -22,91 +22,122 @@ use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
+    /*
+     * Auxiliary function according to the Active Tab and Search query
+     */
+    private function getProjectsByTabAndSearch($tab, $search)
+    {
+        $query = null;
+
+        if ($tab === "tabFav") {
+            $query = Auth::user()->projects()
+                ->wherePivot('is_favourite', true);
+        } elseif ($tab === "tabPub") {
+            $query = Project::where('ispublic', true);
+        } elseif ($tab === "tabArchived") {
+            $query = Project::where('archived', true);
+        } else {
+            $query = Auth::user()->projects()->where('archived', false)->orderByDesc('pivot_last_accessed');
+        }
+
+        if ($search) {
+            $query = $query->selectRaw(
+                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
+                [$search]
+            )->whereRaw(
+                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                [$search]
+            )->orderByDesc('rank');
+        }
+
+        return $query;
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function list(Request $request)
     {
         $search = $request->input('search', '');
-        $projects = [];
+        $tab = $request->input('tab', 'tabMy');
+
+        $recentProjects = Auth::user()->projects()
+            ->where('archived', false)
+            ->orderByDesc('pivot_last_accessed')
+            ->take(10)
+            ->get();
+
+        $query = $this->getProjectsByTabAndSearch($tab, $search);
+
         if ($search) {
-            $projects = Auth::user()->projects()->where('archived', false)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                [$search]
-            )->whereRaw(
-                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                [$search]
-            )->orderByDesc('rank')->paginate(10, ['*'], 'my_projects');
-
-            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                [$search]
-            )->whereRaw(
-                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                [$search]
-            )->orderByDesc('rank')->paginate(10, ['*'], 'favourite_projects');
-
-            $publicProjects = DB::table('project')->where('ispublic', true)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                [$search]
-            )->whereRaw(
-                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                [$search]
-            )->orderByDesc('rank')->paginate(10, ['*'], 'public_projects');
-
-            $archivedProjects = DB::table('project')->where('archived', true)->selectraw(
-                "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-                [$search]
-            )->whereRaw(
-                "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                [$search]
-            )->orderByDesc('rank')->paginate(10, ['*'], 'archived_projects');
+            $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
         } else {
-            $publicProjects = DB::table('project')
-                ->leftJoin('project_member', function ($join) {
-                    $join->on('project.id', '=', 'project_member.project')
-                        ->where('project_member.account', '=', Auth::id());
-                })
-                ->select(
-                    'project.*',
-                    DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
-                )
-                ->where('ispublic', true)
-                ->orderBy('project.id')
-                ->paginate(10, ['*'], 'public_projects');
-            $archivedProjects = DB::table('project')
-                ->leftJoin('project_member', function ($join) {
-                    $join->on('project.id', '=', 'project_member.project')
-                        ->where('project_member.account', '=', Auth::id());
-                })
-                ->select(
-                    'project.*',
-                    DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
-                )
-                ->where('archived', true)
-                ->orderBy('id')
-                ->paginate(10, ['*'], 'archived_projects');
-            $favouriteProjects = Auth::user()->projects()->wherePivot('is_favourite', true)->orderBy('id')->paginate(10, ['*'], 'favourite_projects');
-            $projects = Auth::user()->projects()->where('archived', false)->orderBy('id')->paginate(10, ['*'], 'my_projects');
-        }
-        return view('pages.projects', ['projects' => $projects, 'favouriteProjects' => $favouriteProjects, 'publicProjects' => $publicProjects, 'archivedProjects' => $archivedProjects,'search' => $search]);
-    }
+            if ($tab === "tabPub" || $tab === "tabArchived") {
+                $projects = DB::table('project')
+                    ->leftJoin('project_member', function ($join) {
+                        $join->on('project.id', '=', 'project_member.project')
+                            ->where('project_member.account', '=', Auth::id());
+                    })
+                    ->select(
+                        'project.*',
+                        DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
+                    );
 
+                if ($tab === "tabArchived") {
+                    $projects = $projects->select('project_member.*');
+                }
+
+                $projects = $projects->where($tab === "tabPub" ? 'ispublic' : 'archived', true)
+                    ->orderBy('id')
+                    ->paginate(10, ['*'], "{$tab}_projects");
+            } else {
+                $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
+            }
+        }
+        return view('pages.projects', compact(['projects', 'recentProjects', 'search', 'tab']));
+    }
     public function searchAjax(Request $request)
     {
         $search = $request->input('search', '');
-        $projects = Auth::user()->projects()->selectraw(
-            "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
-            [$search]
-        )->whereRaw(
-            "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-            [$search]
-        )->orderByDesc('rank')
-            ->limit(10)
+        $tab = $request->input('tab', '');
+
+        $query = $this->getProjectsByTabAndSearch($tab, $search);
+        $projects = $query->get();
+
+        return response()->json(compact(['projects', 'tab', 'search']));
+    }
+    /*
+     * Dynamically get projects when tab changes in Projects Page
+     */
+    public function tabSearchAjax(Request $request)
+    {
+        $recentProjects = Auth::user()->projects()
+            ->where('archived', false)
+            ->orderByDesc('pivot_last_accessed')
+            ->take(10)
             ->get();
 
-        return response()->json(['projects' => $projects]);
+        $search = $request->input('search', '');
+        $tab = $request->input('tab', '');
+
+        $query = $this->getProjectsByTabAndSearch($tab, $search);
+        $projects = $query->paginate(10);
+
+        // Set base URL and append all required query parameters
+        $projects->withPath(route('projects')) // Base route for pagination
+        ->appends([
+            'tab' => $tab, // Keep the tab parameter
+        ]);
+
+        $projects->setPageName("{$tab}_projects");
+        return response()->json([
+            'projects' => $projects->items(),
+            'recentProjects' => $recentProjects,
+            'tab' => $tab,
+            'pagination' => $projects->links()->render()
+        ]);
     }
+
 
     /**
      * Store a newly created resource in storage.
@@ -154,7 +185,6 @@ class ProjectController extends Controller
         $user = Auth::user();
         $search = $request->input('search', '');
         $filter = $request->input('filter', '');
-        $projects = Auth::user()->projects()->orderBy('id')->get();
         $project = Project::with(['members', 'coordinator'])->find($id);
         try {
             $this->authorize('view', $project);
@@ -177,7 +207,7 @@ class ProjectController extends Controller
             if ($filter) {
                 $query->where('priority', $filter);
             }
-            $query->orderBy('position');
+            $query->with(['accounts.accountImage'])->orderBy('position');
         }])->where('position', '>', 0)->orderBy('position')->get();
 
 
@@ -213,18 +243,65 @@ class ProjectController extends Controller
         });
         $assignedTasks = $assignedTasks->values();
         $taskCount = $assignedTasks->count();
-        $startDates = $assignedTasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
-        $deadlineDates = $assignedTasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
-        $priorities = $assignedTasks->pluck('priority')->map(function ($priority) {
-            return $priority->value;
-        })->toArray();
-        $priorityCounts = array_merge(
-            ['High' => 0, 'Medium' => 0, 'Low' => 0],
-            array_count_values($priorities)
-        );
-        $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
-        $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
-        return view('pages.project', ['user' => $user, 'project' => $project, 'projects' => $projects, 'taskTables' => $taskTables,'search' => $search, 'filter' => $filter, 'isCoordinator' => $isCoordinator, 'isMember' => $isMember, 'forumMessages'=>$forumMessages, 'projectMembers'=>$projectMembers, 'association' => $association, 'projectEvents' => $projectEvents, 'assignedTasks' => $assignedTasks, 'taskCount' => $taskCount, 'startDateRange' => $startDateRange, 'deadlineRange' => $deadlineRange, 'priorityCounts' => $priorityCounts]);
+        // Determine which partial to use based on the route
+        $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
+        if ($tableView) {
+
+            // Retrieve all the tasks for the project through the task tables
+            $tasksPaginated = Task::whereHas('taskTable', function ($query) use ($project) {
+                $query->where('position', '!=', '0')
+                    ->where('project', $project->id);
+            })
+                ->whereNull('finish_date') // Filter tasks with no finish date
+                ->orderBy('start_date', 'desc') // Order by start_date descending
+                ->paginate(10); // Paginate results (10 per page)
+
+            // Retrieve all the tasks for the project through the task tables
+            $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
+                $query->where('name', '!=', 'Deleted tasks')
+                    ->where('project', $project->id);
+            })
+                ->whereNull('finish_date')->get();
+
+            // Compute summary data
+            $startDates = $tasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
+            $deadlineDates = $tasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
+            $priorities = $tasks->pluck('priority')->map(function ($priority) {
+                return $priority->value;
+            })->toArray();
+            $priorityCounts = array_merge(
+                ['High' => 0, 'Medium' => 0, 'Low' => 0],
+                array_count_values($priorities)
+            );
+            $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
+            $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
+            // Return the view with all the relevant data
+            return view('pages.project', compact(
+                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts', 'association', 'projectEvents', 'assignedTasks', 'taskCount'
+            ));
+        }
+        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'association', 'projectEvents', 'assignedTasks', 'taskCount']));
+    }
+
+    public function accessed($id)
+    {
+        try {
+            $project = Project::findOrFail($id);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'The requested project could not be found.',
+            ]);
+            return response()->json(['success' => false, 'error' => 'The requested project could not be found.'], 404);
+        }
+        try {
+            $this->authorize('interact', $project);
+        }
+        catch (\Exception $e) {
+            return response()->json(['success' => true], 200);
+        }
+        $project->members()->updateExistingPivot(Auth::user()->id, ['last_accessed' => now()]);
+        return response()->json(['success' => true], 200);
     }
 
     public function removeAccountFromProject(Project $project, Account $user)
@@ -292,8 +369,9 @@ class ProjectController extends Controller
             ->with('account')  // Eager load the 'account' relationship
             ->get()
             ->pluck('account');
-        $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->get();
-        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts', 'account'));
+        $invitedAccounts = Account::whereIn('id', $invitedAccountsIds)->paginate(5);
+        $projectMembers = $project->members()->paginate(5);
+        return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts', 'account', 'projectMembers'));
     }
 
     public function showMemberPage(Project $project, Account $member)
@@ -477,7 +555,7 @@ class ProjectController extends Controller
             'description' => 'nullable|string|max:500',
         ]);
         $project->update(['description' => $request->description]);
-        return response()->json(['success' => true, 'message' => 'Project description changed successfully']);
+        return response()->json(['success' => true, 'message' => 'Project description changed successfully', 'new_description' => $request->description]);
     }
 
     public function showForumPage(Request $request, $projectId)
@@ -556,11 +634,15 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
-        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+        // Fetch all project events for chart data (without pagination)
+        $allProjectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+
+        // Paginate the events for the view
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->paginate(10);
 
         // Determine the date range
-        $minDate = $projectEvents->min('time'); // Use 'time' for min/max
-        $maxDate = $projectEvents->max('time');
+        $minDate = $allProjectEvents->min('time'); // Use 'time' for min/max
+        $maxDate = $allProjectEvents->max('time');
 
         $start = $minDate ? (new \DateTime($minDate))->setTime(0, 0) : new \DateTime();
         $end = $maxDate ? (new \DateTime($maxDate))->setTime(0, 0) : new \DateTime();
@@ -575,7 +657,7 @@ class ProjectController extends Controller
             $day = $date->format('Y-m-d');
             $eventsPerDay[] = [
                 'date' => $day,
-                'count' => $projectEvents->filter(function ($event) use ($day) {
+                'count' => $allProjectEvents->filter(function ($event) use ($day) {
                     // Group by date (ignoring time)
                     $eventDate = (new \DateTime($event->time))->format('Y-m-d');
                     return $eventDate === $day;
@@ -625,41 +707,6 @@ class ProjectController extends Controller
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 
-    public function showTaskManagementPage(Request $request, Project $project){
-        $account = Auth::user();
-        try {
-            $this->authorize('view', $project);
-        }
-        catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Unauthorized action.',
-            ]);
-            return redirect()->back();
-        }
-        $assignedTasks = $account->tasks()->get()->filter(function ($task) use ($project) {
-            return is_null($task->finish_date) && $task->getProject()->id === $project->id;
-        });
-        $taskSortWeight = $project->members()
-            ->where('account.id', Auth::id())
-            ->first()?->pivot->task_sort_weight ?? 50;
-
-        // Compute summary data
-        $taskCount = $assignedTasks->count();
-        $startDates = $assignedTasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
-        $deadlineDates = $assignedTasks->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
-        $priorities = $assignedTasks->pluck('priority')->map(function ($priority) {
-            return $priority->value;
-        })->toArray();
-        $priorityCounts = array_merge(
-            ['High' => 0, 'Medium' => 0, 'Low' => 0],
-            array_count_values($priorities)
-        );
-        $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
-        $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
-        $assignedTasks = $assignedTasks->values();
-        return view('pages.taskManagement', compact('project', 'assignedTasks', 'taskSortWeight', 'taskCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
-    }
     /*
      * Update the slider value from the bar in the Project Suggestions Page
      */
@@ -730,6 +777,37 @@ class ProjectController extends Controller
                         ->with('success', 'Privacy settings updated successfully.');
     }
 
+    public function updatePermissions(Request $request, Project $project)
+    {
+        // Garantir que somente o coordenador pode editar
+        $this->authorize('changePermissions', $project);
+
+        // Lista de permissões disponíveis
+        $permissions = [
+            'add_deadline_permission',
+            'create_task_permission',
+            'edit_task_permission',
+            'assign_tasks_permission',
+            'create_tasktable_permission',
+            'add_member_permission',
+        ];
+
+        // Atualizar as permissões do projeto
+        foreach ($permissions as $permission) {
+            $project->$permission = $request->has("permissions.$permission");
+        }
+
+        $project->save();
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => "Members permissions updated successfully.",
+        ]);
+
+        return redirect()->route('project.settings', ['project' => $project->id])
+                        ->with('success', 'Permissions updated successfully.');
+    }
+    
     public function updateSidebar(Request $request, $projectId)
     {
         $project = Project::findOrFail($projectId);

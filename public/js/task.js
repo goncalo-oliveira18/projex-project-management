@@ -7,13 +7,29 @@ const pusher = new Pusher(pusherAppKey, {
 // Main function to open task panel
 function openTaskPanel(data, taskId) {
     updateTaskDetails(data);
-    handleTaskAssignees(data.task.accounts);
+    handleTaskAssignees(data.task.accounts, data.project_id);
     updateTaskForms(taskId, data);
     handleModalVisibility(data.task.finish_date);
     initializePusher(taskId);
     populateCommentsModal(data.comments);
-    populateUsersModal(taskId, data.project_members, data.task.accounts)
+    populateUsersModal(taskId, data.project_members, data.task.accounts, data.project_id);
+    if (data.is_deleted) {
+        hideDeletedTaskActions();
+    }
 }
+// Hide actions for deleted tasks
+function hideDeletedTaskActions() {
+    const actionsToHide = document.querySelectorAll('.panel-actions .icon-button, #toggleAssignIcon, #editTaskLink, #deleteTaskForm');
+    actionsToHide.forEach(action => {
+        action.style.display = 'none';
+    });
+
+    const completeButtons = document.querySelectorAll('#markCompletedForm, #markUncompletedForm');
+    completeButtons.forEach(button => {
+        button.style.display = 'none';
+    });
+}
+
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
     history.pushState(null, '', newUrl);
@@ -127,7 +143,7 @@ function updateTaskDetails(data) {
 }
 
 // Handle assignees section
-function handleTaskAssignees(accounts) {
+function handleTaskAssignees(accounts, projectId) {
     const taskAssignees = document.getElementById('taskAssigneesPanel');
     taskAssignees.innerHTML = '';
 
@@ -140,6 +156,20 @@ function handleTaskAssignees(accounts) {
             img.title = account.name;
             img.setAttribute('data-user-id', account.id);
             taskAssignees.appendChild(img);
+
+            const name = document.createElement('span');
+            name.className = "assignee-name";
+            name.textContent = account.name;
+            name.setAttribute('data-user-id', account.id);
+
+            img.addEventListener('click', function() {
+                redirectToProfile(account.id, projectId); 
+            });
+
+            name.addEventListener('click', function() {
+                redirectToProfile(account.id, projectId); 
+            });
+            
         });
     } else {
         const placeholder = document.createElement('p');
@@ -148,6 +178,12 @@ function handleTaskAssignees(accounts) {
         taskAssignees.appendChild(placeholder);
     }
 }
+
+//Redirect to profile page
+function redirectToProfile(userId, projectId) {
+    window.location.href = `/project/${projectId}/projectMembers/${userId}`; // URL para o perfil
+}
+
 
 // Update task-related form actions
 function updateTaskForms(taskId, data) {
@@ -177,16 +213,37 @@ function updateTaskForms(taskId, data) {
 }
 
 // Handle modal visibility based on task completion
-function handleModalVisibility(finishDate) {
+function handleModalVisibility(finishDate, taskId) {
     const panel = document.getElementById('taskPanel');
     const detailsModal = document.getElementById('content-task-details');
     const editModal = document.getElementById('content-task-edit');
+    const backToTaskPanel = document.getElementById('backToTaskPanel');
+    const noUsersMessagee = document.getElementById('noUsersMessage');
+            if (noUsersMessagee) {
+                noUsersMessagee.style.display = 'none';  // Esconde a mensagem
+            }
+
+    if (backToTaskPanel) {
+        backToTaskPanel.addEventListener('click', () => {
+            
+            // Alterna visibilidade entre os painéis
+            if (editModal) {
+                editModal.classList.remove('open-panel-anim');
+                editModal.classList.add('close-panel-anim');
+            }
+            if (detailsModal) {
+                detailsModal.classList.remove('close-panel-anim');
+                detailsModal.classList.add('open-panel-anim');
+            }
+        });
+    }
 
     if (document.getElementById('editTaskLink')) {
-        document.getElementById('editTaskLink').addEventListener('click', () => {
+        document.getElementById('editTaskLink').addEventListener('click', (e) => {
             //panel.style.display = 'none';
             //if (detailsModal) detailsModal.style.display = 'none';
             //if (editModal) editModal.style.display = 'block';
+            e.preventDefault();
 
             if (detailsModal) detailsModal.classList.remove('open-panel-anim');
             if (detailsModal) detailsModal.classList.add('close-panel-anim');
@@ -218,11 +275,23 @@ function handleModalVisibility(finishDate) {
     panel.classList.add('fade-in-modal');
     panel.style.display = 'grid'
     const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const userSearch = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     const openAssignIcon = document.getElementById('openAssignIcon');
     if (taskAssignPanel) taskAssignPanel.style.display = 'none';
-    if (closeAssignIcon) closeAssignIcon.style.display='none'
-    if (openAssignIcon) openAssignIcon.style.display = 'inline';
+    if (closeAssignIcon) closeAssignIcon.style.display='none';
+    if(userSearch){
+        userSearch.value = ''; 
+        userSearch.style.display='none';
+    } 
+    if (clearSearch) {
+        clearSearch.style.display = 'none';
+    }
+    if (openAssignIcon) {
+        userSearch.value = ''; 
+        openAssignIcon.style.display = 'inline';
+    }
 
 }
 
@@ -275,6 +344,7 @@ function setupCloseModal(buttonId, modalElement) {
             stopListening();
         });
     }
+    
 }
 function handleFormSubmit(form, reset = false) {
     form.addEventListener('submit', function (e) {
@@ -341,6 +411,9 @@ document.addEventListener('DOMContentLoaded', function () {
         detectTaskInURL();
     });
 
+    //Function to handle the search bar behavior relative to searching accounts for task assignments
+    setupAssignUsersSearch();
+
     const panel = document.getElementById('taskPanel');
     const editTaskForm = document.getElementById('editTaskForm');
     const createTaskForm = document.getElementById('createTaskForm');
@@ -349,6 +422,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeCreateTaskModalButton = document.getElementById('closeCreateModal');
     const taskLinks = document.querySelectorAll('.task-link');
     const taskTableLinks = document.querySelectorAll('.taskTable-link');
+    const taskDates = document.querySelectorAll('.taskFooter > .date');
+    
+    const userList = document.getElementById('userList');
+    const noUsersMessage = document.getElementById('noUsersMessage');
 
     const commentsContainer = document.getElementById('commentsContainer');
 
@@ -372,6 +449,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     detectTaskInURL();
     taskLinks.forEach(link => {
+        console.log(link);
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskId = this.dataset.id;
@@ -396,6 +474,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const toggleAssignIcon = document.getElementById('toggleAssignIcon');
     const openAssignIcon = document.getElementById('openAssignIcon');
     const closeAssignIcon = document.getElementById('closeAssignIcon');
+    const userSearch = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
     const taskAssignPanel = document.getElementById('taskAssignPanel');
     // Toggle dropdown and icons
     if (toggleAssignIcon) {
@@ -405,11 +485,39 @@ document.addEventListener('DOMContentLoaded', function () {
             if (isDropdownVisible) {
                 // Hide dropdown and show "user-plus" icon
                 taskAssignPanel.style.display = 'none';
+                if(userSearch)userSearch.style.display = 'none';
+                clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
+                const noUsersMessage = document.getElementById('noUsersMessage');
+                if (noUsersMessage) {
+                    noUsersMessage.style.display = 'none';  // Esconde a mensagem
+                }
+                const match = window.location.pathname.match(/\/task\/(\d+)$/); // Match /task/{taskId} at the end of the URL
+                const taskId = match ? match[1] : null;
+                sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
+                    const data = JSON.parse(this.responseText);
+                    if (this.status >= 200 && this.status < 300) {
+                        populateUsersModal(taskId, data.project_members, data.task.accounts, data.project_id);
+                    }
+                    else{
+                        if (data.error) {
+                            createToastNotification(false, data.error);
+                        } else {
+                            createToastNotification(false, "Unknown error");
+                        }
+                        removeTaskFromUrl();
+                    }
+                }, true);
             } else {
                 // Show dropdown and show "times" icon
                 taskAssignPanel.style.display = 'block';
+                if (noUsersMessage) {
+                    noUsersMessage.style.display = 'none';  // Esconde a mensagem
+                }
+                if(userSearch)userSearch.value = '';
+                if(userSearch)userSearch.style.display = 'block';
+                clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'none';
                 closeAssignIcon.style.display = 'inline';
             }
@@ -475,27 +583,17 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.disconnect();
     });
 
-    // Toggle the dropdown visibility when clicking the filter button
-    const filterBtn = document.getElementById('filter-btn');
-    const filterDropdown = document.getElementById('filter-select');
-
-    // Toggle the visibility of the dropdown when the filter icon is clicked
-    filterBtn.addEventListener('click', function () {
-        // Check if the dropdown is currently hidden or visible
-        if (filterDropdown.style.display === 'none' || filterDropdown.style.display === '') {
-            filterDropdown.style.display = 'block'; // Show the dropdown
-        } else {
-            filterDropdown.style.display = 'none'; // Hide the dropdown
+    taskDates.forEach(date => {
+        if (!isNaN( new Date(date.textContent))) date.textContent = formatDate(date.textContent);
+        if (date.classList.contains('finished')) {
+            let strong = document.createElement("strong");
+            strong.textContent = 'Finish date: ';
+            const content = date.textContent;
+            date.textContent = '';
+            date.appendChild(strong);
+            date.append(content);
         }
-    });
-
-    // Optional: Close the dropdown if clicking outside
-    document.addEventListener('click', function (event) {
-        if (!filterBtn.contains(event.target) && !filterDropdown.contains(event.target)) {
-            filterDropdown.style.display = 'none'; // Hide the dropdown if clicking outside
-        }
-    });
-
+    })
 });
 
 let tasks = document.querySelectorAll('.taskList > *');
@@ -707,9 +805,11 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
     }
 }
 
-function populateUsersModal(taskId, allUsers, assignedUsers) {
+function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
     const usersList = document.getElementById('taskAssignPanel');
     if (usersList) usersList.innerHTML = ''; // Clear previous content
+
+
 
     allUsers.forEach(user => {
         //Unkown user cannot be assigned
@@ -735,6 +835,14 @@ function populateUsersModal(taskId, allUsers, assignedUsers) {
         checkbox.type = 'checkbox';
         checkbox.checked = assignedUsers.some(assigned => assigned.id === user.id);
 
+        // Redirect to user profile page
+        avatar.addEventListener('click', () => {
+            redirectToProfile(user.id, projectId);
+        });
+
+        label.addEventListener('click', () => {
+            redirectToProfile(user.id, projectId);
+        });
         // Toggle assignment
         checkbox.addEventListener('change', () => {
             if (checkbox.checked) {
@@ -895,5 +1003,57 @@ function populateCommentsModal(comments) {
 
 }
 
+function setupAssignUsersSearch() {
+    const userSearch = document.getElementById('userSearch');
+    const clearSearch = document.getElementById('clearSearch');
 
+    if (userSearch) {
+        userSearch.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            const users = taskAssignPanel.querySelectorAll('li'); // Items in the user list
+            let visibleUsersCount = 0;
 
+            users.forEach(user => {
+                const userName = user.textContent.toLowerCase(); // Name of the user in the list item
+                if (userName.includes(query)) {
+                    user.style.display = ''; // Show the user
+                    visibleUsersCount++;
+                } else {
+                    user.style.display = 'none'; // Hide the user
+                }
+            });
+            if (visibleUsersCount === 0) {
+                if (taskAssignPanel) taskAssignPanel.style.display = 'none';
+                if (noUsersMessage) noUsersMessage.style.display = 'block';
+            } else {
+                if (taskAssignPanel) taskAssignPanel.style.display = 'block';
+                if (noUsersMessage) noUsersMessage.style.display = 'none';
+            }
+        });
+        // When the user starts typing, show the "x" button
+        userSearch.addEventListener('input', function () {
+            if (userSearch.value.length > 0) {
+                clearSearch.style.display = 'block';  // Show the "x" button
+            } else {
+                clearSearch.style.display = 'none';   // Hide the "x" button if the field is empty
+            }
+        });
+
+        // When the user clicks the "x" button, clear the search field
+        clearSearch.addEventListener('click', function () {
+            userSearch.value = '';  // Clear the input value
+            clearSearch.style.display = 'none';  // Hide the "x" button
+
+            // Show all users again
+            const users = taskAssignPanel.querySelectorAll('li');
+            users.forEach(user => {
+                user.style.display = ''; // Show all users
+            });
+
+            // Reset the visibility of the taskAssignPanel and noUsersMessage
+            if (taskAssignPanel) taskAssignPanel.style.display = 'block';
+            if (noUsersMessage) noUsersMessage.style.display = 'none';
+        });
+    }
+
+}

@@ -29,11 +29,11 @@ class AccountController extends Controller
     {
         if(Auth::check()){
             $account = Auth::user(); 
-            $invitations = $account->invitations()->where('accepted', false)->get();
+            $invitations = $account->invitations()->where('accepted', false)->paginate(5);
             $notifications = $account->notifications()
                 ->where('checked', false)
                 ->orderBy('create_date', 'desc')
-                ->get();
+                ->paginate(5);
             $city = $account->city ? City::find($account->city) : null;
             $country = $city ? Country::find($city->country) : null;
             $accountImage = $account->accountImage ?? null;
@@ -400,6 +400,10 @@ class AccountController extends Controller
     {     
         $user = Account::findOrFail($id);
 
+        if ($user->admin) {
+            return redirect()->back()->with('error', 'Cannot delete an administrator.');
+        }
+
         if ($user->email === 'unknown@example.com') {
             return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
         }
@@ -512,5 +516,67 @@ class AccountController extends Controller
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 
+    public function showTaskHubPage(Request $request)
+    {
+        if (Auth::check()) {
+            $account = Auth::user();
+
+            // Get all assigned tasks where finish_date is null
+            $assignedTasksAll = $account->tasks()
+                ->whereNull('finish_date')
+                ->whereHas('taskTable', function ($query) {
+                    $query->where('position', '!=', 0);
+                })
+                ->get();
+
+            // Compute summary data based on all tasks (not just the current page)
+            $projects = $assignedTasksAll->map(function($task) {
+                return $task->getProject();
+            })->unique('id');  // Get distinct projects
+
+            $projectCount = $projects->count();  // Count distinct projects
+
+            $startDates = $assignedTasksAll->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
+            $deadlineDates = $assignedTasksAll->pluck('deadline_date')->filter()->map(fn($date) => \Carbon\Carbon::parse($date));
+            $priorities = $assignedTasksAll->pluck('priority')->map(function ($priority) {
+                return $priority->value;
+            })->toArray();
+            $priorityCounts = array_merge(
+                ['High' => 0, 'Medium' => 0, 'Low' => 0],
+                array_count_values($priorities)
+            );
+            $startDateRange = $startDates->isNotEmpty() ? $startDates->min()->format('d M Y') . ' - ' . $startDates->max()->format('d M Y') : 'N/A';
+            $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
+
+            $assignedTasksPaginated = $account->tasks()
+                ->whereNull('finish_date')
+                ->whereHas('taskTable', function ($query) {
+                    $query->where('position', '!=', 0);
+                })
+                ->orderBy('start_date', 'desc') // Order by start_date descending
+                ->paginate(10);
+
+
+            return view('pages.taskHub', compact('assignedTasksPaginated', 'projectCount', 'startDateRange', 'deadlineRange', 'priorityCounts'));
+        }
+
+        session()->flash('message', [
+            'type' => 'error',
+            'text' => 'Unauthorized action.',
+        ]);
+        return redirect()->back();
+    }
+
+    public function searchUsers(Request $request)
+    {
+        $query = $request->input('query');
+
+        $users = Account::where('name', 'LIKE', "%{$query}%")
+                    ->orWhere('email', 'LIKE', "%{$query}%")
+                    ->take(10)
+                    ->get();
+
+        return response()->json($users);
+    }
 
 }

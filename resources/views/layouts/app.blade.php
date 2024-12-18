@@ -16,13 +16,14 @@
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="{{ url('css/project.css') }}" rel="stylesheet">
         <link href="{{url('css/invite.css')}}" rel="stylesheet">
+
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
         @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-        @if (Request::is('admin'))
+        @if (Request::is('admin*'))
             <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
         @endif
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
@@ -76,9 +77,9 @@
                                     <p>No new invitations.</p>
                                 @else
                                     @foreach ($headerInvitations as $invitation)
-                                        <div class="invitation-item">
+                                        <div class="container-list-item invitation-item">
                                             <p>{{ $invitation->getProject->name }}</p>
-                                            <div class="invitation-actions">
+                                            <div class="accept-actions">
                                                 <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST" class="accept-form">
                                                     @csrf
                                                     @method('PATCH')
@@ -92,7 +93,7 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all Invitations...</a>
+                                    <a href="{{ route('account.show') }}#invitations" class="see-all-invitations">See all invitations...</a>
                                 @endif
                             </div>
                         </div>
@@ -108,9 +109,9 @@
                                     <p>No new Notifications.</p>
                                 @else
                                     @foreach ($headerNotifications as $notification)
-                                        <div class="notification-item">
+                                        <div class="container-list-item notification-item">
                                             <p>{{ $notification->description() }}</p>
-                                            <div class="notification-actions">
+                                            <div class="accept-actions">
                                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST" class="decline-form">
                                                     @csrf
                                                     @method('PATCH')
@@ -119,7 +120,7 @@
                                             </div>
                                         </div>
                                     @endforeach
-                                    <a href="{{ route('account.show') }}" class="see-all-invitations">See all notifications...</a>
+                                    <a href="{{ route('account.show') }}#notifications" class="see-all-invitations">See all notifications...</a>
                                 @endif
                             </div>
                         </div>
@@ -135,11 +136,12 @@
                                 </a>
                             @endif
                                 <ul class="dropdown-content">
-                                    <li>{{ Auth::user()->username }}</li>
-                                    <li><a href="{{ url('/logout') }}">Logout</a></li>
+                                    <li class="username">{{ Auth::user()->username }}</li>
+                                    <li><a href="{{ route('account.taskHub') }}"><i class="fas fa-list-check"></i> Task Hub</a></li>
                                     @if (Auth::user()->admin)
-                                        <li><a href="{{ route('admin.users') }}">Admin</a></li>
+                                        <li><a href="{{ route('admin.accounts') }}"><i class="fas fa-screwdriver-wrench"></i> Admin</a></li>
                                     @endif
+                                    <li><a href="{{ url('/logout') }}"><i class="fas fa-arrow-right-from-bracket"></i> Logout</a></li>
                                 </ul>
                             </nav>
                         </div>
@@ -175,26 +177,29 @@
         <section id="content" {{Request::is('project/*') ? "class=project-page" : ""}}>
             @yield('content')
         </section>
-    </main>
-    <footer>
-        <div class="footer">
-            <div class="logo" id="footerimage">
-                <a href="{{ route('main.page') }}">
-                    <img src="/assets/projex_logo.png" alt="ProjeX logo">
-                </a>
-            </div>
-            <div class="links">
-                <a href="{{ route('main.page') }}">Home Page</a>
-                <br>
-                <a href="{{ route('aboutUs.page') }}"> About ProjeX </a>
-                <a href="/mainFeatures"></a>
-            </div>
+        <footer>
+            @unless(Request:: is('project/*'))
+            <div class="footer">
+                <div class="logo" id="footerimage">
+                    <a href="{{ route('main.page') }}">
+                        <img src="/assets/projex_logo.png" alt="ProjeX logo">
+                    </a>
+                </div>
+                <div class="links">
+                    <a href="{{ route('main.page') }}">Home Page</a>
+                    <br>
+                    <a href="{{ route('aboutUs.page') }}"> About ProjeX </a>
+                    <br>
+                    <a href="/mainFeatures"></a>
+                </div>
 
-            <div class="contacts">
-                <h4>Contacts</h4>
-                <p>projex@projex.com</p>
+                <div class="contacts">
+                    <h4>Contacts</h4>
+                    <p>projex@projex.com</p>
+                </div>
             </div>
-        </div>
-    </footer>
+            @endunless
+        </footer>
+    </main>
     </body>
 </html>
