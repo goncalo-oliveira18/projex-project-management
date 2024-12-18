@@ -550,6 +550,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         } else {
                             commentForm.reset();
                             createToastNotification(true, response.success);
+                            // Add the new comment to the comments modal
+                            addCommentToCommentsModal(response.comment);
 
                         }
                     } else {
@@ -938,58 +940,61 @@ function removeUserFromTask(taskId, userId) {
     handleTaskAssignAction(endpoint, 'DELETE', null, successMessage, errorMessage);
     removeAssignedUser(userId);
 }
+//Helper function to populateCommentsModal
+function addCommentToCommentsModal(comment){
+    const notificationDate = new Date(comment.create_date); // Example date string
 
+    const formattedDate = notificationDate.toLocaleString('en-GB', {
+        day: '2-digit',        // Day with leading zero
+        month: 'short',        // Abbreviated month
+        year: 'numeric',       // Full year
+        hour: '2-digit',       // 24-hour format
+        minute: '2-digit',     // Minute with leading zeros
+        hour12: false          // Ensure 24-hour time format
+    }).replace(',', '');
+    const commentSection = document.createElement('section');
+    commentSection.className = 'message-item';
+
+    const headerDiv = document.createElement('div');
+    headerDiv.className = 'message-header';
+
+    const accountInfoDiv = document.createElement('div');
+    accountInfoDiv.className = 'account-info';
+
+    const img = document.createElement('img');
+    img.src = comment.image_path;
+    img.alt = 'Profile Picture';
+    img.className = 'round-photo';
+
+    const nameP = document.createElement('p');
+    nameP.className = 'account-name';
+    nameP.textContent = comment.get_account.name;
+
+    accountInfoDiv.appendChild(nameP);
+
+    const dateP = document.createElement('p');
+    dateP.className = 'message-date';
+    dateP.textContent = formattedDate;
+
+    headerDiv.appendChild(accountInfoDiv);
+    headerDiv.appendChild(dateP);
+
+    const contentP = document.createElement('p');
+    contentP.className = 'message-content';
+    contentP.textContent = comment.content;
+
+    commentSection.appendChild(img);
+    commentSection.appendChild(headerDiv);
+    commentSection.appendChild(contentP);
+
+    commentsContainer.appendChild(commentSection);
+}
 function populateCommentsModal(comments) {
     commentsContainer.innerHTML = '';
 
     if (comments.length > 0) {
         comments.forEach(comment => {
-            const notificationDate = new Date(comment.create_date); // Example date string
-
-            const formattedDate = notificationDate.toLocaleString('en-GB', {
-                day: '2-digit',        // Day with leading zero
-                month: 'short',        // Abbreviated month
-                year: 'numeric',       // Full year
-                hour: '2-digit',       // 24-hour format
-                minute: '2-digit',     // Minute with leading zeros
-                hour12: false          // Ensure 24-hour time format
-            }).replace(',', '');
-            const commentSection = document.createElement('section');
-            commentSection.className = 'message-item';
-
-            const headerDiv = document.createElement('div');
-            headerDiv.className = 'message-header';
-
-            const accountInfoDiv = document.createElement('div');
-            accountInfoDiv.className = 'account-info';
-
-            const img = document.createElement('img');
-            img.src = comment.image_path;
-            img.alt = 'Profile Picture';
-            img.className = 'round-photo';
-
-            const nameP = document.createElement('p');
-            nameP.className = 'account-name';
-            nameP.textContent = comment.get_account.name;
-
-            accountInfoDiv.appendChild(nameP);
-
-            const dateP = document.createElement('p');
-            dateP.className = 'message-date';
-            dateP.textContent = formattedDate;
-
-            headerDiv.appendChild(accountInfoDiv);
-            headerDiv.appendChild(dateP);
-
-            const contentP = document.createElement('p');
-            contentP.className = 'message-content';
-            contentP.textContent = comment.content;
-
-            commentSection.appendChild(img);
-            commentSection.appendChild(headerDiv);
-            commentSection.appendChild(contentP);
-
-            commentsContainer.appendChild(commentSection);
+            addCommentToCommentsModal(comment);
         });
     } else {
         const placeholder = document.createElement('p');

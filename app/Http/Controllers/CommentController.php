@@ -53,6 +53,17 @@ class CommentController extends Controller
         event(new PostedTaskComment($comment->id));
         return response()->json([
             'success' => 'Comment posted successfully',
+            'comment' => [
+                'id' => $comment->id,
+                'content' => $comment->content,
+                'create_date' => $comment->create_date,
+                'image_path' => Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image))
+                    ? Auth::user()->accountImage->image
+                    : '/assets/account/defaultUser.png',
+                'get_account' => [
+                    'name' => Auth::user()->name,
+                ],
+            ],
         ], 200);
     }
 
