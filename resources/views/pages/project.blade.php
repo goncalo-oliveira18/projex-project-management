@@ -46,13 +46,17 @@
     </div>
 @else
     @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
-    <div class="project-details">
+    <div id ="main-content" class="project-details">
         @include('partials.taskTables')
         <div class="task-modal">
             @include('partials.taskPanel', compact("isMember", "project"))
         </div>
     </div>
     <div id="right-side-bar">
+    <div id="right-sidebar-toggle" onclick="toggleRightSidebar()">
+        <i class="fa fa-chevron-right" id="toggle-icon"></i>
+    </div>
+    <div id="right-sidebar-content">
     @php
         // Verifica se há algum componente com RightUp ou RightDown
         $hasRightComponents = $association->contains(function ($item) {
@@ -125,6 +129,7 @@
 
         
     @endif
+    </div>
 
 </div>
 @endif
@@ -133,3 +138,25 @@
 
 
 @endsection
+
+<script>
+    function toggleRightSidebar() {
+        const sidebar = document.getElementById('right-side-bar');
+        const toggleIcon = document.getElementById('toggle-icon');
+        const mainContent = document.getElementById('main-content');
+
+        // Adiciona/remove a classe 'closed'
+        sidebar.classList.toggle('closed');
+
+        // Ajusta a seta com base no estado
+        if (sidebar.classList.contains('closed')) {
+            mainContent.style.marginRight = '5rem';
+            toggleIcon.classList.remove('fa-chevron-right');
+            toggleIcon.classList.add('fa-chevron-left');
+        } else {
+            mainContent.style.marginRight = '20rem';
+            toggleIcon.classList.remove('fa-chevron-left');
+            toggleIcon.classList.add('fa-chevron-right');
+        }
+    }
+</script>

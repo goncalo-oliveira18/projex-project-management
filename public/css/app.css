@@ -2263,9 +2263,17 @@ form button.btn-manage-members {
   > *:not(#side-bar) {
     margin-left: 6rem;
   }
-  > *:not(#right-side-bar) {
-    margin-right: 20rem;
-  }
+
+}
+
+#main-content {
+  flex: 1; 
+  transition: margin 0.3s ease-in-out;
+  margin-right: 20rem; 
+}
+
+#right-side-bar.closed ~ #main-content {
+  margin-right: 0;
 }
 
 #side-bar {
@@ -3146,19 +3154,64 @@ button[type="submit"].iconB:hover > i {
 }
 
 #right-side-bar {
-  overflow-y: auto; /* Ativa o scroll quando o conteúdo exceder a altura */
+  overflow-y: hidden;
   position: fixed;
   background-color: var(--accent-primary);
   top: 0;
   right: 0;
+  bottom:0;
   height: 100%;
   width: 20rem;
   padding-top: 7rem;
-  transition: all 0.3s;
+  transition: transform 0.3s ease-in-out;
   border-left: 1px solid #ddd;
-  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
   z-index: 2;
   padding-left: 15px;
+}
+
+#right-side-bar.closed {
+  position:absolute;
+  transform: translateX(100%);
+  right:5rem;
+}
+
+#right-sidebar-toggle {
+  transform: translateY(0%);
+  cursor: pointer;
+  transition: right 0.3s ease-in-out;
+  right: 300px; 
+}
+
+.fa-chevron-left{
+  position: absolute;
+  top: -6rem;
+  left: 0;
+}
+
+#right-side-bar.closed{
+  width: 5rem;
+  overflow-x: hidden;
+}
+
+
+
+#right-side-bar.closed #right-sidebar-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#right-sidebar-content {
+  display: block;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#right-sidebar-toggle i {
+  transition: transform 0.3s ease-in-out;
+}
+
+#right-side-bar.closed + #right-sidebar-toggle i {
+  transform: rotate(180deg);
 }
 
 #right-side-bar a {
@@ -3181,10 +3234,9 @@ button[type="submit"].iconB:hover > i {
 
 .members-list {
   max-height: 24rem;
-  height: 50%;
   overflow-y: auto;
   margin-bottom: 0.5rem;
-  padding: 0.5rem;
+  padding: 5px;
   background: #fff;
   border: 1px solid #ccc;
   border-radius: 5px;
@@ -3198,7 +3250,7 @@ button[type="submit"].iconB:hover > i {
   height: 50%;
   overflow-y: auto;
   margin-bottom: 0.5rem;
-  padding: 0.5rem;
+  padding: 5px;
   background: #fff;
   border: 1px solid #ccc;
   border-radius: 5px;
@@ -3216,8 +3268,12 @@ button[type="submit"].iconB:hover > i {
 }
 
 .forum-section, .members-section {
-  margin-bottom: 1rem;
-  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  margin-top: 1rem;
+}
+
+#right-sidebar-toggle{
+  margin-top: 1rem;
 }
 
 .member-photo {
@@ -3279,7 +3335,7 @@ button[type="submit"].iconB:hover > i {
 
 /* Sidebar Events Container */
 .sidebar-events {
-  padding: 10px;
+  padding: 5px;
   font-size: 0.85rem;
   line-height: 1.2;
   background: #fff;
@@ -3334,6 +3390,7 @@ button[type="submit"].iconB:hover > i {
   border-radius: 4px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   position: relative;
+  font-size: 1.1rem;
 }
 
 .event-description {
@@ -3364,16 +3421,18 @@ button[type="submit"].iconB:hover > i {
   border-collapse: collapse;
 }
 
-.sidebar-tasks-table th,
 .sidebar-tasks-table td {
   padding: 6px;
   text-align: left;
   border-bottom: 1px solid #ddd;
+  font-size: 1rem;
 }
 
 .sidebar-tasks-table th {
   background-color: #f0f0f0;
   font-weight: bold;
+  font-size: 1rem;
+  padding: 4px;
 }
 
 .sidebar-task-item:hover {
@@ -3410,13 +3469,13 @@ button[type="submit"].iconB:hover > i {
 }
 
 .tasks-dropdown-menu-component .dropdown-content-component li {
-  font-size: 8px;
+  font-size: 1rem;
   padding: 0.8rem;
   white-space: nowrap;
 }
 
 .sidebar-tasks {
-  padding: 10px;
+  padding: 5px;
   font-size: 0.85rem;
   line-height: 1.2;
   background: #fff;
@@ -3424,20 +3483,20 @@ button[type="submit"].iconB:hover > i {
   border-radius: 5px;
   border-left: 1px solid #ddd;
   overflow-y: auto;
-  overflow-x: hidden;
+  overflow-x: auto;
   max-height: 24rem;
   margin-top: 0.7rem;
 }
 
 tbody tr.sidebar-task-item a.sidebar-task-link{
-  font-size: 8px !important; 
+  font-size: 1rem !important; 
   color: #333;
   border-bottom: 1px solid #ddd;
   padding-bottom: 5px;
 }
 
 tbody tr.project-tasks-item a.project-task-link{
-  font-size: 8px !important; 
+  font-size: 1rem !important; 
   color: #333;
   border-bottom: 1px solid #ddd;
   padding-bottom: 5px;
