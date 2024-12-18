@@ -139,6 +139,11 @@ document.addEventListener('DOMContentLoaded', function () {
       // Update the dropdown
       const invitationsDropdown = document.querySelector('.invitations-dropdown');
 
+      // Remove the "No new Invitations." message if it exists
+      const noInvitationsMessage = invitationsDropdown.querySelector('p');
+      if (noInvitationsMessage && noInvitationsMessage.textContent === "No new Invitations.") {
+        noInvitationsMessage.remove();
+      }
       // If there are already 3 invitations, remove the last one
       const existingInvitations = invitationsDropdown.querySelectorAll('.invitation-item');
       if (existingInvitations.length >= 3) {
@@ -148,17 +153,17 @@ document.addEventListener('DOMContentLoaded', function () {
       // Add the new invitation to the top of the dropdown
       invitationsDropdown.insertAdjacentHTML('afterbegin', invitationItem);
 
-      const invitationCountBadge = document.getElementById('invitationBadge');
+      const invitationCountBadge = document.getElementById('invitation-badge');
       if (invitationCountBadge) {
         let currentCount = parseInt(invitationCountBadge.textContent) || 0;
         invitationCountBadge.textContent = currentCount + 1;
       } else {
-        // If no badge exists, create it
+        // If no badge exists, create itdropdown-toggle-notification
         const badge = document.createElement('span');
         badge.classList.add('badge');
-        badge.id = 'invitationBadge';
+        badge.id = 'invitation-badge';
         badge.textContent = '1';
-        document.querySelector('.header-icons .dropdown-toggle').appendChild(badge);
+        document.querySelector('#dropdown-toggle-invite').appendChild(badge);
       }
     }
   });
@@ -183,6 +188,12 @@ document.addEventListener('DOMContentLoaded', function () {
       // Update the notifications dropdown
       const notificationsDropdown = document.querySelector('.notifications-dropdown');
 
+      // Remove the "No new Notifications." message if it exists
+      const noNotificationsMessage = notificationsDropdown.querySelector('p');
+      if (noNotificationsMessage && noNotificationsMessage.textContent === "No new Notifications.") {
+        noNotificationsMessage.remove();
+      }
+
       // If there are already 3 notifications, remove the last one
       const existingNotifications = notificationsDropdown.querySelectorAll('.notification-item');
       if (existingNotifications.length >= 3) {
@@ -193,7 +204,8 @@ document.addEventListener('DOMContentLoaded', function () {
       notificationsDropdown.insertAdjacentHTML('afterbegin', notificationItem);
 
       // Update the notifications badge
-      const notificationBadge = document.querySelector('.dropdown-toggle .badge');
+      const notificationBadge = document.querySelector('#notification-badge');
+      console.log(notificationBadge);
       if (notificationBadge) {
         let currentCount = parseInt(notificationBadge.textContent) || 0;
         notificationBadge.textContent = currentCount + 1;
@@ -201,8 +213,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // If no badge exists, create it
         const badge = document.createElement('span');
         badge.classList.add('badge');
+        badge.id = 'notification-badge';
         badge.textContent = '1';
-        document.querySelector('.dropdown-toggle').appendChild(badge);
+        document.querySelector('#dropdown-toggle-notification').appendChild(badge);
       }
     }
   });

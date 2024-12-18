@@ -66,15 +66,15 @@
                     @endif
                     <div class="header-icons">
                         <div class="dropdown">
-                            <a href="#" class="dropdown-toggle">
+                            <a href="#" class="dropdown-toggle" id="dropdown-toggle-invite">
                                 <i class="fas fa-envelope"></i>
                                 @if($invitationCount > 0)
-                                    <span id="invitationBadge" class="badge">{{ $invitationCount }}</span>
+                                    <span id="invitation-badge" class="badge">{{ $invitationCount }}</span>
                                 @endif
                             </a>
                             <div class="dropdown-content invitations-dropdown">
                                 @if ($headerInvitations->isEmpty())
-                                    <p>No new invitations.</p>
+                                    <p>No new Invitations.</p>
                                 @else
                                     @foreach ($headerInvitations as $invitation)
                                         <div class="container-list-item invitation-item">
@@ -98,10 +98,10 @@
                             </div>
                         </div>
                         <div class="dropdown">
-                            <a href="#" class="dropdown-toggle">
+                            <a href="#" class="dropdown-toggle" id="dropdown-toggle-notification">
                                 <i class="fas fa-bell"></i>
                                 @if($notificationCount > 0)
-                                    <span class="badge">{{ $notificationCount }}</span>
+                                    <span class="badge" id="notification-badge">{{ $notificationCount }}</span>
                                 @endif
                             </a>
                             <div class="dropdown-content notifications-dropdown">
