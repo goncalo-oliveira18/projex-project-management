@@ -2006,7 +2006,25 @@ input[type='text'].search:focus {
 }
 
 /* Forum Page*/
+
 .forum-container {
+  max-width: 80vw;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.forum-messages {
+  margin-bottom: 20px;
+  max-height: 500px;
+  max-width: 80vw;
+  overflow-y: auto;
+  display: block;
+}
+
+.forum-container-component {
   max-width: 80vw;
   margin-top: 0.7rem;
   padding: 10px;
@@ -3248,7 +3266,7 @@ button[type="submit"].iconB:hover > i {
   margin-top: 0.7rem;
 }
 
-.forum-messages {
+.forum-messages-component {
   display: flex;
   flex-direction: column-reverse;
   max-height: 15rem;

@@ -1,7 +1,7 @@
 <div class="forum-section">
     <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">Forum Messages</a>
-    <div class="forum-container">
-        <div class="forum-messages" id ="forumMessagesContainer">
+    <div class="forum-container-component">
+        <div class="forum-messages-component" id ="forumMessagesContainer">
             @foreach ($forumMessages->reverse() as $message)
                 <div class="forum-message">
                     <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
