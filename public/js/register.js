@@ -7,9 +7,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const countrySelect = document.getElementById('country');
     const citySelect = document.getElementById('city');
     const userCountry = document.getElementById('user_country');
+    const cityLabel = document.querySelector('label[for="city"]'); // Label for the city dropdown
 
+    //Just show the cities dropdown if there is a country selected
+    function toggleCityVisibility(show) {
+        if (show) {
+            citySelect.style.display = 'block';
+            cityLabel.style.display = 'block';
+        } else {
+            citySelect.style.display = 'none';
+            cityLabel.style.display = 'none';
+        }
+    }
     function onChangeCountry(countrySelect,) {
         countrySelect.oldvalue = countrySelect.value;
+        const hasSelectedCountry = countrySelect.value !== '';
+        toggleCityVisibility(hasSelectedCountry);
         fetchCities(countrySelect.value, countrySelect.value === userCountry.value);
     }
 
@@ -60,7 +73,11 @@ document.addEventListener('DOMContentLoaded', function () {
         xhr.send();
     }
 
-    const selectedCountryId = countrySelect.value || countrySelect.oldvalue;
+    let selectedCountryId = countrySelect.value || countrySelect.oldvalue;
+    if (selectedCountryId == null) {
+        selectedCountryId = "";
+    }
+    toggleCityVisibility(selectedCountryId !== '');
     if (selectedCountryId) {
         fetchCities(selectedCountryId, selectedCountryId === userCountry.value);
     }
