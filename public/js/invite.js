@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', function () {
     
     inputField.addEventListener('input', function () {
         const query = inputField.value.trim().toLowerCase(); // Converte a consulta para minúsculas
-
         if (query.length > 0) {
             sendAjaxRequest('GET', `/search-users?query=${query}`, {}, function () {
                 const data = JSON.parse(this.responseText); // Parse a resposta JSON

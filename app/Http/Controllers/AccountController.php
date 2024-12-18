@@ -575,6 +575,7 @@ class AccountController extends Controller
 
         $users = Account::where('name', 'LIKE', "%{$query}%")
                     ->orWhere('email', 'LIKE', "%{$query}%")
+                    ->orWhere('username', 'LIKE', "%{$query}%")
                     ->take(10)
                     ->get();
 

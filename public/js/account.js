@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (invitationsList) {
                 invitationsList.insertAdjacentHTML('afterbegin', invitationItem);
             } else {
-                // If it's the first invitation), create the invitations list
+                // If it's the first invitation, create the invitations list
                 const invitationsSection = document.querySelector('.invitations-section');
                 const newInvitationsList = document.createElement('ul');
                 newInvitationsList.classList.add('invitations-list');

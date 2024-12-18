@@ -315,6 +315,10 @@ class ProjectController extends Controller
 
         $project->members()->detach($user->id);
 
+        Invitation::where('account', $user->id)
+            ->where('project', $project->id)
+            ->delete();
+
         if($authUser->id == $user->id) {
             session()->flash('message', [
                 'type' => 'success',

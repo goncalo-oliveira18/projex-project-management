@@ -122,7 +122,8 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="container-list-item invitation-item">
               <p>${data.project_name}</p>
               <div class="accept-actions">
-                  <form action="/invitation/${data.invitation_id}/accept" method="GET" class="accept-form">
+                  <form action="/invitation/${data.invitation_id}/accept" method="POST" class="accept-form">
+                      <input type="hidden" name="_method" value="PATCH"> 
                       <input type="hidden" name="_token" value="${window.Laravel.csrfToken}">
                       <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
                   </form>
