@@ -180,6 +180,7 @@ function changedTab() {
 
                 projectsTableBody.appendChild(row);
             });
+            addFavoriteClickLink();
 
             // OPEN PROJECT FROM PROJECT TABLE
             let projectsTR = document.querySelectorAll('.projects-table > tbody > tr');
