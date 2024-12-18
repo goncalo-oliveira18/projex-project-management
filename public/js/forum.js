@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
     const forumMessagesContainer = document.getElementById('forumMessages');
-    const projectContainer = document.getElementById('project-container');
-    const projectId = projectContainer.getAttribute('data-project-id');
+    const currentUrl = window.location.href;
+    const match = currentUrl.match(/\/project\/(\d+)\//);
+    const projectId = match[1];
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
 
@@ -19,9 +20,9 @@ document.addEventListener('DOMContentLoaded', function () {
             // Add the new message to the DOM
             const newMessageHtml = `
                 <section class="message-item">
+                    <img src="${data.account_image}" alt="Profile Picture">
                     <div class="message-header">
                         <div class="account-info">
-                            <img src="${data.account_image}" alt="Profile Picture">
                             <p class="account-name">${data.account_name}</p>
                         </div>
                         <p class="message-date">${data.message_date}</p>
@@ -88,8 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     observer.observe(forumMessagesContainer, { childList: true });
 
-});
-document.addEventListener('DOMContentLoaded', function () {
+
     const editMessageButton = document.querySelectorAll('.editMessageButton');
     const cancelButton = document.querySelectorAll('.cancelEditMessage');
 
@@ -124,10 +124,6 @@ document.addEventListener('DOMContentLoaded', function () {
         editForm.forEach(form => {
             form.addEventListener('submit', function (event) {
                 event.preventDefault();
-
-                const messageItem = this.closest('.message-item');
-                const messageText = messageItem.querySelector('.message-text');
-                const editForm = this;
 
                 // Prepare data
                 const formE = event.target;

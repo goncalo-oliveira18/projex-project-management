@@ -159,7 +159,6 @@
 
  .panel-header {
     display: grid;
-    grid-template-columns: 40px 1fr 40px;
     flex-wrap: wrap-reverse;
     grid-template-areas: 'title title actions'
                         'priority date date';
@@ -282,6 +281,16 @@ textarea#messageContent {
 /* Buttons in Modals */
 button[type="submit"], .icon-button {
     background-color: var(--primary);
+    border: none;
+    color: white;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-cancel {
+    background-color: var(--text-secondary);
     border: none;
     color: white;
     font-size: 14px;
