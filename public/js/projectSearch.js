@@ -97,7 +97,7 @@ function changedTab() {
                             </div>
                             <div class="project-info">
                                 <p class="project-name">${project.name}</p>
-                                <p class="project-description">${project.description}</p>
+                                <p class="project-description">${project.description || ''}</p>
                             </div>
                         </a>
                     `;
