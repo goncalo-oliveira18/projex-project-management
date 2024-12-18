@@ -2266,7 +2266,7 @@ form button.btn-manage-members {
 
 }
 
-#main-content {
+#main-content, .search-header-bar {
   flex: 1; 
   transition: margin 0.3s ease-in-out;
   margin-right: 20rem; 
@@ -2275,6 +2275,11 @@ form button.btn-manage-members {
 #right-side-bar.closed ~ #main-content {
   margin-right: 0;
 }
+
+#right-side-bar.closed ~ .search-header-bar {
+  margin-right: 0;
+}
+
 
 #side-bar {
   position: fixed;
