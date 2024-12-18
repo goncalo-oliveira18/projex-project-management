@@ -66,7 +66,7 @@
                 </div>
             @endif
         
-        <div id="privacy-settings">
+            <div id="privacy-settings">
             <p>
                 <strong>Privacy:</strong> 
                 {{ $project->ispublic ? 'Public' : 'Private' }}
@@ -92,9 +92,9 @@
 
             @endif
 
-        </div>
+            </div>
 
-        <div id="permissions-settings">
+            <div id="permissions-settings">
             <p>
                 <strong>Project Members Permissions:</strong>
                 @if($isCoordinator)
@@ -148,8 +148,8 @@
                     <button type="button" id="cancel-permissions-edit">Cancel</button>
                 </form>
             @endif
-        </div>
-        @if ($isCoordinator)
+            </div>
+            @if ($isCoordinator)
                 <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
                     @csrf
                     @method('PATCH')
@@ -159,7 +159,55 @@
                 </form>
 
             @endif
+
+    <div class="project-details-container">
+        <h3>Customize Right Side bar</h3>
+        @php
+            $defaultTopComponent = 'forum_component';
+            $defaultBottomComponent = 'members_component';
+
+            $topComponent = $userSettings['forum_component'] === 'RightUp' ? 'forum_component' :
+                            ($userSettings['analytics_component'] === 'RightUp' ? 'analytics_component' :
+                            ($userSettings['members_component'] === 'RightUp' ? 'members_component' :
+                            ($userSettings['productivity_component'] === 'RightUp' ? 'productivity_component' : $defaultTopComponent)));
+
+            $bottomComponent = $userSettings['forum_component'] === 'RightDown' ? 'forum_component' :
+                            ($userSettings['analytics_component'] === 'RightDown' ? 'analytics_component' :
+                            ($userSettings['members_component'] === 'RightDown' ? 'members_component' :
+                            ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultBottomComponent)));
+        @endphp
+
+        <form action="{{ route('project.updateSidebar', ['project' => $project->id]) }}" method="POST">
+            @csrf
+            <div class="component-config">
+                <label for="right-up-component">Top Component</label>
+                <select id="right-up-component" name="right_up_component">
+                    <option value="forum_component" {{ $topComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                    <option value="analytics_component" {{ $topComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                    <option value="members_component" {{ $topComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                    <option value="productivity_component" {{ $topComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                </select>
+            </div>
+
+            <div class="component-config">
+                <label for="right-down-component">Bottom Component</label>
+                <select id="right-down-component" name="right_down_component">
+                    <option value="forum_component" {{ $bottomComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                    <option value="analytics_component" {{ $bottomComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                    <option value="members_component" {{ $bottomComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                    <option value="productivity_component" {{ $bottomComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">Save</button>
+        </form>
+
         </div>
+
+    </div>
+    </div>
+
+
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
 

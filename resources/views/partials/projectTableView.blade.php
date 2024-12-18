@@ -1,4 +1,3 @@
-<script src="{{ asset('js/taskManagement.js') }}" defer></script>
 <div class="relative">
     <div class="project-container">
         <section class="project-tasks-management">

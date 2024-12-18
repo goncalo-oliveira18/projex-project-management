@@ -1,3 +1,4 @@
+<script src="{{asset('js/taskManagement.js') }}" defer></script>
 <section class="project-tasks-management">
     @if(empty($assignedTasksPaginated))
         <p>No tasks found for this project.</p>

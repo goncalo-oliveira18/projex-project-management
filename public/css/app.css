@@ -449,6 +449,31 @@ header .round-photo {
   transition: all 0.3s ease;
 }
 
+.dropdown-content-component {
+  display: block;
+  overflow: clip;
+  position: absolute;
+  top: 100%;
+  left: -6rem;
+  background-color: var(--background);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
+  z-index: 1;
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  overflow: visible;
+}
+
+.dropdown-content-component li {
+  cursor: pointer;
+  padding: 0.5rem;
+  margin: 0;
+  display: block;
+  font-size: small;
+  transition: all 0.3s ease;
+}
+
 .dropdown-content li:last-child {
   border-radius: 0 0 1rem 1rem;
 }
@@ -1986,6 +2011,7 @@ input[type='text'].search:focus {
 }
 
 /* Forum Page*/
+
 .forum-container {
   max-width: 80vw;
   margin: 0 auto;
@@ -1994,10 +2020,7 @@ input[type='text'].search:focus {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
-.forum-header h2 {
-  text-align: center;
-  margin-bottom: 20px;
-}
+
 .forum-messages {
   margin-bottom: 2rem;
   max-height: 44dvh;
@@ -2005,6 +2028,20 @@ input[type='text'].search:focus {
   overflow-y: auto;
   display: block;
 }
+
+.forum-container-component {
+  max-width: 80vw;
+  margin-top: 0.7rem;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.forum-header h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
 .message-item {
   border-bottom: 1px solid var(--border);
   padding: 1rem;
@@ -2068,16 +2105,14 @@ input[type='text'].search:focus {
 .forum-form {
   margin-top: 20px;
 }
-.forum-form textarea {
+.forum-form-component textarea {
   width: 100%;
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
   resize: none;
 }
-.forum-form button {
-  margin-top: 10px;
-  padding: 10px 20px;
+.forum-form-component button {
   background-color: #007bff;
   color: white;
   border: none;
@@ -2258,7 +2293,23 @@ form button.btn-manage-members {
   > *:not(#side-bar) {
     margin-left: 6rem;
   }
+
 }
+
+#main-content, .search-header-bar {
+  flex: 1; 
+  transition: margin 0.3s ease-in-out;
+  margin-right: 20rem; 
+}
+
+#right-side-bar.closed ~ #main-content {
+  margin-right: 0;
+}
+
+#right-side-bar.closed ~ .search-header-bar {
+  margin-right: 0;
+}
+
 
 #side-bar {
   position: fixed;
@@ -2407,9 +2458,10 @@ button[type="submit"].delete-account-button:hover {
   white-space: nowrap;
 }
 
+
 /* Dropdown Button Styling */
 .tasks-dropdown-button {
-  background-color: var(--background);
+  background-color: transparent;
   border: none;
   font-size: medium;
   color: var(--primary);
@@ -2434,12 +2486,33 @@ button[type="submit"].delete-account-button:hover {
   font-weight: bold;
 }
 
+.tasks-dropdown-menu-component button.tasks-close-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--accent-secondary);
+  font-weight: bold;
+}
+
 .tasks-dropdown-menu button.tasks-close-button:hover {
+  color: var(--secondary); /* Darker blue */
+}
+
+.tasks-dropdown-menu-component button.tasks-close-button:hover {
   color: var(--secondary); /* Darker blue */
 }
 
 /* Dropdown Menu List Styling */
 .tasks-dropdown-menu .dropdown-content {
+  right: -2rem;
+  display: inherit;
+}
+
+.tasks-dropdown-menu-component .dropdown-content {
   right: -2rem;
   display: inherit;
 }
@@ -3183,4 +3256,383 @@ button[type="submit"].iconB:hover > i {
 .no-results {
   padding: 8px 10px;
   color: #888;
+}
+
+#right-side-bar {
+  overflow-y: hidden;
+  position: fixed;
+  background-color: var(--accent-primary);
+  top: 0;
+  right: 0;
+  bottom:0;
+  height: 100%;
+  width: 20rem;
+  padding-top: 7rem;
+  transition: transform 0.3s ease-in-out;
+  border-left: 1px solid #ddd;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  padding-left: 15px;
+}
+
+#right-side-bar.closed {
+  position:absolute;
+  transform: translateX(100%);
+  right:5rem;
+}
+
+#right-sidebar-toggle {
+  transform: translateY(0%);
+  cursor: pointer;
+  transition: right 0.3s ease-in-out;
+  right: 300px; 
+}
+
+.fa-chevron-left{
+  position: absolute;
+  top: -6rem;
+  left: 0;
+}
+
+#right-side-bar.closed{
+  width: 5rem;
+  overflow-x: hidden;
+}
+
+
+
+#right-side-bar.closed #right-sidebar-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#right-sidebar-content {
+  display: block;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#right-sidebar-toggle i {
+  transition: transform 0.3s ease-in-out;
+}
+
+#right-side-bar.closed + #right-sidebar-toggle i {
+  transform: rotate(180deg);
+}
+
+#right-side-bar a {
+  font-size: 2rem;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+#right-side-bar p {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.send-button{
+  max-height: 3rem;
+}
+
+.members-list {
+  max-height: 24rem;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 0.7rem;
+}
+
+.forum-messages-component {
+  display: flex;
+  flex-direction: column-reverse;
+  max-height: 15rem;
+  height: 50%;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.forum-message {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.forum-section, .members-section {
+  margin-bottom: 2.5rem;
+  margin-top: 1rem;
+}
+
+#right-sidebar-toggle{
+  margin-top: 1rem;
+}
+
+.member-photo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.member-name {
+  font-size: 0.9rem;
+}
+
+.view-all-link {
+  font-size: 0.85rem;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* Remove estilos de lista padrão */
+}
+
+.timeline .list-group {
+  margin: 0;
+  padding: 0;
+}
+
+.timeline .list-group-item {
+  border: none; /* Remove borda padrão */
+  padding: 10px; /* Espaçamento interno */
+  border-bottom: 1px solid #ddd; /* Linha de separação entre itens */
+  font-size: 0.9rem; /* Ajuste do tamanho da fonte */
+  display: flex;
+  align-items: center;
+}
+
+.timeline .event-icon {
+  margin-right: 10px; /* Espaçamento entre ícone e texto */
+  font-size: 1.2rem; /* Tamanho do ícone */
+  color: #007bff; /* Cor do ícone */
+}
+
+.timeline .event-account {
+  cursor: pointer; /* Indica interatividade */
+  font-weight: bold;
+}
+
+.timeline strong {
+  color: #555; /* Cor da data */
+}
+
+/* Sidebar Events Container */
+.sidebar-events {
+  padding: 5px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  border-left: 1px solid #ddd;
+  overflow-y: auto;
+  max-height: 24rem;
+  margin-top: 0.7rem;
+}
+
+/* Mensagem de eventos vazios */
+.no-events {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* Lista de eventos */
+.events-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cabeçalho do evento */
+.event-header {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espaço entre o ícone e o texto */
+  font-weight: bold;
+  color: #333;
+}
+
+/* Ícone do evento */
+.event-icon {
+  font-size: 1rem;
+  color: #007bff;
+  flex-shrink: 0; /* Impede o ícone de encolher */
+  margin-left: -10px; /* Força o ícone para a esquerda */
+}
+
+/* Ajuste para a estrutura do item */
+.event-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.event-description {
+  font-size: 0.8rem;
+  color: #555;
+  padding-left: 30px; /* Empurra o texto para não sobrepor o ícone */
+}
+
+.event-date {
+  font-size: 0.75rem;
+  color: #999;
+  text-align: left;
+  padding-left: 30px; /* Empurra a data para alinhar com o texto */
+}
+
+
+
+/* Mensagem quando não há tarefas */
+.no-tasks {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+/* Tabela compacta */
+.sidebar-tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sidebar-tasks-table td {
+  padding: 6px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+.sidebar-tasks-table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 4px;
+}
+
+.sidebar-task-item:hover {
+  background-color: #f5f5f5;
+}
+
+.sidebar-task-link {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.sidebar-task-link:hover {
+  text-decoration: underline;
+}
+
+/* Prioridade */
+.sidebar-priority-high {
+  color: #dc3545; /* Vermelho */
+}
+
+.sidebar-priority-medium {
+  color: #ffc107; /* Amarelo */
+}
+
+.sidebar-priority-low {
+  color: #28a745; /* Verde */
+}
+
+/* Linha de resumo */
+.sidebar-summary-row {
+  font-weight: bold;
+  background-color: #f0f0f0;
+}
+
+.tasks-dropdown-menu-component .dropdown-content-component li {
+  font-size: 1rem;
+  padding: 0.8rem;
+  white-space: nowrap;
+}
+
+.sidebar-tasks {
+  padding: 5px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  border-left: 1px solid #ddd;
+  overflow-y: auto;
+  overflow-x: auto;
+  max-height: 24rem;
+  margin-top: 0.7rem;
+}
+
+tbody tr.sidebar-task-item a.sidebar-task-link{
+  font-size: 1rem !important; 
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+tbody tr.project-tasks-item a.project-task-link{
+  font-size: 1rem !important; 
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.project-details-container h3{
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: var(--primary);
+  font-weight: 200;
+}
+
+.component-config{
+  max-width: 20rem;
+}
+
+#forumMessageForm{
+  display: flex;
+  gap: 5px;
+}
+
+textarea#messageContent {
+  width: 100%;
+  margin: 0;
+  resize: none;
+}
+
+.forum-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: none;
 }
