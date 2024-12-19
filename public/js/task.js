@@ -551,6 +551,10 @@ document.addEventListener('DOMContentLoaded', function () {
                             commentForm.reset();
                             createToastNotification(true, response.success);
                             // Add the new comment to the comments modal
+                            // If it is the first comment on the task, erase the No comments available message
+                            if (commentsContainer.querySelector('p') && commentsContainer.querySelector('p').textContent.trim() === "No comments available.") {
+                                commentsContainer.innerHTML = "";
+                            }
                             addCommentToCommentsModal(response.comment);
 
                         }
