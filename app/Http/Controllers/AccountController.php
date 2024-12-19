@@ -108,7 +108,6 @@ class AccountController extends Controller
         $countries = Country::all();
         $isAdminViewingFromAdmin = true;
 
-        $projects = collect();
         if (Auth::user()->admin) {
             $projects = Project::whereHas('members', function ($query) use ($id) {
                 $query->where('account', $id);
@@ -143,7 +142,7 @@ class AccountController extends Controller
             'type' => 'error',
             'text' => 'Unauthorized action.',
         ]);
-        return view('pages.mainPage');
+        return redirect()->back();
     }
 
 
