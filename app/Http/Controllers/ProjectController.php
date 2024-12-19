@@ -826,47 +826,39 @@ class ProjectController extends Controller
                         ->with('success', 'Permissions updated successfully.');
     }
     
+
+
     public function updateComponent(Request $request, $projectId)
     {
+        // Obter o projeto e verificar se ele existe
         $project = Project::findOrFail($projectId);
 
         try {
             $this->authorize('interact', $project);
-            $isMember = true;
-        }
-        catch (\Exception $e) {
+        } catch (\Exception $e) {
             session()->flash('message', [
-                'type' => 'success',
+                'type' => 'error',
                 'text' => 'You can´t edit this project´s layout.',
             ]);
-            $isMember = false;
+            return redirect()->back();
         }
+
         $user = Auth::user();
-        $settings = $request->only(['right_up_component', 'right_down_component']);
 
         // Validação para evitar seleção duplicada
         $validatedData = $request->validate([
-            'right_up_component' => 'required|in:forum_component,members_component,analytics_component,productivity_component',
-            'right_down_component' => 'required|in:forum_component,members_component,analytics_component,productivity_component|different:right_up_component',
+            'topLeftComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+            'topRightComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+            'bottomLeftComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+            'bottomRightComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
         ]);
 
-        // Obter o projeto e verificar a associação do usuário
+        // Verificar se o usuário é membro do projeto
         if (!$project->members()->where('account', $user->id)->exists()) {
             return redirect()->back()->with('error', 'You are not part of this project.');
         }
 
-        // Atualizar os valores na tabela pivot
-        /*$project->members()->updateExistingPivot($user->id, [
-            'forum_component' => $validatedData['right_up_component'] === 'forum_component' ? 'RightUp' : 'None',
-            'members_component' => $validatedData['right_up_component'] === 'members_component' ? 'RightUp' : 'None',
-            'analytics_component' => $validatedData['right_up_component'] === 'analytics_component' ? 'RightUp' : 'None',
-            'productivity_component' => $validatedData['right_up_component'] === 'productivity_component' ? 'RightUp' : 'None',
-            'forum_component' => $validatedData['right_down_component'] === 'forum_component' ? 'RightDown' : 'None',
-            'members_component' => $validatedData['right_down_component'] === 'members_component' ? 'RightDown' : 'None',
-            'analytics_component' => $validatedData['right_down_component'] === 'analytics_component' ? 'RightDown' : 'None',
-            'productivity_component' => $validatedData['right_down_component'] === 'productivity_component' ? 'RightDown' : 'None',
-        ]);*/
-
+        // Preparar os dados de atualização
         $updateData = [
             'forum_component' => 'None',
             'members_component' => 'None',
@@ -874,15 +866,22 @@ class ProjectController extends Controller
             'productivity_component' => 'None',
         ];
 
-        $updateData[$validatedData['right_up_component']] = 'RightUp';
-        $updateData[$validatedData['right_down_component']] = 'RightDown';
-    
+        // Mapear os valores recebidos do formulário para os atributos correspondentes
+        $positions = ['topLeftComponent' => 'LeftUp', 'topRightComponent' => 'RightUp', 'bottomLeftComponent' => 'LeftDown', 'bottomRightComponent' => 'RightDown'];
+
+        foreach ($positions as $key => $position) {
+            $component = $validatedData[$key];
+            if ($component !== 'none') {
+                $updateData[$component] = $position;
+            }
+        }
+
         // Atualizar os valores na tabela pivot
         $project->members()->updateExistingPivot($user->id, $updateData);
 
         session()->flash('message', [
             'type' => 'success',
-            'text' => "Sidebar updated successfully.",
+            'text' => 'Sidebar updated successfully.',
         ]);
 
         return redirect()->route('project.show', ['project' => $projectId])
