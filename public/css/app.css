@@ -915,6 +915,31 @@ input[type="radio"]:checked.tab+label {
   right: 0.5rem;
 }
 
+.component .timeline {
+  margin: 0 0 0 1rem;
+}
+
+.component .list-group {
+  padding: 0 0 0 2rem;
+}
+
+.component .list-group-item {
+  position: relative;
+  padding: 0;
+  margin: 0.5rem 0;
+  font-size: small;
+  display: inline-block;
+}
+
+.component .event-icon {
+  margin-left: -3.25rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
 .view-all-link {
   display: block;
   font-size: large;
@@ -2146,19 +2171,9 @@ input[type='text'].search:focus {
 .forum-form {
   margin-top: 20px;
 }
-.forum-form-component textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  resize: none;
-}
+
 .forum-form-component button {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+  margin: 0;
 }
 .forum-form button:hover {
   background-color: #0056b3;
@@ -3366,7 +3381,7 @@ button[type="submit"].iconB:hover > i {
   max-height: 3rem;
 }
 
-.members-list, .productivity-component {
+.members-list, .productivity-component, .timeline-component, .forum-component {
   overflow-y: auto;
   overflow-x: hidden;
   padding: 0.5rem;
@@ -3378,19 +3393,20 @@ button[type="submit"].iconB:hover > i {
 .forum-component {
   display: flex;
   flex-direction: column-reverse;
-  max-height: 15rem;
-  height: 50%;
-  overflow-y: auto;
-  margin-bottom: 0.5rem;
-  padding: 5px;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  height: calc(100% - 7rem);
+  margin-bottom: 1rem;
 }
 
 .forum-message {
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.25rem;
+  font-size: small;
+  border-bottom: 1px solid var(--border);
+}
+
+.forum-message p {
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 .member-item {
