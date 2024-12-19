@@ -2281,12 +2281,15 @@ form button.btn-manage-members {
     margin-left: 6rem;
   }
 
+  > *:not(#right-side-bar) {
+    margin-right: 20rem;
+  }
+
 }
 
 #main-content, .search-header-bar {
   flex: 1; 
   transition: margin 0.3s ease-in-out;
-  margin-right: 20rem; 
 }
 
 #right-side-bar.closed ~ #main-content {
@@ -3004,6 +3007,9 @@ button[type="submit"].iconB:hover > i {
 
 /* TABLET VIEW */
 @media (max-width: 60em) {
+  #right-side-bar{
+    display: none;
+  }
   .panel-content {
     max-width: 90%;
     width: min(90%, 80rem);

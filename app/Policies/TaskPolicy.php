@@ -85,8 +85,6 @@ class TaskPolicy
     }
 
 
-
-
     /**
      * Determine if the account can change a task's accounts assignment
      */
