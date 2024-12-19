@@ -2704,6 +2704,10 @@ h1.page-title {
   position: relative;
 }
 
+.search-query-display{
+  margin-bottom: -2rem;
+}
+
 #search-input {
   flex-grow: 1;
   width: 100%; /* Garante que a barra de pesquisa preencha o contêiner */
