@@ -7,11 +7,12 @@
 <script src="{{ asset('js/task.js') }}" defer></script>
 <script src="{{ asset('js/project.js') }}" defer></script>
 <script src="{{ asset('js/deleteTasktable.js') }}" defer></script>
-@if ($isCoordinator || $project->create_tasktable_permission)
+
+@if ($isCoordinator)
     <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
 @endif
 
-<div class="search-header-bar header-bar">
+<div id="search-header-bar" class="search-header-bar header-bar">
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
         </div>
@@ -32,22 +33,28 @@
         ])
 
 </div>
+
+
 @if($tableView)
+    <script src="{{asset('js/taskManagement.js') }}" defer></script>
+
     @include('partials.sidebar', ['project' => $project, 'page' => 'projectTable'])
     @include('partials.projectTableView')
+
     <div class="task-modal">
         @include('partials.taskPanel', compact("isMember", "project"))
     </div>
 @else
     @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
-    <div class="project-details">
+    <div id ="main-content" class="project-details">
         @include('partials.taskTables')
         <div class="task-modal">
             @include('partials.taskPanel', compact("isMember", "project"))
         </div>
     </div>
+    <div id="right-side-bar">
+    @include('partials.rightSidebar', compact("association", "project", "projectMembers", "forumMessages", "projectEvents", "assignedTasks"))
+    </div>
 @endif
-
-
 
 @endsection

@@ -269,10 +269,13 @@
     gap: 10px;
 }
 
-textarea#messageContent {
+textarea#messageContentComponent {
     width: 100%;
     margin: 0;
     resize: none;
+    max-height: 3rem;
+    font-size: 1.1rem;
+    overflow-y: hidden;
 }
 #commentForm button {
     width: 40%;
