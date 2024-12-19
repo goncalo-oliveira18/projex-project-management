@@ -8,7 +8,13 @@ use Illuminate\Auth\Access\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 class TaskPolicy
+
 {
+    public function coordinatorAccess(Account $account, Task $task){
+        $coordinator = $task->taskTable->getProject->coordinator;
+        return ($coordinator->id=== $account->id);
+    }
+
     /**
      * Determine whether the account can view the model.
      */
@@ -24,20 +30,15 @@ class TaskPolicy
     {   
         $project = $task->taskTable->getProject;
         $isTaskDeleted = $task->taskTable->position === 0;
-        return (!$isTaskDeleted && (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess));
+        return (!$isTaskDeleted && (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess($account, $task)));
     }
 
-
-    public function coordinatorAccess(Account $account, Task $task){
-        $coordinator = $task->taskTable->getProject->coordinator;
-        return ($coordinator->id=== $account->id);
-    }
 
     public function addDeadline(Account $account, Task $task)
     {
         $project = $task->taskTable->getProject;
         $isTaskDeleted = $task->taskTable->position === 0;
-        return (!$isTaskDeleted && (($project->add_deadline_permission && $project->members->contains($account->id)) || $this->coordinatorAccess));
+        return (!$isTaskDeleted && (($project->add_deadline_permission && $project->members->contains($account->id)) || $this->coordinatorAccess($account, $task)));
     }   
 
     /**
@@ -47,7 +48,7 @@ class TaskPolicy
     {
         $project = $task->taskTable->getProject;
         $isTaskDeleted = $task->taskTable->position === 0;
-        return (!$isTaskDeleted && (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess));
+        return (!$isTaskDeleted && (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess($account, $task)));
     }
 
     /**
@@ -65,7 +66,7 @@ class TaskPolicy
     public function assign(Account $account, Task $task){
         $project = $task->taskTable->getProject;
         $isTaskDeleted = $task->taskTable->position === 0;
-        return (!$isTaskDeleted && (($project->assign_tasks_permission && $project->members->contains($account->id)) || $this->coordinatorAccess));
+        return (!$isTaskDeleted && (($project->assign_tasks_permission && $project->members->contains($account->id)) || $this->coordinatorAccess($account, $task)));
     }
     /**
      * Determine if the account can mark the task as uncompleted.
