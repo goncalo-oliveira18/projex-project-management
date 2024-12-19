@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
         const dropdownButton = header.querySelector('.tasks-dropdown-button');
-        const dropdownMenu = header.querySelector('.tasks-dropdown-menu-component');
+        const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
         const options = dropdownMenu.querySelectorAll('li');
 
         dropdownButton.addEventListener('click', () => {

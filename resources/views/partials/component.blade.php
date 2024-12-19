@@ -1,0 +1,128 @@
+<div class="component">
+    @switch($component)
+        @case('forum_component')
+            <!-- Forum Section -->
+            <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">Forum</a>
+            <div class="forum-component" id ="forumMessagesContainer">
+                @foreach ($forumMessages->reverse() as $message)
+                    <div class="forum-message">
+                        <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
+                    </div>
+                @endforeach
+            </div>
+            @if($isMember)
+                <div class="forum-form-component">
+                    <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
+                        @csrf
+                        <textarea name="messageContent" id="messageContentComponent" rows="4" placeholder="Message..." required></textarea>
+                        <button type="submit" class="send-button">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            @endif
+            @break
+        @case('members_component')
+            <!-- Project Members Section -->
+            <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">Members</a>
+            <div class="members-list">
+                @foreach ($projectMembers as $member)
+                    <div class="member-item">
+                        <img src="{{ $member->accountImage->image ?? '/assets/account/defaultUser.png' }}" alt="{{ $member->name }}" class="member-photo">
+                        <p onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'">{{ $member->name }}</p>
+                    </div>
+                @endforeach
+            </div>
+            @break
+        @case('analytics_component')
+            <!-- Analytics Section -->
+            <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">History</a>
+            <div class="timeline-component">
+                @include('partials.projectEvents')
+            </div>
+            @break
+        @case('productivity_component')
+            <!-- Productivity Section -->
+            <script src="{{asset('js/productivityComponent.js') }}" defer></script>
+            <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
+            <div class="productivity-component">
+                @if(empty($assignedTasks))
+                    <p class="no-tasks">No tasks found for this project.</p>
+                @else
+                    <table id ="project-tasks-table" class="sidebar-tasks-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th class="project-tasks-sortable-header" data-sort-key="deadline">
+                                Deadline
+                                <div class="tasks-sort-control">
+                                    <span class="tasks-sort-icon"></span>
+                                    <button class="tasks-dropdown-button">⋮</button>
+                                    <div class="tasks-dropdown-menu" style="display: none;">
+                                        <ul class="dropdown-content">
+                                            <li data-sort-order="asc">
+                                                Sort Ascending
+                                                <span class="tasks-remove-selection" style="display: none;">×</span>
+                                            </li>
+                                            <li data-sort-order="desc">
+                                                Sort Descending
+                                                <span class="tasks-remove-selection" style="display: none;">×</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </th>
+                            <th class="project-tasks-sortable-header" data-sort-key="priority">
+                                Priority
+                                <div class="tasks-sort-control">
+                                    <span class="tasks-sort-icon"></span>
+                                    <button class="tasks-dropdown-button">⋮</button>
+                                    <div class="tasks-dropdown-menu" style="display: none;">
+                                        <ul class="dropdown-content">
+                                            <li data-sort-order="asc">
+                                                Sort Ascending
+                                                <span class="tasks-remove-selection" style="display: none;">×</span>
+                                            </li>
+                                            <li data-sort-order="desc">
+                                                Sort Descending
+                                                <span class="tasks-remove-selection" style="display: none;">×</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($assignedTasks as $index => $task)
+                            <tr class="sidebar-task-item" data-task-id="{{ $task->id }}">
+                                <td>
+                                    <a href="{{ route('project.task.show', ['project' => $project->id, 'task' => $task->id]) }}" class="sidebar-task-link">
+                                        {{ Str::limit($task->name, 20) }}
+                                    </a>
+                                </td>
+                                <td>
+                                    @if($task->deadline_date)
+                                        {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
+                                    @else
+                                        N/A
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($task->priority->value === 'High')
+                                        <i class="fa-solid fa-flag priority-high"></i> High
+                                    @elseif($task->priority->value === 'Medium')
+                                        <i class="fa-solid fa-flag priority-medium"></i> Medium
+                                    @elseif($task->priority->value === 'Low')
+                                        <i class="fa-solid fa-flag priority-low"></i> Low
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                @endif
+            </div>
+         @break
+    @endswitch
+</div>
