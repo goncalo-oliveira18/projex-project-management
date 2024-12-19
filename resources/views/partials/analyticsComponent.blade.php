@@ -2,9 +2,9 @@
     @if(empty($projectEvents))
         <p class="no-events">No events found.</p>
     @else
-        <ul class="events-list">
+        <ul class="events-list-component">
             @foreach($projectEvents as $event)
-                <li class="event-item">
+                <li class="event-item-component">
                     <div class="event-header">
                         <i class="
                             @if ($event->type() === 'Task_Assigned') fa fa-arrow-right

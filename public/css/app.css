@@ -2944,6 +2944,7 @@ h1.page-title {
   border-color: var(--background);
 }
 
+
 .project-container {
   overflow-x: auto;
   margin: 2rem auto;
@@ -3402,42 +3403,6 @@ button[type="submit"].iconB:hover > i {
 .view-all-link:hover {
   text-decoration: underline;
 }
-
-.timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none; /* Remove estilos de lista padrão */
-}
-
-.timeline .list-group {
-  margin: 0;
-  padding: 0;
-}
-
-.timeline .list-group-item {
-  border: none; /* Remove borda padrão */
-  padding: 10px; /* Espaçamento interno */
-  border-bottom: 1px solid #ddd; /* Linha de separação entre itens */
-  font-size: 0.9rem; /* Ajuste do tamanho da fonte */
-  display: flex;
-  align-items: center;
-}
-
-.timeline .event-icon {
-  margin-right: 10px; /* Espaçamento entre ícone e texto */
-  font-size: 1.2rem; /* Tamanho do ícone */
-  color: #007bff; /* Cor do ícone */
-}
-
-.timeline .event-account {
-  cursor: pointer; /* Indica interatividade */
-  font-weight: bold;
-}
-
-.timeline strong {
-  color: #555; /* Cor da data */
-}
-
 /* Sidebar Events Container */
 .sidebar-events {
   padding: 5px;
@@ -3460,7 +3425,7 @@ button[type="submit"].iconB:hover > i {
 }
 
 /* Lista de eventos */
-.events-list {
+.events-list-component {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -3475,16 +3440,11 @@ button[type="submit"].iconB:hover > i {
   color: #333;
 }
 
-/* Ícone do evento */
-.event-icon {
-  font-size: 1rem;
-  color: #007bff;
-  flex-shrink: 0; /* Impede o ícone de encolher */
-  margin-left: -10px; /* Força o ícone para a esquerda */
-}
+
+
 
 /* Ajuste para a estrutura do item */
-.event-item {
+.event-item-component {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -3608,7 +3568,7 @@ tbody tr.project-tasks-item a.project-task-link{
 }
 
 .project-details-container h3{
-  margin-bottom: 20px;
+  margin-top: 4rem;
   font-size: 24px;
   color: var(--primary);
   font-weight: 200;
