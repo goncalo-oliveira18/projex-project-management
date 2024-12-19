@@ -10,7 +10,7 @@
         <h2 class="form-title">Register your ProjeX Account</h2>
     @endif
     <input type="hidden" id="user_country" value="">
-    <form method="POST" action="{{ Auth::check() && Auth::user()->admin ? route('admin.accounts') : route('register') }}">
+    <form method="POST" action="{{route('register.submit') }}">
         {{ csrf_field() }}
 
         <label for="username">Username</label>

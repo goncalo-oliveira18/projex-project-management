@@ -59,7 +59,8 @@ class RegisterController extends Controller
                  'type' => 'success',
                  'text' => 'User created successfully.',
              ]);
-            return redirect('/admin');
+            return redirect()->route('admin.accounts')
+                ->withSuccess('You have successfully created a new account');
         } else {
             $credentials = $request->only('email', 'password');
             Auth::attempt($credentials);

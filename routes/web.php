@@ -43,7 +43,7 @@ Route::middleware('guest')->group(function () {
 //Routes that require not being authenticated or being an admin
 Route::controller(RegisterController::class)->middleware('admin_or_guest')->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
-    Route::post('/register', 'register');
+    Route::post('/register', 'register')->name('register.submit');
 });
 Route::get('/mainPage', [LoginController::class, 'mainPage'])->name('main.page');
 Route::get('/aboutUs', [LoginController::class, 'aboutUs'])->name('aboutUs.page');
