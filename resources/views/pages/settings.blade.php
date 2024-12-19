@@ -161,43 +161,77 @@
             @endif
 
     <div class="project-details-container">
-        <h3>Customize Right Side bar</h3>
+        <h3>Customize Side Components</h3>
         @php
-            $defaultTopComponent = 'forum_component';
-            $defaultBottomComponent = 'members_component';
+            $defaultComponent = 'none';
 
-            $topComponent = $userSettings['forum_component'] === 'RightUp' ? 'forum_component' :
+            $topRightComponent = $userSettings['forum_component'] === 'RightUp' ? 'forum_component' :
                             ($userSettings['analytics_component'] === 'RightUp' ? 'analytics_component' :
                             ($userSettings['members_component'] === 'RightUp' ? 'members_component' :
-                            ($userSettings['productivity_component'] === 'RightUp' ? 'productivity_component' : $defaultTopComponent)));
+                            ($userSettings['productivity_component'] === 'RightUp' ? 'productivity_component' : $defaultComponent)));
 
-            $bottomComponent = $userSettings['forum_component'] === 'RightDown' ? 'forum_component' :
+            $bottomRightComponent = $userSettings['forum_component'] === 'RightDown' ? 'forum_component' :
                             ($userSettings['analytics_component'] === 'RightDown' ? 'analytics_component' :
                             ($userSettings['members_component'] === 'RightDown' ? 'members_component' :
-                            ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultBottomComponent)));
+                            ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultComponent)));
+
+            $topLeftComponent = $userSettings['forum_component'] === 'RightUp' ? 'forum_component' :
+                            ($userSettings['analytics_component'] === 'RightUp' ? 'analytics_component' :
+                            ($userSettings['members_component'] === 'RightUp' ? 'members_component' :
+                            ($userSettings['productivity_component'] === 'RightUp' ? 'productivity_component' : $defaultComponent)));
+
+            $bottomLeftComponent = $userSettings['forum_component'] === 'RightDown' ? 'forum_component' :
+                            ($userSettings['analytics_component'] === 'RightDown' ? 'analytics_component' :
+                            ($userSettings['members_component'] === 'RightDown' ? 'members_component' :
+                            ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultComponent)));
         @endphp
 
         <form action="{{ route('project.updateComponent', ['project' => $project->id]) }}" method="POST">
             @csrf
-            <div class="component-config">
-                <label for="right-up-component">Top Component</label>
-                <select id="right-up-component" name="right_up_component">
-                    <option value="forum_component" {{ $topComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
-                    <option value="analytics_component" {{ $topComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
-                    <option value="members_component" {{ $topComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
-                    <option value="productivity_component" {{ $topComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
-                </select>
-            </div>
+            <div class = "costumize-form">
+                <div class="component-config">
+                    <label for="left-up-component">Top Left Component</label>
+                    <select id="left-up-component" name="right_up_component">
+                    <option value="none" {{ $topLeftComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $topLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $topLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $topLeftComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $topLeftComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
 
-            <div class="component-config">
-                <label for="right-down-component">Bottom Component</label>
-                <select id="right-down-component" name="right_down_component">
-                    <option value="none" {{ $bottomComponent === 'none' ? 'selected' : '' }}>None</option>
-                    <option value="forum_component" {{ $bottomComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
-                    <option value="analytics_component" {{ $bottomComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
-                    <option value="members_component" {{ $bottomComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
-                    <option value="productivity_component" {{ $bottomComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
-                </select>
+                <div class="component-config">
+                    <label for="left-down-component">Bottom Left Component</label>
+                    <select id="left-down-component" name="right_down_component">
+                        <option value="none" {{ $bottomLeftComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $bottomLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $bottomLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $bottomLeftComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $bottomLeftComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
+
+                <div class="component-config">
+                    <label for="right-up-component">Top Right Component</label>
+                    <select id="right-up-component" name="right_up_component">
+                    <option value="none" {{ $topRightComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $topRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $topRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $topRightComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $topRightComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
+
+                <div class="component-config">
+                    <label for="right-down-component">Bottom Right Component</label>
+                    <select id="right-down-component" name="right_down_component">
+                        <option value="none" {{ $bottomRightComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $bottomRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $bottomRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $bottomRightComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $bottomRightComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
             </div>
 
             <button type="submit" class="btn">Save</button>

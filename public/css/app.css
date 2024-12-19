@@ -3589,3 +3589,10 @@ textarea#messageContent {
   border-radius: 4px;
   resize: none;
 }
+
+.costumize-form {
+  display: grid; 
+  grid-template-columns: 20rem 20rem;
+  column-gap: 5rem;
+  row-gap: 2rem;
+}
