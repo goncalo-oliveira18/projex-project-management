@@ -812,7 +812,7 @@ class ProjectController extends Controller
                         ->with('success', 'Permissions updated successfully.');
     }
     
-    public function updateSidebar(Request $request, $projectId)
+    public function updateComponent(Request $request, $projectId)
     {
         $project = Project::findOrFail($projectId);
 

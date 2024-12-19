@@ -177,7 +177,7 @@
                             ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultBottomComponent)));
         @endphp
 
-        <form action="{{ route('project.updateSidebar', ['project' => $project->id]) }}" method="POST">
+        <form action="{{ route('project.updateComponent', ['project' => $project->id]) }}" method="POST">
             @csrf
             <div class="component-config">
                 <label for="right-up-component">Top Component</label>
@@ -192,6 +192,7 @@
             <div class="component-config">
                 <label for="right-down-component">Bottom Component</label>
                 <select id="right-down-component" name="right_down_component">
+                    <option value="none" {{ $bottomComponent === 'none' ? 'selected' : '' }}>None</option>
                     <option value="forum_component" {{ $bottomComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
                     <option value="analytics_component" {{ $bottomComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
                     <option value="members_component" {{ $bottomComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
