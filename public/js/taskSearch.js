@@ -1,8 +1,13 @@
 function searchHandler() {
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('search-input');
-    const data = JSON.parse(this.responseText);
-
+    let data;
+    try {
+        data = JSON.parse(this.responseText);
+    } catch (error) {
+        console.error('Erro ao interpretar JSON:', error);
+        return;
+    }
     currentRequest -= 1;
     // the order that the tasks are appearing is best match of each column, so it can be
     // medium worst of the same column and then the best because it is of the next column

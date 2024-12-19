@@ -6,7 +6,7 @@
 <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
 <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
 <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-<div class="search-header-bar header-bar">
+<div class="search-header-bar header-bar search-project">
     @include('partials.searchBar', [
     'formAction' => route('projects'),
     'placeholder' => 'Search projects...',
@@ -18,7 +18,13 @@
         'description' => $project->description,
     ]),
     ])
+    <a id="createNewProject" class="btn-project">
+        <div class="project-icon create-project">
+            <p>Create Project</p>
+        </div>
+    </a>
 </div>
+
 
     <div id="all-projects">
         <div id="tabs-container" data-url="{{route('projects.tab.search.ajax') }}">
@@ -29,29 +35,6 @@
         </div>
         <ul>
             <li class="tab-content">
-                <section id="myRecent" style="{{ !$tab || $tab === 'tabMy' ? '' : 'display: none;' }}">
-                <a id="createNewProject" class="btn-project">
-                        <div class="project-icon create-project">
-                            <p>Create New Project</p>
-                        </div>
-                    </a>
-                    @if (count($recentProjects) > 0)
-                        @foreach($recentProjects as $project)
-                            <a href="/project/{{ $project->id }}" class="btn-project">
-                                <div
-                                    class="project-icon {{ $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
-                                    data-id="{{ $project->id }}"
-                                >
-                                    <b>★</b>
-                                </div>
-                                <div class="project-info">
-                                    <p class="project-name">{{ $project->name }}</p>
-                                    <p class="project-description">{{ $project->description }}</p>
-                                </div>
-                            </a>
-                        @endforeach
-                    @endif
-                </section>
                 <section id="projectsSection">
                     @if (count($projects) > 0)
                         <table class="projects-table">

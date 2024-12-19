@@ -683,8 +683,11 @@ input[type="radio"]:checked.tab+label {
 }
 
 .project-icon {
-  height: 16rem;
   color: white;
+}
+
+.search-project .searchBox{
+  margin: 0;
 }
 
 .projects-table {
@@ -773,17 +776,19 @@ input[type="radio"]:checked.tab+label {
 #createNewProject .create-project {
   cursor: pointer;
   text-decoration: none;
-  color: black;
+  color: white;
   display: block;
-  background-color: white;
-  border-radius: 2rem;
+  background-color: var(--primary);
+  border-radius: 4px;
   box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
   position: relative;
+  height: 3.8rem;
+  width:17rem;
 }
 
 #createNewProject .create-project:hover {
-  background-color: var(--accent-primary);
+  background-color: var(--accent-secondary);
 }
 
 .create-project p {
@@ -791,20 +796,27 @@ input[type="radio"]:checked.tab+label {
   align-content: end;
   width: 100%;
   height: 100%;
-  padding-bottom: 2rem;
+  padding-bottom: 0.7rem;
+  padding-left: 2rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 14px;
 }
+
 
 .create-project::before {
   position: absolute;
   align-content: center;
-  left: calc(50% - 1rem);
   content: '+';
-  font-size: xxx-large;
+  font-size: xx-large;
   display: block;
   width: 0;
   height: 100%;
-  color: black;
+  color: white;
+  top: -15%;
+  left: 4%;
 }
+
 
 .not-favorite-project:not(.create-project) b {
   content: '★';
@@ -1415,7 +1427,21 @@ input[type='text'].search:focus {
   left: calc(65% + 1rem);
 }
 
+.search-project > .create-project {
+  position: absolute;
+  left: calc(65% + 1rem);
+}
+
+.search-project {
+  position: relative;
+  justify-content: center;
+}
+
 .add-user > button[type="submit"] {
+  margin: 0;
+}
+
+.create-project > button[type="submit"] {
   margin: 0;
 }
 
@@ -3018,6 +3044,7 @@ button[type="submit"].iconB:hover > i {
   .search-admin > .add-user {
     left: calc(50% + 17rem);
   }
+
   .add-user > button[type="submit"] {
     width: 4rem;
     height: 4rem;
@@ -3103,6 +3130,19 @@ button[type="submit"].iconB:hover > i {
     left: auto;
     right: 4%;
   }
+  .btn-project p {
+    display: none; /* Oculta o texto "Create Project" */
+  }
+
+  #createNewProject .create-project{
+    width: 4rem;
+    border-radius: 2rem;
+  }
+
+  #createNewProject .create-project::before{
+    left: 26%;
+  }
+
   .project-info .project-description {
     display: none;
   }
