@@ -62,12 +62,12 @@ class ForumMessageController extends Controller
             return response()->json(['error' => 'Unauthorized action'], 401);
         }
         $request->validate([
-            'messageContent' => 'required|string|max:255'
+            'message' => 'required|string|max:255'
         ]);
         $message = ForumMessage::create([
             'account' => Auth::user()->id,
             'project' => $project->id,
-            'content' => $request->messageContent,
+            'content' => $request->message,
             'create_date' => now(),
         ]);
         session()->flash('message', [
@@ -81,14 +81,6 @@ class ForumMessageController extends Controller
     }
 
 
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-
-    }
 
     /**
      * Update the specified resource in storage.
@@ -125,8 +117,10 @@ class ForumMessageController extends Controller
             'type' => 'success',
             'text' => 'Message updated successfully.',
         ]);
-
-        return redirect()->back();
+        if (!$request->expectsJson()) {
+            return redirect()->back();
+        }
+        return response()->json(['success' => 'Message edited successfully'], 200);
     }
 
     /**

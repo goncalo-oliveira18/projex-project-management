@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<script src="{{ asset('js/forum.js') }}" defer></script>
+    <script src="{{ asset('js/forum.js') }}" defer></script>
 
     <section class="forum-page">
         <h1 class="page-title">Forum Messages</h1>
@@ -13,13 +13,13 @@
                 <div class="forum-form">
                     <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
                         @csrf
-                        <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
+                        <textarea name="message" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
                         <button type="submit">Send</button>
                     </form>
                 </div>
             @endif
         </div>
     </section>
-@include('partials.sidebar', ['project' => $project, 'page' => 'forum'])
+    @include('partials.sidebar', ['project' => $project, 'page' => 'forum'])
 @endsection
 

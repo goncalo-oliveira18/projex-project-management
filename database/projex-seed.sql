@@ -1193,11 +1193,11 @@ SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 INSERT INTO task_table (id, name, project, position)
 VALUES
-    (0,'Deleted tasks', 0, 1),      -- Project 0
-    (1,'To Do', 0, 2),
-    (2,'Assigned', 0, 3),
-    (3, 'In Progress', 0, 4),
-    (4,'Completed', 0, 5),
+    (0,'Deleted tasks', 0, 0),      -- Project 0
+    (1,'To Do', 0, 1),
+    (2,'Assigned', 0, 2),
+    (3, 'In Progress', 0, 3),
+    (4,'Completed', 0, 4),
     (5,'Deleted tasks', 1, 1),      -- Project 1
     (6,'Initial Research', 1, 2),
     (7,'Campaign Design', 1, 3),

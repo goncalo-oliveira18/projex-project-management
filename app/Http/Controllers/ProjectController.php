@@ -576,7 +576,7 @@ class ProjectController extends Controller
                 return redirect()->back();
             }
         }
-        $forumMessages = $project->forumMessages()->get();
+        $forumMessages = $project->forumMessages()->orderBy('create_date', 'asc')->get();
         return view('pages.forum', compact('project','forumMessages', 'isMember'));
     }
 
@@ -721,7 +721,7 @@ class ProjectController extends Controller
 
     public function settings(Project $project)
     {
-        $this->authorize('view', $project); 
+        $this->authorize('view', $project);
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         return view('pages.settings', compact('project', 'isCoordinator'));
     }
@@ -738,7 +738,7 @@ class ProjectController extends Controller
             ]);
             return response()->json(['error' => 'Failed updating project privacy.'], 403);
         }
-       
+
         $validated = $request->validate([
             'visibility' => 'required|in:public,private',
         ]);
@@ -753,7 +753,7 @@ class ProjectController extends Controller
         ]);
 
         return redirect()->route('project.settings', ['project' => $project->id])
-                        ->with('success', 'Privacy settings updated successfully.');
+            ->with('success', 'Privacy settings updated successfully.');
     }
 
     public function updatePermissions(Request $request, Project $project)
@@ -784,9 +784,9 @@ class ProjectController extends Controller
         ]);
 
         return redirect()->route('project.settings', ['project' => $project->id])
-                        ->with('success', 'Permissions updated successfully.');
+            ->with('success', 'Permissions updated successfully.');
     }
-    
+
 
 }
 

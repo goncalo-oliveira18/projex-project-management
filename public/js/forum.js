@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Listen for the posted-message event
     channel.bind('posted-message', function (data) {
-        if (data.project_id === projectId) {
+        if (data.project_id == projectId) {
             // Add the new message to the DOM
             const newMessageHtml = `
                 <section class="message-item">
@@ -54,10 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (xhr.status >= 200 && xhr.status < 300) {
                         if (response.errors) {
                             showValidationErrors(form, response.errors);
-                            location.reload();
                             form.reset();
                         } else {
-                            location.reload();
                             form.reset();
                         }
                     }
@@ -118,51 +116,47 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     //Handle Submission
-    document.addEventListener('DOMContentLoaded', function () {
-        const editForm = document.querySelectorAll('.edit-message-form');
 
-        editForm.forEach(form => {
-            form.addEventListener('submit', function (event) {
-                event.preventDefault();
+    const editForm = document.querySelectorAll('.edit-message-form');
 
-                // Prepare data
-                const formE = event.target;
-                const formData = new FormData(formE);
+    editForm.forEach(form => {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
 
+            const formE = event.target;
+            const formData = new FormData(formE);
 
-                // Send AJAX request using the custom function
-                sendAjaxRequest(
-                    'POST',
-                    formE.action,
-                    //data,
-                    Object.fromEntries(formData.entries()),
-                    function () {
-                        //const response = JSON.parse(this.responseText);
-                        //const response = JSON.parse(formE.responseText);
-                        if (this.status === 200) {
-                            //const response = JSON.parse(this.responseText);
-                            const messageDispaly = document.querySelector('.message-content');
-                            messageDispaly.innerText = formData.get('content').trim();
+            // Send AJAX request
+            sendAjaxRequest(
+                'POST',
+                formE.action,
+                Object.fromEntries(formData.entries()),
+                function () {
+                    const response = JSON.parse(this.response);
+                    if (this.status === 200) {
+                        // Find the parent message item
+                        const messageItem = formE.closest('.message-item');
 
-                            formE.style.display ='none';
-                            document.querySelector('.messageContent').style.display = 'block';
+                        // Update the content within the message-item
+                        const messageContent = messageItem.querySelector('.message-content p');
+                        messageContent.innerText = formData.get('message').trim();
 
-                            //createToastNotification(true, response.message);
+                        // Hide the edit form and show the updated content
+                        formE.style.display = 'none';
+                        messageContent.parentElement.style.display = 'block';
 
-                        }  else if (this.status === 422) {
-                            // Show validation errors if any
-                            if (response.errors) {
-                                showValidationErrors(form, response.errors);
-                            }
-
-                        }  else {
-                            console.error('An unexpected error occurred:', this.responseText);
-                            createToastNotification(false, 'An unexpected error occurred. Please try again.');
+                    } else if (this.status === 422) {
+                        if (response.errors) {
+                            showValidationErrors(form, response.errors);
                         }
-                    },
-                    true
-                );
-            });
+                    } else {
+                        console.error('An unexpected error occurred:', response.responseText);
+                        createToastNotification(false, 'An unexpected error occurred. Please try again.');
+                    }
+                },
+                true
+            );
         });
     });
+
 });
