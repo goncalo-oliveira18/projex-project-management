@@ -410,7 +410,7 @@ header .round-photo {
   background-color: var(--background);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   border-radius: 1rem;
-  min-width: 150px;
+  min-width: 15rem;
   z-index: 1;
   padding: 0;
   margin: 0;
@@ -418,7 +418,11 @@ header .round-photo {
   overflow: visible;
 }
 
-.dropdown-content::before {
+.component .dropdown-content {
+  min-width: 14rem;
+}
+
+  .dropdown-content::before {
   content: ' ';
   position: absolute;
   top: -8px;
@@ -441,31 +445,6 @@ header .round-photo {
 }
 
 .dropdown-content li {
-  cursor: pointer;
-  padding: 0.5rem;
-  margin: 0;
-  display: block;
-  font-size: small;
-  transition: all 0.3s ease;
-}
-
-.dropdown-content-component {
-  display: block;
-  overflow: clip;
-  position: absolute;
-  top: 100%;
-  left: -6rem;
-  background-color: var(--background);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  border-radius: 1rem;
-  z-index: 1;
-  padding: 0;
-  margin: 0;
-  list-style-type: none;
-  overflow: visible;
-}
-
-.dropdown-content-component li {
   cursor: pointer;
   padding: 0.5rem;
   margin: 0;
@@ -874,11 +853,111 @@ input[type="radio"]:checked.tab+label {
 /* Project Page */
 
 .project-details {
-  display: flex;
-  flex-direction: column;
-  margin-left: 6rem;
+  display: grid;
+  grid-template-areas: 'Left Middle Right';
+  grid-template-columns: auto 1fr auto;
   height: calc(100dvh - 8rem - 6rem); /* window - header - header-bar*/
   background-color: var(--project-background);
+}
+
+#left-components, #right-components {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+#left-components {
+  grid-area: Left;
+}
+
+#right-components {
+  grid-area: Right;
+}
+
+#left-components, #right-components {
+  height: inherit;
+  padding: 2rem 0;
+  max-width: 30rem;
+}
+
+#right-components .component {
+  margin-right: 2rem;
+}
+
+#left-components .component {
+  margin-left: 2rem;
+}
+
+.component {
+  flex: 1;
+  max-height: 100%;
+  background-color: var(--accent-primary);
+  border: 1px solid var(--border);
+  width: 28rem;
+  padding: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+}
+
+.component:not(:only-child) {
+  max-height: calc(50% - 1rem);
+}
+
+.component:only-child {
+  max-height: 100%;
+}
+
+.component .tasks-sort-control {
+  width: 0;
+}
+
+.component .dropdown-content::before {
+  right: 0.5rem;
+}
+
+.component .timeline {
+  margin: 0 0 0 1rem;
+}
+
+.component .list-group {
+  padding: 0 0 0 2rem;
+}
+
+.component .list-group-item {
+  position: relative;
+  padding: 0;
+  margin: 0.5rem 0;
+  font-size: small;
+  display: inline-block;
+}
+
+.component .event-icon {
+  margin-left: -3.25rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.view-all-link {
+  display: block;
+  font-size: large;
+  color: black;
+  text-decoration: none;
+  transition: all 0.1s ease;
+  line-height: 2.5rem;
+  height: 2rem;
+}
+
+.view-all-link + * {
+  margin-top: 1rem;
+  height: calc(100% - 3rem);
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+  color: var(--primary);
 }
 
 #projectName {
@@ -2092,19 +2171,9 @@ input[type='text'].search:focus {
 .forum-form {
   margin-top: 20px;
 }
-.forum-form-component textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  resize: none;
-}
+
 .forum-form-component button {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+  margin: 0;
 }
 .forum-form button:hover {
   background-color: #0056b3;
@@ -2281,10 +2350,6 @@ form button.btn-manage-members {
     margin-left: 6rem;
   }
 
-  > *:not(#right-side-bar) {
-    margin-right: 20rem;
-  }
-
 }
 
 #main-content, .search-header-bar {
@@ -2448,6 +2513,12 @@ button[type="submit"].delete-account-button:hover {
   white-space: nowrap;
 }
 
+.component .tasks-dropdown-menu .dropdown-content li {
+  font-size: small;
+  padding: 0.5rem;
+  white-space: nowrap;
+}
+
 
 /* Dropdown Button Styling */
 .tasks-dropdown-button {
@@ -2476,33 +2547,12 @@ button[type="submit"].delete-account-button:hover {
   font-weight: bold;
 }
 
-.tasks-dropdown-menu-component button.tasks-close-button {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: var(--accent-secondary);
-  font-weight: bold;
-}
-
 .tasks-dropdown-menu button.tasks-close-button:hover {
-  color: var(--secondary); /* Darker blue */
-}
-
-.tasks-dropdown-menu-component button.tasks-close-button:hover {
   color: var(--secondary); /* Darker blue */
 }
 
 /* Dropdown Menu List Styling */
 .tasks-dropdown-menu .dropdown-content {
-  right: -2rem;
-  display: inherit;
-}
-
-.tasks-dropdown-menu-component .dropdown-content {
   right: -2rem;
   display: inherit;
 }
@@ -3145,6 +3195,9 @@ button[type="submit"].iconB:hover > i {
   .intro-text .button-container {
     justify-content: center;
   }
+  #left-components, #right-components {
+    display: none;
+  }
 }
 
 /* PHONE VIEW */
@@ -3331,39 +3384,42 @@ button[type="submit"].iconB:hover > i {
   max-height: 3rem;
 }
 
-.members-list {
-  max-height: 24rem;
+.members-list, .productivity-component, .timeline-component, .forum-component {
   overflow-y: auto;
-  margin-bottom: 0.5rem;
-  padding: 5px;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  margin-top: 0.7rem;
+  overflow-x: hidden;
+  padding: 0.5rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
 }
 
-.forum-messages-component {
+.forum-component {
   display: flex;
   flex-direction: column-reverse;
-  max-height: 15rem;
-  height: 50%;
-  overflow-y: auto;
-  margin-bottom: 0.5rem;
-  padding: 5px;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  height: calc(100% - 7rem);
+  margin-bottom: 1rem;
 }
 
 .forum-message {
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.25rem;
+  font-size: small;
+  border-bottom: 1px solid var(--border);
+}
+
+.forum-message p {
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 .member-item {
   display: flex;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.member-item > p {
+  margin: 0;
 }
 
 .forum-section, .members-section {
@@ -3387,15 +3443,6 @@ button[type="submit"].iconB:hover > i {
   font-size: 0.9rem;
 }
 
-.view-all-link {
-  font-size: 0.85rem;
-  color: #007bff;
-  text-decoration: none;
-}
-
-.view-all-link:hover {
-  text-decoration: underline;
-}
 /* Sidebar Events Container */
 .sidebar-events {
   padding: 5px;
@@ -3473,37 +3520,16 @@ button[type="submit"].iconB:hover > i {
   font-style: italic;
 }
 
-/* Tabela compacta */
-.sidebar-tasks-table {
-  width: 100%;
-  border-collapse: collapse;
+.component td, .component th {
+  padding: 0.5rem;
+  font-size: smaller;
 }
 
-.sidebar-tasks-table td {
-  padding: 6px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-  font-size: 1rem;
-}
-
-.sidebar-tasks-table th {
-  background-color: #f0f0f0;
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 4px;
-}
-
-.sidebar-task-item:hover {
-  background-color: #f5f5f5;
-}
-
-.sidebar-task-link {
-  text-decoration: none;
-  color: #007bff;
+.component td a {
   font-weight: bold;
 }
 
-.sidebar-task-link:hover {
+.component td a:hover {
   text-decoration: underline;
 }
 
@@ -3526,12 +3552,6 @@ button[type="submit"].iconB:hover > i {
   background-color: #f0f0f0;
 }
 
-.tasks-dropdown-menu-component .dropdown-content-component li {
-  font-size: 1rem;
-  padding: 0.8rem;
-  white-space: nowrap;
-}
-
 .sidebar-tasks {
   padding: 5px;
   font-size: 0.85rem;
@@ -3544,20 +3564,6 @@ button[type="submit"].iconB:hover > i {
   overflow-x: auto;
   max-height: 24rem;
   margin-top: 0.7rem;
-}
-
-tbody tr.sidebar-task-item a.sidebar-task-link{
-  font-size: 1rem !important; 
-  color: #333;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 5px;
-}
-
-tbody tr.project-tasks-item a.project-task-link{
-  font-size: 1rem !important; 
-  color: #333;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 5px;
 }
 
 .project-details-container h3{

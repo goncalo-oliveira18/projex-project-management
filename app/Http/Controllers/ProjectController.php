@@ -227,15 +227,29 @@ class ProjectController extends Controller
         $forumMessages = $project->forumMessages()->get();
         $projectMembers = $project->members;
 
-        $association = $project->members->map(function ($member) {
-            return [
-                'name' => $member->name,
-                'forum_component' => $member->pivot->forum_component,
-                'analytics_component' => $member->pivot->analytics_component,
-                'members_component' => $member->pivot->members_component,
-                'productivity_component' => $member->pivot->productivity_component,
-            ];
-        });
+        $member = $project->members->where('id', $user->id)[0];
+        $left_top = null;
+        $left_bottom = null;
+        $right_top = null;
+        $right_bottom = null;
+        foreach ($member->pivot->toArray() as $key => $value) {
+            if (gettype($value) == 'string') {
+                switch ($value) {
+                    case 'LeftUp':
+                        $left_top = $key;
+                        break;
+                    case 'LeftDown':
+                        $left_bottom = $key;
+                        break;
+                    case 'RightUp':
+                        $right_top = $key;
+                        break;
+                    case 'RightDown':
+                        $right_bottom = $key;
+                        break;
+                }
+            }
+        }
 
         $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
         $assignedTasks = $user->tasks()->get()->filter(function ($task) use ($project) {
@@ -277,10 +291,10 @@ class ProjectController extends Controller
             $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
             // Return the view with all the relevant data
             return view('pages.project', compact(
-                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts', 'association', 'projectEvents', 'assignedTasks', 'taskCount'
+                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks', 'taskCount'
             ));
         }
-        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'association', 'projectEvents', 'assignedTasks', 'taskCount']));
+        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks', 'taskCount']));
     }
 
     public function accessed($id)
