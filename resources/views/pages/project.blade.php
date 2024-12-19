@@ -28,6 +28,8 @@
             'url' => '#',
             'name' => $task->name,
             'description' => $task->description,
+             'class' => 'task-link',
+             'id' => $task->id,
         ])),
         ])
 

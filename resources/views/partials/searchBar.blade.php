@@ -54,7 +54,11 @@
         @elseif ($search)
             @foreach ($results as $result)
                 <li class="search-result">
-                    <a href="{{ $result['url'] }}">
+                    <a
+                        href="{{ $result['url'] }}"
+                        class="{{ $result['class'] ?? '' }}"
+                        data-id="{{$result['id'] ?? ''}}"
+                    >
                         <p class="result-name">{{ $result['name'] }}</p>
                         <p class="result-description">{{ $result['description'] }}</p>
                     </a>
