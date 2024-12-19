@@ -574,7 +574,8 @@ a {
 input[type=text]:focus,
 input[type=email]:focus,
 input[type=password]:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   border-color: var(--primary);
 }
 
@@ -1443,7 +1444,7 @@ input[type='text'].search:focus {
   margin: 0;
 }
 
-.modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon, .message-actions .icon-button {
+.modal-actions .icon-button, .panel-actions .icon-button, #project-members .projectMembersIcon, #toggleAssignIcon, .message-actions .icon-button, #settings .icon-button {
   background: none;
   border: none;
   line-height: normal;
@@ -1455,21 +1456,10 @@ input[type='text'].search:focus {
   margin-left: 10px;
 }
 
-.modal-actions .icon-button:hover, .panel-actions .icon-button:hover, #project-members .projectMembersIcon:hover, #toggleAssignIcon:hover, .message-actions .icon-button:hover {
+.modal-actions .icon-button:hover, .panel-actions .icon-button:hover, #project-members .projectMembersIcon:hover, #toggleAssignIcon:hover, .message-actions .icon-button:hover, #settings .icon-button:hover {
   color: #0056b3;
 }
-#save-description, #cancel-edit-description, #cancel-edit-privacy, #cancel-permissions-edit {
-  background-color: var(--primary);
-  border: none;
-  color: white;
-  font-size: 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-#cancel-permissions-edit {
-  margin-bottom: 30px;
-}
+
 .remove-member-form, .pending-invitation{
   display: inline-block;
   float: right;
@@ -1485,9 +1475,6 @@ input[type='text'].search:focus {
   color: var(--error-primary);
 }
 
-#save-description:hover, #cancel-edit-description:hover, #cancel-edit-privacy:hover, #cancel-permissions-edit:hover  {
-  background-color: var(--secondary);
-}
 /*Login page*/
 #login-page {
   position: relative;

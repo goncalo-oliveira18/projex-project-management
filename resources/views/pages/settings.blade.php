@@ -26,7 +26,7 @@
                         @csrf
                         <textarea id="description-input" name="description" rows="4" style="width: 100%;" required>{{ $project->description }}</textarea>
                         <button type="submit" id="save-description">Save</button>
-                        <button type="button" id="cancel-edit-description">Cancel</button>
+                        <button type="button" id="cancel-edit-description" class="btn-cancel">Cancel</button>
                     </form>
                 @endif
             </div>
@@ -87,7 +87,7 @@
                         <option value="private" {{ !$project->ispublic ? 'selected' : '' }}>Private</option>
                     </select>
                     <button type="submit" id="save-privacy">Save</button>
-                    <button type="button" id="cancel-edit-privacy">Cancel</button>
+                    <button type="button" id="cancel-edit-privacy" class="btn-cancel">Cancel</button>
                 </form>
 
             @endif
@@ -145,7 +145,7 @@
                         </div>
                     @endforeach
                     <button type="submit">Save</button>
-                    <button type="button" id="cancel-permissions-edit">Cancel</button>
+                    <button type="button" id="cancel-permissions-edit" class="btn-cancel">Cancel</button>
                 </form>
             @endif
             </div>
