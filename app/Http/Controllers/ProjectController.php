@@ -576,7 +576,7 @@ class ProjectController extends Controller
                 return redirect()->back();
             }
         }
-        $forumMessages = $project->forumMessages()->get();
+        $forumMessages = $project->forumMessages()->orderBy('create_date', 'asc')->get();
         return view('pages.forum', compact('project','forumMessages', 'isMember'));
     }
 

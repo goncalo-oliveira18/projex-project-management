@@ -13,7 +13,7 @@
                 <div class="forum-form">
                     <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
                         @csrf
-                        <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
+                        <textarea name="message" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
                         <button type="submit">Send</button>
                     </form>
                 </div>

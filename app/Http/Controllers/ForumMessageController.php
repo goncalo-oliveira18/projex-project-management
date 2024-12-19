@@ -83,14 +83,6 @@ class ForumMessageController extends Controller
 
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
@@ -125,8 +117,10 @@ class ForumMessageController extends Controller
             'type' => 'success',
             'text' => 'Message updated successfully.',
         ]);
-
-        return redirect()->back();
+        if (!$request->expectsJson()) {
+            return redirect()->back();
+        }
+        return response()->json(['success' => 'Message edited successfully'], 200);
     }
 
     /**
