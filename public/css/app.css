@@ -3195,6 +3195,9 @@ button[type="submit"].iconB:hover > i {
   .intro-text .button-container {
     justify-content: center;
   }
+  #left-components, #right-components {
+    display: none;
+  }
 }
 
 /* PHONE VIEW */
