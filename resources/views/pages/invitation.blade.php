@@ -26,7 +26,7 @@
                                         <table class="action" align="center" width="100%" cellpadding="0" cellspacing="0" role="presentation">
                                             <tr>
                                                 <td align="center">
-                                                    <a href="{{ route('invitation.accept', ['invitation' => $invitation->id]) }}" class="button" target="_blank" rel="noopener">Accept Invitation</a>
+                                                    <a href="{{ route('invitation.email.accept', ['invitation' => $invitation->id]) }}" class="button" target="_blank" rel="noopener">Accept Invitation</a>
                                                 </td>
                                             </tr>
                                         </table>

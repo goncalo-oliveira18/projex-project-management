@@ -77,6 +77,7 @@ Route::middleware('auth')->group(function () {
 
     // Invitations
     Route::controller(InvitationController::class)->group(function () {
+        Route::get('/invitation/{invitation}/email/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.email.accept');
         Route::patch('/invitation/{invitation}/accept', 'accept')->where('invitation', '[0-9]+')->name('invitation.accept');
         Route::delete('/invitation/{invitation}/decline', 'decline')->where('invitation', '[0-9]+')->name('invitation.decline');
         Route::post('/project/{project}/invite', 'invite')->name('invitation.invite');
