@@ -18,13 +18,13 @@
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
                             <ul class="dropdown-content">
-                                <li data-sort-order="asc">
+                                <li data-sort-order="asc" role="button">
                                     Sort Ascending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
-                                <li data-sort-order="desc">
+                                <li data-sort-order="desc" role="button">
                                     Sort Descending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
                             </ul>
                         </div>
@@ -37,13 +37,13 @@
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
                             <ul class="dropdown-content">
-                                <li data-sort-order="asc">
+                                <li data-sort-order="asc" role="button">
                                     Sort Ascending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
-                                <li data-sort-order="desc">
+                                <li data-sort-order="desc" role="button">
                                     Sort Descending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
                             </ul>
                         </div>
