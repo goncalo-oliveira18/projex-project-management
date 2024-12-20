@@ -111,7 +111,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/project/{project}/settings', 'settings')->name('project.settings');
         Route::patch('/projects/{project}/privacy', 'updatePrivacy')->name('project.updatePrivacy');
         Route::put('/project/{project}/update-permissions', 'updatePermissions')->name('project.updatePermissions');
-
+        Route::post('/project/{project}/update-components','updateComponent')->name('project.updateComponent');
     });
     // TaskTables
     Route::controller(TaskTableController::class)->group(function () {

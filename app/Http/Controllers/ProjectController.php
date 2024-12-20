@@ -224,6 +224,40 @@ class ProjectController extends Controller
             ]);
             $isMember = false;
         }
+        $forumMessages = $project->forumMessages()->get();
+        $projectMembers = $project->members;
+
+        $member = $project->members->where('id', $user->id)->first();
+        
+        $left_top = null;
+        $left_bottom = null;
+        $right_top = null;
+        $right_bottom = null;
+        foreach ($member->pivot->toArray() as $key => $value) {
+            if (gettype($value) == 'string') {
+                switch ($value) {
+                    case 'LeftUp':
+                        $left_top = $key;
+                        break;
+                    case 'LeftDown':
+                        $left_bottom = $key;
+                        break;
+                    case 'RightUp':
+                        $right_top = $key;
+                        break;
+                    case 'RightDown':
+                        $right_bottom = $key;
+                        break;
+                }
+            }
+        }
+
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+        $assignedTasks = $user->tasks()->get()->filter(function ($task) use ($project) {
+            return is_null($task->finish_date) && $task->getProject()->id === $project->id;
+        });
+        $assignedTasks = $assignedTasks->values();
+        $taskCount = $assignedTasks->count();
         // Determine which partial to use based on the route
         $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
         if ($tableView) {
@@ -258,10 +292,10 @@ class ProjectController extends Controller
             $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
             // Return the view with all the relevant data
             return view('pages.project', compact(
-                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts'
+                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks', 'taskCount'
             ));
         }
-        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView']));
+        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks', 'taskCount']));
     }
 
     public function accessed($id)
@@ -723,7 +757,13 @@ class ProjectController extends Controller
     {
         $this->authorize('view', $project);
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        return view('pages.settings', compact('project', 'isCoordinator'));
+        $user = Auth::user();
+        $userSettings = $project->members()
+        ->where('account', $user->id)
+        ->first()
+        ->pivot;
+
+        return view('pages.settings', compact('project', 'isCoordinator', 'userSettings'));
     }
 
     public function updatePrivacy(Request $request, Project $project)
@@ -785,6 +825,81 @@ class ProjectController extends Controller
 
         return redirect()->route('project.settings', ['project' => $project->id])
             ->with('success', 'Permissions updated successfully.');
+    }
+
+
+
+    public function updateComponent(Request $request, $projectId)
+    {
+        // Obter o projeto e verificar se ele existe
+        $project = Project::findOrFail($projectId);
+
+        try {
+            $this->authorize('interact', $project);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'You can´t edit this project´s layout.',
+            ]);
+            return redirect()->back();
+        }
+
+        $user = Auth::user();
+
+        // Validação para evitar seleção duplicada
+        $validatedData = $request->validate([
+            'topLeftComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+            'topRightComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+            'bottomLeftComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+            'bottomRightComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
+        ]);
+
+        $components = [
+            $validatedData['topLeftComponent'],
+            $validatedData['topRightComponent'],
+            $validatedData['bottomLeftComponent'],
+            $validatedData['bottomRightComponent'],
+        ];
+
+        try {
+            $this->authorize('validateComponents', [$project, $components]);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'A component cannot be used in multiple positions.',
+            ]);
+            return redirect()->back();
+        }
+
+
+        // Preparar os dados de atualização
+        $updateData = [
+            'forum_component' => 'None',
+            'members_component' => 'None',
+            'analytics_component' => 'None',
+            'productivity_component' => 'None',
+        ];
+
+        // Mapear os valores recebidos do formulário para os atributos correspondentes
+        $positions = ['topLeftComponent' => 'LeftUp', 'topRightComponent' => 'RightUp', 'bottomLeftComponent' => 'LeftDown', 'bottomRightComponent' => 'RightDown'];
+
+        foreach ($positions as $key => $position) {
+            $component = $validatedData[$key];
+            if ($component !== 'none') {
+                $updateData[$component] = $position;
+            }
+        }
+
+        // Atualizar os valores na tabela pivot
+        $project->members()->updateExistingPivot($user->id, $updateData);
+
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Sidebar updated successfully.',
+        ]);
+
+        return redirect()->route('project.show', ['project' => $projectId])
+            ->with('message', 'Sidebar updated successfully!');
     }
 
 
