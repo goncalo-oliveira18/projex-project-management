@@ -160,6 +160,7 @@ function changedTab() {
             projects.forEach(project => {
                 const row = document.createElement('tr');
                 row.setAttribute('data-href', `/project/${project.id}`);
+                row.setAttribute( 'role',"button");
 
                 row.innerHTML = `
                     <td><p class="project-name">${project.name}</p></td>
@@ -172,7 +173,7 @@ function changedTab() {
                     favCell.innerHTML = `
                         <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}" 
                              data-id="${project.id}">
-                            <b class="centered">★</b>
+                            <b class="centered" role="button">★</b>
                         </div>
                     `;
                     row.appendChild(favCell);
@@ -204,4 +205,6 @@ function changedTab() {
     if (paginationContainer) {
         paginationContainer.innerHTML = pagination; // Replace the pagination HTML
     }
+
+    setButtonRoles();
 }

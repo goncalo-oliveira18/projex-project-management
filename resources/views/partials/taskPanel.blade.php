@@ -36,7 +36,7 @@
                     <p>
                         <strong>Assignees:</strong>
                         @if($isCoordinator || ($project->assign_tasks_permission && $isMember))
-                            <span class="icon-button" id="toggleAssignIcon" style="cursor: pointer;">
+                            <span class="icon-button" id="toggleAssignIcon" role="button">
                                     <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
                             </span>

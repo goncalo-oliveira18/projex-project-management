@@ -16,3 +16,16 @@ function showValidationErrors(form, errors) {
     }
     console.log(errors);
 }
+
+function setButtonRoles() {
+    document.querySelectorAll('*[role="button"]').forEach(function(button) {
+        button.setAttribute('tabIndex', '0');
+        button.addEventListener('keydown', function(evt) {
+            if(evt.keyCode === 13 || evt.keyCode === 32) {
+                button.click();
+            }
+        });
+    });
+}
+
+setButtonRoles();
