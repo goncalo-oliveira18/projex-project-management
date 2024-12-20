@@ -42,10 +42,13 @@ class PostedTaskComment implements ShouldBroadcast
             'task_id' => $this->comment->task,
             'project_id' => $this->comment->project,
             'comment_id' => $this->comment->id,
-            'account_name' => $this->comment->getAccount->name,
-            'account_image' => $this->comment->getAccount->accountImage->image ?? '/assets/account/defaultUser.png',
-            'comment_content' => $this->comment->content,
-            'comment_date' => $this->comment->create_date->format('d M Y, H:i'),
+            'get_account' => [
+                'name' => $this->comment->getAccount->name,
+            ],
+            'image_path' => $this->comment->getAccount->accountImage->image ?? '/assets/account/defaultUser.png',
+            'content' => $this->comment->content,
+            'create_date' => $this->comment->create_date->format('Y-m-d H:i:s'), // Return raw date for JavaScript formatting
         ];
+
     }
 }

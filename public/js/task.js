@@ -305,25 +305,9 @@ function initializePusher(taskId) {
 
     const channel = pusher.subscribe(`projeX`);
     channel.bind('posted-comment', (data) => {
-        if (data.task_id === taskId) {
-            const commentsContainer = document.getElementById('commentsContainer');
-            // Remove placeholder if it exists
-            const placeholder = commentsContainer.querySelector('p');
-            if (placeholder && placeholder.textContent === 'No comments available.') {
-                placeholder.remove();
-            }
-            // Add new comment
-            const newCommentHtml = `
-            <section class="message-item">
-                <img src="${data.account_image}" alt="Profile Picture" class="round-photo">
-                <div class="message-header">
-                    <p class="account-name">${data.account_name}</p>
-                    <p class="message-date">${data.comment_date}</p>
-                </div>
-                <p class="message-content">${data.comment_content}</p>
-            </section>
-        `;
-            commentsContainer.innerHTML += newCommentHtml;
+        console.log(data);
+        if (data.task_id == taskId) {
+           addCommentToCommentsModal(data);
         }
     });
 }
@@ -554,13 +538,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         } else {
                             commentForm.reset();
                             createToastNotification(true, response.success);
-                            // Add the new comment to the comments modal
-                            // If it is the first comment on the task, erase the No comments available message
-                            if (commentsContainer.querySelector('p') && commentsContainer.querySelector('p').textContent.trim() === "No comments available.") {
-                                commentsContainer.innerHTML = "";
-                            }
-                            addCommentToCommentsModal(response.comment);
-
                         }
                     } else {
                         showValidationErrors(commentForm, response.errors);
@@ -952,6 +929,10 @@ function removeUserFromTask(taskId, userId) {
 }
 //Helper function to populateCommentsModal
 function addCommentToCommentsModal(comment){
+    // If it is the first comment on the task, erase the No comments available message
+    if (commentsContainer.querySelector('p') && commentsContainer.querySelector('p').textContent.trim() === "No comments available.") {
+        commentsContainer.innerHTML = "";
+    }
     const notificationDate = new Date(comment.create_date); // Example date string
 
     const formattedDate = notificationDate.toLocaleString('en-GB', {
