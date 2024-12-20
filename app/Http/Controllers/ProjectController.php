@@ -197,19 +197,33 @@ class ProjectController extends Controller
             return redirect()->back();
         }
 
-        $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search, $filter) {
-            if ($search) {
-                $query->whereRaw(
-                    "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                    [$search]
-                );
-            }
-            if ($filter) {
-                $query->where('priority', $filter);
-            }
-            $query->with(['accounts.accountImage'])->orderBy('position');
-        }])->where('position', '>', 0)->orderBy('position')->get();
-
+        if($project->view_deleted_tasks_permission){
+            $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search, $filter) {
+                if ($search) {
+                    $query->whereRaw(
+                        "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                        [$search]
+                    );
+                }
+                if ($filter) {
+                    $query->where('priority', $filter);
+                }
+                $query->with(['accounts.accountImage'])->orderBy('position');
+            }])->orderBy('position')->get();
+        }else{
+            $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search, $filter) {
+                if ($search) {
+                    $query->whereRaw(
+                        "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                        [$search]
+                    );
+                }
+                if ($filter) {
+                    $query->where('priority', $filter);
+                }
+                $query->with(['accounts.accountImage'])->orderBy('position');
+            }])->where('position', '>', 0)->orderBy('position')->get();
+        }
 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
 
@@ -810,6 +824,7 @@ class ProjectController extends Controller
             'assign_tasks_permission',
             'create_tasktable_permission',
             'add_member_permission',
+            'view_deleted_tasks_permission',
         ];
 
         // Atualizar as permissões do projeto

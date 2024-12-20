@@ -111,6 +111,7 @@
                 'assign_tasks_permission' => 'Assign Users to Tasks',
                 'create_tasktable_permission' => 'Create Task Tables',
                 'add_member_permission' => 'Add Members',
+                'view_deleted_tasks_permission' => 'View Deleted Tasks',
             ] as $permission => $label)
             @if ($project->$permission)
                 <li>
@@ -135,6 +136,7 @@
                     'assign_tasks_permission' => 'Assign Users to Tasks',
                     'create_tasktable_permission' => 'Create Task Tables',
                     'add_member_permission' => 'Add Members',
+                    'view_deleted_tasks_permission' => 'View Deleted Tasks',
                 ] as $permission => $label)
                     <div>
                         <label for="{{ $permission }}">
