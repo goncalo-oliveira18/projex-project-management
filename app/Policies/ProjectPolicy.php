@@ -139,4 +139,18 @@ class ProjectPolicy
         return (($project->create_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess);
     }
 
+     /**
+     * Determine if different components are in different layout positions
+     */
+    public function validateComponents(User $user, Project $project, array $components)
+    {
+        // Filtra componentes diferentes de "none"
+        $filteredComponents = array_filter($components, function ($component) {
+            return $component !== 'none';
+        });
+
+        // Verifica duplicação apenas entre componentes válidos
+        return count($filteredComponents) === count(array_unique($filteredComponents));
+    }
+
 }

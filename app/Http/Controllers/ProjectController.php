@@ -853,10 +853,23 @@ class ProjectController extends Controller
             'bottomRightComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
         ]);
 
-        // Verificar se o usuário é membro do projeto
-        if (!$project->members()->where('account', $user->id)->exists()) {
-            return redirect()->back()->with('error', 'You are not part of this project.');
+        $components = [
+            $validatedData['topLeftComponent'],
+            $validatedData['topRightComponent'],
+            $validatedData['bottomLeftComponent'],
+            $validatedData['bottomRightComponent'],
+        ];
+
+        try {
+            $this->authorize('validateComponents', [$project, $components]);
+        } catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'A component cannot be used in multiple positions.',
+            ]);
+            return redirect()->back();
         }
+
 
         // Preparar os dados de atualização
         $updateData = [
