@@ -154,7 +154,7 @@
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="btn-manage-members confirm-action"  style="position: relative;">
-                        {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
+                        <span>{{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}</span>
                     </button>
                 </form>
 

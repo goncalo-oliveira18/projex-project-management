@@ -911,15 +911,22 @@ input[type="radio"]:checked.tab+label {
   top: 50%;
   left: 50%;
   transform: translate(-50%, 2rem);
-  color: black;
+  color: white;
   position: absolute;
   text-align: center;
   align-content: center;
-  background-color: var(--background);
-  border-radius: 1rem;
+  background-color: var(--primary);
+  border-radius: 4px;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
   padding: 0.5rem 1.5rem;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#createTaskTableName.form-control{
+  margin-bottom: 2rem;
 }
 
 #create-first-task-table:hover {
@@ -2093,6 +2100,7 @@ form button.btn-manage-members {
   font-size: 14px;
   text-transform: uppercase;
   position: relative;
+  font-weight: 700;
 }
 
 /* Toll tips */
