@@ -310,10 +310,14 @@ body {
     display: block;
   }
 
-  .notification-item {
-    padding-top: 1rem;
+  .notification-item, .invitation-item {
+    padding-bottom: 1rem;
     display: flex;
     align-items: center;
+  }
+
+  .notification-item > p, .invitation-item > p {
+    flex-grow: 1;
   }
 
   .container-list-item p {
@@ -365,7 +369,7 @@ body {
   .see-all-invitations {
     display: block;
     text-align: center;
-    margin: 1rem 0 0 0;
+    margin: 0;
     text-decoration: none;
     font-size: small;
   }
