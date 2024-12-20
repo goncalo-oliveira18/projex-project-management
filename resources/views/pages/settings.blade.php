@@ -153,7 +153,7 @@
                 <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn-manage-members confirm-action"  style="position: relative;">
+                    <button type="submit" class="confirm-action"  style="position: relative;">
                         <span>{{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}</span>
                     </button>
                 </form>

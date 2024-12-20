@@ -330,47 +330,6 @@ button[type="submit"]:hover {
     gap: 5px;
 }
 
-.btn-manage-members {
-    display: block;
-    text-align: center;
-    padding: 10px 20px;
-    background-color:var(--primary);
-    color: white;
-    text-decoration: none;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-
-    font-family: inherit; 
-    font-size: 16px; 
-    font-weight: normal;
-    line-height: 1.5;
-}
-
-button.btn-manage-members {
-    all: unset;
-    display: block;
-    padding: 10px 20px;
-    margin-top: 10px;
-    background-color: var(--primary);
-    color: white;
-    text-align: center;
-    justify-content: center;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-
-    font-family: inherit;
-    font-size: 20px;
-    font-weight: normal;
-    line-height: 1.5;
-}
-
-.btn-manage-members:hover {
-    background-color: #0056b3; /* Azul mais escuro para hover */
-}
-
 form {
     margin: 0; /* Remove margens padrão do formulário */
 }

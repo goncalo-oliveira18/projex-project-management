@@ -66,7 +66,7 @@
                     @endif
                     <div class="header-icons">
                         <div class="dropdown">
-                            <a href="#" class="dropdown-toggle" id="dropdown-toggle-invite">
+                            <a href="{{ url('/account') }}#invitations" class="dropdown-toggle" id="dropdown-toggle-invite">
                                 <i class="fas fa-envelope"></i>
                                 @if($invitationCount > 0)
                                     <span id="invitation-badge" class="badge">{{ $invitationCount }}</span>
@@ -98,7 +98,7 @@
                             </div>
                         </div>
                         <div class="dropdown">
-                            <a href="#" class="dropdown-toggle" id="dropdown-toggle-notification">
+                            <a href="{{ url('/account') }}#notifications" class="dropdown-toggle" id="dropdown-toggle-notification">
                                 <i class="fas fa-bell"></i>
                                 @if($notificationCount > 0)
                                     <span class="badge" id="notification-badge">{{ $notificationCount }}</span>

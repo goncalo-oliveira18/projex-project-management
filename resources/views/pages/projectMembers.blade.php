@@ -35,8 +35,8 @@
                 </thead>
                 <tbody class="project-members-rows">
                 @foreach ($projectMembers as $member)
-                    <tr>
-                        <td onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'" style="cursor: pointer;">{{ $member->name }}</td>
+                    <tr onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'" style="cursor: pointer;" role="button">
+                        <td>{{ $member->name }}</td>
                         <td>
                             {{ $member->email }}
                             @if($isCoordinator && $member->id != Auth::user()->id)

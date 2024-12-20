@@ -113,7 +113,7 @@
     margin: 0;
 }
 
-.container-list-item {
+#content .container-list-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -126,15 +126,15 @@
     transition: transform 0.3s ease;
 }
 
-.notification-item {
+#content .notification-item {
     padding-top: 3rem;
 }
 
-.container-list-item:last-of-type {
+#content .container-list-item:last-of-type {
     margin-bottom: 0;
 }
 
-.invitations-section, .notifications-section {
+#content .invitations-section, .notifications-section {
 
     .container-list-item:hover {
         transform: scale(1.02);

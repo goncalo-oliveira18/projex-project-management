@@ -1921,26 +1921,6 @@ input[type='text'].search:focus {
   font-size: 22px;
 }
 
-.search-header-bar .button-container .btn-manage-members {
-  background-color: var(--primary);
-  color: #ffffff;
-  border: none;
-  padding: 10px 20px;
-  font-size: 12px;
-  font-family: 'Arial', sans-serif !important;
-  border-radius: 20px;
-  cursor: pointer;
-  text-decoration: none;
-  text-align: center;
-  max-width: 150px;
-  margin: 0;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.search-header-bar .btn-manage-members:hover {
-  background-color: #0056b3;
-}
-
 .left-section {
   display: flex;
   align-items: center;
@@ -2213,13 +2193,6 @@ input[type='text'].search:focus {
 }
 .forum-form button:hover {
   background-color: #0056b3;
-}
-
-form button.btn-manage-members {
-  font-size: 14px;
-  text-transform: uppercase;
-  position: relative;
-  font-weight: 700;
 }
 
 /* Toll tips */
