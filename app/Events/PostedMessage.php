@@ -41,6 +41,7 @@ class PostedMessage implements ShouldBroadcast
         return [
             'project_id' => $this->message->project,
             'message_id' => $this->message->id,
+            'account_id' => $this->message->getAccount->id,
             'account_name' => $this->message->getAccount->name,
             'account_image' => $this->message->getAccount->accountImage->image ?? '/assets/account/defaultUser.png',
             'message_content' => $this->message->content,

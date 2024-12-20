@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
 
-    // Initialize Pusher
+    // Initialize Pusher for real-time messaging
     const pusher = new Pusher(pusherAppKey, {
         cluster: pusherCluster,
         encrypted: true,
@@ -18,63 +18,99 @@ document.addEventListener('DOMContentLoaded', function () {
     channel.bind('posted-message', function (data) {
         if (data.project_id == projectId) {
             // Add the new message to the DOM
-            const newMessageHtml = `
-                <section class="message-item">
-                    <img src="${data.account_image}" alt="Profile Picture">
-                    <div class="message-header">
-                        <div class="account-info">
-                            <p class="account-name">${data.account_name}</p>
-                        </div>
-                        <p class="message-date">${data.message_date}</p>
-                    </div>
-                    <div class="message-content">
-                        <p>${data.message_content}</p>
-                    </div>
-                </section>
-            `;
-            forumMessagesContainer.innerHTML += newMessageHtml;
+            addMessageToForum(data);
         }
     });
 
-
     const form = document.getElementById('forumMessageForm');
+    let accountId = null;
     if (form) {
+        accountId = form.getAttribute('data-account-id') || null;
         form.addEventListener('submit', event => {
             event.preventDefault();
             const formData = new FormData(form);
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', form.action, true);
-            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-            xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
-            xhr.setRequestHeader('Accept', 'application/json');
-            xhr.onload = () => {
-                try {
-                    const response = JSON.parse(xhr.responseText);
+            const data = Object.fromEntries(formData.entries());
 
-                    if (xhr.status >= 200 && xhr.status < 300) {
-                        if (response.errors) {
+            sendAjaxRequest(
+                'POST',
+                form.action,
+                data,
+                function () {
+                    try {
+                        const response = JSON.parse(this.responseText);
+
+                        if (this.status >= 200 && this.status < 300) {
+                            if (response.errors) {
+                                showValidationErrors(form, response.errors);
+                                form.reset();
+                            } else {
+                                createToastNotification(true, response.success);
+                                form.reset();
+                            }
+                        } else if (response.errors) {
                             showValidationErrors(form, response.errors);
-                            form.reset();
-                        } else {
-                            form.reset();
+                        } else if (response.error) {
+                            createToastNotification(false, response.error);
                         }
+                    } catch (e) {
+                        console.error('Error parsing server response.');
                     }
-                    else if(response.errors) {
-                        showValidationErrors(form, response.errors);
-                    }
-                    else if(response.error){
-                        createToastNotification(false, response.error);
-                    }
-                } catch (e) {
-                    console.error('Error parsing server response.');
-                }
-            };
-            xhr.onerror = () => {
-                console.error('Network error.');
-            };
-
-            xhr.send(formData);
+                },
+                true // JSON format is used
+            );
         });
+    }
+
+    function addMessageToForum(message) {
+        let messageActionsHtml = '';
+        let editFormHtml = '';
+
+        // Check if the author of the message is the current user
+        if (message.account_id == accountId) {
+            messageActionsHtml = `
+            <div class="message-actions">
+                <a href="#" class="icon-button editMessageButton" id="edit-message" data-message-id="${message.message_id}">
+                    <i class="fa fa-pencil"></i>
+                </a>
+                <form action="/forum/${message.message_id}" method="POST" class="confirmation">
+                    <input type="hidden" name="_token" value="${document.querySelector('meta[name="csrf-token"]').content}">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="icon-button confirm-action" id="deleteMessageButton">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+        `;
+
+            editFormHtml = `
+            <form class="edit-message-form" style="display: none;" action="/forum/${message.message_id}/edit" method="POST">
+                <input type="hidden" name="_token" value="${document.querySelector('meta[name="csrf-token"]').content}">
+                <textarea class="message-input" name="message" rows="1" required>${message.message_content}</textarea>
+                <button type="submit" class="saveMessageButton">Save</button>
+                <button type="button" class="btn-cancel cancelEditMessage">Cancel</button>
+            </form>
+        `;
+        }
+
+        const newMessageHtml = `
+        <section class="message-item">
+            <img class="round-photo" src="${message.account_image}" alt="Profile Picture">
+            <div class="message-header">
+                <div class="account-info">
+                    <p class="account-name">${message.account_name}</p>
+                </div>
+                <p class="message-date">${message.message_date}</p>
+            </div>
+            <div class="message-content">
+                <p>${message.message_content}</p>
+            </div>
+            ${messageActionsHtml}
+            ${editFormHtml}
+        </section>
+    `;
+
+        // Add the message HTML to the forum
+        forumMessagesContainer.innerHTML += newMessageHtml;
     }
 
 
@@ -87,46 +123,45 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     observer.observe(forumMessagesContainer, { childList: true });
 
-
-    const editMessageButton = document.querySelectorAll('.editMessageButton');
-    const cancelButton = document.querySelectorAll('.cancelEditMessage');
-
-    editMessageButton.forEach(button => {
-        button.addEventListener('click', function (event) {
+    forumMessagesContainer.addEventListener('click', function (event) {
+        if (event.target.closest('.editMessageButton')) {
             event.preventDefault();
 
-            // Find corresponding edit form
-            const messageItem = this.closest('.message-item');
+            const button = event.target.closest('.editMessageButton');
+            const messageItem = button.closest('.message-item');
             const editForm = messageItem.querySelector('.edit-message-form');
             const messageContent = messageItem.querySelector('.message-content');
 
-            messageContent.style.display = 'none';
-            editForm.style.display = 'block';
-        });
+            if (editForm && messageContent) {
+                messageContent.style.display = 'none';
+                editForm.style.display = 'block';
+            }
+        }
     });
-    cancelButton.forEach(button=> {
-        button.addEventListener('click', function (event) {
+
+    forumMessagesContainer.addEventListener('click', function (event) {
+        if (event.target.closest('.cancelEditMessage')) {
             event.preventDefault();
-            const messageItem = this.closest('.message-item');
+
+            const button = event.target.closest('.cancelEditMessage');
+            const messageItem = button.closest('.message-item');
             const editForm = messageItem.querySelector('.edit-message-form');
             const messageContent = messageItem.querySelector('.message-content');
-            messageContent.style.display = 'block';
-            editForm.style.display = 'none';
-        });
+
+            if (editForm && messageContent) {
+                messageContent.style.display = 'block';
+                editForm.style.display = 'none';
+            }
+        }
     });
 
-    //Handle Submission
-
-    const editForm = document.querySelectorAll('.edit-message-form');
-
-    editForm.forEach(form => {
-        form.addEventListener('submit', function (event) {
+    forumMessagesContainer.addEventListener('submit', function (event) {
+        if (event.target.closest('.edit-message-form')) {
             event.preventDefault();
 
             const formE = event.target;
             const formData = new FormData(formE);
 
-            // Send AJAX request
             sendAjaxRequest(
                 'POST',
                 formE.action,
@@ -134,20 +169,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 function () {
                     const response = JSON.parse(this.response);
                     if (this.status === 200) {
-                        // Find the parent message item
                         const messageItem = formE.closest('.message-item');
-
-                        // Update the content within the message-item
                         const messageContent = messageItem.querySelector('.message-content p');
                         messageContent.innerText = formData.get('message').trim();
-
-                        // Hide the edit form and show the updated content
                         formE.style.display = 'none';
                         messageContent.parentElement.style.display = 'block';
-
+                        createToastNotification(true, response.success);
                     } else if (this.status === 422) {
                         if (response.errors) {
-                            showValidationErrors(form, response.errors);
+                            showValidationErrors(formE, response.errors);
                         }
                     } else {
                         console.error('An unexpected error occurred:', response.responseText);
@@ -156,7 +186,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 true
             );
-        });
+        }
     });
-
 });

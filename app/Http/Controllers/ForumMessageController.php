@@ -70,14 +70,17 @@ class ForumMessageController extends Controller
             'content' => $request->message,
             'create_date' => now(),
         ]);
+
+        // Trigger the PostedMessage event
+        event(new PostedMessage($message->id));
+        if (request()->expectsJson()) {
+            return response()->json(['success' => "Message posted successfully."]);
+        }
         session()->flash('message', [
             'type' => 'success',
             'text' => 'Message posted successfully.',
         ]);
-        // Trigger the PostedMessage event
-        event(new PostedMessage($message->id));
-
-        return redirect()->back()->with('success', 'Message posted successfully');
+        return redirect()->back();
     }
 
 
@@ -113,14 +116,14 @@ class ForumMessageController extends Controller
 
         $message->update(['content' => $request->message]);
 
-        session()->flash('message', [
-            'type' => 'success',
-            'text' => 'Message updated successfully.',
-        ]);
         if (!$request->expectsJson()) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'Message updated successfully.',
+            ]);
             return redirect()->back();
         }
-        return response()->json(['success' => 'Message edited successfully'], 200);
+        return response()->json(['success' => 'Message edited successfully']);
     }
 
     /**
