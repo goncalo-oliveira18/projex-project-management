@@ -16,6 +16,7 @@ function openTaskPanel(data, taskId) {
     if (data.is_deleted) {
         hideDeletedTaskActions();
     }
+    setButtonRoles();
 }
 // Hide actions for deleted tasks
 function hideDeletedTaskActions() {
@@ -117,6 +118,7 @@ function updateTaskDetails(data) {
         const eventAccount = document.createElement('span');
         eventAccount.className = `event-account`;
         eventAccount.textContent = event.account_in_description;
+        eventAccount.setAttribute( 'role',"button");
         if (event.route !== "") {
             eventAccount.onclick = () => {
                 window.location = `${event.route}`;
@@ -155,11 +157,13 @@ function handleTaskAssignees(accounts, projectId) {
             img.className = "round-photo";
             img.title = account.name;
             img.setAttribute('data-user-id', account.id);
+            img.setAttribute( 'role',"button");
             taskAssignees.appendChild(img);
 
             const name = document.createElement('span');
             name.className = "assignee-name";
             name.textContent = account.name;
+            name.setAttribute( 'role',"button");
             name.setAttribute('data-user-id', account.id);
 
             img.addEventListener('click', function() {
@@ -831,10 +835,12 @@ function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
         avatar.src = user.image_path || '/assets/account/defaultUser.png';
         avatar.alt = user.name;
         avatar.className = "round-photo";
+        avatar.setAttribute( 'role',"button");
 
         // User name
         const label = document.createElement('label');
         label.textContent = user.name;
+        label.setAttribute( 'role',"button");
 
         // Checkbox
         const checkbox = document.createElement('input');

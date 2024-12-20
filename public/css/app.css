@@ -2718,8 +2718,14 @@ h1.page-title {
   position: relative;
 }
 
-.search-query-display{
-  margin-bottom: -2rem;
+.search-query-display {
+  height: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.search-query-display p {
+  margin: 0;
 }
 
 #search-input {

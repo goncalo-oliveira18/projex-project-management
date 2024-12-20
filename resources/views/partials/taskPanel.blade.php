@@ -46,7 +46,7 @@
                     @if($isCoordinator|| ($project->assign_tasks_permission && $isMember))
                         <div class="search-bar-container" >
                             <input type="text" id="userSearch" placeholder="Search users..." class="search-bar" style="display: none;">
-                            <span id="clearSearch" class="clear-search" style="display: none;">&times;</span>
+                            <span id="clearSearch" class="clear-search" style="display: none;" role="button">&times;</span>
                             <p id="noUsersMessage" style="display: none;">No users found</p>
                             <ul id="taskAssignPanel" class="usersList">
                             </ul>
@@ -99,11 +99,11 @@
         <!-- Edit Task Modal -->
         <div id="content-task-edit" class="panel-content">
             <div class="panel-headerB">
-                <div class= "backpanel" id = backToTaskPanel>
+                <div class= "backpanel">
                     <button class="icon-buttonB" id="backToTaskPanel">
                         <i class="fa fa-arrow-left"></i>
                     </button>
-</div>
+                </div>
                 <h2>Edit Task</h2>
                 <div class="panel-actions">
                     <button class="icon-button close-panel" id="closeEditModal">

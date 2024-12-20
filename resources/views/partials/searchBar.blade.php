@@ -14,7 +14,7 @@
                 <i
                         class="fa fa-times-circle clear-icon"
                         id="clear-input"
-                        style="display: {{ $search ? 'block' : 'none' }};">
+                        style="display: {{ $search ? 'block' : 'none' }};" role="button">
                 </i>
                 {{-- Optional Filter Dropdown --}}
                 @if (!empty($filters))
@@ -40,13 +40,6 @@
         </div>
     </form>
 
-    {{-- Display the search query if it is not empty --}}
-    @if (!empty($search))
-        <div class="search-query-display">
-            <p>Showing results for: <strong>{{ $search }}</strong></p>
-        </div>
-    @endif
-
     {{-- Results Container --}}
     <ol id="results-container" data-url="{{ $resultsUrl }}">
         @if ($search && $results->isEmpty())
@@ -66,4 +59,11 @@
             @endforeach
         @endif
     </ol>
+
+    {{-- Display the search query if it is not empty --}}
+    @if (!empty($search))
+        <div class="search-query-display">
+            <p>Showing results for: <strong>{{ $search }}</strong></p>
+        </div>
+    @endif
 </section>

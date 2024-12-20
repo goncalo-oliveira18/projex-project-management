@@ -20,12 +20,14 @@ function showValidationErrors(form, errors) {
 function setButtonRoles() {
     document.querySelectorAll('*[role="button"]').forEach(function(button) {
         button.setAttribute('tabIndex', '0');
-        button.addEventListener('keydown', function(evt) {
-            if(evt.keyCode === 13 || evt.keyCode === 32) {
-                button.click();
-            }
-        });
+        button.addEventListener('keyup', simulateClick);
     });
+}
+
+function simulateClick(e) {
+    if(e.keyCode === 13 || e.keyCode === 32) {
+        this.click();
+    }
 }
 
 setButtonRoles();
