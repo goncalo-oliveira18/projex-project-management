@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const summaryRow = tableBody.querySelector('.summary-row');
         const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
 
-        const taskRowsHTML = tasks.map((task, index) => `
+        const taskRowsHTML = tasks.map((task) => `
             <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>
                     <a href="#" class="task-link" data-id=${task.id}>${task.name}</a>
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${task.deadline ? formatDate(task.deadline) : 'N/A'}</td>
                 <td>
                     ${task.priority === 3 ? '<i class="fa-solid fa-flag priority-high"></i> High' :
-            task.priority === 2 ? '<i class="fa-solid fa-flag priority-medium"></i> Medium' :
+                        task.priority === 2 ? '<i class="fa-solid fa-flag priority-medium"></i> Medium' :
                 '<i class="fa-solid fa-flag priority-low"></i> Low'}
                 </td>
             </tr>
