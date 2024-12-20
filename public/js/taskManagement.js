@@ -205,12 +205,14 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSortButtonsVisibility();
 
     document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
+        console.log(header);
         const dropdownButton = header.querySelector('.tasks-dropdown-button');
         const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
         const options = dropdownMenu.querySelectorAll('li');
 
-        dropdownButton.addEventListener('click', () => {
+        dropdownButton.addEventListener('click', (event) => {
             dropdownMenu.style.display = dropdownMenu.style.display === 'none' ? 'block' : 'none';
+            event.stopPropagation();
         });
         options.forEach(option => {
             const order = option.dataset.sortOrder;
@@ -248,7 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function activateTaskLinks(){
     const taskLinks = document.querySelectorAll('.task-link');
     taskLinks.forEach(link => {
-        console.log(link);
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const taskId = this.dataset.id;
