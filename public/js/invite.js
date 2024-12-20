@@ -5,18 +5,23 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!inputField || !suggestionsBox) return;
     
     inputField.addEventListener('input', function () {
-        const query = inputField.value.trim().toLowerCase(); // Converte a consulta para minúsculas
+        const query = inputField.value.trim().toLowerCase(); 
         if (query.length > 0) {
             sendAjaxRequest('GET', `/search-users?query=${query}`, {}, function () {
-                const data = JSON.parse(this.responseText); // Parse a resposta JSON
+                const data = JSON.parse(this.responseText); 
 
                 suggestionsBox.innerHTML = '';
 
                 if (data.length > 0) {
                     suggestionsBox.style.display = 'block';
                     data.forEach(user => {
-                        const userNameLower = user.name.toLowerCase(); // Converte os nomes para minúsculas
-                        const userEmailLower = user.email.toLowerCase(); // Converte os emails para minúsculas
+                        const userNameLower = user.name.toLowerCase(); 
+                        const userEmailLower = user.email.toLowerCase(); 
+
+                        if ((userNameLower === 'unknown' || userEmailLower === 'unknown') || 
+                            !(userNameLower.includes(query) || userEmailLower.includes(query))) {
+                            return;
+                        }
 
                         if (userNameLower.includes(query) || userEmailLower.includes(query)) {
                             const suggestion = document.createElement('div');
