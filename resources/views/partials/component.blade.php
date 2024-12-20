@@ -12,14 +12,15 @@
             </div>
             @if($isMember)
                 <div class="forum-form-component">
-                    <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}">
+                <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}" data-account-id="{{Auth::user()->id}}">
                         @csrf
-                        <textarea name="messageContent" id="messageContentComponent" rows="4" placeholder="Message..." required></textarea>
+                        <textarea name="message" id="messageContentComponent" rows="4" placeholder="Message..." required></textarea>
                         <button type="submit" class="send-button">
                             <i class="fa fa-paper-plane"></i>
                         </button>
                     </form>
                 </div>
+                
             @endif
             @break
         @case('members_component')
