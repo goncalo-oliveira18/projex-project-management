@@ -35,18 +35,17 @@
                 </thead>
                 <tbody class="project-members-rows">
                 @foreach ($projectMembers as $member)
-                    <tr onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'" style="cursor: pointer;" role="button">
-                        <td>{{ $member->name }}</td>
+                    <tr  style="cursor: pointer;" role="button">
+                        <td class="project-members-name" onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'" >{{ $member->name }}</td>
                         <td>
                             {{ $member->email }}
                             @if($isCoordinator && $member->id != Auth::user()->id)
-                                <form class="remove-member-form confirmation"
+                                <form class="remove-member-form confirmation tooltip left" data-text="Remove User"
                                       method="POST"
                                       action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $member->id]) }}">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="projectMembersIcon icon-button confirm-action"
-                                            title="Remove Member">
+                                    <button type="submit" class="projectMembersIcon icon-button confirm-action">
                                         <i class="fa-solid fa-user-slash"></i>
                                     </button>
                                 </form>
