@@ -94,16 +94,12 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($assignedTasks as $index => $task)
-                            <tr class="sidebar-task-item" data-task-id="{{ $task->id }}">
+                        @foreach($assignedTasks as $task)
+                            <tr class="sidebar-task-item">
                                 <td>
-                                    @if($task->id)
-                                        <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}" class="table-task-link ">
-                                            {{ $task->name }}
-                                        </a>
-                                    @else
-                                        <span class="table-task-link">Unnamed Task</span>
-                                    @endif
+                                    <a href="#" class="task-link" data-id="{{ $task->id }}">
+                                        {{ $task->name }}
+                                    </a>
                                 </td>
                                 <td>
                                     @if($task->deadline_date)

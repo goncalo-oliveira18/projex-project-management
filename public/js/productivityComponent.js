@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(row => {
                 const deadlineText = row.children[1].textContent.trim();
                 const priorityText = row.children[2].textContent.trim();
-                const taskAnchor = row.querySelector('.table-task-link') || null;
                 const priorityMap = {
                     'High': 3,
                     'Medium': 2,
@@ -19,10 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
                 return {
                     name: row.children[0].textContent.trim(),
-                    startDate: new Date(row.children[1].textContent.trim()),
                     deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
                     priority: priorityMap[priorityText] || 0, // Default to 0 if not found
-                    taskLink: taskAnchor ? taskAnchor.href : null
+                    id: row.children[0].children[0].getAttribute('data-id')
                 };
                 
             });
@@ -37,10 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const taskRowsHTML = tasks.map((task, index) => `
             <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>
-                    ${task.taskLink
-                            ? `<a href="${task.taskLink}" class="table-task-link">${task.name}</a>`
-                            : `<a href="#" class="task-link" data-id=${task.id}>${task.name}</a>`}
-                       
+                    <a href="#" class="task-link" data-id=${task.id}>${task.name}</a>
                 </td>
                 <td>${task.deadline ? formatDate(task.deadline) : 'N/A'}</td>
                 <td>
@@ -59,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function activateTaskLinks(){
         const taskLinks = document.querySelectorAll('.task-link');
         taskLinks.forEach(link => {
-            console.log(link);
             link.addEventListener('click', function (e) {
                 e.preventDefault();
                 const taskId = this.dataset.id;
