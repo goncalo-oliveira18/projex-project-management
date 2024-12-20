@@ -6,7 +6,7 @@
 <script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
 <script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
 <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
-<div class="search-header-bar header-bar search-project">
+<div class="search-header-bar header-bar search-project search-button-container">
     @include('partials.searchBar', [
     'formAction' => route('projects'),
     'placeholder' => 'Search projects...',
@@ -18,11 +18,10 @@
         'description' => $project->description,
     ]),
     ])
-    <a id="createNewProject" class="btn-project">
-        <div class="project-icon create-project">
-            <p>Create Project</p>
-        </div>
-    </a>
+
+    <div id="createNewProject" class="search-btn">
+        <button type="submit"><i class="fas fa-user-plus"></i><span> Create Project</span></button>
+    </div>
 </div>
 
 

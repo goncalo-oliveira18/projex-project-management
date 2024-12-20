@@ -686,10 +686,6 @@ input[type="radio"]:checked.tab+label {
   color: white;
 }
 
-.search-project .searchBox{
-  margin: 0;
-}
-
 .projects-table {
   width: 100%;
   padding: 1rem;
@@ -1418,26 +1414,16 @@ input[type='text'].search:focus {
   width: auto;
 }
 
-.search-admin {
+.search-button-container {
   position: relative;
 }
 
-.search-admin > .add-user {
+.search-button-container > .search-btn {
   position: absolute;
   left: calc(65% + 1rem);
 }
 
-.search-project > .create-project {
-  position: absolute;
-  left: calc(65% + 1rem);
-}
-
-.search-project {
-  position: relative;
-  justify-content: center;
-}
-
-.add-user > button[type="submit"] {
+.search-btn > button[type="submit"] {
   margin: 0;
 }
 
@@ -2975,6 +2961,9 @@ button[type="submit"].iconB:hover > i {
   .searchBox {
     width: fit-content;
   }
+  .search-project .searchBox {
+    width: 30rem;
+  }
   .header-bar h1 {
     display: none;
   }
@@ -3041,16 +3030,16 @@ button[type="submit"].iconB:hover > i {
   #all-projects > ul {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
   }
-  .search-admin > .add-user {
+  .search-button-container > .search-btn {
     left: calc(50% + 17rem);
   }
 
-  .add-user > button[type="submit"] {
+  .search-btn > button[type="submit"] {
     width: 4rem;
     height: 4rem;
     border-radius: 2rem;
   }
-  .add-user > button[type="submit"] > span {
+  .search-btn > button[type="submit"] > span {
     display: none;
   }
   .delete-user {
@@ -3122,11 +3111,11 @@ button[type="submit"].iconB:hover > i {
   .searchBox {
     width: 90%;
   }
-  .search-admin .searchBox {
+  .search-button-container .searchBox{
     width: calc(90% - 4rem);
     margin-right: calc(4% + 4rem);
   }
-  .search-admin > .add-user {
+  .search-button-container > .search-btn {
     left: auto;
     right: 4%;
   }

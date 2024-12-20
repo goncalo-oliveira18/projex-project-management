@@ -1,6 +1,6 @@
 <div id="users-tab" class="tab-content.active relative">
 
-    <div class="search-header-bar header-bar search-admin">
+    <div class="search-header-bar header-bar search-button-container">
         @include('partials.searchBar', [
             'formAction' => route('admin.accounts'),
             'placeholder' => 'Search accounts...',
@@ -14,7 +14,7 @@
                 'description' => $user->email,
             ]),
         ])
-        <form method="GET" action="{{ route('register') }}"  class="add-user">
+        <form method="GET" action="{{ route('register') }}"  class="search-btn">
             <button type="submit"><i class="fas fa-user-plus"></i><span> Add User</span></button>
         </form>
     </div>
