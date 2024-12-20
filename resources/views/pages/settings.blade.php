@@ -175,15 +175,15 @@
                             ($userSettings['members_component'] === 'RightDown' ? 'members_component' :
                             ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultComponent)));
 
-            $topLeftComponent = $userSettings['forum_component'] === 'RightUp' ? 'forum_component' :
-                            ($userSettings['analytics_component'] === 'RightUp' ? 'analytics_component' :
-                            ($userSettings['members_component'] === 'RightUp' ? 'members_component' :
-                            ($userSettings['productivity_component'] === 'RightUp' ? 'productivity_component' : $defaultComponent)));
+            $topLeftComponent = $userSettings['forum_component'] === 'LeftUp' ? 'forum_component' :
+                            ($userSettings['analytics_component'] === 'LeftUp' ? 'analytics_component' :
+                            ($userSettings['members_component'] === 'LeftUp' ? 'members_component' :
+                            ($userSettings['productivity_component'] === 'LeftUp' ? 'productivity_component' : $defaultComponent)));
 
-            $bottomLeftComponent = $userSettings['forum_component'] === 'RightDown' ? 'forum_component' :
-                            ($userSettings['analytics_component'] === 'RightDown' ? 'analytics_component' :
-                            ($userSettings['members_component'] === 'RightDown' ? 'members_component' :
-                            ($userSettings['productivity_component'] === 'RightDown' ? 'productivity_component' : $defaultComponent)));
+            $bottomLeftComponent = $userSettings['forum_component'] === 'LeftDown' ? 'forum_component' :
+                            ($userSettings['analytics_component'] === 'LeftDown' ? 'analytics_component' :
+                            ($userSettings['members_component'] === 'LeftDown' ? 'members_component' :
+                            ($userSettings['productivity_component'] === 'LeftDown' ? 'productivity_component' : $defaultComponent)));
         @endphp
 
         <form action="{{ route('project.updateComponent', ['project' => $project->id]) }}" method="POST">

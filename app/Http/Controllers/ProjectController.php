@@ -227,7 +227,8 @@ class ProjectController extends Controller
         $forumMessages = $project->forumMessages()->get();
         $projectMembers = $project->members;
 
-        $member = $project->members->where('id', $user->id)[0];
+        $member = $project->members->where('id', $user->id)->first();
+        
         $left_top = null;
         $left_bottom = null;
         $right_top = null;

@@ -512,6 +512,17 @@ form .success {
   }
 }
 
+@media (max-width: 40rem){
+  div.costumize-form {
+    display: block; 
+  }
+
+  .component-config {
+    margin-bottom: 1rem; 
+  }
+
+}
+
 @media (max-width: 25em) {
   body {
     margin: 0;

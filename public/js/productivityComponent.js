@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(row => {
                 const deadlineText = row.children[1].textContent.trim();
                 const priorityText = row.children[2].textContent.trim();
+                const taskAnchor = row.querySelector('.table-task-link') || null;
                 const priorityMap = {
                     'High': 3,
                     'Medium': 2,
@@ -20,7 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     name: row.children[0].textContent.trim(),
                     startDate: new Date(row.children[1].textContent.trim()),
                     deadline: deadlineText && deadlineText !== 'N/A' ? new Date(deadlineText) : null,
-                    priority: priorityMap[priorityText] || 0 // Default to 0 if not found
+                    priority: priorityMap[priorityText] || 0, // Default to 0 if not found
+                    taskLink: taskAnchor ? taskAnchor.href : null
                 };
                 
             });
@@ -35,9 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const taskRowsHTML = tasks.map((task, index) => `
             <tr class="project-tasks-item" data-task-id="${task.id}">
                 <td>
-                    <a href="/project/${task.projectId}/task/${task.id}" class="project-task-link">
-                        ${task.name}
-                    </a>
+                    ${task.taskLink
+                            ? `<a href="${task.taskLink}" class="table-task-link">${task.name}</a>`
+                            : `<a href="#" class="task-link" data-id=${task.id}>${task.name}</a>`}
+                       
                 </td>
                 <td>${task.deadline ? formatDate(task.deadline) : 'N/A'}</td>
                 <td>
@@ -49,7 +52,23 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
 
         tableBody.innerHTML = taskRowsHTML + summaryHTML;
+        activateTaskLinks();
     };
+
+    //Function that links each task to opening the task panel
+    function activateTaskLinks(){
+        const taskLinks = document.querySelectorAll('.task-link');
+        taskLinks.forEach(link => {
+            console.log(link);
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const taskId = this.dataset.id;
+                getTaskInformation(taskId);
+                addTaskToUrl(taskId);
+            });
+        });
+    }
+
 
     const sortTasks = (tasks, sortCriteria) => {
         return [...tasks].sort((a, b) => {
