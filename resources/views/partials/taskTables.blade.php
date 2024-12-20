@@ -8,9 +8,11 @@
                     <form action="/taskTables/{{ $taskTable->id }}" method="POST" class="remove-task-table confirmation">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('DELETE')
+                        <div class="tooltip left" data-text="Delete task table">
                         <button type="submit" class="icon-button confirm-action">
                             <i class="fa fa-trash"></i>
                         </button>
+                        </div>
                     </form>
                 @endif
                 <ol class="{{ ($isMember)? "taskList" : "taskListView" }}">
@@ -43,7 +45,7 @@
                     @endforelse
                 </ol>
                 @if($isCoordinator || ($project->create_task_permission && $isMember))
-                    <div class="add-task tooltip left" data-text="Create a new task">
+                    <div class="add-task tooltip left" data-text="Create new task">
                         <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
                     </div>
                 @endif
@@ -61,7 +63,7 @@
     @else
         @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
-                <a href="#" id="create-task-table" class="create-task-table">+</a>
+                <a href="#" id="create-task-table" class="create-task-table tooltip left" data-text="Create task table">+</a>
             </div>
         @endif
     @endif
