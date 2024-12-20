@@ -755,6 +755,7 @@ class ProjectController extends Controller
 
     public function settings(Project $project)
     {
+        $account = Auth::user();
         $this->authorize('view', $project);
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
         $user = Auth::user();
@@ -763,7 +764,7 @@ class ProjectController extends Controller
         ->first()
         ->pivot;
 
-        return view('pages.settings', compact('project', 'isCoordinator', 'userSettings'));
+        return view('pages.settings', compact('project', 'isCoordinator', 'userSettings', 'account'));
     }
 
     public function updatePrivacy(Request $request, Project $project)
