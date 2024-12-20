@@ -1344,11 +1344,39 @@ VALUES
     (148, 'Testing', 38, 2),
     (149, 'To Do', 39, 1),
     (150, 'In Progress', 39, 2),
-    (151, 'Deleted tasks', 39, 3);
-
-
-
-
+    (151, 'Completed', 39, 3),
+    (152,'Deleted tasks', 23, 0),
+    (153,'Deleted tasks', 24, 0),
+    (154,'Deleted tasks', 25, 0),
+    (155,'Deleted tasks', 26, 0),
+    (156,'Deleted tasks', 27, 0),
+    (157,'Deleted tasks', 28, 0),
+    (158,'Deleted tasks', 29, 0),
+    (159,'Deleted tasks', 30, 0),
+    (160,'Deleted tasks', 31, 0),
+    (161,'Deleted tasks', 32, 0),
+    (163,'Deleted tasks', 33, 0),
+    (164,'Deleted tasks', 35, 0),
+    (165,'Deleted tasks', 36, 0),
+    (166,'Deleted tasks', 37, 0),
+    (167,'Deleted tasks', 38, 0),
+    (168,'Deleted tasks', 39, 0),
+    (169,'Deleted tasks', 40, 0),
+    (170,'Deleted tasks', 18, 0),
+    (171,'Deleted tasks', 19, 0),
+    (172,'Deleted tasks', 5, 0),
+    (173,'Deleted tasks', 6, 0),
+    (174,'Deleted tasks', 7, 0),
+    (175,'Deleted tasks', 8, 0),
+    (176,'Deleted tasks', 9, 0),
+    (177,'Deleted tasks', 10, 0),
+    (178,'Deleted tasks', 11, 0),
+    (179,'Deleted tasks', 12, 0),
+    (180,'Deleted tasks', 13, 0),
+    (181,'Deleted tasks', 14, 0),
+    (182,'Deleted tasks', 15, 0),
+    (183,'Deleted tasks', 16, 0),
+    (184,'Deleted tasks', 17, 0);
 
 
 
