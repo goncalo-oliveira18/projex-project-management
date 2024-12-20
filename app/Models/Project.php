@@ -27,6 +27,7 @@ class Project extends Model
         'edit_task_permission',
         'create_tasktable_permission',
         'add_member_permission',
+        'view_deleted_tasks_permission',
     ];
 
     protected $casts = [

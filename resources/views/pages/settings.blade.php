@@ -111,6 +111,7 @@
                 'assign_tasks_permission' => 'Assign Users to Tasks',
                 'create_tasktable_permission' => 'Create Task Tables',
                 'add_member_permission' => 'Add Members',
+                'view_deleted_tasks_permission' => 'View Deleted Tasks',
             ] as $permission => $label)
             @if ($project->$permission)
                 <li>
@@ -135,6 +136,7 @@
                     'assign_tasks_permission' => 'Assign Users to Tasks',
                     'create_tasktable_permission' => 'Create Task Tables',
                     'add_member_permission' => 'Add Members',
+                    'view_deleted_tasks_permission' => 'View Deleted Tasks',
                 ] as $permission => $label)
                     <div>
                         <label for="{{ $permission }}">
@@ -237,6 +239,15 @@
             <button type="submit" class="btn">Save</button>
         </form>
     </div>
+
+    <div class="leaveProject-container">
+        <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project </button>
+        </form>
+    </div>
+
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
 

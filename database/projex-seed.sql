@@ -85,7 +85,8 @@ CREATE TABLE project (
     edit_task_permission BOOLEAN NOT NULL DEFAULT TRUE,
     assign_tasks_permission BOOLEAN NOT NULL DEFAULT TRUE,
     create_tasktable_permission BOOLEAN NOT NULL DEFAULT FALSE,
-    add_member_permission BOOLEAN NOT NULL DEFAULT FALSE
+    add_member_permission BOOLEAN NOT NULL DEFAULT FALSE,
+    view_deleted_tasks_permission BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 
@@ -1198,29 +1199,29 @@ VALUES
     (2,'Assigned', 0, 2),
     (3, 'In Progress', 0, 3),
     (4,'Completed', 0, 4),
-    (5,'Deleted tasks', 1, 1),      -- Project 1
-    (6,'Initial Research', 1, 2),
-    (7,'Campaign Design', 1, 3),
-    (8,'Content Creation', 1, 4),
-    (9,'Ad Placements', 1, 5),
-    (10,'Social Media Push', 1, 6),
-    (11,'Analytics & Reporting', 1, 7),
-    (12,'Completed', 1, 8),
-    (13,'Deleted tasks', 2, 1),      -- Project 2
-    (14,'Planning', 2, 2),
-    (15,'Design', 2, 3),
-    (16,'Development', 2, 4),
-    (17,'Testing', 2, 5),
-    (18,'Deployment', 2, 6),
-    (19,'Review', 2, 7),
-    (20,'Completed', 2, 8),
-    (21,'Deleted tasks', 3, 1),      -- Project 3
-    (22,'To Do', 3, 2),
-    (23,'Assigned', 3, 3),
-    (24,'In Progress', 3, 4),
-    (25,'Waiting for Review', 3, 5),
-    (26,'Pending Approval', 3, 6),
-    (27,'Completed', 3, 7),
+    (5,'Deleted tasks', 1, 0),      -- Project 1
+    (6,'Initial Research', 1, 1),
+    (7,'Campaign Design', 1, 2),
+    (8,'Content Creation', 1, 3),
+    (9,'Ad Placements', 1, 4),
+    (10,'Social Media Push', 1, 5),
+    (11,'Analytics & Reporting', 1, 6),
+    (12,'Completed', 1, 7),
+    (13,'Deleted tasks', 2, 0),      -- Project 2
+    (14,'Planning', 2, 1),
+    (15,'Design', 2, 2),
+    (16,'Development', 2, 3),
+    (17,'Testing', 2, 4),
+    (18,'Deployment', 2, 5),
+    (19,'Review', 2, 6),
+    (20,'Completed', 2, 7),
+    (21,'Deleted tasks', 3, 0),      -- Project 3
+    (22,'To Do', 3, 1),
+    (23,'Assigned', 3, 2),
+    (24,'In Progress', 3, 3),
+    (25,'Waiting for Review', 3, 4),
+    (26,'Pending Approval', 3, 5),
+    (27,'Completed', 3, 6),
     (28, 'Collect data requirements', 4, 1),
     (29, 'Analyze data sets', 4, 2),
     (30, 'Generate insights', 4, 3),
@@ -1343,11 +1344,39 @@ VALUES
     (148, 'Testing', 38, 2),
     (149, 'To Do', 39, 1),
     (150, 'In Progress', 39, 2),
-    (151, 'Deleted tasks', 39, 3);
-
-
-
-
+    (151, 'Completed', 39, 3),
+    (152,'Deleted tasks', 23, 0),
+    (153,'Deleted tasks', 24, 0),
+    (154,'Deleted tasks', 25, 0),
+    (155,'Deleted tasks', 26, 0),
+    (156,'Deleted tasks', 27, 0),
+    (157,'Deleted tasks', 28, 0),
+    (158,'Deleted tasks', 29, 0),
+    (159,'Deleted tasks', 30, 0),
+    (160,'Deleted tasks', 31, 0),
+    (161,'Deleted tasks', 32, 0),
+    (163,'Deleted tasks', 33, 0),
+    (164,'Deleted tasks', 35, 0),
+    (165,'Deleted tasks', 36, 0),
+    (166,'Deleted tasks', 37, 0),
+    (167,'Deleted tasks', 38, 0),
+    (168,'Deleted tasks', 39, 0),
+    (169,'Deleted tasks', 40, 0),
+    (170,'Deleted tasks', 18, 0),
+    (171,'Deleted tasks', 19, 0),
+    (172,'Deleted tasks', 5, 0),
+    (173,'Deleted tasks', 6, 0),
+    (174,'Deleted tasks', 7, 0),
+    (175,'Deleted tasks', 8, 0),
+    (176,'Deleted tasks', 9, 0),
+    (177,'Deleted tasks', 10, 0),
+    (178,'Deleted tasks', 11, 0),
+    (179,'Deleted tasks', 12, 0),
+    (180,'Deleted tasks', 13, 0),
+    (181,'Deleted tasks', 14, 0),
+    (182,'Deleted tasks', 15, 0),
+    (183,'Deleted tasks', 16, 0),
+    (184,'Deleted tasks', 17, 0);
 
 
 
