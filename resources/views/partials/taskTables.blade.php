@@ -55,13 +55,13 @@
         <p>No task tables available for this project.</p>
         @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
-                <a id="create-first-task-table" class="create-task-table">Create task table</a>
+                <a href="#" id="create-first-task-table" class="create-task-table">Create task table</a>
             </div>
         @endif
     @else
         @if($isCoordinator || ($project->create_tasktable_permission && $isMember))
             <div class="openCreateTaskTable">
-                <a id="create-task-table" class="create-task-table">+</a>
+                <a href="#" id="create-task-table" class="create-task-table">+</a>
             </div>
         @endif
     @endif
