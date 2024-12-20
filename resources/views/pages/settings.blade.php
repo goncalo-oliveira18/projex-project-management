@@ -7,103 +7,127 @@
 @endif
 
 <section id="settings">
-        <h1 class="page-title">Settings</h1>
-        <div class="project-container">
-            <h2 class="container-title">{{ $project->name }}</h2>
-            <div id="project-description-container">
-                <strong>Description:</strong>
-                @if($isCoordinator)
-                    <a href="#" id="edit-description-icon" class="projectMembersIcon icon-button">
-                        <i class="fa fa-pencil"></i>
-                    </a>
-                @endif
-                <div id="description-display" style="display: block;">
-                    <p>{{ $project->description }}</p>
-                </div>
-
-                @if($isCoordinator)
-                    <form id="description-form" style="display: none;" action="{{ route('project.changeDescription', ['project' => $project->id]) }}" method="POST">
-                        @csrf
-                        <textarea id="description-input" name="description" rows="4" style="width: 100%;" required>{{ $project->description }}</textarea>
-                        <button type="submit" id="save-description">Save</button>
-                        <button type="button" id="cancel-edit-description" class="btn-cancel">Cancel</button>
-                    </form>
-                @endif
+    <h1 class="page-title">Settings</h1>
+    <div class="project-container">
+        <h2 class="container-title">{{ $project->name }}</h2>
+        <div id="project-description-container">
+            <strong>Description:</strong>
+            @if($isCoordinator)
+                <a href="#" id="edit-description-icon" class="projectMembersIcon icon-button">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+            <div id="description-display" style="display: block;">
+                <p>{{ $project->description }}</p>
             </div>
-            <p class="project-coordinator">
-                <strong>Coordinator:</strong>
-                <span id="current-coordinator">{{ $project->coordinator->name }}</span>
-                @if($isCoordinator)
-                    <a href="#" id="editCoordinatorIcon"  class="projectMembersIcon icon-button">
-                        <i class="fa fa-pencil"></i>
-                    </a>
-                @endif
-            </p>
 
             @if($isCoordinator)
-                <div id="change-coordinator-section" style="display:none">
-                    <div id="project-container" data-project-id="{{ $project->id }}">
-                        <label for="new-coordinator">Select new coordinator:</label>
-                        <div style="display: flex; align-items: center;">
-                            <select id="new-coordinator" name="new_coordinator" required>
-                                @foreach($project->members as $member)
-                                    @if($member->id !== Auth::user()->id)
-                                        <option value="{{ $member->id }}" {{ $member->id == $project->coordinator->id ? 'selected' : '' }}>
-                                            {{ $member->name }}
-                                        </option>
-                                    @endif
-                                @endforeach
-                            </select>
-                            <form id="change-coordinator-form" method="POST" class="confirmation">
-                                @csrf
-                                @method('PUT')
-                                <button type="submit" id="coordinatorChangeButton"  class="projectMembersIcon icon-button confirm-action">
-                                    <i class="fa fa-exchange"></i>
-                                </button>
-                            </form>
-                        </div>
+                <form id="description-form" style="display: none;" action="{{ route('project.changeDescription', ['project' => $project->id]) }}" method="POST">
+                    @csrf
+                    <textarea id="description-input" name="description" rows="4" style="width: 100%;" required>{{ $project->description }}</textarea>
+                    <button type="submit" id="save-description">Save</button>
+                    <button type="button" id="cancel-edit-description" class="btn-cancel">Cancel</button>
+                </form>
+            @endif
+        </div>
+        <p class="project-coordinator">
+            <strong>Coordinator:</strong>
+            <span id="current-coordinator">{{ $project->coordinator->name }}</span>
+            @if($isCoordinator)
+                <a href="#" id="editCoordinatorIcon"  class="projectMembersIcon icon-button">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+        </p>
+
+        @if($isCoordinator)
+            <div id="change-coordinator-section" style="display:none">
+                <div id="project-container" data-project-id="{{ $project->id }}">
+                    <label for="new-coordinator">Select new coordinator:</label>
+                    <div style="display: flex; align-items: center;">
+                        <select id="new-coordinator" name="new_coordinator" required>
+                            @foreach($project->members as $member)
+                                @if($member->id !== Auth::user()->id)
+                                    <option value="{{ $member->id }}" {{ $member->id == $project->coordinator->id ? 'selected' : '' }}>
+                                        {{ $member->name }}
+                                    </option>
+                                @endif
+                            @endforeach
+                        </select>
+                        <form id="change-coordinator-form" method="POST" class="confirmation">
+                            @csrf
+                            @method('PUT')
+                            <button type="submit" id="coordinatorChangeButton"  class="projectMembersIcon icon-button confirm-action">
+                                <i class="fa fa-exchange"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
-            @endif
-        
-            <div id="privacy-settings">
-            <p>
-                <strong>Privacy:</strong> 
-                {{ $project->ispublic ? 'Public' : 'Private' }}
-                @if($isCoordinator)
-                    <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button">
-                        <i class="fa fa-pencil"></i>
-                    </a>
-                @endif
-            </p>
-            
-            @if($isCoordinator)
-                <form action="{{ route('project.updatePrivacy', ['project' => $project->id]) }}" method="POST">
-                    @csrf
-                    @method('PATCH')
-                    <label for="visibility">Change project´s privacy:</label>
-                    <select id="visibility" name="visibility" required>
-                        <option value="public" {{ $project->ispublic ? 'selected' : '' }}>Public</option>
-                        <option value="private" {{ !$project->ispublic ? 'selected' : '' }}>Private</option>
-                    </select>
-                    <button type="submit" id="save-privacy">Save</button>
-                    <button type="button" id="cancel-edit-privacy" class="btn-cancel">Cancel</button>
-                </form>
-
-            @endif
-
             </div>
+        @endif
 
-            <div id="permissions-settings">
-            <p>
-                <strong>Project Members Permissions:</strong>
-                @if($isCoordinator)
-                    <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
-                        <i class="fa fa-pencil"></i>
-                    </a>
-                @endif
-            </p>    
-            <ul>
+        <div id="privacy-settings">
+        <p>
+            <strong>Privacy:</strong>
+            {{ $project->ispublic ? 'Public' : 'Private' }}
+            @if($isCoordinator)
+                <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+        </p>
+
+        @if($isCoordinator)
+            <form action="{{ route('project.updatePrivacy', ['project' => $project->id]) }}" method="POST">
+                @csrf
+                @method('PATCH')
+                <label for="visibility">Change project´s privacy:</label>
+                <select id="visibility" name="visibility" required>
+                    <option value="public" {{ $project->ispublic ? 'selected' : '' }}>Public</option>
+                    <option value="private" {{ !$project->ispublic ? 'selected' : '' }}>Private</option>
+                </select>
+                <button type="submit" id="save-privacy">Save</button>
+                <button type="button" id="cancel-edit-privacy" class="btn-cancel">Cancel</button>
+            </form>
+
+        @endif
+
+        </div>
+
+        <div id="permissions-settings">
+        <p>
+            <strong>Project Members Permissions:</strong>
+            @if($isCoordinator)
+                <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
+                    <i class="fa fa-pencil"></i>
+                </a>
+            @endif
+        </p>
+        <ul>
+            @foreach ([
+                'add_deadline_permission' => 'Add Deadlines',
+                'create_task_permission' => 'Create Tasks',
+                'edit_task_permission' => 'Edit Tasks',
+                'assign_tasks_permission' => 'Assign Users to Tasks',
+                'create_tasktable_permission' => 'Create Task Tables',
+                'add_member_permission' => 'Add Members',
+            ] as $permission => $label)
+            @if ($project->$permission)
+                <li>
+                    <span class="permission-label">
+                        {{ $label }}
+                    </span>
+                </li>
+            @endif
+            @endforeach
+        </ul>
+
+        @if($isCoordinator)
+            <!-- Permission Edit Form (Initially Hidden) -->
+            <form id="permissions-form" action="{{ route('project.updatePermissions', ['project' => $project->id]) }}" method="POST" style="display: none;">
+                @csrf
+                @method('PUT')
+                <p><strong>Edit Permissions:</strong></p>
                 @foreach ([
                     'add_deadline_permission' => 'Add Deadlines',
                     'create_task_permission' => 'Create Tasks',
@@ -112,56 +136,32 @@
                     'create_tasktable_permission' => 'Create Task Tables',
                     'add_member_permission' => 'Add Members',
                 ] as $permission => $label)
-                @if ($project->$permission)
-                    <li>
-                        <span class="permission-label">
+                    <div>
+                        <label for="{{ $permission }}">
+                            <input type="checkbox" id="{{ $permission }}" name="permissions[{{ $permission }}]"
+                                {{ $project->$permission ? 'checked' : '' }}>
                             {{ $label }}
-                        </span>
-                    </li>
-                @endif
+                        </label>
+                    </div>
                 @endforeach
-            </ul>
+                <button type="submit">Save</button>
+                <button type="button" id="cancel-permissions-edit" class="btn-cancel">Cancel</button>
+            </form>
+        @endif
+        </div>
+        @if ($isCoordinator)
+            <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="btn-manage-members confirm-action"  style="position: relative;">
+                    {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
+                </button>
+            </form>
 
-            @if($isCoordinator)
-                <!-- Permission Edit Form (Initially Hidden) -->
-                <form id="permissions-form" action="{{ route('project.updatePermissions', ['project' => $project->id]) }}" method="POST" style="display: none;">
-                    @csrf
-                    @method('PUT')
-                    <p><strong>Edit Permissions:</strong></p>
-                    @foreach ([
-                        'add_deadline_permission' => 'Add Deadlines',
-                        'create_task_permission' => 'Create Tasks',
-                        'edit_task_permission' => 'Edit Tasks',
-                        'assign_tasks_permission' => 'Assign Users to Tasks',
-                        'create_tasktable_permission' => 'Create Task Tables',
-                        'add_member_permission' => 'Add Members',
-                    ] as $permission => $label)
-                        <div>
-                            <label for="{{ $permission }}">
-                                <input type="checkbox" id="{{ $permission }}" name="permissions[{{ $permission }}]" 
-                                    {{ $project->$permission ? 'checked' : '' }}>
-                                {{ $label }}
-                            </label>
-                        </div>
-                    @endforeach
-                    <button type="submit">Save</button>
-                    <button type="button" id="cancel-permissions-edit" class="btn-cancel">Cancel</button>
-                </form>
-            @endif
-            </div>
-            @if ($isCoordinator)
-                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
-                    @csrf
-                    @method('PATCH')
-                    <button type="submit" class="btn-manage-members confirm-action"  style="position: relative;">
-                        {{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}
-                    </button>
-                </form>
-
-            @endif
-
-    <div class="project-details-container">
-        <h3>Customize Side Components</h3>
+        @endif
+    </div>
+    <div class="project-container">
+        <h2 class="container-title">Customize Side Components</h2>
         @php
             $defaultComponent = 'none';
 
@@ -187,63 +187,56 @@
         @endphp
 
         <form action="{{ route('project.updateComponent', ['project' => $project->id]) }}" method="POST">
-    @csrf
-    <div class="costumize-form">
-        <div class="component-config">
-            <label for="left-up-component">Top Left Component</label>
-            <select id="left-up-component" name="topLeftComponent">
-                <option value="none" {{ $topLeftComponent === 'none' ? 'selected' : '' }}>None</option>
-                <option value="forum_component" {{ $topLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
-                <option value="analytics_component" {{ $topLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
-                <option value="members_component" {{ $topLeftComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
-                <option value="productivity_component" {{ $topLeftComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
-            </select>
-        </div>
+            @csrf
+            <div class="customise-form">
+                <div class="component-config">
+                    <label for="left-up-component">Top Left Component</label>
+                    <select id="left-up-component" name="topLeftComponent">
+                        <option value="none" {{ $topLeftComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $topLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $topLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $topLeftComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $topLeftComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
 
-        <div class="component-config">
-            <label for="right-up-component">Top Right Component</label>
-            <select id="right-up-component" name="topRightComponent">
-                <option value="none" {{ $topRightComponent === 'none' ? 'selected' : '' }}>None</option>
-                <option value="forum_component" {{ $topRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
-                <option value="analytics_component" {{ $topRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
-                <option value="members_component" {{ $topRightComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
-                <option value="productivity_component" {{ $topRightComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
-            </select>
-        </div>
+                <div class="component-config">
+                    <label for="right-up-component">Top Right Component</label>
+                    <select id="right-up-component" name="topRightComponent">
+                        <option value="none" {{ $topRightComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $topRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $topRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $topRightComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $topRightComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
 
-        <div class="component-config">
-            <label for="left-down-component">Bottom Left Component</label>
-            <select id="left-down-component" name="bottomLeftComponent">
-                <option value="none" {{ $bottomLeftComponent === 'none' ? 'selected' : '' }}>None</option>
-                <option value="forum_component" {{ $bottomLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
-                <option value="analytics_component" {{ $bottomLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
-                <option value="members_component" {{ $bottomLeftComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
-                <option value="productivity_component" {{ $bottomLeftComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
-            </select>
-        </div>
+                <div class="component-config">
+                    <label for="left-down-component">Bottom Left Component</label>
+                    <select id="left-down-component" name="bottomLeftComponent">
+                        <option value="none" {{ $bottomLeftComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $bottomLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $bottomLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $bottomLeftComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $bottomLeftComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
 
-        <div class="component-config">
-            <label for="right-down-component">Bottom Right Component</label>
-            <select id="right-down-component" name="bottomRightComponent">
-                <option value="none" {{ $bottomRightComponent === 'none' ? 'selected' : '' }}>None</option>
-                <option value="forum_component" {{ $bottomRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
-                <option value="analytics_component" {{ $bottomRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
-                <option value="members_component" {{ $bottomRightComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
-                <option value="productivity_component" {{ $bottomRightComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
-            </select>
-        </div>
+                <div class="component-config">
+                    <label for="right-down-component">Bottom Right Component</label>
+                    <select id="right-down-component" name="bottomRightComponent">
+                        <option value="none" {{ $bottomRightComponent === 'none' ? 'selected' : '' }}>None</option>
+                        <option value="forum_component" {{ $bottomRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
+                        <option value="analytics_component" {{ $bottomRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
+                        <option value="members_component" {{ $bottomRightComponent === 'members_component' ? 'selected' : '' }}>Project Members</option>
+                        <option value="productivity_component" {{ $bottomRightComponent === 'productivity_component' ? 'selected' : '' }}>Productivity</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Save</button>
+        </form>
     </div>
-
-    <button type="submit" class="btn">Save</button>
-</form>
-
-
-        </div>
-
-    </div>
-    </div>
-
-
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
 

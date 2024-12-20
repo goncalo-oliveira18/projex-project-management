@@ -517,7 +517,7 @@ form .success {
 }
 
 @media (max-width: 40rem){
-  div.costumize-form {
+  div.customise-form {
     display: block; 
   }
 
@@ -3581,13 +3581,6 @@ button[type="submit"].iconB:hover > i {
   margin-top: 0.7rem;
 }
 
-.project-details-container h3{
-  margin-top: 4rem;
-  font-size: 24px;
-  color: var(--primary);
-  font-weight: 200;
-}
-
 .component-config{
   max-width: 20rem;
 }
@@ -3611,7 +3604,7 @@ textarea#messageContent {
   resize: none;
 }
 
-.costumize-form {
+.customise-form {
   display: grid; 
   grid-template-columns: 20rem 20rem;
   column-gap: 5rem;
