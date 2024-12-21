@@ -2146,13 +2146,16 @@ input[type='text'].search:focus {
 }
 
 .no-messages {
-  position: absolute;
-  top: 0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
   font-style: italic;
   text-align: center;
+  align-content: center;
   width: 100%;
+  height: 100%;
+  font-size: small;
+}
+
+.no-messages p {
+  margin: 0;
 }
 
 .no-messages-forum{

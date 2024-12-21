@@ -62,14 +62,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function addMessageToForum(message) {
+        const seeAll = '<a href="http://localhost:8000/project/0/forum" class="view-all-link">See all</a>';
         const newMessageHtml = `
         <div class="forum-message">
             <p><strong>${message.account_name}:</strong> ${message.message_content}</p>
         </div>
-    `;
+        `;
+
+        if (forumMessagesContainer.firstElementChild.classList.contains('no-messages')) {
+            forumMessagesContainer.innerHTML = '';
+        }
 
         // Add the message HTML to the forum
         forumMessagesContainer.innerHTML = newMessageHtml + forumMessagesContainer.innerHTML;
+        if (forumMessagesContainer.children.length === 30) {
+            forumMessagesContainer.innerHTML += seeAll;
+        }
+        else if (forumMessagesContainer.children.length > 31) {
+            forumMessagesContainer.firstChild.remove();
+            forumMessagesContainer.removeChild(forumMessagesContainer.children[30]);
+        }
     }
 
 
