@@ -93,7 +93,7 @@ class ProjectPolicy
      */
     public function leaveProject(Account $account, Project $project): bool
     {
-        return $this->memberAccess($account, $project);
+        return ($project->members->contains('id', $account->id));
     }
 
     /**
