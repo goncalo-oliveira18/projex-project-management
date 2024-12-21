@@ -8,7 +8,7 @@
     <script src="{{ asset('js/project.js') }}" defer></script>
     <script src="{{ asset('js/deleteTasktable.js') }}" defer></script>
 
-    @if ($isCoordinator)
+    @if (!$project->archived && $isCoordinator)
         <script src="{{ url('js/createTaskTable.js') }}" defer></script>
     @endif
 
@@ -50,7 +50,7 @@
     @else
     @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
         <div id="main-content" class="project-details">
-            @if($isMember)
+            @if(!$project->archived && $isMember)
                 <aside id="left-components">
                     @if ($left_top != null)
                         @include('partials.component', ['component' => $left_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
@@ -64,7 +64,7 @@
             <div class="task-modal">
                 @include('partials.taskPanel', compact("isMember", "project"))
             </div>
-            @if($isMember)
+            @if(!$project->archived && $isMember)
                 <aside id="right-components">
                     @if ($right_top != null)
                         @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
