@@ -157,8 +157,8 @@
             </div>
         </header>
         @if(session('message'))
-            <section id="notification">
-                <article class="{{session('message.type')}}">
+            <div id="notification">
+                <div class="{{session('message.type')}}">
                     @if (session('message.type') === 'success')
                         <i class="material-symbols-outlined green"> check_circle </i>
                     @elseif(session('message.type') === 'error')
@@ -166,12 +166,12 @@
                     @endif
                     <p>{{session('message.text')}}</p>
                     <div class="notification-progress"></div>
-                </article>
-            </section>
+                </div>
+            </div>
         @endif
-        <section id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (Request::is('account/taskHub') ? 'align-start' : '')}}">
+        <main id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (Request::is('account/taskHub') ? 'align-start' : '')}}">
             @yield('content')
-        </section>
+        </main>
         <footer>
             @unless(Request:: is('project/*'))
             <div class="footer">
