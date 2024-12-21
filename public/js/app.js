@@ -36,7 +36,7 @@ function createToastNotification(success, msg) {
   let toast = document.getElementById('notification');
   if (toast) toast.remove();
 
-  let type = document.createElement('article');
+  let type = document.createElement('div');
   if (success) {
     type.classList.add('success');
     type.innerHTML += `<i class="material-symbols-outlined green"> check_circle </i>`;
@@ -48,7 +48,7 @@ function createToastNotification(success, msg) {
   type.innerHTML += `<p>${msg}</p>
                      <div class="notification-progress"></div>`;
 
-  toast = document.createElement('section');
+  toast = document.createElement('div');
   toast.id = 'notification';
 
   toast.append(type);

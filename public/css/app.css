@@ -1961,7 +1961,7 @@ input[type='text'].search:focus {
   padding: 0;
 }
 
-#notification article{
+#notification > div {
   border-radius: 6px;
   backdrop-filter: blur(5px);
   opacity: 0;
@@ -1974,7 +1974,7 @@ input[type='text'].search:focus {
   display: flex;
 }
 
-#notification article i {
+#notification > div i {
   padding-right: 5px;
 }
 
