@@ -5,7 +5,7 @@
     <script src="{{ asset('js/utils.js') }}" defer></script>
     <script src="{{ asset('js/projectSettingsCoordinator.js') }}" defer></script>
 @endif
-
+<script src="{{ asset('js/projectSettings.js') }}" defer></script>
 <section id="settings">
     <h1 class="page-title">Settings</h1>
     <div class="project-container">
@@ -193,7 +193,7 @@
             <div class="customise-form">
                 <div class="component-config">
                     <label for="left-up-component">Top Left Component</label>
-                    <select id="left-up-component" name="topLeftComponent">
+                    <select id="left-up-component" name="topLeftComponent" class="component-select">
                         <option value="none" {{ $topLeftComponent === 'none' ? 'selected' : '' }}>None</option>
                         <option value="forum_component" {{ $topLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
                         <option value="analytics_component" {{ $topLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
@@ -204,7 +204,7 @@
 
                 <div class="component-config">
                     <label for="right-up-component">Top Right Component</label>
-                    <select id="right-up-component" name="topRightComponent">
+                    <select id="right-up-component" name="topRightComponent" class="component-select">
                         <option value="none" {{ $topRightComponent === 'none' ? 'selected' : '' }}>None</option>
                         <option value="forum_component" {{ $topRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
                         <option value="analytics_component" {{ $topRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
@@ -215,7 +215,7 @@
 
                 <div class="component-config">
                     <label for="left-down-component">Bottom Left Component</label>
-                    <select id="left-down-component" name="bottomLeftComponent">
+                    <select id="left-down-component" name="bottomLeftComponent" class="component-select">
                         <option value="none" {{ $bottomLeftComponent === 'none' ? 'selected' : '' }}>None</option>
                         <option value="forum_component" {{ $bottomLeftComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
                         <option value="analytics_component" {{ $bottomLeftComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
@@ -226,7 +226,7 @@
 
                 <div class="component-config">
                     <label for="right-down-component">Bottom Right Component</label>
-                    <select id="right-down-component" name="bottomRightComponent">
+                    <select id="right-down-component" name="bottomRightComponent" class="component-select">
                         <option value="none" {{ $bottomRightComponent === 'none' ? 'selected' : '' }}>None</option>
                         <option value="forum_component" {{ $bottomRightComponent === 'forum_component' ? 'selected' : '' }}>Forum Messages</option>
                         <option value="analytics_component" {{ $bottomRightComponent === 'analytics_component' ? 'selected' : '' }}>History</option>
