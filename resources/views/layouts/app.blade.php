@@ -49,6 +49,12 @@
     <body>
         <header>
             <a href="#content" class="jump-link">Go to contents</a>
+            @if (Auth::check())
+                <a href="{{ route('account.taskHub') }}" class="jump-link">Go to Task Hub</a>
+                @if (Auth::user()->admin)
+                    <a href="{{ route('admin.accounts') }}" class="jump-link">Go to Admin page</a>
+                @endif
+            @endif
             <div class="header">
                     @if (Auth::check())
                         <div class="logo">
