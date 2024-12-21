@@ -2137,12 +2137,16 @@ input[type='text'].search:focus {
 
 .no-messages {
   position: absolute;
-  top: 10px;
+  top: 0.5rem;
   left: 50%;
   transform: translateX(-50%);
   font-style: italic;
   text-align: center;
   width: 100%;
+}
+
+.no-messages-forum{
+  font-style: italic;
 }
 
 .account-info {

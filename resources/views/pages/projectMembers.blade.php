@@ -61,6 +61,9 @@
      @if(!$project->archived )
          <h2 class="page-title">Invited Users</h2>
          <div class="project-container">
+            @if($invitedAccounts->isEmpty())
+                <p class="no-invites">No users have been invited yet.</p>
+            @else
              <table id="invited-users-table">
                  <thead>
                  <tr>
@@ -81,6 +84,7 @@
                  {{ $invitedAccounts->links() }}
              </div>
          </div>
+         @endif
      @endif
 
  </section>

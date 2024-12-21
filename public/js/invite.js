@@ -37,6 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             suggestionsBox.appendChild(suggestion);
                         }
                     });
+                    
+
                 } else {
                     suggestionsBox.innerHTML = '<div class="no-results">No users found</div>';
                     suggestionsBox.style.display = 'block';
