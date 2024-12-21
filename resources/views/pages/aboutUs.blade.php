@@ -5,17 +5,19 @@
     <div class="aboutUs">
 
         <section class="intro">
-            <div class="intro-text">
-                <h1>About ProjeX</h1>
-                <p>
-                    A web-based project management system created by a dedicated team of developers who sought to overcome the limitations of existing tools.
-                    <br>Designed with flexibility and productivity in mind, ProjeX delivers an intuitive platform helping coordinate projects, organize tasks, and maintain clear communication.
-                </p>
-            </div>
+            <h1>About ProjeX</h1>
             <div class="intro-image">
-                <img src="/assets/img.png" alt="ProjeX logo">
+                <img src="/assets/img2.jpeg" alt="ProjeX logo">
             </div>
+
         </section>
+
+        <div class="intro-text">
+            <p>
+                ProjeX is a web-based project management system created by a dedicated team of developers who sought to overcome the limitations of existing tools.
+                <br>Designed with flexibility and productivity in mind, ProjeX delivers an intuitive platform helping coordinate projects, organize tasks, and maintain clear communication.
+            </p>
+        </div>
 
         <section class="mission">
             <h2>Our Mission</h2>
