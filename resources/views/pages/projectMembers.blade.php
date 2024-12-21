@@ -61,10 +61,9 @@
      @if(!$project->archived )
          <h2 class="page-title">Invited Users</h2>
          <div class="project-container">
-            @if($invitedAccounts->isEmpty())
-                <p class="no-invites">No users have been invited yet.</p>
-            @else
+            
              <table id="invited-users-table">
+                
                  <thead>
                  <tr>
                      <th>Name</th>
@@ -72,19 +71,24 @@
                  </tr>
                  </thead>
                  <tbody class="invited-accounts-rows">
+
                  @foreach ($invitedAccounts as $invited)
                      <tr>
                          <td>{{ $invited->name }}</td>
                          <td>{{ $invited->email }}</td>
                      </tr>
                  @endforeach
+                 @if($invitedAccounts->isEmpty())
+                    <tr class="no-invites">
+                        <td><p class="no-invites">No users have been invited yet.</p></td>
+                    </tr>
+                @endif
                  </tbody>
              </table>
              <div id="pag_invitedUsers" class="pagination">
                  {{ $invitedAccounts->links() }}
              </div>
          </div>
-         @endif
      @endif
 
  </section>
