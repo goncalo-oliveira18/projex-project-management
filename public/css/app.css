@@ -91,27 +91,33 @@ body {
   padding: 40px 40px;
   gap: 100px;
   width: 100%;
+  background-color: var(--accent-quaternary);
 }
 
 .aboutUs .intro-image img {
-  max-width: 400px;
+  max-width: 450px;
   height: auto;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.aboutUs .intro-text h1{
-  color: var(--accent-secondary);
+.aboutUs .intro h1{
+  font-size: 5rem;
+  color: white;
 }
+
 .aboutUs .intro-text{
-  border-style: inset;
-  font-size: 20px;
-  border-color: var(--accent-secondary);
-  padding: 30px;
+  font-size: 22px;
+  padding-left: 3rem;
+  background-color: white;
+  border-left: 4px solid var(--accent-quaternary);
+  border-bottom: 4px solid var(--accent-quaternary);
+  margin: 9rem auto;
+  max-width: 1000px;
 }
 
 .aboutUs h2{
-  color: var(--accent-secondary);
+  color: #1f3549;
 }
 .aboutUs section {
   margin: 2rem;
@@ -133,7 +139,7 @@ body {
 
 .aboutUs ul li::before {
   content: "\2022";
-  color: var(--accent-secondary);
+  color: var(--accent-quaternary);
   font-size: 1.5em;
   margin-right: 10px;
 }
