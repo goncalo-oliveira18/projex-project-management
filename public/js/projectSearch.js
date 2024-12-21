@@ -160,7 +160,7 @@ function changedTab() {
             projects.forEach(project => {
                 const row = document.createElement('tr');
                 row.setAttribute('data-href', `/project/${project.id}`);
-                row.setAttribute( 'role',"button");
+                row.classList.add('focusable');
 
                 row.innerHTML = `
                     <td><p class="project-name">${project.name}</p></td>
