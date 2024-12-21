@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const projectId = match[1];
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
+    const noMessagesDiv = document.querySelector('.no-messages-forum');
 
     // Initialize Pusher for real-time messaging
     const pusher = new Pusher(pusherAppKey, {
@@ -108,7 +109,9 @@ document.addEventListener('DOMContentLoaded', function () {
             ${editFormHtml}
         </section>
     `;
-
+    if (noMessagesDiv) {
+        noMessagesDiv.style.display = 'none';
+    }
         // Add the message HTML to the forum
         forumMessagesContainer.innerHTML += newMessageHtml;
     }

@@ -1,5 +1,5 @@
 <section class="timeline">
-    @if(empty($projectEvents))
+    @if($projectEvents->isEmpty())
         <p>No events found for this project.</p>
     @else
         <ul class="list-group">

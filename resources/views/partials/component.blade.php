@@ -5,13 +5,19 @@
             <script src="{{asset('js/forumComponent.js') }}" defer></script>
             <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">Forum</a>
             <div class="forum-component" id ="forumMessagesContainer">
-                @foreach ($forumMessages->reverse() as $message)
-                    <div class="forum-message">
-                        <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
+                @if($forumMessages->isEmpty())
+                    <div class="no-messages">
+                        <p>No messages yet, be the first to chat!</p>
                     </div>
-                @endforeach
-                @if($forumMessages->count() == 10)
-                    <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">See all</a>
+                @else
+                    @foreach ($forumMessages->reverse() as $message)
+                        <div class="forum-message">
+                            <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
+                        </div>
+                    @endforeach
+                    @if($forumMessages->count() == 10)
+                        <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">See all</a>
+                    @endif
                 @endif
             </div>
             @if($isMember)
@@ -57,7 +63,7 @@
             <script src="{{asset('js/productivityComponent.js') }}" defer></script>
             <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
             <div class="productivity-component">
-                @if(empty($assignedTasks))
+                @if($assignedTasks->isEmpty())
                     <p class="no-tasks">No tasks found for this project.</p>
                 @else
                     <table id ="project-tasks-table" class="sidebar-tasks-table">
