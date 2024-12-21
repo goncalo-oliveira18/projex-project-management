@@ -3119,6 +3119,9 @@ a.logout-btn:hover, a.logout-btn:focus {
 
 /* PHONE VIEW */
 @media (max-width: 30em) {
+  .hide-mobile {
+    display: none;
+  }
   h1 {
     font-size: 4rem;
   }

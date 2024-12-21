@@ -126,7 +126,7 @@ function changedTab() {
                     <thead>
                         <tr>
                             <th>Name</th>
-                            <th>Description</th>
+                            <th class="hide-mobile">Description</th>
                             <!-- Favourite column can be added here based on the active tab -->
                         </tr>
                     </thead>
@@ -164,7 +164,7 @@ function changedTab() {
 
                 row.innerHTML = `
                     <td><p class="project-name">${project.name}</p></td>
-                    <td><p class="project-description">${project.description || '-'}</p></td>
+                    <td class="hide-mobile"><p class="project-description">${project.description || '-'}</p></td>
                 `;
 
                 // Conditionally add the Favourite column data
