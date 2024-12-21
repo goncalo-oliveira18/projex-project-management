@@ -51,7 +51,6 @@
         @endif
     </head>
     <body>
-    <main>
         <header>
             <div class="header">
                     @if (Auth::check())
@@ -200,6 +199,5 @@
             </div>
             @endunless
         </footer>
-    </main>
     </body>
 </html>

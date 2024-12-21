@@ -54,7 +54,6 @@ body {
   background-color: var(--background);
   color: var(--primary);
   margin: 0;
-  height: 100vh;
 }
 
 
@@ -524,17 +523,6 @@ form .success {
   background-color: white;
 }
 
-@media (max-width: 70em) {
-  main>header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-
-  main>header h1 {
-    grid-row-end: span 2;
-  }
-}
-
 @media (max-width: 40rem){
   div.customise-form {
     display: block; 
@@ -542,27 +530,6 @@ form .success {
 
   .component-config {
     margin-bottom: 1rem; 
-  }
-
-}
-
-@media (max-width: 25em) {
-  body {
-    margin: 0;
-  }
-
-  main>header {
-    margin: 0;
-    padding: 0.5em;
-  }
-
-  main>header span {
-    margin: 0;
-  }
-
-  #content form {
-    margin: 0;
-    max-width: 25em;
   }
 }
 
@@ -592,17 +559,17 @@ select:focus {
   border-color: var(--primary);
 }
 
-main {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+header {
+  position: fixed;
+  width: 100%;
+  z-index: 10;
+  top: 0;
 }
 
 #content {
-  flex-grow: 1;
+  margin-top: 7rem;
+  min-height: calc(100dvh - 7rem);
   align-content: center;
-  overflow-y: auto;
 }
 
 #content.project-page {
