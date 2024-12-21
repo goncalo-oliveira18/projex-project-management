@@ -2264,12 +2264,16 @@ input[type='text'].search:focus {
   transition: all 0.3s 0s ease;
 }
 
+.tooltip:before, .tooltip:after {
+  font-weight: bold;
+  text-transform: none;
+  letter-spacing: 0.1rem;
+}
+
 .tooltip:hover:before, .tooltip:hover:after {
   visibility: visible;
   opacity: 1;
   transition: all 0.3s 1.5s ease;
-  font-weight: bold;
-  letter-spacing: 0.1rem;
 }
 
 .tooltip.left:before {
