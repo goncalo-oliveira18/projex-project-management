@@ -237,7 +237,7 @@ class ProjectController extends Controller
             ]);
             $isMember = false;
         }
-        $forumMessages = $project->forumMessages()->limit(10)->get();
+        $forumMessages = $project->forumMessages()->get()->slice(-10);
         $projectMembers = $project->members()->limit(10)->get();
 
         // Pivot Layout Values (only for members)

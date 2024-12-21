@@ -47,7 +47,6 @@
         @endif
     </head>
     <body>
-    <main>
         <header>
             <div class="header">
                     @if (Auth::check())
@@ -176,17 +175,13 @@
         <footer>
             @unless(Request:: is('project/*'))
             <div class="footer">
-                <div class="logo" id="footerimage">
-                    <a href="{{ route('main.page') }}">
-                        <img src="/assets/projex_logo.png" alt="ProjeX logo">
-                    </a>
-                </div>
+                <a href="{{ url('/projects') }}" class="logo hide-mobile">
+                    <img src="/assets/projex_logo_light.png" alt="ProjeX logo">
+                </a>
                 <div class="links">
                     <a href="{{ route('main.page') }}">Home Page</a>
                     <br>
                     <a href="{{ route('aboutUs.page') }}"> About ProjeX </a>
-                    <br>
-                    <a href="/mainFeatures"></a>
                 </div>
 
                 <div class="contacts">
@@ -196,6 +191,5 @@
             </div>
             @endunless
         </footer>
-    </main>
     </body>
 </html>

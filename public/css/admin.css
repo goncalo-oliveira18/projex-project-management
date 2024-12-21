@@ -36,12 +36,12 @@ table th, table td {
     display: flex;
     gap: 10px;
     position: relative;
-    > :first-child {
-        flex-grow: 1;
-    }
-    #results-container {
-        transform: translateY(4rem);
-    }
+}
+.searchUsers > :first-child {
+    flex-grow: 1;
+}
+.searchUsers #results-container {
+    transform: translateY(4rem);
 }
 
 

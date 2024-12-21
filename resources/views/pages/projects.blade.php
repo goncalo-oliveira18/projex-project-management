@@ -40,7 +40,7 @@
                             <thead>
                             <tr>
                                 <th>Name</th>
-                                <th>Description</th>
+                                <th class="hide-mobile">Description</th>
                                     <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
                                         <th class="favourites">Favourite</th>
                                     <?php endif; ?>
@@ -50,7 +50,7 @@
                             @foreach($projects as $project)
                                 <tr data-href="/project/{{ $project->id }}" role="button">
                                     <td><p class="project-name">{{ $project->name }}</p></td>
-                                    <td><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
+                                    <td class="hide-mobile"><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
                                     <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
                                         <td>
                                             <div

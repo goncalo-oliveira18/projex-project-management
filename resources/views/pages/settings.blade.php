@@ -152,15 +152,26 @@
         @endif
         </div>
         @if ($isCoordinator)
-                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
+                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" class="delete">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="confirm-action"  style="position: relative;">
+                    <button type="submit" class="delete-account-button confirm-action">
+                        @if($project->archived)
+                            <i class="fa fa-folder-open"></i>
+                        @else
+                            <i class="fa fa-folder"></i>
+                        @endif
                         <span>{{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}</span>
                     </button>
                 </form>
 
         @endif
+
+        <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST" class="delete">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="delete-account-button confirm-action">Leave Project </button>
+        </form>
     </div>
     @if(!$project->archived && $isCoordinator)
         <div class="project-container">
@@ -237,19 +248,10 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn">Save</button>
-            </form>
-        </div>
-    @endif
-
-    <div class="leaveProject-container">
-        <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project </button>
+            <button type="submit" class="btn">Save</button>
         </form>
+            @endif
     </div>
-
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
 
