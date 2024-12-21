@@ -29,11 +29,11 @@ class AccountController extends Controller
     {
         if(Auth::check()){
             $account = Auth::user(); 
-            $invitations = $account->invitations()->where('accepted', false)->paginate(5);
+            $invitations = $account->invitations()->where('accepted', false)->paginate(5, ['*'], "invitations");
             $notifications = $account->notifications()
                 ->where('checked', false)
                 ->orderBy('create_date', 'desc')
-                ->paginate(5);
+                ->paginate(5, ['*'], "notifications");
             $city = $account->city ? City::find($account->city) : null;
             $country = $city ? Country::find($city->country) : null;
             $accountImage = $account->accountImage ?? null;

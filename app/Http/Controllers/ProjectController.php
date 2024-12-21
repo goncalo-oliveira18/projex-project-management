@@ -237,8 +237,8 @@ class ProjectController extends Controller
             ]);
             $isMember = false;
         }
-        $forumMessages = $project->forumMessages()->orderBy('create_date', 'asc')->get()->slice(-10);
-        $projectMembers = $project->members()->limit(10)->get();
+        $forumMessages = $project->forumMessages()->orderBy('create_date', 'asc')->get()->slice(-30);
+        $projectMembers = $project->members()->limit(30)->get();
 
         // Pivot Layout Values (only for members)
         $left_top = $left_bottom = $right_top = $right_bottom = null;
@@ -265,11 +265,11 @@ class ProjectController extends Controller
             }
         }
 
-        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->limit(10)->get();
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->limit(30)->get();
         $assignedTasks = $user->tasks()->get()->filter(function ($task) use ($project) {
             return is_null($task->finish_date) && $task->getProject()->id === $project->id;
         });
-        $assignedTasks = $assignedTasks->take(10)->values();
+        $assignedTasks = $assignedTasks->take(30)->values();
         // Determine which partial to use based on the route
         $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
         if ($tableView) {
