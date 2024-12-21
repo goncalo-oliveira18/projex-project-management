@@ -49,21 +49,21 @@ class LoginController extends Controller
     public function authenticate(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username/email' => ['required', 'string'],
+            'username-email' => ['required', 'string'],
             'password' => ['required'],
         ]);
 
-        $loginField = filter_var($credentials['username/email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $loginField = filter_var($credentials['username-email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        $user = \App\Models\Account::where($loginField, $credentials['username/email'])->first();
+        $user = \App\Models\Account::where($loginField, $credentials['username-email'])->first();
  
         if ($user && $user->blocked) {
             return back()->withErrors([
-                'username/email' => 'Your account has been blocked.',
-            ])->onlyInput('username/email');
+                'username-email' => 'Your account has been blocked.',
+            ])->onlyInput('username-email');
         }
 
-        if (Auth::attempt([$loginField => $credentials['username/email'], 'password' => $credentials['password']], $request->filled('remember'))) {
+        if (Auth::attempt([$loginField => $credentials['username-email'], 'password' => $credentials['password']], $request->filled('remember'))) {
             $request->session()->regenerate();
 
             session()->flash('message', [
@@ -74,8 +74,8 @@ class LoginController extends Controller
         }
 
         return back()->withErrors([
-            'username/email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('username/email');
+            'username-email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('username-email');
     }
 
     /**

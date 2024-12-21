@@ -252,18 +252,18 @@ class AccountController extends Controller
     public function sendRecoverPasswordMail(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username/email' => ['required', 'string'],
+            'username-email' => ['required', 'string'],
         ]);
 
-        $loginField = filter_var($credentials['username/email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $loginField = filter_var($credentials['username-email'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        $user = \App\Models\Account::where($loginField, $credentials['username/email'])->first();
+        $user = \App\Models\Account::where($loginField, $credentials['username-email'])->first();
 
         if ($user) {
             if ($user->blocked) {
                 return back()->withErrors([
-                    'username/email' => 'Your account has been blocked.',
-                ])->onlyInput('username/email');
+                    'username-email' => 'Your account has been blocked.',
+                ])->onlyInput('username-email');
             }
 
             $status = Password::sendResetLink(
@@ -281,13 +281,13 @@ class AccountController extends Controller
                     'type' => 'error',
                     'text' => __($status),
                 ]);
-                return back()->withErrors(['username/email' => [__($status)]]);
+                return back()->withErrors(['username-email' => [__($status)]]);
             }
         }
 
         return back()->withErrors([
-            'username/email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('username/email');
+            'username-email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('username-email');
     }
 
     public function resetPassword(Request $request)

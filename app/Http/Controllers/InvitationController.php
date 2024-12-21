@@ -107,16 +107,16 @@ class InvitationController extends Controller
             ]);
             return response()->json([
                 'errors' => [
-                    'username/email' => ['Unauthorized action.'],
+                    'username-email' => ['Unauthorized action.'],
                 ]
             ], 422);
         }
 
         $request->validate([
-            'username/email' => 'required|string',
+            'username-email' => 'required|string',
         ]);
 
-        $input = $request->input('username/email');
+        $input = $request->input('username-email');
         $project_members = $project->members()->pluck('id')->toArray();
 
         //Get account from email or username
@@ -131,7 +131,7 @@ class InvitationController extends Controller
         if (!$user) {
             return response()->json([
                 'errors' => [
-                    'username/email' => ['No user found.'],
+                    'username-email' => ['No user found.'],
                 ]
             ], 422);
         }
@@ -140,7 +140,7 @@ class InvitationController extends Controller
         if ($user->email === 'unknown@example.com') {
             return response()->json([
                 'errors' => [
-                    'username/email' => ['No user found.'],
+                    'username-email' => ['No user found.'],
                 ]
             ], 422);
         }
@@ -148,7 +148,7 @@ class InvitationController extends Controller
         if (in_array($user->id, $project_members)) {
             return response()->json([
                 'errors' => [
-                    'username/email' => ['This user is already a member.'],
+                    'username-email' => ['This user is already a member.'],
                 ]
             ], 422);
         }
@@ -160,7 +160,7 @@ class InvitationController extends Controller
         if ($existingInvitation) {
             return response()->json([
                 'errors' => [
-                    'username/email' => ['User has already been invited.'],
+                    'username-email' => ['User has already been invited.'],
                 ]
             ], 422);
         }
