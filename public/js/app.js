@@ -53,7 +53,7 @@ function createToastNotification(success, msg) {
 
   toast.append(type);
 
-  const mainHeader = document.querySelector('main > header');
+  const mainHeader = document.querySelector('body > header');
   mainHeader.insertAdjacentElement('afterend', toast);
 }
 

@@ -34,7 +34,7 @@
              </thead>
              <tbody class="project-members-rows">
              @foreach ($projectMembers as $member)
-                 <tr  style="cursor: pointer;" role="button">
+                 <tr  style="cursor: pointer;" class="focusable">
                      <td class="project-members-name" onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'" >{{ $member->name }}</td>
                      <td>
                          {{ $member->email }}

@@ -173,7 +173,7 @@
             <button type="submit" class="delete-account-button confirm-action">Leave Project </button>
         </form>
     </div>
-    @if(!$project->archived )
+    @if(!$project->archived)
         <div class="project-container">
             <h2 class="container-title">Customize Side Components</h2>
             @php

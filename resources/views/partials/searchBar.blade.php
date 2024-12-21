@@ -12,9 +12,9 @@
             >
             <aside id="search_buttons">
                 <i
-                        class="fa fa-times-circle clear-icon"
+                        class="fa fa-times-circle clear-icon focusable"
                         id="clear-input"
-                        style="display: {{ $search ? 'block' : 'none' }};" role="button">
+                        style="display: {{ $search ? 'block' : 'none' }};">
                 </i>
                 {{-- Optional Filter Dropdown --}}
                 @if (!empty($filters))
