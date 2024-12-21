@@ -114,6 +114,7 @@
                                     <p class="no-invites">No tasks found for this project.</p>
                                 </td>
                             </tr>
+                        @endif
                         @foreach($assignedTasks as $task)
                             <tr class="sidebar-task-item">
                                 <td>
@@ -141,7 +142,6 @@
                         @endforeach
                         </tbody>
                     </table>
-                @endif
                 @if($assignedTasks->count() == 10)
                         <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">See all</a>
                 @endif
