@@ -1,13 +1,13 @@
 <div id="taskPanel" class="panel">
     <div id="content-task-details" class="panel-content">
-        <div class="panel-header">
-            <h2 class="taskTitleModal"></h2>
+        <section class="panel-header">
+            <h2 class="taskTitleModal">Task Title</h2>
             <div class="panel-actions">
                 @if(!$project->archived && ($isCoordinator || ($project->edit_task_permission && $isMember)))
                     <a href="#" id="editTaskLink" class="icon-button">
                         <i class="fa fa-pencil"></i>
                     </a>
-                    <form id="deleteTaskForm" action="" method="POST" class="confirmation" style="display:inline;">
+                    <form id="deleteTaskForm" action="#" method="POST" class="confirmation" style="display:inline;">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('PUT')
                         <button type="submit" class="icon-button confirm-action">
@@ -21,18 +21,18 @@
             </div>
             <p class="taskPriority High"><span id="taskPriorityPanel">High</span></p>
             <p class="startDate date"><strong>Start Date:</strong> <span id="taskStartDatePanel"></span></p>
-        </div>
+        </section>
         <div class="details-panel-body">
             <!-- Task Details Section -->
-            <section id="details">
+            <div id="details">
                 <p class="description"><span id="taskDescriptionPanel"></span></p>
                 <p class="date"><strong>Deadline Date:</strong> <span id="taskDeadlineDatePanel"></span></p>
                 <p class="date"><strong>Finish Date:</strong> <span id="taskFinishDatePanel"></span></p>
-            </section>
+            </div>
 
             <!-- Assignees Section -->
             <section id="panel-right">
-                <section id="assignees">
+                <div id="assignees">
                     <p>
                         <strong>Assignees:</strong>
                         @if(!$project->archived && ($isCoordinator || ($project->assign_tasks_permission && $isMember)))
@@ -52,21 +52,21 @@
                             </ul>
                         </div>
                     @endif
-                </section>
-                <section id="button-complete">
+                </div>
+                <div id="button-complete">
                     @if(!$project->archived && $isMember)
-                        <form id="markCompletedForm" action="" method="POST" style="display:inline;">
+                        <form id="markCompletedForm" action="#" method="POST" style="display:inline;">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
                             @method('PATCH')
                             <button type="submit" class="btn btn-success">Mark as Completed</button>
                         </form>
-                        <form id="markUncompletedForm" action="" method="POST" style="display:inline;">
+                        <form id="markUncompletedForm" action="#" method="POST" style="display:inline;">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
                             @method('PATCH')
                             <button type="submit" class="btn btn-success">Mark as Uncompleted</button>
                         </form>
                     @endif
-                </section>
+                </div>
             </section>
 
             <!-- Task Events Section -->
@@ -85,7 +85,7 @@
                 <div id="commentsContainer"></div>
                 @if(!$project->archived && $isMember)
                     <div class="comment-form">
-                        <form id="commentForm" method="POST" action="">
+                        <form id="commentForm" method="POST" action="#">
                             @csrf
                             <textarea name="messageContent" id="messageContent" rows="4" placeholder="Type your comment here..." required></textarea>
                             <button type="submit">Comment</button>
