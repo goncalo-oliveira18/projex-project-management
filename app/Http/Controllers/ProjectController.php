@@ -275,34 +275,46 @@ class ProjectController extends Controller
         if ($tableView) {
 
             // Retrieve all the tasks for the project through the task tables
-            $tasksPaginated = Task::whereHas('taskTable', function ($query) use ($project, $search) {
+            $tasksPaginated = Task::whereHas('taskTable', function ($query) use ($project) {
                 $query->where('position', '!=', '0')
                     ->where('project', $project->id);
             })
-                ->whereNull('finish_date')
-                ->when($search, function ($query) use ($search) {
-                    $query->whereRaw(
-                        "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                        [$search]
-                    );
-                })
-                ->orderBy('start_date', 'desc')
-                ->paginate(10);
+            ->whereNull('finish_date') // Filter tasks with no finish date
+            ->when($search, function ($query) use ($search) {
+                    if ($search) {
+                        $query->selectraw(
+                            "*, ts_rank(tsvectors, to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')) as rank",
+                            [$search]
+                        )->whereRaw(
+                            "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                            [$search]
+                        );
+                    }
+            })
+            ->when($filter, function ($query) use ($filter) {
+                $query->where('priority', $filter);
+            })
+            ->orderBy('start_date', 'desc') // Order by start_date descending
+            ->paginate(10); // Paginate results (10 per page)
 
 
             // Retrieve all the tasks for the project through the task tables
-            $tasks = Task::whereHas('taskTable', function ($query) use ($project, $search) {
+            $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
                 $query->where('name', '!=', 'Deleted tasks')
                     ->where('project', $project->id);
             })
-                ->whereNull('finish_date')
-                ->when($search, function ($query) use ($search) {
-                    $query->whereRaw(
-                        "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
-                        [$search]
-                    );
-                })
-                ->get();
+            ->whereNull('finish_date') // Filter tasks with no finish date
+            ->when($search, function ($query) use ($search) {
+                $query->whereRaw(
+                    "tsvectors @@ to_tsquery('english', NULLIF(websearch_to_tsquery('english', ?)::text, '') || ':*')",
+                    [$search]
+                );
+            })
+            ->when($filter, function ($query) use ($filter) {
+                $query->where('priority', $filter);
+            })
+            ->get();
+
 
             // Compute summary data
             $startDates = $tasks->pluck('start_date')->map(fn($date) => \Carbon\Carbon::parse($date));
