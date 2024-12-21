@@ -73,24 +73,23 @@ class ProjectController extends Controller
             $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
         } else {
             if ($tab === "tabPub" || $tab === "tabArchived") {
-                $projects = DB::table('project')
+                $projects = Project::with(['members' => function ($query) {
+                    $query->where('account', Auth::id());
+                }])
+                    ->select('project.*', DB::raw('COALESCE(project_member.is_favourite, false) as is_favourite'))
                     ->leftJoin('project_member', function ($join) {
                         $join->on('project.id', '=', 'project_member.project')
-                            ->where('project_member.account', '=', Auth::id());
-                    })
-                    ->select(
-                        'project.*',
-                        DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
-                    );
+                            ->where('project_member.account', Auth::id());
+                    });
 
                 if ($tab === "tabArchived") {
-                    $projects = $projects->select('project_member.*');
+                    $projects = $projects->where('archived', true);
+                } else {
+                    $projects = $projects->where('ispublic', true);
                 }
-
-                $projects = $projects->where($tab === "tabPub" ? 'ispublic' : 'archived', true)
-                    ->orderBy('id')
+                $projects = $projects->orderBy('id')
                     ->paginate(10, ['*'], "{$tab}_projects");
-            } else {
+            }else {
                 $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
             }
         }
