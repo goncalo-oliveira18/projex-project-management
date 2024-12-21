@@ -20,7 +20,7 @@
     ])
 
     <div id="createNewProject" class="search-btn">
-        <button type="submit"><i class="fas fa-user-plus"></i><span> Create Project</span></button>
+        <button type="submit"><i class="fas fa-folder-plus"></i><span> Create Project</span></button>
     </div>
 </div>
 
