@@ -48,28 +48,32 @@
             @include('partials.taskPanel', compact("isMember", "project"))
         </div>
     @else
-        @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
+    @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
         <div id="main-content" class="project-details">
-            <aside id="left-components">
-                @if ($left_top != null)
-                    @include('partials.component', ['component' => $left_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-                @if ($left_bottom != null)
-                    @include('partials.component', ['component' => $left_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-            </aside>
+            @if($isMember)
+                <aside id="left-components">
+                    @if ($left_top != null)
+                        @include('partials.component', ['component' => $left_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                    @if ($left_bottom != null)
+                        @include('partials.component', ['component' => $left_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                </aside>
+            @endif
             @include('partials.taskTables')
             <div class="task-modal">
                 @include('partials.taskPanel', compact("isMember", "project"))
             </div>
-            <aside id="right-components">
-                @if ($right_top != null)
-                    @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-                @if ($right_bottom != null)
-                    @include('partials.component', ['component' => $right_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-            </aside>
+            @if($isMember)
+                <aside id="right-components">
+                    @if ($right_top != null)
+                        @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                    @if ($right_bottom != null)
+                        @include('partials.component', ['component' => $right_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                </aside>
+            @endif
         </div>
     @endif
 @endsection
