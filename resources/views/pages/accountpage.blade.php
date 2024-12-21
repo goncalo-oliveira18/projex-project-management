@@ -37,6 +37,7 @@
             <div class="profile-header-bar">
                 <h1>{{ $account->name }}</h1>
                 <p>{{ '@' . $account->username }}</p>
+                <a href="{{ url('/logout') }}" class="logout-btn icon-button"><i class="fas fa-arrow-right-from-bracket"></i> Logout</a>
             </div>
             <ul class="contact-info">
                 <li><strong>Email:</strong> {{ $account->email }}</li>

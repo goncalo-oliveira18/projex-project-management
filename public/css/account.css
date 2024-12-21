@@ -8,6 +8,7 @@
     align-items: flex-start;
     text-align: left;
     border-radius: 8px 8px 0 0;
+    position: relative;
 }
 
 .profile-header-bar h1 {
