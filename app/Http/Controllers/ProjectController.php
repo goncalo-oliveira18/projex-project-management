@@ -847,8 +847,7 @@ class ProjectController extends Controller
 
         $project->ispublic = $validated['visibility'] === 'public';
         $project->save();
-
-        $visibilityText = $project->isPublic ? 'public' : 'private';
+        $visibilityText = $project->ispublic ? 'public' : 'private';
         session()->flash('message', [
             'type' => 'success',
             'text' => "Privacy settings updated successfully. The project is now {$visibilityText}.",

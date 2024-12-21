@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
     const selects = document.querySelectorAll('.component-select');
-    console.log(selects);
     function updateOptions() {
         // Get all selected values
         const selectedValues = Array.from(selects)
