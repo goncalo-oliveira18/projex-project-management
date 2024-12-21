@@ -25,7 +25,7 @@
                     <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}" data-account-id="{{Auth::user()->id}}">
                         @csrf
                         <textarea name="message" id="messageContentComponent" rows="4" placeholder="Message..." required></textarea>
-                        <button type="submit" class="send-button">
+                        <button type="submit" class="send-button tooltip left" data-text="Send Message">
                             <i class="fa fa-paper-plane"></i>
                         </button>
                     </form>
@@ -74,7 +74,7 @@
                                 Deadline
                                 <div class="tasks-sort-control">
                                     <span class="tasks-sort-icon"></span>
-                                    <button class="tasks-dropdown-button">⋮</button>
+                                    <button class="tasks-dropdown-button tooltip left" data-text="Sort">⋮</button>
                                     <div class="tasks-dropdown-menu" style="display: none;">
                                         <ul class="dropdown-content">
                                             <li data-sort-order="asc" class="focusable">
@@ -93,7 +93,7 @@
                                 Priority
                                 <div class="tasks-sort-control">
                                     <span class="tasks-sort-icon"></span>
-                                    <button class="tasks-dropdown-button">⋮</button>
+                                    <button class="tasks-dropdown-button tooltip left" data-text="Sort">⋮</button>
                                     <div class="tasks-dropdown-menu" style="display: none;">
                                         <ul class="dropdown-content">
                                             <li data-sort-order="asc" class="focusable">
