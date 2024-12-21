@@ -985,6 +985,14 @@ input[type="radio"]:checked.tab+label {
   color: var(--primary);
 }
 
+.component > * .view-all-link {
+  text-align: center;
+  font-size: small;
+  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  height: auto;
+}
+
 #projectName {
   text-align: center;
   padding: 0 2rem;

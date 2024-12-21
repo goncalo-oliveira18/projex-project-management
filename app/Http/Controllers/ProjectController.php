@@ -238,8 +238,8 @@ class ProjectController extends Controller
             ]);
             $isMember = false;
         }
-        $forumMessages = $project->forumMessages()->get();
-        $projectMembers = $project->members;
+        $forumMessages = $project->forumMessages()->limit(10)->get();
+        $projectMembers = $project->members()->limit(10)->get();
 
         $member = $project->members->where('id', $user->id)->first();
         
@@ -266,12 +266,11 @@ class ProjectController extends Controller
             }
         }
 
-        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->limit(10)->get();
         $assignedTasks = $user->tasks()->get()->filter(function ($task) use ($project) {
             return is_null($task->finish_date) && $task->getProject()->id === $project->id;
         });
-        $assignedTasks = $assignedTasks->values();
-        $taskCount = $assignedTasks->count();
+        $assignedTasks = $assignedTasks->take(10)->values();
         // Determine which partial to use based on the route
         $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
         if ($tableView) {
@@ -306,10 +305,10 @@ class ProjectController extends Controller
             $deadlineRange = $deadlineDates->isNotEmpty() ? $deadlineDates->min()->format('d M Y') . ' - ' . $deadlineDates->max()->format('d M Y') : 'N/A';
             // Return the view with all the relevant data
             return view('pages.project', compact(
-                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks', 'taskCount'
+                'user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'tasksPaginated', 'startDateRange', 'deadlineRange', 'priorityCounts', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks'
             ));
         }
-        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks', 'taskCount']));
+        return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks']));
     }
 
     public function accessed($id)
