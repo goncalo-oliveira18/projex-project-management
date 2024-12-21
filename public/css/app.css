@@ -1014,6 +1014,7 @@ input[type="radio"]:checked.tab+label {
   cursor: pointer;
 }
 
+
 #create-first-task-table {
   top: 50%;
   left: 50%;
@@ -2996,6 +2997,9 @@ a.logout-btn:hover, a.logout-btn:focus {
 
 /* TABLET VIEW */
 @media (max-width: 60em) {
+  #projectsSection {
+    margin-bottom: 3rem;
+  }
   #right-side-bar{
     display: none;
   }
