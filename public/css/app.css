@@ -267,7 +267,26 @@ body {
   display: inline-block;
 }
 
-/* Invitations Dropdown */
+.jump-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: -1;
+  background-color: var(--accent-secondary);
+  color: var(--background);
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 3px solid black;
+}
+
+.jump-link:focus {
+  color: var(--background);
+}
+
+.jump-link:focus-visible {
+  z-index: 100;
+}
+
 .header-icons .dropdown {
   position: relative;
   display: inline-block;
@@ -923,7 +942,7 @@ input[type="radio"]:checked.tab+label {
 
 .component .timeline {
   margin: 0 0 0 1rem;
-  height: 100%;
+  min-height: 100%;
 }
 
 .component .list-group {

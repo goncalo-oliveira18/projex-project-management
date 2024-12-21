@@ -48,6 +48,7 @@
     </head>
     <body>
         <header>
+            <a href="#content" class="jump-link">Go to contents</a>
             <div class="header">
                     @if (Auth::check())
                         <div class="logo">
