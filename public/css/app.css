@@ -534,6 +534,8 @@ form .success {
   .component-config {
     margin-bottom: 1rem; 
   }
+
+
 }
 
 button {
@@ -1081,6 +1083,7 @@ input[type="radio"]:checked.tab+label {
   flex-direction: row;
   overflow-x: auto;
   height: 100%;
+  width: 100%;
   max-height: 100dvh;
   padding: 2rem;
 }
@@ -2157,6 +2160,7 @@ input[type='text'].search:focus {
 
 .no-invites{
   margin: 0;
+  font-style: italic;
 }
 
 .account-info {

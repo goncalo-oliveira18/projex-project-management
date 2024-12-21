@@ -63,9 +63,6 @@
             <script src="{{asset('js/productivityComponent.js') }}" defer></script>
             <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
             <div class="productivity-component">
-                @if($assignedTasks->isEmpty())
-                    <p class="no-tasks">No tasks found for this project.</p>
-                @else
                     <table id ="project-tasks-table" class="sidebar-tasks-table">
                         <thead>
                         <tr>
@@ -111,6 +108,12 @@
                         </tr>
                         </thead>
                         <tbody>
+                        @if($assignedTasks->isEmpty())
+                            <tr>
+                                <td colspan = "3">
+                                    <p class="no-invites">No tasks found for this project.</p>
+                                </td>
+                            </tr>
                         @foreach($assignedTasks as $task)
                             <tr class="sidebar-task-item">
                                 <td>
