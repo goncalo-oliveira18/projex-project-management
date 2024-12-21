@@ -2027,10 +2027,14 @@ input[type='text'].search:focus {
   z-index: 2;
 }
 
-.error .notification-progress {
+.error .notification-progress, .delete-user .notification-progress {
   background: linear-gradient(to right, var(--error-background), var(--error-primary));
   animation: progress 5s 0s linear;
   bottom: 4px;
+}
+
+.delete-user .notification-progress {
+  animation: progress 3s 0s linear;
 }
 
 .success .notification-progress {
