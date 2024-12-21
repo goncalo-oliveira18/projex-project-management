@@ -75,6 +75,10 @@
     color:white
 }
 
+.edit-profile-button:focus {
+    color: white;
+}
+
 
 /* Right Section: User Info */
 .right-section {
