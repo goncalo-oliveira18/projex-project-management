@@ -21,11 +21,11 @@
                             <ul class="dropdown-content">
                                 <li data-sort-order="asc">
                                     Sort Ascending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
                                 <li data-sort-order="desc">
                                     Sort Descending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
                             </ul>
                         </div>
@@ -40,11 +40,11 @@
                             <ul class="dropdown-content">
                                 <li data-sort-order="asc">
                                     Sort Ascending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
                                 <li data-sort-order="desc">
                                     Sort Descending
-                                    <span class="tasks-remove-selection" style="display: none;">×</span>
+                                    <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
                             </ul>
                         </div>
