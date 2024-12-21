@@ -75,7 +75,3 @@ input[type='text'], #username-email{
 .invite-user button:hover {
     background-color: var(--secondary);
 }
-
-.leaveProject-container{
-    margin: 20px;
-}

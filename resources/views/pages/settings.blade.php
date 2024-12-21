@@ -67,68 +67,43 @@
         @endif
 
         <div id="privacy-settings">
-        <p>
-            <strong>Privacy:</strong>
-            {{ $project->ispublic ? 'Public' : 'Private' }}
+            <p>
+                <strong>Privacy:</strong>
+                {{ $project->ispublic ? 'Public' : 'Private' }}
+                @if($isCoordinator)
+                    <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button">
+                        <i class="fa fa-pencil"></i>
+                    </a>
+                @endif
+            </p>
+
             @if($isCoordinator)
-                <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button">
-                    <i class="fa fa-pencil"></i>
-                </a>
+                <form action="{{ route('project.updatePrivacy', ['project' => $project->id]) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <label for="visibility">Change project´s privacy:</label>
+                    <select id="visibility" name="visibility" required>
+                        <option value="public" {{ $project->ispublic ? 'selected' : '' }}>Public</option>
+                        <option value="private" {{ !$project->ispublic ? 'selected' : '' }}>Private</option>
+                    </select>
+                    <button type="submit" id="save-privacy">Save</button>
+                    <button type="button" id="cancel-edit-privacy" class="btn-cancel">Cancel</button>
+                </form>
+
             @endif
-        </p>
-
-        @if($isCoordinator)
-            <form action="{{ route('project.updatePrivacy', ['project' => $project->id]) }}" method="POST">
-                @csrf
-                @method('PATCH')
-                <label for="visibility">Change project´s privacy:</label>
-                <select id="visibility" name="visibility" required>
-                    <option value="public" {{ $project->ispublic ? 'selected' : '' }}>Public</option>
-                    <option value="private" {{ !$project->ispublic ? 'selected' : '' }}>Private</option>
-                </select>
-                <button type="submit" id="save-privacy">Save</button>
-                <button type="button" id="cancel-edit-privacy" class="btn-cancel">Cancel</button>
-            </form>
-
-        @endif
 
         </div>
 
         <div id="permissions-settings">
-        <p>
-            <strong>Project Members Permissions:</strong>
-            @if($isCoordinator)
-                <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
-                    <i class="fa fa-pencil"></i>
-                </a>
-            @endif
-        </p>
-        <ul>
-            @foreach ([
-                'add_deadline_permission' => 'Add Deadlines',
-                'create_task_permission' => 'Create Tasks',
-                'edit_task_permission' => 'Edit Tasks',
-                'assign_tasks_permission' => 'Assign Users to Tasks',
-                'create_tasktable_permission' => 'Create Task Tables',
-                'add_member_permission' => 'Add Members',
-                'view_deleted_tasks_permission' => 'View Deleted Tasks',
-            ] as $permission => $label)
-            @if ($project->$permission)
-                <li>
-                    <span class="permission-label">
-                        {{ $label }}
-                    </span>
-                </li>
-            @endif
-            @endforeach
-        </ul>
-
-        @if($isCoordinator)
-            <!-- Permission Edit Form (Initially Hidden) -->
-            <form id="permissions-form" action="{{ route('project.updatePermissions', ['project' => $project->id]) }}" method="POST" style="display: none;">
-                @csrf
-                @method('PUT')
-                <p><strong>Edit Permissions:</strong></p>
+            <p>
+                <strong>Project Members Permissions:</strong>
+                @if($isCoordinator)
+                    <a href="#" class="edit-permission-icon projectMembersIcon icon-button" id="edit-permission-icon">
+                        <i class="fa fa-pencil"></i>
+                    </a>
+                @endif
+            </p>
+            <ul>
                 @foreach ([
                     'add_deadline_permission' => 'Add Deadlines',
                     'create_task_permission' => 'Create Tasks',
@@ -138,29 +113,65 @@
                     'add_member_permission' => 'Add Members',
                     'view_deleted_tasks_permission' => 'View Deleted Tasks',
                 ] as $permission => $label)
-                    <div>
-                        <label for="{{ $permission }}">
-                            <input type="checkbox" id="{{ $permission }}" name="permissions[{{ $permission }}]"
-                                {{ $project->$permission ? 'checked' : '' }}>
+                @if ($project->$permission)
+                    <li>
+                        <span class="permission-label">
                             {{ $label }}
-                        </label>
-                    </div>
+                        </span>
+                    </li>
+                @endif
                 @endforeach
-                <button type="submit">Save</button>
-                <button type="button" id="cancel-permissions-edit" class="btn-cancel">Cancel</button>
-            </form>
-        @endif
+            </ul>
+
+            @if($isCoordinator)
+                <!-- Permission Edit Form (Initially Hidden) -->
+                <form id="permissions-form" action="{{ route('project.updatePermissions', ['project' => $project->id]) }}" method="POST" style="display: none;">
+                    @csrf
+                    @method('PUT')
+                    <p><strong>Edit Permissions:</strong></p>
+                    @foreach ([
+                        'add_deadline_permission' => 'Add Deadlines',
+                        'create_task_permission' => 'Create Tasks',
+                        'edit_task_permission' => 'Edit Tasks',
+                        'assign_tasks_permission' => 'Assign Users to Tasks',
+                        'create_tasktable_permission' => 'Create Task Tables',
+                        'add_member_permission' => 'Add Members',
+                        'view_deleted_tasks_permission' => 'View Deleted Tasks',
+                    ] as $permission => $label)
+                        <div>
+                            <label for="{{ $permission }}">
+                                <input type="checkbox" id="{{ $permission }}" name="permissions[{{ $permission }}]"
+                                    {{ $project->$permission ? 'checked' : '' }}>
+                                {{ $label }}
+                            </label>
+                        </div>
+                    @endforeach
+                    <button type="submit">Save</button>
+                    <button type="button" id="cancel-permissions-edit" class="btn-cancel">Cancel</button>
+                </form>
+            @endif
         </div>
         @if ($isCoordinator)
-                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" style="display: inline;" class="archive">
+                <form action="{{ route('projects.toggleArchive', ['project' => $project->id]) }}" method="POST" class="delete">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="confirm-action"  style="position: relative;">
+                    <button type="submit" class="delete-account-button confirm-action">
+                        @if($project->archived)
+                            <i class="fa fa-folder-open"></i>
+                        @else
+                            <i class="fa fa-folder"></i>
+                        @endif
                         <span>{{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}</span>
                     </button>
                 </form>
 
         @endif
+
+        <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST" class="delete">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="delete-account-button confirm-action">Leave Project </button>
+        </form>
     </div>
     <div class="project-container">
         <h2 class="container-title">Customize Side Components</h2>
@@ -239,15 +250,6 @@
             <button type="submit" class="btn">Save</button>
         </form>
     </div>
-
-    <div class="leaveProject-container">
-        <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="projectMembersIcon icon-button confirm-action">Leave Project </button>
-        </form>
-    </div>
-
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
 

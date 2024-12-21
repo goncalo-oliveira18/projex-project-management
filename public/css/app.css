@@ -2044,17 +2044,7 @@ input[type='text'].search:focus {
   bottom: 14px;
 }
 
-.archive .notification-progress {
-  background: linear-gradient(to right, var(--error-background), var(--background));
-  animation: progress 3s 0s linear;
-  bottom: 7px;
-}
-
-.archive{
-  position: relative;
-}
-
-.confirmation, .delete, .delete-user, .archive {
+.confirmation, .delete, .delete-user {
   border-radius: 0.5rem;
   position: relative;
   margin: 0;
@@ -3030,6 +3020,10 @@ h1.page-title {
 
 .project-container .pagination {
   justify-content: center;
+}
+
+.project-container .delete {
+  display: inline-block;
 }
 
 table {
