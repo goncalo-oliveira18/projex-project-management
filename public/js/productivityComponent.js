@@ -189,6 +189,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Call this function to initialize and check if buttons should be hidden
     updateSortButtonsVisibility();
 
+    //CLose the dropdowns if there is a click outside of it
+    const handleOutsideClick = (event) => {
+        document.querySelectorAll('.tasks-dropdown-menu').forEach(menu => {
+            if (!menu.contains(event.target) && !menu.previousElementSibling.contains(event.target)) {
+                menu.style.display = 'none'; // Close the menu
+            }
+        });
+    };
+
+    document.addEventListener('click', handleOutsideClick);
+
     document.querySelectorAll('.project-tasks-sortable-header').forEach(header => {
         const dropdownButton = header.querySelector('.tasks-dropdown-button');
         const dropdownMenu = header.querySelector('.tasks-dropdown-menu');
