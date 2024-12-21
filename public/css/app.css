@@ -80,10 +80,6 @@ body {
   height: 5rem;
 }
 
-#footerimage {
-  background-color: white;
-}
-
 .aboutUs .intro {
   display: flex;
   justify-content: center;
@@ -146,20 +142,21 @@ body {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  flex-wrap: wrap;
   margin: 0 auto;
   color: white;
-  max-height: 80px; ;
+  height: 8rem;
+}
+.footer .logo  {
+  padding: 0.5rem;
 }
 .footer .logo img {
-  width: 80px;
-  height: auto;
+  width: auto;
+  height: 6rem;
 }
 .links a {
   color: white;
   text-decoration: none;
-  font-size: 16px;
-  margin: 4rem 4rem;
+  font-size: medium;
 }
 .links a:hover {
   color: var(--confirm-background);
@@ -2192,6 +2189,7 @@ input[type='text'].search:focus {
   font-size: x-small;
   text-align:center;
   z-index: 20;
+  line-height: 1.6;
 
   pointer-events: none;
   visibility: hidden;
