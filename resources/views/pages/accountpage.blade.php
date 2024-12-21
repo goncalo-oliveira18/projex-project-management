@@ -69,12 +69,12 @@
                                 <form action="{{ route('invitation.accept', $invitation->id) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                    <button type="submit" class="accept-btn tooltip left" data-text="Accept"><i class="fas fa-check"></i></button>
                                 </form>
                                 <form action="{{ route('invitation.decline', $invitation->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="decline-btn" title="Decline"><i class="fas fa-times"></i></button>
+                                    <button type="submit" class="decline-btn tooltip left" data-text="Decline"><i class="fas fa-times"></i></button>
                                 </form>
                             </div>
                         </li>
@@ -100,7 +100,7 @@
                                 <form action="{{ route('notification.check', $notification->id) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="accept-btn" title="Accept"><i class="fas fa-check"></i></button>
+                                    <button type="submit" class="accept-btn tooltip left" data-text="Accept"><i class="fas fa-check"></i></button>
                                 </form>
                             </div>
                         </li>

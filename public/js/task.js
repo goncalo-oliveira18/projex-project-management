@@ -477,6 +477,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'inline';
                 closeAssignIcon.style.display = 'none';
+                toggleAssignIcon.setAttribute('data-text', 'Assign User');
                 const noUsersMessage = document.getElementById('noUsersMessage');
                 if (noUsersMessage) {
                     noUsersMessage.style.display = 'none';  // Esconde a mensagem
@@ -508,6 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 clearSearch.style.display = 'none';
                 openAssignIcon.style.display = 'none';
                 closeAssignIcon.style.display = 'inline';
+                toggleAssignIcon.setAttribute('data-text', 'Close');
             }
         });
     }

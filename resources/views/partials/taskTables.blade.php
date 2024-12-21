@@ -45,8 +45,8 @@
                     @endforelse
                 </ol>
                 @if(!$project->archived && ($isCoordinator || ($project->create_task_permission && $isMember)))
-                    <div class="add-task tooltip left" data-text="Create new task">
-                        <a href="#" class="taskTable-link" data-id="{{ $taskTable->id }}">+</a>
+                    <div class="add-task">
+                        <a href="#" class="taskTable-link tooltip left"  data-text="Create new task" data-id="{{ $taskTable->id }}">+</a>
                     </div>
                 @endif
             </div>

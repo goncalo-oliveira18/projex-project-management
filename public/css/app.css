@@ -2209,6 +2209,9 @@ input[type='text'].search:focus {
 }
 
 /* Toll tips */
+.tooltip{
+  position: relative;
+}
 .tooltip:before {
   content: attr(data-text);
   position:absolute;
@@ -2245,7 +2248,7 @@ input[type='text'].search:focus {
 .tooltip:hover:before, .tooltip:hover:after {
   visibility: visible;
   opacity: 1;
-  transition: all 0.3s 0.3s ease;
+  transition: all 0.3s 1.5s ease;
   font-weight: bold;
   letter-spacing: 0.1rem;
 }

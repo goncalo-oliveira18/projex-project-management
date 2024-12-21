@@ -4,18 +4,18 @@
             <h2 class="taskTitleModal">Task Title</h2>
             <div class="panel-actions">
                 @if(!$project->archived && ($isCoordinator || ($project->edit_task_permission && $isMember)))
-                    <a href="#" id="editTaskLink" class="icon-button">
+                    <a href="#" id="editTaskLink"  data-text="Edit" class="icon-button tooltip left">
                         <i class="fa fa-pencil"></i>
                     </a>
                     <form id="deleteTaskForm" action="#" method="POST" class="confirmation" style="display:inline;">
                         @csrf
                         @method('PUT')
-                        <button type="submit" class="icon-button confirm-action">
+                        <button type="submit" class="icon-button confirm-action tooltip left" data-text="Delete Task">
                             <i class="fa fa-trash"></i>
                         </button>
                     </form>
                 @endif
-                <button class="icon-button close-panel" id="closePanel">
+                <button class="icon-button close-panel tooltip left" data-text="Close Panel" id="closePanel">
                     <i class="fa fa-times"></i>
                 </button>
             </div>
@@ -36,7 +36,7 @@
                     <h6>
                         <strong>Assignees:</strong>
                         @if(!$project->archived && ($isCoordinator || ($project->assign_tasks_permission && $isMember)))
-                            <span class="icon-button focusable" id="toggleAssignIcon">
+                            <span class="icon-button focusable tooltip left" id="toggleAssignIcon">
                                     <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
                             </span>
