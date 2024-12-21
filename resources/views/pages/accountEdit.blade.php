@@ -8,11 +8,11 @@
 
 @if ($isAdminViewingFromAdmin)
     <div class="header-bar">
-        <a href="{{ route('admin.accounts') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Admin Page</h2></a>
+        <a href="{{ route('admin.accounts') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Admin Page</h3></a>
     </div>
 @else
     <div class="header-bar">
-        <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Profile Page</h2></a>
+        <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Profile Page</h3></a>
     </div>
 @endif
 
@@ -24,8 +24,8 @@
     @endif
     <!-- Profile Details Form -->
     <form method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data">
-        {{ csrf_field() }}
-        {{ method_field('PUT') }}
+        @csrf
+        @method('PUT')
 
             @if(Auth::user()->admin)
                 <input type="hidden" name="user_id" value="{{ $account->id }}">
@@ -103,8 +103,8 @@
 
     @if (!$account->admin)
         <form method="POST" action="{{ route('account.delete', $account->id) }}" class="delete">
-            {{ csrf_field() }}
-            {{ method_field('DELETE') }}
+            @csrf
+            @method('DELETE')
             <button type="submit" class="delete-account-button confirm-action">Delete Account </button>
         </form>
     @endif

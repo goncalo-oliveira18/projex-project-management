@@ -1,4 +1,4 @@
-<section class="timeline">
+<div class="timeline">
     @if($projectEvents->isEmpty())
         <p>No events found for this project.</p>
     @else
@@ -29,4 +29,4 @@
             @endforeach
         </ul>
     @endif
-</section>
+</div>
