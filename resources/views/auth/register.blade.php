@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<script type="text/javascript" src={{ url('js/register.js') }} defer></script>
+<script src={{ url('js/register.js') }} defer></script>
 
 <div class="form-box">
     @if ($isAdmin)

@@ -27,21 +27,17 @@
             <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
         @endif
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-        <script type="text/javascript">
-            // Fix for Firefox autofocus CSS bug
-            // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
-        </script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.0"></script>
 
-        <script type="text/javascript">
+        <script>
             window.userId = @json(Auth::check() ? Auth::user()->id : null);
             window.Laravel = {
                 csrfToken: document.querySelector('meta[name="csrf-token"]').getAttribute('content')
             };
         </script>
-        <script type="text/javascript" src={{ url('js/app.js') }} defer>
+        <script src={{ url('js/app.js') }} defer>
         </script>
         <script src="{{ asset('js/utils.js') }}" defer></script>
         <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
