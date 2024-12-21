@@ -112,6 +112,13 @@ document.addEventListener('DOMContentLoaded', function () {
     encrypted: true,
   });
 
+  function addAnimation(element, animationClass) {
+    element.classList.add(animationClass);
+    element.addEventListener('animationend', () => {
+      element.classList.remove(animationClass);
+    }, { once: true });
+  }
+
   const channel = pusher.subscribe(`projeX`);
 
   channel.bind('invited-to-project', function (data) {
@@ -165,6 +172,8 @@ document.addEventListener('DOMContentLoaded', function () {
         badge.textContent = '1';
         document.querySelector('#dropdown-toggle-invite').appendChild(badge);
       }
+      const invitationIcon = document.querySelector('#dropdown-toggle-invite i');
+      addAnimation(invitationIcon, 'icon-animation');
     }
   });
   // Bind 'project-notification' event to the channel
@@ -205,7 +214,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Update the notifications badge
       const notificationBadge = document.querySelector('#notification-badge');
-      console.log(notificationBadge);
       if (notificationBadge) {
         let currentCount = parseInt(notificationBadge.textContent) || 0;
         notificationBadge.textContent = currentCount + 1;
@@ -217,6 +225,8 @@ document.addEventListener('DOMContentLoaded', function () {
         badge.textContent = '1';
         document.querySelector('#dropdown-toggle-notification').appendChild(badge);
       }
+      const notificationIcon = document.querySelector('#dropdown-toggle-notification i');
+      addAnimation(notificationIcon, 'icon-animation');
     }
   });
 
