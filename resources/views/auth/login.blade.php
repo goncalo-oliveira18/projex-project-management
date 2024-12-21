@@ -6,7 +6,7 @@
 <div class="form-box">
     <h2 class="form-title">Login to your ProjeX Account</h2>
     <form method="POST" action="{{ url('/login') }}">
-        {{ csrf_field() }}
+        @csrf
 
         <label for="username_email">Username or E-mail</label>
         <input id="username_email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
