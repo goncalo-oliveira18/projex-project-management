@@ -768,14 +768,35 @@ class ProjectController extends Controller
     public function settings(Project $project)
     {
         $account = Auth::user();
-        $this->authorize('view', $project);
-        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        $user = Auth::user();
-        $userSettings = $project->members()
-        ->where('account', $user->id)
-        ->first()
-        ->pivot;
-
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $isCoordinator = $account->id === $project->project_coordinator_id;
+        try {
+            $this->authorize('interact', $project);
+            $isMember = true;
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'You can only view this project, not edit.',
+            ]);
+            $isMember = false;
+        }
+        $userSettings = null;
+        if($isMember){
+            $userSettings = $project->members()
+                ->where('account', $account->id)
+                ->first()
+                ->pivot;
+        }
         return view('pages.settings', compact('project', 'isCoordinator', 'userSettings', 'account'));
     }
 
