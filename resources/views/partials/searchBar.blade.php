@@ -41,9 +41,10 @@
     </form>
 
     {{-- Results Container --}}
+
     <ol id="results-container" data-url="{{ $resultsUrl }}">
         @if ($search && $results->isEmpty())
-            <p>No results found for "{{ $search }}".</p>
+            <li class="no-search-results">No results found for "{{ $search }}".</li>
         @elseif ($search)
             @foreach ($results as $result)
                 <li class="search-result">

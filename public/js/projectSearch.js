@@ -4,7 +4,7 @@ function updateResultsContainer(data){
     resultsContainer.innerHTML = '';
     if (searchInput.value.length === 0) return;
     if (data.projects.length === 0) {
-        resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
+        resultsContainer.innerHTML = `<li class="no-search-results">No results found for "${searchInput.value}".</li>`;
     } else {
         // Slice the array to limit to the first 10 results
         const limitedProjects = data.projects.slice(0, 10);

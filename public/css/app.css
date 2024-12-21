@@ -1432,7 +1432,7 @@ input[type='text'].search:focus {
   border-radius: 2rem;
 }
 
-#results-container>p {
+#results-container> .no-search-results {
   color: black;
   margin: 1rem 0;
   text-align: center;
