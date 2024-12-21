@@ -87,27 +87,33 @@ body {
   padding: 40px 40px;
   gap: 100px;
   width: 100%;
+  background-color: var(--accent-quaternary);
 }
 
 .aboutUs .intro-image img {
-  max-width: 400px;
+  max-width: 450px;
   height: auto;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.aboutUs .intro-text h1{
-  color: var(--accent-secondary);
+.aboutUs .intro h1{
+  font-size: 5rem;
+  color: white;
 }
+
 .aboutUs .intro-text{
-  border-style: inset;
-  font-size: 20px;
-  border-color: var(--accent-secondary);
-  padding: 30px;
+  font-size: 22px;
+  padding-left: 3rem;
+  background-color: white;
+  border-left: 4px solid var(--accent-quaternary);
+  border-bottom: 4px solid var(--accent-quaternary);
+  margin: 9rem auto;
+  max-width: 1000px;
 }
 
 .aboutUs h2{
-  color: var(--accent-secondary);
+  color: #1f3549;
 }
 .aboutUs section {
   margin: 2rem;
@@ -129,7 +135,7 @@ body {
 
 .aboutUs ul li::before {
   content: "\2022";
-  color: var(--accent-secondary);
+  color: var(--accent-quaternary);
   font-size: 1.5em;
   margin-right: 10px;
 }
@@ -1432,7 +1438,7 @@ input[type='text'].search:focus {
   border-radius: 2rem;
 }
 
-#results-container>p {
+#results-container> .no-search-results {
   color: black;
   margin: 1rem 0;
   text-align: center;
@@ -1961,7 +1967,7 @@ input[type='text'].search:focus {
   padding: 0;
 }
 
-#notification article{
+#notification > div {
   border-radius: 6px;
   backdrop-filter: blur(5px);
   opacity: 0;
@@ -1974,7 +1980,7 @@ input[type='text'].search:focus {
   display: flex;
 }
 
-#notification article i {
+#notification > div i {
   padding-right: 5px;
 }
 
@@ -2137,12 +2143,16 @@ input[type='text'].search:focus {
 
 .no-messages {
   position: absolute;
-  top: 10px;
+  top: 0.5rem;
   left: 50%;
   transform: translateX(-50%);
   font-style: italic;
   text-align: center;
   width: 100%;
+}
+
+.no-messages-forum{
+  font-style: italic;
 }
 
 .account-info {
@@ -2838,7 +2848,7 @@ h2.page-title {
   border: 1px solid var(--border);
   border-radius: 1rem;
 }
-.details-panel-body #assignees > p {
+.details-panel-body #assignees > h6 {
   border-bottom: 1px solid #e0e0e0;
   padding-bottom: 1rem;
   margin-bottom: 1rem;

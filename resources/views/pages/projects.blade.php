@@ -34,7 +34,7 @@
         </div>
         <ul>
             <li class="tab-content">
-                <section id="projectsSection">
+                <div id="projectsSection">
                     @if (count($projects) > 0)
                         <table class="projects-table">
                             <thead>
@@ -68,7 +68,7 @@
                     @else
                         <h2>No projects available.</h2>
                    @endif
-                </section>
+                </div>
                 <div class="pagination">
                     {{ $projects->appends(request()->query())->links() }}
                 </div>

@@ -9,7 +9,7 @@ function searchHandler() {
         resultsContainer.innerHTML = '';
         if (searchInput.value.length === 0) return;
         if (data.users.length === 0) {
-            resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
+            resultsContainer.innerHTML = `<li class="no-search-results">No results found for "${searchInput.value}".</li>`;
         } else {
             data.users.forEach(user => {
                 resultsContainer.innerHTML += `<li class="search-result">

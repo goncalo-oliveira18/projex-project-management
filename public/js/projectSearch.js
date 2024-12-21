@@ -4,7 +4,7 @@ function updateResultsContainer(data){
     resultsContainer.innerHTML = '';
     if (searchInput.value.length === 0) return;
     if (data.projects.length === 0) {
-        resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
+        resultsContainer.innerHTML = `<li class="no-search-results">No results found for "${searchInput.value}".</li>`;
     } else {
         // Slice the array to limit to the first 10 results
         const limitedProjects = data.projects.slice(0, 10);
@@ -160,7 +160,7 @@ function changedTab() {
             projects.forEach(project => {
                 const row = document.createElement('tr');
                 row.setAttribute('data-href', `/project/${project.id}`);
-                row.setAttribute( 'role',"button");
+                row.classList.add('focusable');
 
                 row.innerHTML = `
                     <td><p class="project-name">${project.name}</p></td>

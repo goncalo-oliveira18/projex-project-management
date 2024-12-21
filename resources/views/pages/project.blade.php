@@ -50,30 +50,30 @@
     @else
     @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
         <div id="main-content" class="project-details">
-            @if(!$project->archived && $isMember)
-                <aside id="left-components">
+            <aside id="left-components">
+                @if($isMember)
                     @if ($left_top != null)
                         @include('partials.component', ['component' => $left_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
                     @endif
                     @if ($left_bottom != null)
                         @include('partials.component', ['component' => $left_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
                     @endif
-                </aside>
-            @endif
+                @endif
+            </aside>
             @include('partials.taskTables')
             <div class="task-modal">
                 @include('partials.taskPanel', compact("isMember", "project"))
             </div>
-            @if(!$project->archived && $isMember)
                 <aside id="right-components">
-                    @if ($right_top != null)
-                        @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                    @endif
-                    @if ($right_bottom != null)
-                        @include('partials.component', ['component' => $right_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @if($isMember)
+                        @if ($right_top != null)
+                            @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                        @endif
+                        @if ($right_bottom != null)
+                            @include('partials.component', ['component' => $right_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                        @endif
                     @endif
                 </aside>
-            @endif
         </div>
     @endif
 @endsection

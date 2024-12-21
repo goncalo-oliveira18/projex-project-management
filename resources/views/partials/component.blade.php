@@ -63,7 +63,7 @@
             <script src="{{asset('js/productivityComponent.js') }}" defer></script>
             <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
             <div class="productivity-component">
-                @if(empty($assignedTasks))
+                @if($assignedTasks->isEmpty())
                     <p class="no-tasks">No tasks found for this project.</p>
                 @else
                     <table id ="project-tasks-table" class="sidebar-tasks-table">

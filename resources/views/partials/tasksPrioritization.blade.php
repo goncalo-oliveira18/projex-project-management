@@ -1,6 +1,6 @@
 @php use Carbon\Carbon; @endphp
 <script src="{{asset('js/taskManagement.js') }}" defer></script>
-<section class="project-tasks-management">
+<div class="project-tasks-management">
     @if(empty($assignedTasksPaginated))
         <p>No tasks found for this project.</p>
     @else
@@ -115,4 +115,4 @@
             {{ $assignedTasksPaginated->links() }}
         </div>
     @endif
-</section>
+</div>

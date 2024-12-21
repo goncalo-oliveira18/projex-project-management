@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const projectContainer = document.getElementById('project-container');
     const projectId = projectContainer.getAttribute('data-project-id');
+    const noUsersMessage = document.querySelector('.no-invites');
     initializePusher(projectId);
 
 
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (xhr.status === 200) {
                 resetForm(form);
                 createToastNotification(true, response.message);
+                
             } else if (xhr.status === 422) {
                 if (response.errors) {
                     showValidationErrors(form, response.errors);
@@ -38,6 +40,8 @@ document.addEventListener('DOMContentLoaded', function () {
         };
 
         xhr.send(formData);
+
+       
     });
 
 

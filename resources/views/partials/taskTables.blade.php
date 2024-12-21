@@ -19,23 +19,23 @@
                     @forelse ($taskTable->tasks as $task)
                         <li class="task {{ $task->finish_date ? 'completed' : '' }}">
                             <a href="#" class="task-link" data-id="{{ $task->id }}">
-                                <section class="taskHead"   >
+                                <div class="taskHead"   >
                                     <p class="taskName">{{ $task->name }}</p>
                                     <p class="taskPriority {{ $task->finish_date ? 'Completed' : $task->priority }}">{{ $task->finish_date ? 'Completed' : $task->priority }}</p>
-                                </section>
+                                </div>
                                 @if(!$task->finish_date)
-                                    <section class="taskBody">
+                                    <div class="taskBody">
                                         <p>{{ $task->description }}</p>
-                                    </section>
+                                    </div>
                                 @endif
-                                <section class="taskFooter">
+                                <div class="taskFooter">
                                     <p class="date {{ $task->finish_date ? 'finished' : '' }}">
                                         {{ $task->finish_date ? $task->finish_date->format('Y-m-d') : ($task->deadline_date ? $task->deadline_date->format('Y-m-d') : 'No deadline') }}
                                     </p>
                                     @if(!$task->finish_date)
                                         <p class="accounts">{{ $task->accounts->count() }} <i class="fa fa-user"></i></p>
                                     @endif
-                                </section>
+                                </div>
                             </a>
                         </li>
                     @empty
@@ -83,7 +83,7 @@
                     </div>
                 </div>
                 <div class="modal-body">
-                    <form id="createTaskForm" action="" method="POST">
+                    <form id="createTaskForm" action="#" method="POST">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         @method('POST')
                         <div class="task-attribute">

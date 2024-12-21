@@ -16,7 +16,7 @@ function searchHandler() {
         resultsContainer.innerHTML = '';
         if (searchInput.value.length === 0) return;
         if (data.taskTables.length === 0|| data.taskTables.every(taskTable => taskTable.tasks.length === 0)) {
-            resultsContainer.innerHTML = `<p>No results found for "${searchInput.value}".</p>`;
+            resultsContainer.innerHTML = `<li class="no-search-results">No results found for "${searchInput.value}".</li>`;
         } else {
             data.taskTables.forEach(taskTable => {
                 taskTable.tasks.forEach(task => {

@@ -1,4 +1,4 @@
-<section class="searchBox {{ $additionalClasses ?? '' }}">
+<div class="searchBox {{ $additionalClasses ?? '' }}">
     <form id="search-form" action="{{ $formAction }}" method="GET">
         <div class="search-container" style="position: relative;">
             <input
@@ -41,9 +41,10 @@
     </form>
 
     {{-- Results Container --}}
+
     <ol id="results-container" data-url="{{ $resultsUrl }}">
         @if ($search && $results->isEmpty())
-            <p>No results found for "{{ $search }}".</p>
+            <li class="no-search-results">No results found for "{{ $search }}".</li>
         @elseif ($search)
             @foreach ($results as $result)
                 <li class="search-result">
@@ -66,4 +67,4 @@
             <p>Showing results for: <strong>{{ $search }}</strong></p>
         </div>
     @endif
-</section>
+</div>
