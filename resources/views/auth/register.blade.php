@@ -11,8 +11,7 @@
     @endif
     <input type="hidden" id="user_country" value="">
     <form method="POST" action="{{route('register.submit') }}">
-        {{ csrf_field() }}
-
+        @csrf
         <label for="username">Username</label>
         <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus>
         @if ($errors->has('username'))
@@ -22,7 +21,7 @@
         @endif
 
         <label for="name">Name</label>
-        <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
+        <input id="name" type="text" name="name" value="{{ old('name') }}" required>
         @if ($errors->has('name'))
           <span class="form-error">
               {{ $errors->first('name') }}

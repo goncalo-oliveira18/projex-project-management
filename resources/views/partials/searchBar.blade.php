@@ -1,4 +1,4 @@
-<section class="searchBox {{ $additionalClasses ?? '' }}">
+<div class="searchBox {{ $additionalClasses ?? '' }}">
     <form id="search-form" action="{{ $formAction }}" method="GET">
         <div class="search-container" style="position: relative;">
             <input
@@ -66,4 +66,4 @@
             <p>Showing results for: <strong>{{ $search }}</strong></p>
         </div>
     @endif
-</section>
+</div>
