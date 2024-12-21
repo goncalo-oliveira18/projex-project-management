@@ -80,7 +80,7 @@
 
 .open-modal-anim {
     opacity: 0;
-    transform: scale(80%);
+    transform: scale(0.8);
     animation: open-modal-anim 0.2s forwards;
 }
 
@@ -114,16 +114,14 @@
     margin-bottom: 0;
 }
 
-.modal-header, .panel-header {
-    .taskPriority {
-        width: fit-content;
-        font-weight: bold;
-        font-size: small;
-        margin: 0;
-    }
-    .startDate {
-        grid-area: date;
-    }
+.modal-header .taskPriority, .panel-header .taskPriority {
+    width: fit-content;
+    font-weight: bold;
+    font-size: small;
+    margin: 0;
+}
+.modal-header .startDate, .panel-header .startDate {
+    grid-area: date;
 }
 
 #taskAssignPanel {
@@ -139,10 +137,9 @@
 
 .date {
     margin: 0 0 0 1rem;
-
-    * {
-        font-size: small;
-    }
+}
+.date * {
+    font-size: small;
 }
 
 /* Modal Header */
@@ -200,9 +197,9 @@
     gap: 1rem;
     flex-wrap: wrap;
     margin-top: 1rem;
-    > p {
-        margin: 0;
-    }
+}
+.assignees-list > p {
+    margin: 0;
 }
 
 .assignees-list img, #taskAssignPanel img {
@@ -215,41 +212,38 @@
     margin-bottom: 0;
 }
 
-#taskAssignPanel{
-    .user-list {
-        list-style-type: none;
-        padding: 0;
-    }
+#taskAssignPanel .user-list {
+    list-style-type: none;
+    padding: 0;
+}
 
-    .user-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1rem;
-    }
+#taskAssignPanel .user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
 
-    .user-item:last-child {
-        margin-bottom: 0;
-    }
+#taskAssignPanel .user-item:last-child {
+    margin-bottom: 0;
+}
 
-    .user-item img {
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        margin-right: 10px;
-    }
+#taskAssignPanel .user-item img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
 
-    .user-item label {
-        flex-grow: 1;
-        font-size: small;
-        margin: 0 0 0 0.5rem;
-    }
+#taskAssignPanel .user-item label {
+    flex-grow: 1;
+    font-size: small;
+    margin: 0 0 0 0.5rem;
+}
 
-    .user-item input[type="checkbox"] {
-        transform: scale(1.2);
-        margin: 0.5rem 0.5rem 0.5rem 1rem;
-    }
-
+#taskAssignPanel .user-item input[type="checkbox"] {
+    transform: scale(1.2);
+    margin: 0.5rem 0.5rem 0.5rem 1rem;
 }
 
 #commentsContainer {
