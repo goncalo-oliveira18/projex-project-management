@@ -240,27 +240,27 @@ class ProjectController extends Controller
         $forumMessages = $project->forumMessages()->limit(10)->get();
         $projectMembers = $project->members()->limit(10)->get();
 
+        // Pivot Layout Values (only for members)
+        $left_top = $left_bottom = $right_top = $right_bottom = null;
+
         $member = $project->members->where('id', $user->id)->first();
-        
-        $left_top = null;
-        $left_bottom = null;
-        $right_top = null;
-        $right_bottom = null;
-        foreach ($member->pivot->toArray() as $key => $value) {
-            if (gettype($value) == 'string') {
-                switch ($value) {
-                    case 'LeftUp':
-                        $left_top = $key;
-                        break;
-                    case 'LeftDown':
-                        $left_bottom = $key;
-                        break;
-                    case 'RightUp':
-                        $right_top = $key;
-                        break;
-                    case 'RightDown':
-                        $right_bottom = $key;
-                        break;
+        if($isMember && $member){
+            foreach ($member->pivot->toArray() as $key => $value) {
+                if (gettype($value) == 'string') {
+                    switch ($value) {
+                        case 'LeftUp':
+                            $left_top = $key;
+                            break;
+                        case 'LeftDown':
+                            $left_bottom = $key;
+                            break;
+                        case 'RightUp':
+                            $right_top = $key;
+                            break;
+                        case 'RightDown':
+                            $right_bottom = $key;
+                            break;
+                    }
                 }
             }
         }
