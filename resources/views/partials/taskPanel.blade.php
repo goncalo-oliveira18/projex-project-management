@@ -36,7 +36,7 @@
                     <p>
                         <strong>Assignees:</strong>
                         @if(!$project->archived && ($isCoordinator || ($project->assign_tasks_permission && $isMember)))
-                            <span class="icon-button" id="toggleAssignIcon" role="button">
+                            <span class="icon-button focusable" id="toggleAssignIcon">
                                     <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
                             </span>
@@ -46,7 +46,7 @@
                     @if(!$project->archived && ($isCoordinator|| ($project->assign_tasks_permission && $isMember)))
                         <div class="search-bar-container" >
                             <input type="text" id="userSearch" placeholder="Search users..." class="search-bar" style="display: none;">
-                            <span id="clearSearch" class="clear-search" style="display: none;" role="button">&times;</span>
+                            <span id="clearSearch" class="clear-search focusable" style="display: none;">&times;</span>
                             <p id="noUsersMessage" style="display: none;">No users found</p>
                             <ul id="taskAssignPanel" class="usersList">
                             </ul>

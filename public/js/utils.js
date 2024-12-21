@@ -18,7 +18,7 @@ function showValidationErrors(form, errors) {
 }
 
 function setButtonRoles() {
-    document.querySelectorAll('*[role="button"]').forEach(function(button) {
+    document.querySelectorAll('.focusable').forEach(function(button) {
         button.setAttribute('tabIndex', '0');
         button.addEventListener('keyup', simulateClick);
     });

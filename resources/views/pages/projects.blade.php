@@ -27,10 +27,10 @@
 
     <div id="all-projects">
         <div id="tabs-container" data-url="{{route('projects.tab.search.ajax') }}">
-            <input type="radio" id="tabMy" name="tab" class="tab" {{ !$tab || $tab === 'tabMy' ? 'checked' : '' }}><label for="tabMy" role="button">My Projects</label>
-            <input type="radio" id="tabFav" name="tab" class="tab" {{ $tab === 'tabFav' ? 'checked' : '' }}><label for="tabFav" role="button">Favourite</label>
-            <input type="radio" id="tabPub" name="tab" class="tab" {{ $tab === 'tabPub' ? 'checked' : '' }}><label for="tabPub" role="button">Public Projects</label>
-            <input type="radio" id="tabArchived" name="tab" class="tab" {{ $tab === 'tabArchived' ? 'checked' : '' }}><label for="tabArchived" role="button">Archived Projects</label>
+            <input type="radio" id="tabMy" name="tab" class="tab" {{ !$tab || $tab === 'tabMy' ? 'checked' : '' }}><label for="tabMy" class="focusable">My Projects</label>
+            <input type="radio" id="tabFav" name="tab" class="tab" {{ $tab === 'tabFav' ? 'checked' : '' }}><label for="tabFav" class="focusable">Favourite</label>
+            <input type="radio" id="tabPub" name="tab" class="tab" {{ $tab === 'tabPub' ? 'checked' : '' }}><label for="tabPub" class="focusable">Public Projects</label>
+            <input type="radio" id="tabArchived" name="tab" class="tab" {{ $tab === 'tabArchived' ? 'checked' : '' }}><label for="tabArchived" class="focusable">Archived Projects</label>
         </div>
         <ul>
             <li class="tab-content">
@@ -48,7 +48,7 @@
                             </thead>
                             <tbody>
                             @foreach($projects as $project)
-                                <tr data-href="/project/{{ $project->id }}" role="button">
+                                <tr data-href="/project/{{ $project->id }}" class="focusable">
                                     <td><p class="project-name">{{ $project->name }}</p></td>
                                     <td class="hide-mobile"><p class="project-description">{{ $project->description ? $project->description : "-" }}</p></td>
                                     <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
@@ -57,7 +57,7 @@
                                                     class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
                                                     data-id="{{ $project->id }}"
                                             >
-                                                <b class="centered" role="button">★</b>
+                                                <b class="centered focusable">★</b>
                                             </div>
                                         </td>
                                     <?php endif; ?>
