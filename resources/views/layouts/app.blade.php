@@ -169,9 +169,9 @@
                 </article>
             </section>
         @endif
-        <section id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (Request::is('account/taskHub') ? 'align-start' : '')}}">
+        <main id="content" class="{{Request::is('project/*') ? 'project-page align-start' : ((Request::is('account/taskHub') or Request::is('projects')) ? 'align-start' : '')}}">
             @yield('content')
-        </section>
+        </main>
         <footer>
             @unless(Request:: is('project/*'))
             <div class="footer">
