@@ -2,6 +2,7 @@
     @switch($component)
         @case('forum_component')
             <!-- Forum Section -->
+            <script src="{{asset('js/forumComponent.js') }}" defer></script>
             <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">Forum</a>
             <div class="forum-component" id ="forumMessagesContainer">
                 @foreach ($forumMessages->reverse() as $message)
