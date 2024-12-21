@@ -82,50 +82,43 @@ body {
 
 .aboutUs .intro {
   display: flex;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
-  padding: 40px 40px;
-  gap: 100px;
-  width: 100%;
+  padding: 4rem;
   background-color: var(--accent-quaternary);
 }
 
 .aboutUs .intro-image img {
-  max-width: 450px;
+  max-width: 45rem;
   height: auto;
-  border-radius: 10px;
+  border-radius: 1rem;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .aboutUs .intro h1{
-  font-size: 5rem;
-  color: white;
+  font-size: xxx-large;
+  color: var(--accent-secondary);
 }
 
 .aboutUs .intro-text{
-  font-size: 22px;
+  font-size: large;
   padding-left: 3rem;
-  background-color: white;
+  width: 80%;
   border-left: 4px solid var(--accent-quaternary);
   border-bottom: 4px solid var(--accent-quaternary);
-  margin: 9rem auto;
-  max-width: 1000px;
+  margin: 5rem auto;
+  max-width: unset;
 }
 
 .aboutUs h2{
-  color: #1f3549;
-}
-.aboutUs section {
-  margin: 2rem;
+  color: var(--accent-secondary);
 }
 
-.aboutUs .mission, .aboutUs .features {
-  padding: 40px;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  font-size: 18px;
-  margin: 9rem;
+.aboutUs .project-container {
+  border-color: var(--accent-quaternary);
+  border-width: 4px;
+  margin-bottom: 5rem;
+  width: 80%;
 }
 
 .aboutUs ul {
@@ -534,6 +527,8 @@ form .success {
   .component-config {
     margin-bottom: 1rem; 
   }
+
+
 }
 
 button {
@@ -1081,6 +1076,7 @@ input[type="radio"]:checked.tab+label {
   flex-direction: row;
   overflow-x: auto;
   height: 100%;
+  width: 100%;
   max-height: 100dvh;
   padding: 2rem;
 }
@@ -1581,10 +1577,11 @@ input[type='text'].search:focus {
   color: darkgrey;
   margin: 0;
 }
-#project-members-table .remove-member-form > button{
-  background: none;
-  border: none;
-  cursor: pointer;
+#project-members-table .remove-member-form > button {
+  color: var(--error-secondary);
+  margin: 0;
+}
+#project-members-table .remove-member-form > button:hover {
   color: var(--error-primary);
 }
 
@@ -2031,6 +2028,12 @@ input[type='text'].search:focus {
   bottom: 14px;
 }
 
+.remove-member-form .notification-progress {
+  background: linear-gradient(to right, var(--error-background), var(--error-secondary));
+  animation: progress 3s 0s linear;
+  bottom: 4px;
+}
+
 .confirmation, .delete, .delete-user {
   border-radius: 0.5rem;
   position: relative;
@@ -2152,6 +2155,11 @@ input[type='text'].search:focus {
 }
 
 .no-messages-forum{
+  font-style: italic;
+}
+
+.no-invites{
+  margin: 0;
   font-style: italic;
 }
 
@@ -3130,7 +3138,7 @@ a.logout-btn:hover, a.logout-btn:focus {
   .intro-text .button-container {
     justify-content: center;
   }
-  #left-components, #right-components {
+  #left-components > *, #right-components > * {
     display: none;
   }
 }

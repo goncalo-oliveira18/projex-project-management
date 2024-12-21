@@ -45,8 +45,10 @@ document.addEventListener('DOMContentLoaded', function () {
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
             currentRequest += 1; // Increment current request count
-            const queryUrl = `${searchAjaxUrl}?${getQuery()}`; // Construct the full query URL
-            sendAjaxRequest('get', queryUrl, {}, searchHandler); // Make the AJAX request
+            if (getQuery()) {
+                const queryUrl = `${searchAjaxUrl}?${getQuery()}`; // Construct the full query URL
+                sendAjaxRequest('get', queryUrl, {}, searchHandler); // Make the AJAX request
+            }
         }, 500);
     };
 
