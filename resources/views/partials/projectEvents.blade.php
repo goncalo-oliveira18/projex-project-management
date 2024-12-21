@@ -1,6 +1,8 @@
 <div class="timeline">
     @if($projectEvents->isEmpty())
-        <p>No events found for this project.</p>
+        <div class="no-events">
+            <p>No events found for this project.</p>
+        </div>
     @else
         <ul class="list-group">
             @foreach($projectEvents as $event)
