@@ -4,7 +4,7 @@
 <div class="form-box">
     <h2 class="form-title">Request a password reset email</h2>
     <form method="POST" action="{{ url('/forgot-password') }}">
-        {{ csrf_field() }}
+        @csrf
 
         <label for="username-email">Username or E-mail</label>
         @if(old('username-email'))
