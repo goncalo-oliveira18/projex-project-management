@@ -6,16 +6,16 @@
     <form method="POST" action="{{ url('/forgot-password') }}">
         {{ csrf_field() }}
 
-        <label for="username/email">Username or E-mail</label>
-        @if(old('username/email'))
-            <input id="username/email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
+        <label for="username-email">Username or E-mail</label>
+        @if(old('username-email'))
+            <input id="username-email" type="text" name="username-email" value="{{ old('username-email') }}" required autofocus>
         @elseif(!empty($email))
-            <input id="username/email" type="text" name="username/email" value="{{ $email }}" required autofocus>
+            <input id="username-email" type="text" name="username-email" value="{{ $email }}" required autofocus>
         @else
-            <input id="username/email" type="text" name="username/email" value="{{ old('username/email') }}" required autofocus>
+            <input id="username-email" type="text" name="username-email" value="{{ old('username-email') }}" required autofocus>
         @endif
-        @if ($errors->has('username/email'))
-            <span class="form-error">{{ $errors->first('username/email') }}</span>
+        @if ($errors->has('username-email'))
+            <span class="form-error">{{ $errors->first('username-email') }}</span>
         @endif
 
         <button type="submit">Send email</button>

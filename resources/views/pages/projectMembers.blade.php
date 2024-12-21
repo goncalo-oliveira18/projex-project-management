@@ -14,8 +14,8 @@
              <div id="project-container" data-project-id="{{ $project->id }}">
                  <form method="POST" action="{{ route('invitation.invite', ['project'=> $project->id ]) }}" id="invite-user-form">
                      <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                     <label for="username/email">Invite User</label>
-                     <input type="text" id="username-email" name="username/email" placeholder="Enter Username or E-mail" required>
+                     <label for="username-email">Invite User</label>
+                     <input type="text" id="username-email" name="username-email" placeholder="Enter Username or E-mail" required>
                      <div id="suggestions" class="suggestions-box"></div>
                      <button type="submit">Send Invitation</button>
                  </form>
@@ -64,27 +64,27 @@
             @if($invitedAccounts->isEmpty())
                 <p class="no-invites">No users have been invited yet.</p>
             @else
-             <table id="invited-users-table">
-                 <thead>
-                 <tr>
-                     <th>Name</th>
-                     <th>Email</th>
-                 </tr>
-                 </thead>
-                 <tbody class="invited-accounts-rows">
-                 @foreach ($invitedAccounts as $invited)
+                 <table id="invited-users-table">
+                     <thead>
                      <tr>
-                         <td>{{ $invited->name }}</td>
-                         <td>{{ $invited->email }}</td>
+                         <th>Name</th>
+                         <th>Email</th>
                      </tr>
-                 @endforeach
-                 </tbody>
-             </table>
-             <div id="pag_invitedUsers" class="pagination">
-                 {{ $invitedAccounts->links() }}
-             </div>
+                     </thead>
+                     <tbody class="invited-accounts-rows">
+                     @foreach ($invitedAccounts as $invited)
+                         <tr>
+                             <td>{{ $invited->name }}</td>
+                             <td>{{ $invited->email }}</td>
+                         </tr>
+                     @endforeach
+                     </tbody>
+                 </table>
+                 <div id="pag_invitedUsers" class="pagination">
+                     {{ $invitedAccounts->links() }}
+                 </div>
+             @endif
          </div>
-         @endif
      @endif
 
  </section>
