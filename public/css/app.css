@@ -2155,6 +2155,10 @@ input[type='text'].search:focus {
   font-style: italic;
 }
 
+.no-invites{
+  margin: 0;
+}
+
 .account-info {
   display: flex;
   align-items: center;
