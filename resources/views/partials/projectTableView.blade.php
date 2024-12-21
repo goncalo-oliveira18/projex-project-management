@@ -1,6 +1,6 @@
 <div class="relative">
     <div class="project-container">
-        <section class="project-tasks-management">
+        <div class="project-tasks-management">
             @if(empty($taskTables))
                 <p>No tasks found for this project.</p>
             @else
@@ -103,6 +103,6 @@
                     {{ $tasksPaginated->links() }}
                 </div>
             @endif
-        </section>
+        </div>
     </div>
 </div>
