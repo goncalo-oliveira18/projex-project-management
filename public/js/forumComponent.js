@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function addMessageToForum(message) {
         const newMessageHtml = `
         <div class="forum-message">
-            <p><strong>${message.account_name}:</strong>${message.message_content}</p>
+            <p><strong>${message.account_name}:</strong> ${message.message_content}</p>
         </div>
     `;
 
