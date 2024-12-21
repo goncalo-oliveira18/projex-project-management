@@ -9,6 +9,9 @@
                         <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
                     </div>
                 @endforeach
+                @if($forumMessages->count() == 10)
+                    <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">See all</a>
+                @endif
             </div>
             @if($isMember)
                 <div class="forum-form-component">
@@ -33,6 +36,9 @@
                         <p onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'">{{ $member->name }}</p>
                     </div>
                 @endforeach
+                @if($projectMembers->count() == 10)
+                        <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">See all</a>
+                @endif
             </div>
             @break
         @case('analytics_component')
@@ -40,6 +46,9 @@
             <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">History</a>
             <div class="timeline-component">
                 @include('partials.projectEvents')
+                @if($projectEvents->count() == 10)
+                    <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">See all</a>
+                @endif
             </div>
             @break
         @case('productivity_component')
@@ -122,6 +131,9 @@
                         @endforeach
                         </tbody>
                     </table>
+                @endif
+                @if($assignedTasks->count() == 10)
+                        <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">See all</a>
                 @endif
             </div>
          @break
