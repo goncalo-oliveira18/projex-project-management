@@ -81,6 +81,7 @@
                  @if($invitedAccounts->isEmpty())
                     <tr class="no-invites">
                         <td><p class="no-invites">No users have been invited yet.</p></td>
+                        <td></td>
                     </tr>
                 @endif
                  </tbody>
