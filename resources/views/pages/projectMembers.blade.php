@@ -58,29 +58,30 @@
              {{ $projectMembers->links() }}
          </div>
      </div>
-
-     <h2 class="page-title">Invited Users</h2>
-     <div class="project-container">
-         <table id="invited-users-table">
-             <thead>
-             <tr>
-                 <th>Name</th>
-                 <th>Email</th>
-             </tr>
-             </thead>
-             <tbody class="invited-accounts-rows">
-             @foreach ($invitedAccounts as $invited)
+     @if(!$project->archived )
+         <h2 class="page-title">Invited Users</h2>
+         <div class="project-container">
+             <table id="invited-users-table">
+                 <thead>
                  <tr>
-                     <td>{{ $invited->name }}</td>
-                     <td>{{ $invited->email }}</td>
+                     <th>Name</th>
+                     <th>Email</th>
                  </tr>
-             @endforeach
-             </tbody>
-         </table>
-         <div id="pag_invitedUsers" class="pagination">
-             {{ $invitedAccounts->links() }}
+                 </thead>
+                 <tbody class="invited-accounts-rows">
+                 @foreach ($invitedAccounts as $invited)
+                     <tr>
+                         <td>{{ $invited->name }}</td>
+                         <td>{{ $invited->email }}</td>
+                     </tr>
+                 @endforeach
+                 </tbody>
+             </table>
+             <div id="pag_invitedUsers" class="pagination">
+                 {{ $invitedAccounts->links() }}
+             </div>
          </div>
-     </div>
+     @endif
 
  </section>
  @include('partials.sidebar', ['project' => $project, 'page' => 'members'])

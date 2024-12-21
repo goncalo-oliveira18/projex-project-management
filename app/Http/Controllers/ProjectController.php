@@ -631,11 +631,13 @@ class ProjectController extends Controller
         if (Auth::user()->id !== $project->project_coordinator_id) {
             abort(403, 'Unauthorized action.');
         }
-
         $project->archived = !$project->archived;
         $project->save();
 
+
         if ($project->archived) {
+            Invitation::where('project', $project->id)
+                ->delete();
             session()->flash('message', [
                 'type' => 'success',
                 'text' => 'Project archived successfully.',
