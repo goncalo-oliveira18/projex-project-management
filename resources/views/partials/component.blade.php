@@ -15,7 +15,7 @@
                             <p><strong>{{ $message->getAccount->name }}:</strong> {{ $message->content }}</p>
                         </div>
                     @endforeach
-                    @if($forumMessages->count() == 10)
+                    @if($forumMessages->count() == 30)
                         <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">See all</a>
                     @endif
                 @endif
@@ -43,7 +43,7 @@
                         <p onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'">{{ $member->name }}</p>
                     </div>
                 @endforeach
-                @if($projectMembers->count() == 10)
+                @if($projectMembers->count() == 30)
                         <a href="{{ route('projectMembers.show', ['project' => $project->id]) }}" class="view-all-link">See all</a>
                 @endif
             </div>
@@ -53,7 +53,7 @@
             <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">History</a>
             <div class="timeline-component">
                 @include('partials.projectEvents')
-                @if($projectEvents->count() == 10)
+                @if($projectEvents->count() == 15)
                     <a href="{{ route('project.timeline', ['project' => $project->id]) }}" class="view-all-link">See all</a>
                 @endif
             </div>
@@ -63,9 +63,6 @@
             <script src="{{asset('js/productivityComponent.js') }}" defer></script>
             <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">Productivity</a>
             <div class="productivity-component">
-                @if($assignedTasks->isEmpty())
-                    <p class="no-tasks">No tasks found for this project.</p>
-                @else
                     <table id ="project-tasks-table" class="sidebar-tasks-table">
                         <thead>
                         <tr>
@@ -111,6 +108,13 @@
                         </tr>
                         </thead>
                         <tbody>
+                        @if($assignedTasks->isEmpty())
+                            <tr>
+                                <td colspan = "3">
+                                    <p class="no-invites">No tasks found for this project.</p>
+                                </td>
+                            </tr>
+                        @endif
                         @foreach($assignedTasks as $task)
                             <tr class="sidebar-task-item">
                                 <td>
@@ -138,8 +142,7 @@
                         @endforeach
                         </tbody>
                     </table>
-                @endif
-                @if($assignedTasks->count() == 10)
+                @if($assignedTasks->count() == 15)
                         <a href="{{ route('project.table.show', ['project' => $project->id]) }}" class="view-all-link">See all</a>
                 @endif
             </div>

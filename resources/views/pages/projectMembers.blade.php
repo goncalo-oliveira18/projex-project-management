@@ -14,8 +14,8 @@
              <div id="project-container" data-project-id="{{ $project->id }}">
                  <form method="POST" action="{{ route('invitation.invite', ['project'=> $project->id ]) }}" id="invite-user-form">
                      <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                     <label for="username/email">Invite User</label>
-                     <input type="text" id="username-email" name="username/email" placeholder="Enter Username or E-mail" required>
+                     <label for="username-email">Invite User</label>
+                     <input type="text" id="username-email" name="username-email" placeholder="Enter Username or E-mail" required>
                      <div id="suggestions" class="suggestions-box"></div>
                      <button type="submit">Send Invitation</button>
                  </form>
@@ -61,9 +61,9 @@
      @if(!$project->archived )
          <h2 class="page-title">Invited Users</h2>
          <div class="project-container">
-            
+
              <table id="invited-users-table">
-                
+
                  <thead>
                  <tr>
                      <th>Name</th>
@@ -81,6 +81,7 @@
                  @if($invitedAccounts->isEmpty())
                     <tr class="no-invites">
                         <td><p class="no-invites">No users have been invited yet.</p></td>
+                        <td></td>
                     </tr>
                 @endif
                  </tbody>

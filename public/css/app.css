@@ -527,6 +527,8 @@ form .success {
   .component-config {
     margin-bottom: 1rem; 
   }
+
+
 }
 
 button {
@@ -570,6 +572,7 @@ header {
 
 #content.project-page {
   background-color: var(--project-background);
+  min-height: calc(100dvh - 7rem);
 }
 
 #content.align-start {
@@ -920,6 +923,7 @@ input[type="radio"]:checked.tab+label {
 
 .component .timeline {
   margin: 0 0 0 1rem;
+  height: 100%;
 }
 
 .component .list-group {
@@ -1012,6 +1016,7 @@ input[type="radio"]:checked.tab+label {
   cursor: pointer;
 }
 
+
 #create-first-task-table {
   top: 50%;
   left: 50%;
@@ -1074,6 +1079,7 @@ input[type="radio"]:checked.tab+label {
   flex-direction: row;
   overflow-x: auto;
   height: 100%;
+  width: 100%;
   max-height: 100dvh;
   padding: 2rem;
 }
@@ -1574,10 +1580,11 @@ input[type='text'].search:focus {
   color: darkgrey;
   margin: 0;
 }
-#project-members-table .remove-member-form > button{
-  background: none;
-  border: none;
-  cursor: pointer;
+#project-members-table .remove-member-form > button {
+  color: var(--error-secondary);
+  margin: 0;
+}
+#project-members-table .remove-member-form > button:hover {
   color: var(--error-primary);
 }
 
@@ -2024,6 +2031,12 @@ input[type='text'].search:focus {
   bottom: 14px;
 }
 
+.remove-member-form .notification-progress {
+  background: linear-gradient(to right, var(--error-background), var(--error-secondary));
+  animation: progress 3s 0s linear;
+  bottom: 4px;
+}
+
 .confirmation, .delete, .delete-user {
   border-radius: 0.5rem;
   position: relative;
@@ -2134,22 +2147,24 @@ input[type='text'].search:focus {
   margin: 0;
 }
 
-.no-messages {
-  position: absolute;
-  top: 0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
+.no-messages, .component .no-events, .no-invites {
   font-style: italic;
   text-align: center;
-  width: 100%;
+  align-content: center;
+  height: 100%;
+  font-size: small;
+}
+
+.component .no-events {
+  margin-right: 1rem;
+}
+
+.no-messages p, .component .no-events p, .no-invites {
+  margin: 0;
 }
 
 .no-messages-forum{
   font-style: italic;
-}
-
-.no-invites{
-  margin: 0;
 }
 
 .account-info {
@@ -2201,7 +2216,7 @@ input[type='text'].search:focus {
   content: attr(data-text);
   position:absolute;
 
-  width: 100px;
+  width: 110px;
   padding: 5px;
   border-radius: 0.5rem;
   background: var(--tooltip);
@@ -2234,6 +2249,8 @@ input[type='text'].search:focus {
   visibility: visible;
   opacity: 1;
   transition: all 0.3s 1.5s ease;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
 }
 
 .tooltip.left:before {
@@ -2305,12 +2322,6 @@ input[type='text'].search:focus {
 /* Timeline */
 .timeline {
   margin: 2rem 4rem 0;
-}
-
-.timeline p {
-  text-align: center;
-  color: #666;
-  font-style: italic;
 }
 
 /* List styles */
@@ -2988,6 +2999,9 @@ a.logout-btn:hover, a.logout-btn:focus {
 
 /* TABLET VIEW */
 @media (max-width: 60em) {
+  #projectsSection {
+    margin-bottom: 3rem;
+  }
   #right-side-bar{
     display: none;
   }

@@ -1,11 +1,11 @@
-<section class="forum-messages" id="forumMessages">
+<div class="forum-messages" id="forumMessages">
     @if($forumMessages->isEmpty())
         <div class="no-messages-forum">
             <p>No messages yet, be the first to chat!</p>
         </div>
     @else
         @foreach($messages as $message)
-            <section class="message-item">
+            <div class="message-item">
                 @if($message->getAccount->accountImage && file_exists(public_path($message->getAccount->accountImage->image)))
                     <img src="{{ $message->getAccount->accountImage->image}}" alt="Profile Picture">
                 @else
@@ -50,7 +50,7 @@
                         <button type="button" class="btn-cancel cancelEditMessage">Cancel</button>
                     </form>
                 @endif
-            </section>
+            </div>
         @endforeach
     @endif
-</section>
+</div>

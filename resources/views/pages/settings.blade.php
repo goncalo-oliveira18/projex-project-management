@@ -46,14 +46,14 @@
                     <label for="new-coordinator">Select new coordinator:</label>
                     <div style="display: flex; align-items: center;">
                         <select id="new-coordinator" name="new_coordinator" required>
+                            <option value="" disabled>Select a coordinator</option> <!-- Placeholder option -->
                             @foreach($project->members as $member)
-                                @if($member->id !== Auth::user()->id)
-                                    <option value="{{ $member->id }}" {{ $member->id == $project->coordinator->id ? 'selected' : '' }}>
-                                        {{ $member->name }}
-                                    </option>
-                                @endif
+                                <option value="{{ $member->id }}" {{ (int)$member->id === (int)$project->project_coordinator_id ? 'selected' : '' }}>
+                                    {{ $member->name }}
+                                </option>
                             @endforeach
                         </select>
+
                         <form id="change-coordinator-form" method="POST" class="confirmation">
                             @csrf
                             @method('PUT')
@@ -81,11 +81,13 @@
             <form action="{{ route('project.updatePrivacy', ['project' => $project->id]) }}" method="POST">
                 @csrf
                 @method('PATCH')
-                <label for="visibility">Change project´s privacy:</label>
-                <select id="visibility" name="visibility" required>
+                <label for="visibility">Change project's privacy:</label>
+                <select id="visibility" name="visibility">
                     <option value="public" {{ $project->ispublic ? 'selected' : '' }}>Public</option>
                     <option value="private" {{ !$project->ispublic ? 'selected' : '' }}>Private</option>
                 </select>
+
+
                 <button type="submit" id="save-privacy">Save</button>
                 <button type="button" id="cancel-edit-privacy" class="btn-cancel">Cancel</button>
             </form>

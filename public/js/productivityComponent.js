@@ -105,12 +105,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Extract tasks, sort them, and render
-        const tasks = extractTasks();
-        const sortedTasks = sortTasks(tasks, sortCriteria);
-        renderTasks(sortedTasks);
+        if (tableBody.querySelectorAll('tr').length > 1) {
+            const tasks = extractTasks();
+            const sortedTasks = sortTasks(tasks, sortCriteria);
+            renderTasks(sortedTasks);
 
-        // Update the UI indicators
-        updateDropdownIndicators();
+            // Update the UI indicators
+            updateDropdownIndicators();
+        }
     };
 
     const removeSortCriterion = (key) => {
@@ -121,12 +123,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Extract tasks, sort them, and render
-        const tasks = extractTasks();
-        const sortedTasks = sortTasks(tasks, sortCriteria);
-        renderTasks(sortedTasks);
+        if (tableBody.querySelectorAll('tr').length > 1) {
+            const tasks = extractTasks();
+            const sortedTasks = sortTasks(tasks, sortCriteria);
+            renderTasks(sortedTasks);
 
-        // Update the UI indicators
-        updateDropdownIndicators();
+            // Update the UI indicators
+            updateDropdownIndicators();
+        }
     };
 
     const updateDropdownIndicators = () => {
@@ -171,18 +175,25 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const updateSortButtonsVisibility = () => {
-        const tasks = extractTasks();
 
-        if (checkIfAllTasksHaveSamePriority(tasks)) {
-            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
-        } else {
-            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+        if (tableBody.querySelectorAll('tr').length > 1) {
+            const tasks = extractTasks();
+
+            if (checkIfAllTasksHaveSamePriority(tasks)) {
+                priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
+            } else {
+                priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+            }
+
+            if (checkIfAllTasksHaveSameDeadline(tasks)) {
+                deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
+            } else {
+                deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
+            }
         }
-
-        if (checkIfAllTasksHaveSameDeadline(tasks)) {
+        else {
+            priorityHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
             deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'none';
-        } else {
-            deadlineHeader.querySelector('.tasks-dropdown-button').style.display = 'inline-block';
         }
     };
 
