@@ -265,11 +265,11 @@ class ProjectController extends Controller
             }
         }
 
-        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->limit(30)->get();
+        $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->limit(15)->get();
         $assignedTasks = $user->tasks()->get()->filter(function ($task) use ($project) {
             return is_null($task->finish_date) && $task->getProject()->id === $project->id;
         });
-        $assignedTasks = $assignedTasks->take(30)->values();
+        $assignedTasks = $assignedTasks->take(15)->values();
         // Determine which partial to use based on the route
         $tableView = request()->routeIs('project.table.task.show') || request()->routeIs('project.table.show');
         if ($tableView) {
