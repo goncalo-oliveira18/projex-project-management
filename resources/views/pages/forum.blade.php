@@ -4,7 +4,7 @@
     <script src="{{ asset('js/forum.js') }}" defer></script>
 
     <section class="forum-page">
-        <h1 class="page-title">Forum Messages</h1>
+        <h2 class="page-title">Forum Messages</h2>
         <div class="project-container">
             <div class="forum-details">
                 @include('partials.forumMessages', ['messages' => $forumMessages])

@@ -13,10 +13,10 @@
     <script src="{{ asset('js/admin.js') }}" defer></script>
 
     <div class="header-bar">
-        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Projects</h2></a>
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Projects</h3></a>
     </div>
 
-    <h1 class="page-title">Administer</h1>
+    <h2 class="page-title">Administer</h2>
     <!-- Tabs for Users and Projects -->
     <div id="admin-tabs-container">
         <div class="admin-tabs">

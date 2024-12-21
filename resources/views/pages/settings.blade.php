@@ -7,7 +7,7 @@
 @endif
 <script src="{{ asset('js/projectSettings.js') }}" defer></script>
 <section id="settings">
-    <h1 class="page-title">Settings</h1>
+    <h2 class="page-title">Settings</h2>
     <div class="project-container">
         <h2 class="container-title">{{ $project->name }}</h2>
         <div id="project-description-container">

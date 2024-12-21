@@ -10,7 +10,7 @@
     <section id="project-members">
 
         @if($isCoordinator || $project->add_member_permission)
-            <h1 class="page-title">Invite User</h1>
+            <h2 class="page-title">Invite User</h2>
             <div class="invite-user">
                 <div id="project-container" data-project-id="{{ $project->id }}">
                     <form method="POST" action="{{ route('invitation.invite', ['project'=> $project->id ]) }}" id="invite-user-form">
@@ -24,7 +24,7 @@
             </div>
         @endif
 
-        <h1 class="page-title">Project Members</h1>
+        <h2 class="page-title">Project Members</h2>
         <div class="project-container">
             <table id="project-members-table">
                 <thead>
@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        <h1 class="page-title">Invited Users</h1>
+        <h2 class="page-title">Invited Users</h2>
         <div class="project-container">
             <table id="invited-users-table">
                 <thead>

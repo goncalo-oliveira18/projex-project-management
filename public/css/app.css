@@ -1533,7 +1533,7 @@ input[type='text'].search:focus {
   min-height: 3.8rem;
 }
 
-.header-bar h2 {
+.header-bar h3 {
   font-size: 2rem;
   margin: 0;
   padding-left: 10px;
@@ -2764,7 +2764,7 @@ button[type="submit"].delete-account-button:hover {
   vertical-align: middle;
 }
 
-h1.page-title {
+h2.page-title {
   font-size: xx-large;
   text-align: left;
   color: var(--text-secondary);
@@ -3316,7 +3316,7 @@ button[type="submit"].iconB:hover > i {
   .project-page #account-info .header-bar {
     margin-left: 6rem;
   }
-  h1.page-title {
+  h2.page-title {
     width: fit-content;
   }
 }

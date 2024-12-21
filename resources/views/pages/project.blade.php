@@ -15,7 +15,7 @@
     <div id="search-header-bar" class="search-header-bar header-bar">
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i>
-                <h1>Projects</h1></a>
+                <h3>Projects</h3></a>
         </div>
         @include('partials.searchBar', [
         'formAction' => $tableView

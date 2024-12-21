@@ -6,9 +6,9 @@
 <section id="account-info">
     <div class="header-bar">
         @if(Request::is('project/*/projectMembers/*'))
-            <a href="{{ route('projectMembers.show', $project->id) }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Project</h2></a>
+            <a href="{{ route('projectMembers.show', $project->id) }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Project</h3></a>
         @else
-            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Projects</h2></a>
+            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Projects</h3></a>
         @endif
     </div>
     @if($account->blocked)

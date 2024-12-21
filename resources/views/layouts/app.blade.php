@@ -22,7 +22,7 @@
         @if (Request::is('account') || Request::is('account/edit') || Request::is('account/manage/*') || Request::is('project/*/projectMembers/*'))
             <link href="{{ url('css/account.css') }}" rel="stylesheet">
         @endif
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         @if (Request::is('admin*'))
             <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
         @endif
