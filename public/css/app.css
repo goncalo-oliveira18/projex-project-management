@@ -1533,7 +1533,7 @@ input[type='text'].search:focus {
   min-height: 3.8rem;
 }
 
-.header-bar h1 {
+.header-bar h2 {
   font-size: 2rem;
   margin: 0;
   padding-left: 10px;

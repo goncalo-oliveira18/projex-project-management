@@ -8,11 +8,11 @@
 
 @if ($isAdminViewingFromAdmin)
     <div class="header-bar">
-        <a href="{{ route('admin.accounts') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Admin Page</h1></a>
+        <a href="{{ route('admin.accounts') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Admin Page</h2></a>
     </div>
 @else
     <div class="header-bar">
-        <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Profile Page</h1></a>
+        <a href="{{ route('account.show') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Profile Page</h2></a>
     </div>
 @endif
 

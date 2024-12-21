@@ -13,7 +13,7 @@
     <script src="{{ asset('js/admin.js') }}" defer></script>
 
     <div class="header-bar">
-        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h2>Projects</h2></a>
     </div>
 
     <h1 class="page-title">Administer</h1>
