@@ -1,21 +1,21 @@
 @extends('layouts.app')
 @section('title', 'Project Details')
 @section('content')
-    <script type="text/javascript" src={{ url('js/search.js') }} defer></script>
+    <script src={{ url('js/search.js') }} defer></script>
     <script src="{{ asset('js/modal.js') }}" defer></script>
     <script src="{{ asset('js/taskSearch.js') }}" defer></script>
     <script src="{{ asset('js/task.js') }}" defer></script>
     <script src="{{ asset('js/project.js') }}" defer></script>
     <script src="{{ asset('js/deleteTasktable.js') }}" defer></script>
 
-    @if ($isCoordinator)
-        <script type="text/javascript" src="{{ url('js/createTaskTable.js') }}" defer></script>
+    @if (!$project->archived && $isCoordinator)
+        <script src="{{ url('js/createTaskTable.js') }}" defer></script>
     @endif
 
     <div id="search-header-bar" class="search-header-bar header-bar">
         <div class="left-section">
             <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i>
-                <h1>Projects</h1></a>
+                <h3>Projects</h3></a>
         </div>
         @include('partials.searchBar', [
         'formAction' => $tableView
@@ -48,28 +48,32 @@
             @include('partials.taskPanel', compact("isMember", "project"))
         </div>
     @else
-        @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
+    @include('partials.sidebar', ['project' => $project, 'page' => 'project'])
         <div id="main-content" class="project-details">
-            <aside id="left-components">
-                @if ($left_top != null)
-                    @include('partials.component', ['component' => $left_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-                @if ($left_bottom != null)
-                    @include('partials.component', ['component' => $left_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-            </aside>
+            @if(!$project->archived && $isMember)
+                <aside id="left-components">
+                    @if ($left_top != null)
+                        @include('partials.component', ['component' => $left_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                    @if ($left_bottom != null)
+                        @include('partials.component', ['component' => $left_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                </aside>
+            @endif
             @include('partials.taskTables')
             <div class="task-modal">
                 @include('partials.taskPanel', compact("isMember", "project"))
             </div>
-            <aside id="right-components">
-                @if ($right_top != null)
-                    @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-                @if ($right_bottom != null)
-                    @include('partials.component', ['component' => $right_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
-                @endif
-            </aside>
+            @if(!$project->archived && $isMember)
+                <aside id="right-components">
+                    @if ($right_top != null)
+                        @include('partials.component', ['component' => $right_top, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                    @if ($right_bottom != null)
+                        @include('partials.component', ['component' => $right_bottom, $project, $projectMembers, $forumMessages, $projectEvents, $assignedTasks])
+                    @endif
+                </aside>
+            @endif
         </div>
     @endif
 @endsection

@@ -5,18 +5,18 @@
 @section('content')
     <!-- Load Scripts Conditionally -->
     @if(request()->routeIs('admin.accounts'))
-        <script type="text/javascript" src="{{ url('js/userSearch.js') }}" defer></script>
+        <script src="{{ url('js/userSearch.js') }}" defer></script>
     @elseif(request()->routeIs('admin.projects'))
-        <script type="text/javascript" src="{{ url('js/projectSearch.js') }}" defer></script>
+        <script src="{{ url('js/projectSearch.js') }}" defer></script>
     @endif
-    <script type="text/javascript" src="{{ url('js/search.js') }}" defer></script>
+    <script src="{{ url('js/search.js') }}" defer></script>
     <script src="{{ asset('js/admin.js') }}" defer></script>
 
     <div class="header-bar">
-        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
+        <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Projects</h3></a>
     </div>
 
-    <h1 class="page-title">Administer</h1>
+    <h2 class="page-title">Administer</h2>
     <!-- Tabs for Users and Projects -->
     <div id="admin-tabs-container">
         <div class="admin-tabs">

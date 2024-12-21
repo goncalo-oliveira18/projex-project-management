@@ -6,9 +6,9 @@
 <section id="account-info">
     <div class="header-bar">
         @if(Request::is('project/*/projectMembers/*'))
-            <a href="{{ route('projectMembers.show', $project->id) }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Project</h1></a>
+            <a href="{{ route('projectMembers.show', $project->id) }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Project</h3></a>
         @else
-            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h1>Projects</h1></a>
+            <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i><h3>Projects</h3></a>
         @endif
     </div>
     @if($account->blocked)
@@ -35,7 +35,7 @@
         <!-- Right Section: User Details -->
         <div class="right-section">
             <div class="profile-header-bar">
-                <h1>{{ $account->name }}</h1>
+                <h2>{{ $account->name }}</h2>
                 <p>{{ '@' . $account->username }}</p>
                 <a href="{{ url('/logout') }}" class="logout-btn icon-button"><i class="fas fa-arrow-right-from-bracket"></i> Logout</a>
             </div>

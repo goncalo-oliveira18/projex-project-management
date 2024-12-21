@@ -2,7 +2,7 @@
 
 @section('content')
     <section id="timeline-page">
-        <h1 class="page-title">Project Timeline</h1>
+        <h2 class="page-title">Project Timeline</h2>
         <div class="project-container">
             <div class="chart-container">
                 {!! $chart->render() !!}

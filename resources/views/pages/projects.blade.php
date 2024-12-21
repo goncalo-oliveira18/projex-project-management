@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Projects')
 @section('content')
-<script type="text/javascript" src={{ url('js/projectSearch.js') }} defer></script>
-<script type="text/javascript" src={{ url('js/createProject.js') }} defer></script>
-<script type="text/javascript" src={{ url('js/favouriteProject.js') }} defer></script>
-<script type="text/javascript" src="{{ asset('js/modal.js') }}" defer></script>
-<script type="text/javascript" src={{ url('js/search.js') }} defer></script>
+<script src={{ url('js/projectSearch.js') }} defer></script>
+<script src={{ url('js/createProject.js') }} defer></script>
+<script src={{ url('js/favouriteProject.js') }} defer></script>
+<script src="{{ asset('js/modal.js') }}" defer></script>
+<script src={{ url('js/search.js') }} defer></script>
 <div class="search-header-bar header-bar search-project search-button-container">
     @include('partials.searchBar', [
     'formAction' => route('projects'),

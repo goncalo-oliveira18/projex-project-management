@@ -1,3 +1,4 @@
+@php use Carbon\Carbon; @endphp
 <script src="{{asset('js/taskManagement.js') }}" defer></script>
 <section class="project-tasks-management">
     @if(empty($assignedTasksPaginated))
@@ -18,11 +19,11 @@
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
                             <ul class="dropdown-content">
-                                <li data-sort-order="asc" role="button">
+                                <li data-sort-order="asc">
                                     Sort Ascending
                                     <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
-                                <li data-sort-order="desc" role="button">
+                                <li data-sort-order="desc">
                                     Sort Descending
                                     <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
@@ -37,11 +38,11 @@
                         <button class="tasks-dropdown-button">⋮</button>
                         <div class="tasks-dropdown-menu" style="display: none;">
                             <ul class="dropdown-content">
-                                <li data-sort-order="asc" role="button">
+                                <li data-sort-order="asc">
                                     Sort Ascending
                                     <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
-                                <li data-sort-order="desc" role="button">
+                                <li data-sort-order="desc">
                                     Sort Descending
                                     <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
                                 </li>
@@ -57,7 +58,8 @@
                     <td>{{ $assignedTasksPaginated->perPage() * ($assignedTasksPaginated->currentPage() - 1) + $index + 1 }}</td>
                     <td>
                         @if($task->getProject())
-                            <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}" class="table-project-link">
+                            <a href="{{ route('project.show', ['project' => $task->getProject()->id]) }}"
+                               class="table-project-link">
                                 {{ $task->getProject()->name }}
                             </a>
                         @else
@@ -66,7 +68,8 @@
                     </td>
                     <td>
                         @if($task->id)
-                            <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}" class="table-task-link ">
+                            <a href="{{ route('project.task.show', ['project' => $task->getProject()->id, 'task' => $task->id]) }}"
+                               class="table-task-link ">
                                 {{ $task->name }}
                             </a>
                         @else
@@ -74,10 +77,10 @@
                         @endif
                     </td>
                     <td class="hide-tablet">{{ $task->description }}</td>
-                    <td class="hide-tablet">{{ \Carbon\Carbon::parse($task->start_date)->format('d M Y') }}</td>
+                    <td class="hide-tablet">{{ Carbon::parse($task->start_date)->format('d M Y') }}</td>
                     <td>
                         @if($task->deadline_date)
-                            {{ \Carbon\Carbon::parse($task->deadline_date)->format('d M Y') }}
+                            {{ Carbon::parse($task->deadline_date)->format('d M Y') }}
                         @else
                             N/A
                         @endif

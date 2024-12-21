@@ -73,24 +73,23 @@ class ProjectController extends Controller
             $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
         } else {
             if ($tab === "tabPub" || $tab === "tabArchived") {
-                $projects = DB::table('project')
+                $projects = Project::with(['members' => function ($query) {
+                    $query->where('account', Auth::id());
+                }])
+                    ->select('project.*', DB::raw('COALESCE(project_member.is_favourite, false) as is_favourite'))
                     ->leftJoin('project_member', function ($join) {
                         $join->on('project.id', '=', 'project_member.project')
-                            ->where('project_member.account', '=', Auth::id());
-                    })
-                    ->select(
-                        'project.*',
-                        DB::raw('CASE WHEN project_member.is_favourite IS NOT NULL THEN project_member.is_favourite ELSE false END as is_favourite')
-                    );
+                            ->where('project_member.account', Auth::id());
+                    });
 
                 if ($tab === "tabArchived") {
-                    $projects = $projects->select('project_member.*');
+                    $projects = $projects->where('archived', true);
+                } else {
+                    $projects = $projects->where('ispublic', true);
                 }
-
-                $projects = $projects->where($tab === "tabPub" ? 'ispublic' : 'archived', true)
-                    ->orderBy('id')
+                $projects = $projects->orderBy('id')
                     ->paginate(10, ['*'], "{$tab}_projects");
-            } else {
+            }else {
                 $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
             }
         }
@@ -241,27 +240,27 @@ class ProjectController extends Controller
         $forumMessages = $project->forumMessages()->get()->slice(-10);
         $projectMembers = $project->members()->limit(10)->get();
 
+        // Pivot Layout Values (only for members)
+        $left_top = $left_bottom = $right_top = $right_bottom = null;
+
         $member = $project->members->where('id', $user->id)->first();
-        
-        $left_top = null;
-        $left_bottom = null;
-        $right_top = null;
-        $right_bottom = null;
-        foreach ($member->pivot->toArray() as $key => $value) {
-            if (gettype($value) == 'string') {
-                switch ($value) {
-                    case 'LeftUp':
-                        $left_top = $key;
-                        break;
-                    case 'LeftDown':
-                        $left_bottom = $key;
-                        break;
-                    case 'RightUp':
-                        $right_top = $key;
-                        break;
-                    case 'RightDown':
-                        $right_bottom = $key;
-                        break;
+        if($isMember && $member){
+            foreach ($member->pivot->toArray() as $key => $value) {
+                if (gettype($value) == 'string') {
+                    switch ($value) {
+                        case 'LeftUp':
+                            $left_top = $key;
+                            break;
+                        case 'LeftDown':
+                            $left_bottom = $key;
+                            break;
+                        case 'RightUp':
+                            $right_top = $key;
+                            break;
+                        case 'RightDown':
+                            $right_bottom = $key;
+                            break;
+                    }
                 }
             }
         }
@@ -632,11 +631,13 @@ class ProjectController extends Controller
         if (Auth::user()->id !== $project->project_coordinator_id) {
             abort(403, 'Unauthorized action.');
         }
-
         $project->archived = !$project->archived;
         $project->save();
 
+
         if ($project->archived) {
+            Invitation::where('project', $project->id)
+                ->delete();
             session()->flash('message', [
                 'type' => 'success',
                 'text' => 'Project archived successfully.',
@@ -769,14 +770,35 @@ class ProjectController extends Controller
     public function settings(Project $project)
     {
         $account = Auth::user();
-        $this->authorize('view', $project);
-        $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-        $user = Auth::user();
-        $userSettings = $project->members()
-        ->where('account', $user->id)
-        ->first()
-        ->pivot;
-
+        try {
+            $this->authorize('view', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        $isCoordinator = $account->id === $project->project_coordinator_id;
+        try {
+            $this->authorize('interact', $project);
+            $isMember = true;
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'success',
+                'text' => 'You can only view this project, not edit.',
+            ]);
+            $isMember = false;
+        }
+        $userSettings = null;
+        if($isMember){
+            $userSettings = $project->members()
+                ->where('account', $account->id)
+                ->first()
+                ->pivot;
+        }
         return view('pages.settings', compact('project', 'isCoordinator', 'userSettings', 'account'));
     }
 
