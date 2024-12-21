@@ -8,7 +8,7 @@
                         <i class="fa fa-pencil"></i>
                     </a>
                     <form id="deleteTaskForm" action="#" method="POST" class="confirmation" style="display:inline;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @csrf
                         @method('PUT')
                         <button type="submit" class="icon-button confirm-action">
                             <i class="fa fa-trash"></i>
@@ -56,12 +56,12 @@
                 <div id="button-complete">
                     @if(!$project->archived && $isMember)
                         <form id="markCompletedForm" action="#" method="POST" style="display:inline;">
-                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            @csrf
                             @method('PATCH')
                             <button type="submit" class="btn btn-success">Mark as Completed</button>
                         </form>
                         <form id="markUncompletedForm" action="#" method="POST" style="display:inline;">
-                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            @csrf
                             @method('PATCH')
                             <button type="submit" class="btn btn-success">Mark as Uncompleted</button>
                         </form>
@@ -113,7 +113,7 @@
             </div>
             <div class="panel-body">
                 <form id="editTaskForm" action="#" method="POST">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    @csrf
                     @method('PUT')
 
                     <div class="task-attribute">
