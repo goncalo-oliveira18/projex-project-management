@@ -63,10 +63,7 @@ function initializePusher(projectId){
             // Populate the row with data
             newRow.innerHTML = `
             <td>${name}</td>
-            <td>
-                ${email}
-                <p class="pending-invitation">Invitation Pending</p>
-            </td>
+            <td>${email}</td>
         `;
             // Append the new row to the table
             tableBody.appendChild(newRow);

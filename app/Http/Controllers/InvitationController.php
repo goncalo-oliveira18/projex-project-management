@@ -136,10 +136,11 @@ class InvitationController extends Controller
             ], 422);
         }
 
+        //The user "unknown" cannot be invited or added to a project
         if ($user->email === 'unknown@example.com') {
             return response()->json([
                 'errors' => [
-                    'username/email' => ['The user "unknown" cannot be invited or added to a project.'],
+                    'username/email' => ['No user found.'],
                 ]
             ], 422);
         }
