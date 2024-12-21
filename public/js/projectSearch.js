@@ -173,7 +173,7 @@ function changedTab() {
                     favCell.innerHTML = `
                         <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}" 
                              data-id="${project.id}">
-                            <b class="centered" role="button">★</b>
+                            <b class="centered focusable">★</b>
                         </div>
                     `;
                     row.appendChild(favCell);

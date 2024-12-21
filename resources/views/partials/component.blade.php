@@ -2,6 +2,7 @@
     @switch($component)
         @case('forum_component')
             <!-- Forum Section -->
+            <script src="{{asset('js/forumComponent.js') }}" defer></script>
             <a href="{{ route('project.forum', ['project' => $project->id]) }}" class="view-all-link">Forum</a>
             <div class="forum-component" id ="forumMessagesContainer">
                 @foreach ($forumMessages->reverse() as $message)
@@ -70,13 +71,13 @@
                                     <button class="tasks-dropdown-button">⋮</button>
                                     <div class="tasks-dropdown-menu" style="display: none;">
                                         <ul class="dropdown-content">
-                                            <li data-sort-order="asc" role="button">
+                                            <li data-sort-order="asc" class="focusable">
                                                 Sort Ascending
-                                                <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
+                                                <span class="tasks-remove-selection focusable" style="display: none;">×</span>
                                             </li>
-                                            <li data-sort-order="desc" role="button">
+                                            <li data-sort-order="desc" class="focusable">
                                                 Sort Descending
-                                                <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
+                                                <span class="tasks-remove-selection focusable" style="display: none;">×</span>
                                             </li>
                                         </ul>
                                     </div>
@@ -89,13 +90,13 @@
                                     <button class="tasks-dropdown-button">⋮</button>
                                     <div class="tasks-dropdown-menu" style="display: none;">
                                         <ul class="dropdown-content">
-                                            <li data-sort-order="asc" role="button">
+                                            <li data-sort-order="asc" class="focusable">
                                                 Sort Ascending
-                                                <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
+                                                <span class="tasks-remove-selection focusable" style="display: none;">×</span>
                                             </li>
-                                            <li data-sort-order="desc" role="button">
+                                            <li data-sort-order="desc" class="focusable">
                                                 Sort Descending
-                                                <span class="tasks-remove-selection" style="display: none;" role="button">×</span>
+                                                <span class="tasks-remove-selection focusable" style="display: none;">×</span>
                                             </li>
                                         </ul>
                                     </div>
