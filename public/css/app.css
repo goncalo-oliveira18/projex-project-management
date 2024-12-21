@@ -2213,7 +2213,7 @@ input[type='text'].search:focus {
   content: attr(data-text);
   position:absolute;
 
-  width: 100px;
+  width: 110px;
   padding: 5px;
   border-radius: 0.5rem;
   background: var(--tooltip);
