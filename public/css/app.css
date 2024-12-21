@@ -3127,7 +3127,7 @@ a.logout-btn:hover, a.logout-btn:focus {
   .intro-text .button-container {
     justify-content: center;
   }
-  #left-components, #right-components {
+  #left-components > *, #right-components > * {
     display: none;
   }
 }
