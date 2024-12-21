@@ -36,7 +36,7 @@
                     <h6>
                         <strong>Assignees:</strong>
                         @if(!$project->archived && ($isCoordinator || ($project->assign_tasks_permission && $isMember)))
-                            <span class="icon-button focusable tooltip left" id="toggleAssignIcon">
+                            <span class="icon-button focusable tooltip left" data-text="Assign User" id="toggleAssignIcon">
                                     <i class="fa fa-user-plus" id="openAssignIcon"></i>
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
                             </span>
