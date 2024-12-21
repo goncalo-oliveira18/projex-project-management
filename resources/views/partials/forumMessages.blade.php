@@ -26,7 +26,7 @@
                 @if($message->getAccount->id === Auth::id())
                     <div class ="message-actions">
 
-                        <button type="button" class="icon-button editMessageButton tooltip right" data-text="Edit"
+                        <button type="button" class="icon-button editMessageButton tooltip right" data-text="Edit Message"
                                 id="edit-message" data-message-id="{{ $message->id }}">
                             <i class="fa fa-pencil"></i>
                         </button>
@@ -34,7 +34,7 @@
                         <form action="{{ route('forum.delete', ['message' => $message->id]) }}" method="POST" class="confirmation">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="icon-button confirm-action tooltip left" data-text="Delete" id="deleteMessageButton">
+                            <button type="submit" class="icon-button confirm-action tooltip left" data-text="Delete Message" id="deleteMessageButton">
                                 <i class="fa fa-trash"></i>
                             </button>
                         </form>

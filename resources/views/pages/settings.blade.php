@@ -13,7 +13,7 @@
         <div id="project-description-container">
             <strong>Description:</strong>
             @if(!$project->archived && $isCoordinator)
-                <a href="#" id="edit-description-icon" class="projectMembersIcon icon-button tooltip right" data-text="Edit">
+                <a href="#" id="edit-description-icon" class="projectMembersIcon icon-button tooltip right" data-text="Edit Description">
                     <i class="fa fa-pencil"></i>
                 </a>
             @endif
@@ -34,7 +34,7 @@
             <strong>Coordinator:</strong>
             <span id="current-coordinator">{{ $project->coordinator->name }}</span>
             @if(!$project->archived && $isCoordinator)
-                <a href="#" id="editCoordinatorIcon"  class="projectMembersIcon icon-button tooltip right" data-text="Edit">
+                <a href="#" id="editCoordinatorIcon"  class="projectMembersIcon icon-button tooltip right" data-text="Change Coordinator">
                     <i class="fa fa-pencil"></i>
                 </a>
             @endif
@@ -71,7 +71,7 @@
             <strong>Privacy:</strong>
             {{ $project->ispublic ? 'Public' : 'Private' }}
             @if(!$project->archived && $isCoordinator)
-                <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button tooltip right" data-text="Edit">
+                <a href="#" id="edit-privacy-icon" class="projectMembersIcon icon-button tooltip right" data-text="Edit Privacy">
                     <i class="fa fa-pencil"></i>
                 </a>
             @endif
@@ -100,7 +100,7 @@
         <p>
             <strong>Project Members Permissions:</strong>
             @if(!$project->archived && $isCoordinator)
-                <a href="#" class="edit-permission-icon projectMembersIcon icon-button tooltip right" data-text="Edit" id="edit-permission-icon">
+                <a href="#" class="edit-permission-icon projectMembersIcon icon-button tooltip right" data-text="Edit Permissions" id="edit-permission-icon">
                     <i class="fa fa-pencil"></i>
                 </a>
             @endif
