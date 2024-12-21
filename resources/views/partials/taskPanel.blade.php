@@ -31,9 +31,9 @@
             </div>
 
             <!-- Assignees Section -->
-            <section id="panel-right">
-                <div id="assignees">
-                    <p>
+            <div id="panel-right">
+                <section id="assignees">
+                    <h6>
                         <strong>Assignees:</strong>
                         @if(!$project->archived && ($isCoordinator || ($project->assign_tasks_permission && $isMember)))
                             <span class="icon-button" id="toggleAssignIcon" role="button">
@@ -41,7 +41,7 @@
                                     <i class="fa fa-times hidden" id="closeAssignIcon"></i>
                             </span>
                         @endif
-                    </p>
+                    </h6>
                     <div id="taskAssigneesPanel" class="assignees-list"></div>
                     @if(!$project->archived && ($isCoordinator|| ($project->assign_tasks_permission && $isMember)))
                         <div class="search-bar-container" >
@@ -52,7 +52,7 @@
                             </ul>
                         </div>
                     @endif
-                </div>
+                </section>
                 <div id="button-complete">
                     @if(!$project->archived && $isMember)
                         <form id="markCompletedForm" action="#" method="POST" style="display:inline;">
@@ -67,11 +67,11 @@
                         </form>
                     @endif
                 </div>
-            </section>
+            </div>
 
             <!-- Task Events Section -->
             <section id="events">
-                <p><strong>Task Events:</strong></p>
+                <h6><strong>Task Events:</strong></h6>
                 <div class="events-scroll">
                     <ul class="list-group">
                         <!-- Dynamically populated -->
@@ -81,7 +81,7 @@
 
             <!-- Comments Section -->
             <section id="comments">
-                <p><strong>Comments:</strong></p>
+                <h6><strong>Comments:</strong></h6>
                 <div id="commentsContainer"></div>
                 @if(!$project->archived && $isMember)
                     <div class="comment-form">
@@ -112,7 +112,7 @@
                 </div>
             </div>
             <div class="panel-body">
-                <form id="editTaskForm" action="" method="POST">
+                <form id="editTaskForm" action="#" method="POST">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     @method('PUT')
 

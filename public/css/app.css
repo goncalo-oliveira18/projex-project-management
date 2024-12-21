@@ -2828,7 +2828,7 @@ h2.page-title {
   border: 1px solid var(--border);
   border-radius: 1rem;
 }
-.details-panel-body #assignees > p {
+.details-panel-body #assignees > h6 {
   border-bottom: 1px solid #e0e0e0;
   padding-bottom: 1rem;
   margin-bottom: 1rem;
