@@ -293,11 +293,17 @@ class AccountController extends Controller
                     'username-email' => 'Your account has been blocked.',
                 ])->onlyInput('username-email');
             }
-
-            $status = Password::sendResetLink(
-                ['email' => $user->email]
-            );
-
+            try {
+                $status = Password::sendResetLink(
+                    ['email' => $user->email]
+                );
+            } catch (\Exception $e) {
+                session()->flash('message', [
+                    'type' => 'error',
+                    'text' => 'There was an issue sending the email. Please try again later.',
+                ]);
+                return redirect()->back();
+            }
             if ($status === Password::RESET_LINK_SENT) {
                 session()->flash('message', [
                     'type' => 'success',

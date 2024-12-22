@@ -38,8 +38,9 @@ select:focus {
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 0 30 8" width="30"><path fill="%234a6cf7" d="M0,0l6,8l6-8"/></svg>');
 }
 
-button:focus-visible {
+button:focus-visible, button:focus-visible:focus {
   outline: -webkit-focus-ring-color auto 1px;
+  outline-style: auto;
 }
 
 html {
@@ -271,6 +272,11 @@ body {
 
 .jump-link:focus-visible {
   z-index: 100;
+}
+
+:focus-visible {
+  outline: -webkit-focus-ring-color auto 1px;
+  outline-style: auto;
 }
 
 .header-icons .dropdown {
