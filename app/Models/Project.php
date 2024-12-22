@@ -61,7 +61,7 @@ class Project extends Model
     public function members()
     {
         return $this->belongsToMany(Account::class, 'project_member', 'project', 'account')
-                    ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component', 'task_sort_weight');
+                    ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component');
     }
 
     /**

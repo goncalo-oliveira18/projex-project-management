@@ -1,6 +1,5 @@
-/* Blue Header Bar */
 .profile-header-bar {
-    background-color:var(--accent-secondary) ;
+    background-color: var(--accent-secondary);
     color: var(--background);
     padding: 2rem 4rem;
     display: flex;
@@ -23,7 +22,6 @@
     color: #d0e6ff;
 }
 
-/* Profile Container */
 .profile-container {
     display: flex;
     flex-direction: row;
@@ -35,7 +33,6 @@
     flex-wrap: wrap;
 }
 
-/* Left Section: Profile Photo and Edit Button */
 .left-section {
     display: flex;
     flex-direction: column;
@@ -73,15 +70,13 @@
 .edit-profile-button:hover {
     background-color: #0056b3;
     transform: scale(1.05);
-    color:white
+    color: white;
 }
 
 .edit-profile-button:focus {
     color: white;
 }
 
-
-/* Right Section: User Info */
 .right-section {
     flex-grow: 1;
     min-width: 60%;
@@ -141,13 +136,10 @@
 
 #content .invitations-section .container-list-item:hover, .notifications-section .container-list-item:hover {
     transform: scale(1.02);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-#content .invitations-section .invitation-project,
-.notifications-section .invitation-project,
-#content .invitations-section .notification-description,
-.notifications-section .notification-description {
+#content .invitations-section .invitation-project, .notifications-section .invitation-project, #content .invitations-section .notification-description, .notifications-section .notification-description {
     font-size: medium;
     color: black;
     margin: 0;
@@ -158,8 +150,7 @@
     gap: 10px;
 }
 
-#content .invitations-section .accept-btn, .notifications-section .accept-btn,
-#content .invitations-section .decline-btn, .notifications-section .decline-btn {
+#content .invitations-section .accept-btn, .notifications-section .accept-btn, #content .invitations-section .decline-btn, .notifications-section .decline-btn {
     background: transparent;
     border: none;
     font-size: 1.5rem;
@@ -205,7 +196,6 @@
     left: 1rem;
 }
 
-/* Profile Photo and Upload Button */
 .profile-photo-container {
     position: relative;
     display: flex;

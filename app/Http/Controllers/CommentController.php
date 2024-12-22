@@ -57,9 +57,7 @@ class CommentController extends Controller
                 'id' => $comment->id,
                 'content' => $comment->content,
                 'create_date' => $comment->create_date,
-                'image_path' => Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image))
-                    ? Auth::user()->accountImage->image
-                    : '/assets/account/defaultUser.png',
+                'image_path' => Auth::user()->getAccountImage(),
                 'get_account' => [
                     'name' => Auth::user()->name,
                 ],

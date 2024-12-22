@@ -6,11 +6,7 @@
     @else
         @foreach($messages as $message)
             <div class="message-item">
-                @if($message->getAccount->accountImage && file_exists(public_path($message->getAccount->accountImage->image)))
-                    <img src="{{ $message->getAccount->accountImage->image}}" alt="Profile Picture">
-                @else
-                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
-                @endif
+                <img src="{{ $message->getAccount->getAccountImage() }}" class="round-photo" alt="Profile Picture">
                 <div class="message-header">
                     <div class="account-info">
                         <p class="account-name" onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $message->getAccount]) }}'">{{ $message->getAccount->name }}</p>

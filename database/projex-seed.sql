@@ -99,7 +99,6 @@ CREATE TABLE project_member (
     analytics_component Layout NOT NULL DEFAULT 'None',
     members_component Layout NOT NULL DEFAULT 'None',
     productivity_component Layout NOT NULL DEFAULT 'None',
-    task_sort_weight INT DEFAULT 50,
     last_accessed TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK (last_accessed <= CURRENT_TIMESTAMP),
     PRIMARY KEY (account, project)
 );
@@ -824,14 +823,20 @@ VALUES
 
 SELECT SETVAL('city_id_seq', (SELECT MAX(id) FROM city) + 1);
 
+INSERT INTO account_image(image)
+VALUES
+    ('hjHPVnLS9GgeuRYBJRhtmR2uZjY0u7LszI0RPaJD.png'),
+    ('fDStNEHbEJPCjs7eQ4n2fgUcgxvuvzjQaKPbpMFj.png'),
+    ('Swz7OV9U4jTUUNP0RvvNuF1nwVmE6h6m6z3vLvQN.png');
+
 INSERT INTO account (id,username, password, name, email, workfield, city, blocked, admin, account_image_id)
 VALUES
     (0, 'unknown_user', '$2y$10$sDG7/jtFTLrnUY3KVwXPzOBB5S50MmOZMpzeUNikh9rIZ9SWuTKWa', 'Unknown', 'unknown@example.com', NULL, NULL, false, false, NULL), -- Password: hashed_password_1
     (1, 'admin_alice', '$2y$10$4ZZyLt7L1lN.rsFXhiXdmOk1tbeYahNx887YIU99KNcCcnmvMVao2', 'Alice Smith', 'alice.smith@example.com', 'Software Developer', NULL, false, true, NULL), -- Password: hashed_password_1
-    (2, 'adriana_almeida', '$2y$10$SlJHnh57wWgP3nzG3q.nJe8RxA53o5d9VYyAwEQAQgY3FtxBvYOfW', 'Adriana Almeida', 'adriana.almeida@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_2
+    (2, 'adriana_almeida', '$2y$10$SlJHnh57wWgP3nzG3q.nJe8RxA53o5d9VYyAwEQAQgY3FtxBvYOfW', 'Adriana Almeida', 'adriana.almeida@example.com', 'Software Developer', NULL, false, false, 3), -- Password: hashed_password_2
     (3, 'bruno_aguiar', '$2y$10$9fC32elQagBGfuRYs8mzf.wBopVjanVZqsPXp4yv7xFGimxdkWdq.', 'Bruno Aguiar', 'bruno.aguiar@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_3
-    (4, 'marta_silva', '$2y$10$H2ewvYnZalWlQ80hrT3ntuS4qVaRmi/0ZhPxCC49Zq5Pjxg9KzUka', 'Marta Silva', 'marta.silva@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_4
-    (5, 'pedro_oliveira', '$2y$10$Nz7JO66Immiedb7SJK0YrOag1nrJMUq6kL5hbOdUdTkKzp9ZpRGVK', 'Pedro Gonçalo Oliveira', 'pedro.oliveira@example.com', 'Software Developer', NULL, false, false, NULL), -- Password: hashed_password_5
+    (4, 'marta_silva', '$2y$10$H2ewvYnZalWlQ80hrT3ntuS4qVaRmi/0ZhPxCC49Zq5Pjxg9KzUka', 'Marta Silva', 'marta.silva@example.com', 'Software Developer', NULL, false, false, 2), -- Password: hashed_password_4
+    (5, 'pedro_oliveira', '$2y$10$Nz7JO66Immiedb7SJK0YrOag1nrJMUq6kL5hbOdUdTkKzp9ZpRGVK', 'Pedro Gonçalo Oliveira', 'pedro.oliveira@example.com', 'Software Developer', NULL, false, false, 1), -- Password: hashed_password_5
     (6, 'marketing_user', '$2y$10$me6s8Uz7iq0E1KyMSEPpmeHoovtm12rM7k9Zcb4AFd1MosBZDeB/2', 'Bob Johnson', 'bob.johnson@example.com', 'Marketing Specialist', NULL, false, false, NULL), -- Password: hashed_password_6
     (7, 'tom_davis', '$2y$10$lOzdbZYZ3vz.CFIVvs8Zu.kvFAgpDHG5V9jJTRi5ik/7K36Jia3pi', 'Tom Davis', 'tom.davis@example.com', 'Task Manager', NULL, false, false, NULL), -- Password: hashed_password_7
     (8, 'jessica_turner', '$2y$10$bvo8jhK3bxcZWsvezc16.uDqNm3v.njGgCsr.ChHDT9f.HvmsT16C', 'Jessica Turner', 'jessica.turner@example.com', 'Marketing Specialist', NULL, false, false, NULL), -- Password: hashed_password_8
@@ -1994,8 +1999,6 @@ VALUES
 
     --Project 39
     (4, 279, '2024-11-23 15:00:00', 'Task_Unassigned');
-
-
 
 
 

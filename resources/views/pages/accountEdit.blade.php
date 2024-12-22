@@ -33,11 +33,7 @@
         <input type="hidden" id="user_country" value="{{ $account_country }}">
         <div class="profile-photo-container">
                 <div class="profile-photo">
-                    @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
-                        <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
-                    @else
-                        <img src="/assets/account/defaultUser.png" alt="Profile Picture">
-                    @endif
+                    <img src="{{ $account->getAccountImage() }}" alt="Profile Picture">
                 </div>
                 @if (!$isAdminViewingFromAdmin)
                     <label class="edit-profile-upload-button focusable tooltip right"  data-text="Edit Profile Picture"for="file-input">

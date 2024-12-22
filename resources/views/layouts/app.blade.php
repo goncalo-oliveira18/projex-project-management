@@ -68,12 +68,12 @@
                 @endif
             @endif
             <div class="header">
-                    @if (Auth::check())
-                        <div class="logo">
-                            <a href="{{ url('/projects') }}">
-                                <img src="/assets/projex_logo.png" alt="ProjeX logo">
-                            </a>
-                        </div>
+                @if (Auth::check())
+                    <div class="logo tooltip right" data-text="Projects page">
+                        <a href="{{ url('/projects') }}">
+                            <img src="/assets/projex_logo.png" alt="ProjeX logo">
+                        </a>
+                    </div>
 
                     @if (Request::is('project/*'))
                         <h1 id="projectName">{{ $project->name }}</h1>
@@ -140,15 +140,9 @@
                         </div>
                         <div class="profile-menu">
                             <nav class="profile-dropdown">
-                            @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))
                                 <a href="{{ url('/account') }}">
-                                    <img src="{{ asset(Auth::user()->accountImage->image) }}" class="round-photo" alt="Profile Picture">
+                                    <img src="{{ Auth::user()->getAccountImage() }}" class="round-photo" alt="Profile Picture">
                                 </a>
-                            @else
-                                <a href="{{ url('/account') }}">
-                                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
-                                </a>
-                            @endif
                                 <ul class="dropdown-content">
                                     <li class="username">{{ Auth::user()->username }}</li>
                                     <li><a href="{{ route('account.taskHub') }}"><i class="fas fa-list-check"></i> Task Hub</a></li>
@@ -162,7 +156,7 @@
                     </div>
 
                 @else
-                    <div class="logo">
+                    <div class="logo tooltip right" data-text="Projects page">
                         <a href="{{ url('/') }}">
                             <img src="/assets/projex_logo.png" alt="ProjeX logo">
                         </a>
@@ -188,13 +182,13 @@
                 </div>
             </div>
         @endif
-        <main id="content" class="{{Request::is('project/*') ? 'project-page align-start' : ((Request::is('account/taskHub') or Request::is('projects')) ? 'align-start' : '')}}">
+        <main id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (!Request::is('mainPage') ? 'align-start' : '')}}">
             @yield('content')
         </main>
         <footer>
             @unless(Request:: is('project/*'))
             <div class="footer">
-                <a href="{{ url('/projects') }}" class="logo hide-mobile">
+                <a href="{{ url('/projects') }}" class="logo hide-mobile tooltip right" data-text="Projects page">
                     <img src="/assets/projex_logo_light.png" alt="ProjeX logo">
                 </a>
                 <div class="links">

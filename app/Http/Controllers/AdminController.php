@@ -14,8 +14,22 @@ use Illuminate\Http\RedirectResponse;
 
 class AdminController extends Controller
 {
+    /**
+     * Display the admin page with user accounts.
+     */
     public function listAccounts(Request $request)
     {
+        try {
+            $this->authorize('isAdmin', auth::user());
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+
         $search = $request->input('search', '');
         $filter = $request->input('filter', null);
         $query = Account::where('id', '!=', 0);
@@ -39,8 +53,22 @@ class AdminController extends Controller
         return view('pages.admin', compact('users', 'search', 'filter'));
     }
 
+    /**
+     * Display the admin page with user projects.
+     */
     public function listProjects(Request $request)
     {
+        try {
+            $this->authorize('isAdmin', auth::user());
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+
         $search = $request->input('search', '');
         $filter = $request->input('filter', null);
         if (empty($search)) {
@@ -58,6 +86,9 @@ class AdminController extends Controller
         return view('pages.admin', compact( 'projects', 'search', 'filter'));
     }
 
+    /**
+     * Search Users
+     */
 
     public function searchAjax(Request $request)
     {
@@ -96,6 +127,9 @@ class AdminController extends Controller
     }
 
 
+    /**
+     * Search Projects
+     */
     public function searchProjectsAjax(Request $request)
     {
         if (!Auth::check()) {
@@ -120,7 +154,9 @@ class AdminController extends Controller
         }
     }
 
-
+    /**
+     * Block or unblock a user.
+     */
     public function blockAccount($id)
     {
         try {
@@ -129,6 +165,17 @@ class AdminController extends Controller
             session()->flash('message', [
                 'type' => 'error',
                 'text' => 'The requested user could not be found.',
+            ]);
+            return redirect()->back();
+        }
+
+        try {
+            $this->authorize('isAdmin', auth::user());
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
             ]);
             return redirect()->back();
         }
@@ -152,8 +199,5 @@ class AdminController extends Controller
         $message = $user->blocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
         return redirect()->back()->with('success', $message);
-    } 
-    
-    
-    
+    }
 }

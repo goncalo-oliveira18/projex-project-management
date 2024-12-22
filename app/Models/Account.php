@@ -35,6 +35,7 @@ class Account extends Authenticatable implements CanResetPassword
         'workfield',
         'city',               // foreign key for city
         'blocked',
+        'admin',
         'account_image_id'     // foreign key for account_image
     ];
 
@@ -137,6 +138,13 @@ class Account extends Authenticatable implements CanResetPassword
     public function projectEvents()
     {
         return $this->hasMany(ProjectEvent::class, 'account');
+    }
+
+    /*
+     * Get the Account Image File
+     */
+    public function getAccountImage() {
+        return FileController::get('accountAsset', $this->id);
     }
 
 

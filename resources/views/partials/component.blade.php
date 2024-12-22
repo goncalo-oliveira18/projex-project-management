@@ -39,7 +39,7 @@
             <div class="members-list">
                 @foreach ($projectMembers as $member)
                     <div class="member-item">
-                        <img src="{{ $member->accountImage->image ?? '/assets/account/defaultUser.png' }}" alt="{{ $member->name }}" class="member-photo">
+                        <img src="{{ $member->getAccountImage()}}" alt="{{ $member->name }}" class="member-photo">
                         <p onclick="window.location='{{ route('memberAccount.show', ['project' => $project->id, 'member' => $member->id]) }}'">{{ $member->name }}</p>
                     </div>
                 @endforeach
