@@ -230,6 +230,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // Select the favicon element
+  const favicon = document.querySelector('link[rel="icon"]');
+// Media query to detect dark mode preference
+  const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+// Function to update the favicon
+  const updateFavicon = () => {
+    const timestamp = new Date().getTime(); // Generate a unique timestamp to ensure the browser treats each icon update as a new request
+    if (darkModeMediaQuery.matches) {
+      favicon.href = `/assets/faviconDark.ico?cache=${timestamp}`;
+    } else {
+      favicon.href = `/assets/faviconWhite.ico?cache=${timestamp}`;
+    }
+  };
+
+// Initial check
+  updateFavicon();
+
+// Listen for changes in the color scheme
+  darkModeMediaQuery.addEventListener('change', updateFavicon);
+
 
 });
   

@@ -19,6 +19,7 @@
         <meta property="og:site_name" content="ProjeX">
         <meta property="og:locale" content="{{ app()->getLocale() }}">
 
+        <link rel="icon" type="image/x-icon" href="{{ asset('assets/faviconWhite.ico') }}">
         <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
         <!-- Styles -->
