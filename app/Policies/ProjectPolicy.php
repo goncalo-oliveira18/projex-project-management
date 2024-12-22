@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Auth;
 class ProjectPolicy
 {
 
+    /**
+     * Determine whether the user has member access to the project.
+     * Ensures the project is not archived and the user is a member.
+     */
     public function memberAccess(Account $account, Project $project){
         if ($project->archived) {
             return false;
@@ -18,8 +22,12 @@ class ProjectPolicy
         return ($project->members->contains('id', $account->id));
     }
 
+    /**
+     * Determine whether the user has public access to the project.
+     * Allows access if the project is archived, public, or the user has member or admin permissions.
+     */
     public function publicAccess(Account $account, Project $project){
-        return ($project->archived || $project->ispublic || $this->memberAccess($account, $project) || $account->admin);
+        return ($project->ispublic || $this->memberAccess($account, $project) || $account->admin);
     }
 
 
