@@ -256,28 +256,4 @@
     </div>
 </section>
 @include('partials.sidebar', ['project' => $project, 'page' => 'settings'])
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const editPermissionIcon = document.getElementById('edit-permission-icon');
-            const permissionsForm = document.getElementById('permissions-form');
-            const cancelPermissionsEdit = document.getElementById('cancel-permissions-edit');
-
-            if (editPermissionIcon) {
-                editPermissionIcon.addEventListener('click', function(event) {
-                    event.preventDefault();
-                    permissionsForm.style.display = 'block';
-                });
-            }
-
-            if (cancelPermissionsEdit) {
-                cancelPermissionsEdit.addEventListener('click', function() {
-                    permissionsForm.style.display = 'none';
-                });
-            }
-        });
-    </script>
-
-
-
 @endsection

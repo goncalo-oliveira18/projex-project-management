@@ -20,4 +20,21 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     updateOptions();
+
+    const editPermissionIcon = document.getElementById('edit-permission-icon');
+    const permissionsForm = document.getElementById('permissions-form');
+    const cancelPermissionsEdit = document.getElementById('cancel-permissions-edit');
+
+    if (editPermissionIcon) {
+        editPermissionIcon.addEventListener('click', function(event) {
+            event.preventDefault();
+            permissionsForm.style.display = 'block';
+        });
+    }
+
+    if (cancelPermissionsEdit) {
+        cancelPermissionsEdit.addEventListener('click', function() {
+            permissionsForm.style.display = 'none';
+        });
+    }
 });
