@@ -1049,7 +1049,16 @@ VALUES
     (23, 40, false, 'None', 'None', 'None', 'None'), -- Sophia Lee
     (24, 40, false, 'None', 'None', 'None', 'None'), -- William Jones
     (25, 40, false, 'None', 'None', 'None', 'None'), -- Amelia Moore
-    (26, 40, false, 'None', 'None', 'None', 'None'); -- Nathan Taylor
+    (26, 40, false, 'None', 'None', 'None', 'None'), -- Nathan Taylor
+    (5, 28, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 31, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 32, false, 'None', 'None', 'None', 'None'),   -- Project 37: Pedro Gonçalo Oliveira
+    (5, 33, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 34, false, 'None', 'None', 'None', 'None'),   -- Project 37: Pedro Gonçalo Oliveira
+    (5, 36, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 37, false, 'None', 'None', 'None', 'None'),   -- Project 37: Pedro Gonçalo Oliveira
+    (5, 39, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 40, true, 'None', 'None', 'None', 'None');   -- Project 37: Pedro Gonçalo Oliveira
 
 
 INSERT INTO invitation (id,project, account, accepted)
@@ -1191,9 +1200,6 @@ VALUES
     (134, 39, 10, false),
     (135, 39, 11, false);
 
-
-
-SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 INSERT INTO task_table (id, name, project, position)
 VALUES
@@ -1996,11 +2002,11 @@ VALUES
 -- Project Presentation
 -- Insert project
 INSERT INTO project (id, name, description, isPublic, project_coordinator_id) VALUES
-                                                                              (41, 'Arraial d''Engenharia', 'An engineering festival celebrating culture, music, and entertainment.', TRUE, 1);
+                                                                              (41, 'Arraial d''Engenharia', 'An engineering festival celebrating culture, music, and entertainment.', FALSE, 1);
 SELECT SETVAL('project_id_seq', (SELECT MAX(id) FROM project) + 1);
 -- Insert project members
-INSERT INTO project_member (account, project) VALUES
-(1, 41), (2, 41), (3, 41), (4, 41), (5, 41), (6, 41), (7, 41), (8, 41), (9, 41), (10, 41);
+INSERT INTO project_member (account, project, is_favourite) VALUES
+(1, 41,false), (2, 41,false), (3, 41,false), (4, 41,false), (5, 41,true), (6, 41,false), (7, 41,false), (8, 41,false), (9, 41,false), (10, 41,false);
 
 -- Insert task tables
 INSERT INTO task_table (id, name, project, position) VALUES
@@ -2106,8 +2112,8 @@ SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
 
 -- Task Assignees
 INSERT INTO account_task (account, task) VALUES
-(1, 305), (2, 306), (3, 307), (4, 308), (5, 309), (6, 311), (7, 311),
-(1, 315), (3, 287), (4, 288), (5, 289), (6, 305), (8, 294), (9, 294), (10, 294),
+(1, 305), (2, 306), (3, 307), (5, 308), (5, 309), (5, 311), (7, 311),
+(1, 315), (3, 287), (4, 288), (5, 289), (6, 305), (5, 294), (5, 295), (10, 294),
 (1, 313), (2, 313), (5, 315), (7, 316), (8, 316);
 
 -- Task Completed Events
@@ -2171,6 +2177,14 @@ INSERT INTO project_event (account, task, event_type, time) VALUES
 (1, 290, 'Task_Unassigned', '2024-12-05 12:00:00'),
 (1, 291, 'Task_Unassigned', '2024-12-06 13:00:00'),
 (1, 292, 'Task_Unassigned', '2024-12-07 14:00:00');
+
+-- Invitations
+INSERT INTO invitation (id,project, account)
+VALUES
+(136,41,11),
+(137,41,12);
+
+SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 -----------------------------------------
 -- end

@@ -575,7 +575,7 @@ header {
   grid-template-columns: 20rem 1fr;
   grid-template-rows: auto 1fr;
   width: 80%;
-  min-height: 80%;
+  min-height: calc(100dvh - 27rem);
   margin: 2rem auto;
 }
 
@@ -1120,10 +1120,6 @@ form.remove-task-table button[type="submit"].icon-button {
   font-size: 14px;
   color: var(--accent-primary);
   transition: all 0.3s ease;
-}
-
-form.remove-task-table .notification-progress {
-  bottom: 4px;
 }
 
 form.remove-task-table:hover {
@@ -3104,6 +3100,7 @@ a.logout-btn:hover, a.logout-btn:focus {
 
 .member-item > p {
   margin: 0;
+  cursor: pointer;
 }
 
 .forum-section, .members-section {
@@ -3390,7 +3387,7 @@ textarea#messageContent {
     min-width: 80%;
     width: fit-content;
     max-width: 90%;
-    min-height: 80%;
+    min-height: calc(100dvh - 27rem);
     margin: 2rem auto;
   }
 

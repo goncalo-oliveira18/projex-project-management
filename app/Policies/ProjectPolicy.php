@@ -23,6 +23,14 @@ class ProjectPolicy
     }
 
     /**
+     * Determine whether the user has member access to the project, but can only view it.
+     * Ensures the project is archived and the user is a member.
+     */
+    public function memberOnlyViewAccess(Account $account, Project $project){
+        return ($project->archived && $project->members->contains('id', $account->id));
+    }
+
+    /**
      * Determine whether the user has public access to the project.
      * Allows access if the project is archived, public, or the user has member or admin permissions.
      */
@@ -46,7 +54,7 @@ class ProjectPolicy
      */
     public function view(Account $account, Project $project): bool
     {
-        return $this->publicAccess($account, $project);
+        return $this->publicAccess($account, $project) || $this->memberOnlyViewAccess($account, $project);
     }
 
     /**
