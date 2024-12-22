@@ -12,7 +12,6 @@ function searchHandler() {
     // the order that the tasks are appearing is best match of each column, so it can be
     // medium worst of the same column and then the best because it is of the next column
 
-    console.log(currentRequest)
     if (currentRequest === 0) {
         resultsContainer.innerHTML = '';
         if (searchInput.value.length === 0) return;
