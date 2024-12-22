@@ -1201,9 +1201,6 @@ VALUES
     (135, 39, 11, false);
 
 
-
-SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
-
 INSERT INTO task_table (id, name, project, position)
 VALUES
     (0,'Deleted tasks', 0, 0),      -- Project 0
@@ -2180,6 +2177,14 @@ INSERT INTO project_event (account, task, event_type, time) VALUES
 (1, 290, 'Task_Unassigned', '2024-12-05 12:00:00'),
 (1, 291, 'Task_Unassigned', '2024-12-06 13:00:00'),
 (1, 292, 'Task_Unassigned', '2024-12-07 14:00:00');
+
+-- Invitations
+INSERT INTO invitation (id,project, account)
+VALUES
+(136,41,11),
+(137,41,12);
+
+SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 -----------------------------------------
 -- end
