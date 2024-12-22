@@ -3104,6 +3104,7 @@ a.logout-btn:hover, a.logout-btn:focus {
 
 .member-item > p {
   margin: 0;
+  cursor: pointer;
 }
 
 .forum-section, .members-section {
