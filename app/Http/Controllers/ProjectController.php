@@ -695,6 +695,7 @@ class ProjectController extends Controller
         }
         // Fetch all project events for chart data (without pagination)
         $allProjectEvents = $project->projectEvents()->orderBy('time', 'desc')->get();
+        
 
         // Paginate the events for the view
         $projectEvents = $project->projectEvents()->orderBy('time', 'desc')->paginate(10);

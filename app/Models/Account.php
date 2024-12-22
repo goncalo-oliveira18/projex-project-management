@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -87,6 +86,10 @@ class Account extends Authenticatable implements CanResetPassword
                     ->withPivot('is_favourite', 'forum_component', 'analytics_component', 'members_component', 'productivity_component', 'last_accessed');
     }
 
+   /**
+     * Defines a many-to-many relationship between Account and Task.
+     * This relationship is mediated through the 'account_task' pivot table.
+     */
     public function tasks()
     {
         return $this->belongsToMany(Task::class, 'account_task', 'account', 'task');
@@ -100,21 +103,37 @@ class Account extends Authenticatable implements CanResetPassword
         return $this->hasMany(Invitation::class, 'account');
     }
 
+    /**
+     * Defines a one-to-many relationship between Account and Notification.
+     * Retrieves all notifications emitted to this account.
+     */
     public function notifications()
     {
         return $this->hasMany(Notification::class, 'emitted_to');
     }
 
+    /**
+     * Defines a one-to-many relationship between Account and ForumMessage.
+     * Retrieves all forum messages posted by this account.
+     */
     public function forumMessages()
     {
         return $this->hasMany(ForumMessage::class, 'account');
     }
 
+    /**
+     * Defines a one-to-many relationship between Account and Comment.
+     * Retrieves all comments made by this account.
+     */
     public function comments()
     {
         return $this->hasMany(Comment::class, 'account');
     }
 
+    /**
+     * Defines a one-to-many relationship between Account and ProjectEvent.
+     * Retrieves all project events associated with this account.
+     */
     public function projectEvents()
     {
         return $this->hasMany(ProjectEvent::class, 'account');

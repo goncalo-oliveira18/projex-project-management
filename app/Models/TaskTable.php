@@ -24,7 +24,8 @@ class TaskTable extends Model
     ];
 
     /**
-     * Get the project that owns the task_table.
+     * Defines a many-to-one relationship between TaskTable and Project.
+     * Retrieves the project that owns this task table using the 'project' foreign key.
      */
     public function getProject()
     {
@@ -32,13 +33,18 @@ class TaskTable extends Model
     }
 
     /**
-     * Get the tasks for the task_table.
+     * Defines a one-to-many relationship between TaskTable and Task.
+     * Retrieves all tasks associated with this task table.
      */
     public function tasks()
     {
         return $this->hasMany(Task::class, 'task_table');
     }
 
+    /**
+     * Defines a one-to-many relationship between TaskTable and Task, ordered by position.
+     * Retrieves all tasks associated with this task table, sorted by their 'position' field.
+     */
     public function tasksByPosition(){
         return $this->hasMany(Task::class, 'task_table')->orderBy('position');
     }

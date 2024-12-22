@@ -11,7 +11,11 @@ class Country extends Model
     public $timestamps = false;
 
     protected $table = 'country';
-
+    
+    /**
+     * Defines a one-to-many relationship between Country and City.
+     * Retrieves all cities associated with this country.
+     */
     public function cities(){
         return $this->hasMany(City::class, 'country');
     }

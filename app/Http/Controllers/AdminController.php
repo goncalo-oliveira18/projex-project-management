@@ -14,7 +14,6 @@ use Illuminate\Http\RedirectResponse;
 
 class AdminController extends Controller
 {
-    //para admin
     public function listAccounts(Request $request)
     {
         $search = $request->input('search', '');
