@@ -4,7 +4,7 @@
     <div class="form-box">
         <h2 class="form-title">Reset your ProjeX account password</h2>
         <form method="POST" action="{{ url('/reset-password') }}">
-            {{ csrf_field() }}
+            @csrf
 
             <input type="hidden" name="token" value="{{ $token }}">
 
