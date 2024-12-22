@@ -42,7 +42,7 @@ body {
     position: relative;
 }
 
-input[type='text'], #username-email {
+#username-email {
     margin-bottom: 0;
 }
 
