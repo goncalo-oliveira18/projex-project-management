@@ -732,7 +732,7 @@ class ProjectController extends Controller
         $chart = Chartjs::build()
             ->name('ProjectEventsChart')
             ->type('line')
-            ->size(['width' => 400, 'height' => 200])
+            ->size(['width' => 400, 'height' => 400])
             ->labels($labels)
             ->datasets([
                 [
@@ -743,6 +743,8 @@ class ProjectController extends Controller
                 ]
             ])
             ->options([
+                'responsive' => true, // Enable responsiveness
+                'maintainAspectRatio' => false, // Allows the chart to grow dynamically
                 'scales' => [
                     'x' => [
                         'type' => 'time',
