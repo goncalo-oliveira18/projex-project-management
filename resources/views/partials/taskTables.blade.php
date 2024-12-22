@@ -101,7 +101,7 @@
 
                         @if ($isCoordinator || $project->add_deadline_permission)
                             <div class="task-attribute">
-                                <label for="createTaskDealineDate" class="form-label">Deadline</label>
+                                <label for="createTaskDeadlineDate" class="form-label">Deadline</label>
                                 <input type="date" class="form-control" id="createTaskDeadlineDate"
                                     name="deadline_date">
                             </div>
