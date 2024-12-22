@@ -1122,10 +1122,6 @@ form.remove-task-table button[type="submit"].icon-button {
   transition: all 0.3s ease;
 }
 
-form.remove-task-table .notification-progress {
-  bottom: 4px;
-}
-
 form.remove-task-table:hover {
   box-shadow: 0 4px 8px rgba(0,0,0,0.4);
   transform: translate(-1rem, calc(3rem - 50% - 4px));
