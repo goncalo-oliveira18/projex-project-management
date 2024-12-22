@@ -345,7 +345,8 @@ class AccountController extends Controller
                 'type' => 'success',
                 'text' => 'Account password updated successfully.',
             ]);
-            return redirect()->route('login')->with('success', 'Account password updated successfully!');
+            if (Auth::check()) return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
+            else return redirect()->route('login')->with('success', 'Account password updated successfully!');
         }
         else {
             session()->flash('message', [
