@@ -54,11 +54,12 @@
                                     <?php if ($tab !== 'tabArchived' && $tab !== 'tabPub'): ?>
                                         <td>
                                             <div
-                                                    class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }} tooltip right"
-                                                    data-text="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'Remove from favourites' : 'Add to favourites' }}"
+                                                    class="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'favorite-project' : 'not-favorite-project' }}"
                                                     data-id="{{ $project->id }}"
                                             >
-                                                <b class="centered focusable">★</b>
+                                                <b class="centered focusable tooltip left"
+                                                   data-text="{{ isset($project->pivot) && $project->pivot->is_favourite ? 'Remove from favourites' : 'Add to favourites' }}"
+                                                >★</b>
                                             </div>
                                         </td>
                                     <?php endif; ?>
