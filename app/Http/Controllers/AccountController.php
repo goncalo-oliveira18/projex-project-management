@@ -24,11 +24,13 @@ use Illuminate\Support\Facades\DB;
 
 class AccountController extends Controller
 {
-    // Show the account page with all related data
+    /**
+     * Show the account page with all related data
+     */
     public function showAccountPage()
     {
         if(Auth::check()){
-            $account = Auth::user(); 
+            $account = Auth::user();
             $invitations = $account->invitations()->where('accepted', false)->paginate(5, ['*'], "invitations");
             $notifications = $account->notifications()
                 ->where('checked', false)
@@ -46,7 +48,9 @@ class AccountController extends Controller
         ]);
         return view('pages.mainPage');
     }
-    // Show the edit account page
+    /**
+     * Show the page to edit an account
+     */
     public function showEditAccountPage()
     {
         if (Auth::check()) {
@@ -83,8 +87,9 @@ class AccountController extends Controller
         return view('pages.mainPage');
     }
 
-
-
+    /**
+     * Show the page to edit an account from the admin view
+     */
     public function manageAccount($id)
     {
         try {
@@ -121,6 +126,10 @@ class AccountController extends Controller
 
             $account_city = $account->city;
             $account_country = null;
+
+            /**
+             * retrieve country from city
+             */
             try {
                 if ($account_city !== null) {
                     $account_country = City::findOrFail($account_city)->country;
@@ -146,9 +155,14 @@ class AccountController extends Controller
     }
 
 
-    // Update the account information
+    /**
+     *  Update the account information
+     */
     public function update(Request $request)
     {
+        /**
+         * Check if the authenticated user is an admin
+         */
         if(Auth::check()){
             if (Auth::user()->admin) {
                 $userId = $request->input('user_id');
@@ -165,6 +179,10 @@ class AccountController extends Controller
             else{
                 $account = Auth::user();
             }
+
+            /**
+             * Validate input
+             */
             $request->validate([
                 'username' => [
                     'required',
@@ -186,6 +204,9 @@ class AccountController extends Controller
                 'account_image' => 'nullable|mimes:png'
             ]);
 
+            /**
+             * Update account image
+             */
             if ($request->hasFile('account_image')) {
                 if ($account->accountImage) {
                     $oldImagePath = $account->accountImage->image;
@@ -237,18 +258,26 @@ class AccountController extends Controller
         return view('pages.mainPage');
     }
 
-    // Show the forgot password with all related data
+    /**
+     * Show the forgot password with all related data
+     */
     public function showForgotPasswordForm(Request $request)
     {
         $email = $request->email;
         return ($email)? view('auth.forgotPassword', compact('email')): view('auth.forgotPassword');
     }
 
+    /**
+     * Show the reset password form
+     */
     public function showResetPasswordForm(string $token)
     {
         return view('auth.resetPassword', ['token' => $token]);
     }
 
+    /**
+     * Send the recover password email
+     */
     public function sendRecoverPasswordMail(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -326,16 +355,16 @@ class AccountController extends Controller
             return back()->withErrors(['email' => [__($status)]]);
         }
     }
-    
+
     public function updatePassword(Request $request)
     {
         if (Auth::check()) {
             $account = Auth::user();
-    
+
             $validator = Validator::make($request->all(),
                 [
                     'current_password' => 'required|string|min:8',
-                    'password' => 'required|string|min:8|confirmed', 
+                    'password' => 'required|string|min:8|confirmed',
                 ],
                 [
                     'current_password.min' => 'The current password must be at least 8 characters.',
@@ -349,7 +378,7 @@ class AccountController extends Controller
                     'text' => 'Invalid data.',
                 ]);
                 return back()
-                    ->withErrors($validator) 
+                    ->withErrors($validator)
                     ->withInput()
                     ->with('activeTab', 'password-form');
             }
@@ -362,7 +391,7 @@ class AccountController extends Controller
                     ->withErrors(['current_password' => 'The current password is incorrect.'])
                     ->with('activeTab', 'password-form');
             }
-    
+
             $account->update([
                 'password' => bcrypt($request->password),
             ]);
@@ -380,9 +409,9 @@ class AccountController extends Controller
         ]);
         return view('pages.mainPage');
     }
-    
-    
-    
+
+
+
     public function manage($id)
     {
         try {
@@ -398,7 +427,7 @@ class AccountController extends Controller
     }
 
     public function delete(Request $request, $id)
-    {     
+    {
         $user = Account::findOrFail($id);
 
         if ($user->admin) {
@@ -408,7 +437,7 @@ class AccountController extends Controller
         if ($user->email === 'unknown@example.com') {
             return redirect()->back()->with('error', 'Cannot delete the Unknown user.');
         }
-        $unknownUser = Account::where('email', 'unknown@example.com')->first(); 
+        $unknownUser = Account::where('email', 'unknown@example.com')->first();
 
         if (!$unknownUser) {
             throw new \Exception('Unknown user not found. Please create it first.');
@@ -422,10 +451,10 @@ class AccountController extends Controller
             DB::statement('ALTER TABLE account_task DISABLE TRIGGER check_account_assigned_once;');
 
             $projects = Project::where('project_coordinator_id', $user->id)->get();
-    
+
             foreach ($projects as $project) {
                 $newCoordinator = Account::where('id', '!=', $user->id)->first();
-                
+
                 if ($newCoordinator) {
                     $this->changeCoordinator($request, $project->id, $newCoordinator->id);
                 } else {
@@ -442,12 +471,12 @@ class AccountController extends Controller
                 $project->members()->syncWithoutDetaching([$unknownUser->id => ['is_favourite' => false]]);
                 $project->members()->detach($user->id);
             }
-            
+
             $user->tasks()->each(function ($task) use ($unknownUser) {
                 if (!$task->accounts->contains($unknownUser->id)) {
                     $task->accounts()->syncWithoutDetaching([$unknownUser->id => ['account' => $unknownUser->id]]);
                 }
-                
+
             });
 
             ProjectEvent::where('account', $user->id)->update(['account' => $unknownUser->id]);
@@ -460,7 +489,7 @@ class AccountController extends Controller
             DB::statement('ALTER TABLE project_member ENABLE TRIGGER delete_project_member;');
             DB::statement('ALTER TABLE account_task ENABLE TRIGGER check_account_membership_in_project;');
         });
-        
+
         try {
             $user->delete();
             session()->flash('message', [

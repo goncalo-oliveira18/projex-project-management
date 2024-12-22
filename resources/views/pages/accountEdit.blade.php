@@ -40,7 +40,7 @@
                     @endif
                 </div>
                 @if (!$isAdminViewingFromAdmin)
-                    <label class="edit-profile-upload-button focusable" for="file-input">
+                    <label class="edit-profile-upload-button focusable tooltip right"  data-text="Edit Profile Picture"for="file-input">
                         <i class="fas fa-pencil-alt"></i>
                     </label>
                     <input id="file-input" type="file" name="account_image" accept="image/*" style="display: none;">
