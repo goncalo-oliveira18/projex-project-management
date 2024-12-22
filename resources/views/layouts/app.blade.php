@@ -48,6 +48,9 @@
     <body>
         <header>
             <a href="#content" class="jump-link">Go to contents</a>
+            @if (Request::is('project/*/task/*'))
+                <a href="#taskPanel" class="jump-link">Go to task details</a>
+            @endif
             @if (Auth::check())
                 <a href="{{ route('account.taskHub') }}" class="jump-link">Go to Task Hub</a>
                 @if (Auth::user()->admin)
