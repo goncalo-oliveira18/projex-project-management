@@ -5,11 +5,11 @@
 @section('content')
     <!-- Load Scripts Conditionally -->
     @if (request()->routeIs('admin.accounts'))
-        <script src="{{ url('js/userSearch.js') }}" defer></script>
+        <script src="{{ asset('js/userSearch.js') }}" defer></script>
     @elseif(request()->routeIs('admin.projects'))
-        <script src="{{ url('js/projectSearch.js') }}" defer></script>
+        <script src="{{ asset('js/projectSearch.js') }}" defer></script>
     @endif
-    <script src="{{ url('js/search.js') }}" defer></script>
+    <script src="{{ asset('js/search.js') }}" defer></script>
     <script src="{{ asset('js/admin.js') }}" defer></script>
 
     <div class="header-bar">

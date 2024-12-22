@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Project Details')
 @section('content')
-    <script src={{ url('js/search.js') }} defer></script>
+    <script src={{ asset('js/search.js') }} defer></script>
     <script src="{{ asset('js/modal.js') }}" defer></script>
     <script src="{{ asset('js/taskSearch.js') }}" defer></script>
     <script src="{{ asset('js/task.js') }}" defer></script>
@@ -9,7 +9,7 @@
     <script src="{{ asset('js/deleteTasktable.js') }}" defer></script>
 
     @if (!$project->archived && $isCoordinator)
-        <script src="{{ url('js/createTaskTable.js') }}" defer></script>
+        <script src="{{ asset('js/createTaskTable.js') }}" defer></script>
     @endif
 
     <div id="search-header-bar" class="search-header-bar header-bar">

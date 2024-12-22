@@ -5,7 +5,7 @@
         <section class="intro">
             <h1>About ProjeX</h1>
             <div class="intro-image">
-                <img src="/assets/img2.jpeg" alt="ProjeX logo">
+                <img src="{{ asset('assets/img2.jpeg') }}" alt="ProjeX logo">
             </div>
 
         </section>
