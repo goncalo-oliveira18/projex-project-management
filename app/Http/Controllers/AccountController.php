@@ -314,9 +314,12 @@ class AccountController extends Controller
             }
         }
 
-        return back()->withErrors([
-            'username-email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('username-email');
+        session()->flash('message', [
+            'type' => 'success',
+            'text' => 'Reset password email sent successfully.',
+        ]);
+        if (Auth::check()) return redirect()->route('account.show')->with('success', 'Reset password email sent successfully.');
+        else return redirect()->route('login')->with('success', 'Reset password email sent successfully.');
     }
 
     /**

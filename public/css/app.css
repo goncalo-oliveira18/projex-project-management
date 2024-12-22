@@ -1615,7 +1615,7 @@ label:has(+ *:required)::after {
 }
 
 .form-box .form-error {
-  font-size: x-small;
+  font-size: small;
   display: block;
   color: var(--error-secondary);
   margin-top: 0.5rem;
