@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
+    // Render tasks to the task table
     const renderTasks = (tasks) => {
         const summaryRow = tableBody.querySelector('.summary-row');
         const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
@@ -68,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         activateTaskLinks();
     };
 
+    // Sort tasks based on the given criteria
     const sortTasks = (tasks, sortCriteria) => {
         return [...tasks].sort((a, b) => {
             for (const { key, order } of sortCriteria) {
@@ -94,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const sortCriteria = [];
 
+    //handle task sorting
     const handleSort = (key, order) => {
         const existingCriterionIndex = sortCriteria.findIndex(c => c.key === key);
 
@@ -144,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('click', handleOutsideClick);
 
+    // Update the dropdown indicators based on the sorting criteria
     const updateDropdownIndicators = () => {
         const headers = document.querySelectorAll('.project-tasks-sortable-header');
         headers.forEach(header => {
@@ -175,16 +179,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     };
+    // Check if tasks priority is uniform
     const checkIfAllTasksHaveSamePriority = (tasks) => {
         const priorities = tasks.map(task => task.priority);
         return new Set(priorities).size === 1; // All priorities are the same
     };
-
+    // Check tasks deadline is uniform
     const checkIfAllTasksHaveSameDeadline = (tasks) => {
         const deadlines = tasks.map(task => task.deadline ? task.deadline.toISOString() : 'N/A');
         return new Set(deadlines).size === 1; // All deadlines are the same
     };
 
+    // Update the visibility of the sort buttons based on priority a deadline differences
     const updateSortButtonsVisibility = () => {
         const tasks = extractTasks();
 

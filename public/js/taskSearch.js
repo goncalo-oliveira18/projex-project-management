@@ -1,7 +1,9 @@
+// Function to handle the search of tasks results
 function searchHandler() {
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('search-input');
     let data;
+    // Parse JSON response
     try {
         data = JSON.parse(this.responseText);
     } catch (error) {
@@ -9,15 +11,15 @@ function searchHandler() {
         return;
     }
     currentRequest -= 1;
-    // the order that the tasks are appearing is best match of each column, so it can be
-    // medium worst of the same column and then the best because it is of the next column
 
+    // Check if there is no request pending
     if (currentRequest === 0) {
         resultsContainer.innerHTML = '';
         if (searchInput.value.length === 0) return;
         if (data.taskTables.length === 0|| data.taskTables.every(taskTable => taskTable.tasks.length === 0)) {
             resultsContainer.innerHTML = `<li class="no-search-results">No results found for "${searchInput.value}".</li>`;
         } else {
+            // Display task details
             data.taskTables.forEach(taskTable => {
                 taskTable.tasks.forEach(task => {
                     resultsContainer.innerHTML += `<li class="search-result">
@@ -28,6 +30,7 @@ function searchHandler() {
                                                     </li>`;
                 });
             });
+            // Add event listener to task links
             const searchResults = resultsContainer.getElementsByClassName('search-result');
 
             Array.from(searchResults).forEach(result => {
@@ -40,7 +43,7 @@ function searchHandler() {
                     });
                 }
             });
-
+            // Add button to see all results  if there are more than 10 results
             if (searchResults.length >= 10) {
                 resultsContainer.innerHTML += `<a class="allResultsButton">
                                                     <p>See all results</p>
