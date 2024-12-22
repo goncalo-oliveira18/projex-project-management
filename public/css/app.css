@@ -40,6 +40,7 @@ select:focus {
 
 button:focus-visible, button:focus-visible:focus {
   outline: -webkit-focus-ring-color auto 1px;
+  outline-style: auto;
 }
 
 html {
