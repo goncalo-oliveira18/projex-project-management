@@ -359,6 +359,18 @@ class AccountController extends Controller
     {
         $user = Account::findOrFail($id);
 
+        if($user!=Auth::user()){
+        try {
+                $this->authorize('isAdmin', auth::user());
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }}
+
         if ($user->admin) {
             return redirect()->back()->with('error', 'Cannot delete an administrator.');
         }

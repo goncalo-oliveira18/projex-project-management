@@ -2,12 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\AccountTask;
 use App\Models\Invitation;
 use App\Models\Project;
 use App\Policies\InvitationPolicy;
 use App\Policies\ProjectPolicy;
 use App\Models\Task;
 use App\Policies\TaskPolicy;
+use App\Policies\AdminPolicy;
+use App\Models\Account;
 
 
 // use Illuminate\Support\Facades\Gate;
@@ -24,6 +27,7 @@ class AuthServiceProvider extends ServiceProvider
         Task::class => TaskPolicy::class,
         Project::class => ProjectPolicy::class,
         Invitation::class => InvitationPolicy::class,
+        Account::class => AdminPolicy::class,
     ];
 
     /**
