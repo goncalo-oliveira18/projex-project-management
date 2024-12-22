@@ -107,22 +107,13 @@ class AccountController extends Controller
                 'type' => 'error',
                 'text' => 'Access denied',
             ]);
-            return redirect()->route('admin.users');
+            return redirect()->route('admin.accounts');
         }
 
         $countries = Country::all();
         $isAdminViewingFromAdmin = true;
 
         if (Auth::user()->admin) {
-            $projects = Project::whereHas('members', function ($query) use ($id) {
-                $query->where('account', $id);
-            })
-            ->with(['taskTables.tasks' => function ($query) use ($id) {
-                $query->whereHas('accounts', function ($q) use ($id) {
-                    $q->where('account.id', $id);
-                });
-            }])
-            ->get();
 
             $account_city = $account->city;
             $account_country = null;
@@ -145,7 +136,7 @@ class AccountController extends Controller
             if ($account_country !== null) {
                 $cities = City::where('country', $account_country)->get();
             }
-            return view('pages.accountEdit', compact('account', 'projects', 'countries', 'cities', 'account_city', 'account_country','isAdminViewingFromAdmin'));
+            return view('pages.accountEdit', compact('account', 'countries', 'cities', 'account_city', 'account_country','isAdminViewingFromAdmin'));
         }
         session()->flash('message', [
             'type' => 'error',
@@ -240,7 +231,7 @@ class AccountController extends Controller
                     'type' => 'success',
                     'text' => 'Profile edited successfully.',
                 ]);
-                return redirect('/admin');
+                return redirect()->route('admin.accounts');
             }
             else{
                 session()->flash('message', [
