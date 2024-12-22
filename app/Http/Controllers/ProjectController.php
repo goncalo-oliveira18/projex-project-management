@@ -825,7 +825,7 @@ class ProjectController extends Controller
                 ->first()
                 ->pivot;
         }
-        return view('pages.settings', compact('project', 'isCoordinator', 'userSettings', 'account'));
+        return view('pages.settings', compact('project', 'isCoordinator', 'userSettings', 'account', 'isMember'));
     }
 
     public function updatePrivacy(Request $request, Project $project)

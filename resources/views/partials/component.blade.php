@@ -7,7 +7,7 @@
             <div class="forum-component" id ="forumMessagesContainer">
                 @if($forumMessages->isEmpty())
                     <div class="no-messages">
-                        <p>No messages yet, be the first to chat!</p>
+                        <p>No messages yet.</p>
                     </div>
                 @else
                     @foreach ($forumMessages->reverse() as $message)
