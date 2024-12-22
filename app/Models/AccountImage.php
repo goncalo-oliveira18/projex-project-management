@@ -12,6 +12,9 @@ class AccountImage extends Model
 
     protected $table = 'account_image';
 
+    /**
+     * Defines a one-to-one relationship between AccountImage and Account.
+     */
     public function account(){
         return $this->hasOne(Account::class, 'account_image_id');
     }

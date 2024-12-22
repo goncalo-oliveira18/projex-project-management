@@ -12,6 +12,11 @@ class Invitation extends Model
 
     protected $table = 'invitation';
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'project',
         'account',
@@ -19,7 +24,8 @@ class Invitation extends Model
     ];
 
     /**
-     * The project that the invitation belongs to.
+     * Defines a many-to-one relationship between Invitation and Project.
+     * Retrieves the project that this invitation belongs to.
      */
     public function getProject()
     {
@@ -27,7 +33,8 @@ class Invitation extends Model
     }
 
     /**
-     * The account that the invitation is for.
+     * Defines a many-to-one relationship between Invitation and Account.
+     * Retrieves the account that this invitation is for.
      */
     public function account()
     {
