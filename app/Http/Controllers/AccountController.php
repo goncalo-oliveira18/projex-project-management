@@ -348,62 +348,6 @@ class AccountController extends Controller
         }
     }
 
-    public function updatePassword(Request $request)
-    {
-        if (Auth::check()) {
-            $account = Auth::user();
-
-            $validator = Validator::make($request->all(),
-                [
-                    'current_password' => 'required|string|min:8',
-                    'password' => 'required|string|min:8|confirmed',
-                ],
-                [
-                    'current_password.min' => 'The current password must be at least 8 characters.',
-                    'password.min' => 'The new password must be at least 8 characters.',
-                    'password.confirmed' => 'The new password confirmation does not match.',
-                ]
-            );
-            if ($validator->fails()) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Invalid data.',
-                ]);
-                return back()
-                    ->withErrors($validator)
-                    ->withInput()
-                    ->with('activeTab', 'password-form');
-            }
-            if (!Hash::check($request->current_password, $account->password)) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Current password is incorrect.',
-                ]);
-                return back()
-                    ->withErrors(['current_password' => 'The current password is incorrect.'])
-                    ->with('activeTab', 'password-form');
-            }
-
-            $account->update([
-                'password' => bcrypt($request->password),
-            ]);
-
-            session()->flash('message', [
-                'type' => 'success',
-                'text' => 'Account password updated successfully.',
-            ]);
-            return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
-        }
-
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Not logged-in.',
-        ]);
-        return view('pages.mainPage');
-    }
-
-
-
     public function manage($id)
     {
         try {
