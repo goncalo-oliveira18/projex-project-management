@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\UploadedFile;
 use App\Models\Account;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class FileController extends Controller
 {
@@ -25,20 +26,18 @@ class FileController extends Controller
     private static function getFileName (String $type, int $id) {
 
         $fileName = null;
-        if ($type == 'account') {
-            $fileName = Account::find($id)->account_image_id;
+        if ($type == 'accountAsset') {
+            $account = Account::find($id);
+            $fileName = $account->accountImage?->image; // Use the relationship without parentheses
         }
-
         return $fileName;
     }
 
     static function get(String $type, int $accountId) {
-
         // Validation: upload type
         if (!self::isValidType($type)) {
             return self::defaultAsset($type);
         }
-
         // Validation: file exists
         $fileName = self::getFileName($type, $accountId);
         if ($fileName) {

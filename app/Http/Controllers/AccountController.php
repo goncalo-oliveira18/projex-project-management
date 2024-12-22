@@ -216,7 +216,7 @@ class AccountController extends Controller
                 $fileName = $request->file('account_image')->hashName();
 
                 // Update image path in the database
-                $accountImage->image = 'accountAsset/' . $fileName; // Relative path
+                $accountImage->image =  $fileName;
                 $accountImage->save();
 
                 // Update the account's reference to the image
