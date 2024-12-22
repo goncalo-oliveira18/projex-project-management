@@ -1,3 +1,4 @@
+// Initialize current request count
 let currentRequest = 0;
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -12,18 +13,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const clearInput = document.querySelector('#clear-input');
     const tabs = document.querySelectorAll('.tab'); // Tab elements
 
+    // Handle filter changes by submitting the search form
     if (filterSelect) filterSelect.addEventListener('change', function () {
         document.getElementById('search-form').submit();
     });
 
+    // Stop if required elements are not present
     if (!searchInput || !resultsContainer || !searchAjaxUrl) return;
 
+    // Get the ID of the currently active tab
     const getActiveTab = () => {
         const activeRadio = document.querySelector('.tab:checked'); // Find the checked radio button
         return activeRadio ? activeRadio.id : null; // Return the ID of the active radio button
     };
 
-     function getQuery(){
+    // Construct the query parameters for the AJAX request
+    function getQuery(){
         const search = searchInput.value.trim(); // Ensure no trailing spaces
         const filter = filterSelect?.value || ''; // Get the filter value if it exists
         const activeTab = getActiveTab();
@@ -34,6 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (activeTab) queryParams.set('tab', activeTab); // Add tab if it exists
         return queryParams.toString();
     }
+
+    // Fetch search results with debounce to avoid frequent requests
     const fetchResults = () => {
         const search = searchInput.value;
         // Clear results if the search input is empty
@@ -52,24 +59,29 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 500);
     };
 
+    // Attach event listeners for search input and filter changes
     searchInput.addEventListener('input', fetchResults);
     filterSelect?.addEventListener('change', fetchResults); // Handle filter changes if present
 
+    // Handle form submission for search
     searchForm?.addEventListener('submit', function (event) {
         event.preventDefault();
         window.location.href = `${window.location.pathname}?${getQuery()}`;
     });
 
+    // Show results container on focus
     searchInput.addEventListener('focus', () => {
         resultsContainer.style.display = 'block';
     });
 
+    // Hide results container when clicking outside
     document.addEventListener('mousedown', (event) => {
         if (!resultsContainer.contains(event.target) && event.target !== searchInput) {
             resultsContainer.style.display = 'none';
         }
     });
 
+    // Clear search input and results on button click
     clearInput?.addEventListener('click', () => {
         searchInput.value = '';
         if (filterSelect) filterSelect.value = '';

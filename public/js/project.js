@@ -1,7 +1,9 @@
+// Ensure the page is marked as accessed when loaded
 document.addEventListener('DOMContentLoaded', function () {
     sendAjaxRequest('put', `/project/${window.location.pathname.split('/')[2]}/accessed`, {}, function () {
         const data = JSON.parse(this.responseText);
         if (!data.success) {
+            // Display appropriate error notification
             if (data.error) {
                 createToastNotification(false, this.error);
             } else {
@@ -11,16 +13,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+// Toggle the visibility of the right sidebar
 function toggleRightSidebar() {
     const sidebar = document.getElementById('right-side-bar');
     const toggleIcon = document.getElementById('toggle-icon');
     const mainContent = document.getElementById('main-content');
     const searchHeader =document.getElementById('search-header-bar');
 
-    // Adiciona/remove a classe 'closed'
+    // Add/remove the 'closed' class to toggle the sidebar
     sidebar.classList.toggle('closed');
 
-    // Ajusta a seta com base no estado
+    // Adjust layout and toggle icon based on sidebar state
     if (sidebar.classList.contains('closed')) {
         mainContent.style.marginRight = '5rem';
         searchHeader.style.marginRight = '5rem';

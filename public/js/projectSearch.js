@@ -1,14 +1,19 @@
+// Function to update the results container based on search data
 function updateResultsContainer(data){
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('search-input');
     resultsContainer.innerHTML = '';
+
+    // Exit if the search input is empty
     if (searchInput.value.length === 0) return;
     if (data.projects.length === 0) {
+         // Display a "no results" message if no projects are found
         resultsContainer.innerHTML = `<li class="no-search-results">No results found for "${searchInput.value}".</li>`;
     } else {
         // Slice the array to limit to the first 10 results
         const limitedProjects = data.projects.slice(0, 10);
 
+        // Add each project to the results container
         limitedProjects.forEach(project => {
             resultsContainer.innerHTML += `<li class="search-result">
                                                 <a href="/project/${project.id}">
@@ -25,6 +30,7 @@ function updateResultsContainer(data){
                                             </a>`;
             const allResultsButton = resultsContainer.querySelector('.allResultsButton');
             if (allResultsButton) {
+                // Redirect to the full search results page when clicked
                 allResultsButton.addEventListener('click', (e) => {
                     e.preventDefault();
                     const search = searchInput.value;
@@ -39,6 +45,8 @@ function updateResultsContainer(data){
         }
     }
 }
+
+// Handle incoming search response data
 function searchHandler() {
     const data = JSON.parse(this.responseText);
     currentRequest -= 1;
@@ -46,13 +54,15 @@ function searchHandler() {
         updateResultsContainer(data);
     }
 }
+
+// Function to handle tab changes and update content dynamically
 function changedTab() {
-    //Update the results container from the search bar
     const data = JSON.parse(this.responseText);
     updateResultsContainer(data);
     const { projects, recentProjects, tab, pagination } = data;
 
     const urlParams = new URLSearchParams(window.location.search);
+    
     // Remove any tab-specific parameters not relevant to the selected tab
     for (const key of urlParams.keys()) {
         if (key.startsWith('tab') && key !== 'tab') {
@@ -78,6 +88,7 @@ function changedTab() {
         if (tab !== 'tabMy') {
             recentProjectsContainer.style.display = 'none';
         } else {
+            // Populate recent projects
             recentProjectsContainer.style.display = ''; // Ensure it's visible
             recentProjectsContainer.innerHTML = `
                 <a id="createNewProject" class="btn-project">
@@ -104,6 +115,7 @@ function changedTab() {
                 });
             }
 
+            // Handle "Create New Project" modal
             const openCreateProjectModalButton = document.getElementById('createNewProject');
             const createProjectModal = document.getElementById('createProjectModal');
             // Open modal
@@ -117,9 +129,8 @@ function changedTab() {
         }
     }
 
-    // Update projects table
+    // Update projects table or show "No projects available" message
     if (projects.length > 0) {
-        // If the table doesn't exist, create it
         if (!projectsTable) {
             const tableMarkup = `
                 <table class="projects-table">
@@ -186,7 +197,7 @@ function changedTab() {
             });
             addFavoriteClickLink();
 
-            // OPEN PROJECT FROM PROJECT TABLE
+            // Open project from project table  
             let projectsTR = document.querySelectorAll('.projects-table > tbody > tr');
             projectsTR.forEach(project => {
                 project.addEventListener('click', function () {
@@ -205,6 +216,7 @@ function changedTab() {
         `;
     }
 
+    // Update pagination
     if (paginationContainer) {
         paginationContainer.innerHTML = pagination; // Replace the pagination HTML
     }
