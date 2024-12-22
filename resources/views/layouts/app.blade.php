@@ -183,7 +183,7 @@
                 </div>
             </div>
         @endif
-        <main id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (!Request::is('mainPage') ? 'align-start' : '')}}">
+        <main id="content" class="{{Request::is('project/*') ? 'project-page align-start' : (!(Request::is('mainPage') or Request::is('login') or Request::is('register') or Request::is('forgot-password')) ? 'align-start' : '')}}">
             @yield('content')
         </main>
         <footer>
