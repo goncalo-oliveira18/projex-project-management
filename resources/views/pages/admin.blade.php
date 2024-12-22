@@ -10,7 +10,6 @@
         <script src="{{ asset('js/projectSearch.js') }}" defer></script>
     @endif
     <script src="{{ asset('js/search.js') }}" defer></script>
-    <script src="{{ asset('js/admin.js') }}" defer></script>
 
     <div class="header-bar">
         <a href="{{ route('projects') }}" class="back-arrow"><i class="fas fa-arrow-left"></i>
