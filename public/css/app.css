@@ -2057,8 +2057,7 @@ label:has(+ *:required)::after {
 
 .forum-messages {
   margin-bottom: 2rem;
-  max-height: 44dvh;
-  max-width: 80vw;
+  max-height: 50dvh;
   overflow-y: auto;
   display: block;
 }
