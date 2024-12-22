@@ -19,6 +19,58 @@ ProjeX is a project management tool that smooths task management, communication,
 
 - [Checklist](https://docs.google.com/spreadsheets/d/1ugcxtuZJt_VKeHFe0ub1dWTqq5ScXR8SsqbW_3Wow3M/edit?gid=537406521#gid=537406521)
 
+## Installation
+
+### Logging In to GitLab's Container Registry
+
+To access the GitLab Container Registry, log in using FEUP credentials while connected to the FEUP VPN or network:
+
+```bash
+docker login gitlab.up.pt:5050
+```
+
+- **Username**: `upXXXXX@up.pt`
+- **Password**: Your GitLab password
+
+---
+
+###  Command to Start the Docker Image from the Group's Container Registry:
+
+```bash
+docker run -d --name lbaw24044 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24044 
+```
+
+You can access the project at:\
+[http://localhost:8001](http://localhost:8001)
+
+### Command to Stop and Remove the Container:
+
+```bash
+docker stop lbaw24044
+docker rm lbaw24044
+```
+
+#### Link to Source Code:
+
+[Source Code Repository - PA Tag](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/tree/PA?ref_type=tags)
+
+## User Credentials
+### Administration Credentials
+
+To access the admin page, we need to login using the following credentials:   
+
+| Username | Password |
+| -------- | -------- |
+| admin_alice    | hashed_password_1 |
+
+### User Credentials
+
+| Type          | Username  | Password |
+| ------------- | --------- | -------- |
+| Project Coordinator | admin_alice   | hashed_password_1 |
+| Project Member  |  pedro_oliveira    | hashed_password_5 |
+
+  
 ## Team
 - Adriana Almeida, up202109752@g.uporto.pt 
 - Bruno Aguiar, up202205619@g.uporto.pt
