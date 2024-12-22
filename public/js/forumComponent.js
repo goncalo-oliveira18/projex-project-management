@@ -1,8 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Select the container for forum messages
     const forumMessagesContainer = document.getElementById('forumMessagesContainer');
+
+    // Extract the project ID from the URL
     const currentUrl = window.location.href;
     const match = currentUrl.match(/\/project\/(\d+)\/?/);
     const projectId = match[1];
+
+    // Pusher configuration
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
 
@@ -12,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
         encrypted: true,
     });
 
+    // Subscribe to the Pusher channel for real-time events
     const channel = pusher.subscribe(`projeX`);
 
     // Listen for the posted-message event
@@ -22,6 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Form submission for posting a new message
     const form = document.getElementById('forumMessageForm');
     let accountId = null;
     if (form) {
@@ -61,6 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Function to add a new message to the forum dynamically
     function addMessageToForum(message) {
         const seeAll = '<a href="http://localhost:8000/project/0/forum" class="view-all-link">See all</a>';
         const newMessageHtml = `
@@ -69,23 +77,27 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         `;
 
+        // Remove "no messages" placeholder if present
         if (forumMessagesContainer.firstElementChild.classList.contains('no-messages')) {
             forumMessagesContainer.innerHTML = '';
         }
 
         // Add the message HTML to the forum
         forumMessagesContainer.innerHTML = newMessageHtml + forumMessagesContainer.innerHTML;
+
+        // Add "See all" link if the message count reaches the limit
         if (forumMessagesContainer.children.length === 30) {
             forumMessagesContainer.innerHTML += seeAll;
         }
+
+        // Maintain a maximum of 30 messages in the container
         else if (forumMessagesContainer.children.length > 31) {
             forumMessagesContainer.firstChild.remove();
             forumMessagesContainer.removeChild(forumMessagesContainer.children[30]);
         }
     }
 
-
-    // Scroll to the bottom on load
+    // Automatically scroll to the bottom of the forum on load
     forumMessagesContainer.scrollTop = forumMessagesContainer.scrollHeight;
 
     // Handle dynamic updates by scrolling to the bottom when new messages are added

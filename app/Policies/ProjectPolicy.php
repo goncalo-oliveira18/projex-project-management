@@ -30,7 +30,10 @@ class ProjectPolicy
         return ($project->ispublic || $this->memberAccess($account, $project) || $account->admin);
     }
 
-
+    /**
+     * Determine whether the user has coordinator access to the project.
+     * Ensures the project is not archived and the user is the project coordinator.
+     */
     public function coordinatorAccess(Account $account, Project $project){
         if ($project->archived) {
             return false;
@@ -53,15 +56,6 @@ class ProjectPolicy
     {
         return $this->memberAccess($account, $project);
     }
-
-    public function assignToTask(Account $account, Project $project): bool
-    {
-        if ($account->admin) {
-            return true;
-        }
-        return $this->memberAccess($account, $project);
-    }
-
 
     /**
      * Determine whether the user can create Task Table models.
@@ -120,12 +114,17 @@ class ProjectPolicy
         return $this->coordinatorAccess($account, $project);
     }
 
+    /**
+     * Determine whether the user can change project permissions.
+     */
     public function changePermissions(Account $account, Project $project): bool
     {
         return $this->coordinatorAccess($account, $project);
     }
 
-
+    /**
+     * Determine whether the user can update the project's privacy settings.
+     */
     public function updatePrivacy(Account $account, Project $project): bool
     {
         return $this->coordinatorAccess($account, $project);
@@ -139,7 +138,7 @@ class ProjectPolicy
         return $this->memberAccess($account, $project);
     }
 
-        /**
+    /**
      * Determine if the account can create a task.
      */
     public function createTask(Account $account, Project $project)

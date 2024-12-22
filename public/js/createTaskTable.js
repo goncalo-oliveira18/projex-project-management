@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Elements for the Create Task Table modal and form
     const createTaskTableModalLink = document.getElementsByClassName('create-task-table');
     const createTaskTableModal = document.getElementById('createTaskTableModal');
     const closeCreateTaskTableModalButton = document.getElementById('closeCreateTaskTableModal');
     const createTaskTableForm = document.getElementById('createTaskTableForm');
 
+    // Open the modal when a link is clicked
     if (createTaskTableModalLink.length > 0 && createTaskTableModal) {
-        // Open modal
         for (let i = 0; i < createTaskTableModalLink.length; i++) {
             createTaskTableModalLink[i].addEventListener('click', function (e) {
                 e.preventDefault();
@@ -18,8 +19,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Close the modal when the close button is clicked
     if (closeCreateTaskTableModalButton && createTaskTableModal) {
-        // Close modal
         closeCreateTaskTableModalButton.addEventListener('click', () => {
             createTaskTableModal.classList.remove('fade-in-modal');
             createTaskTableModal.classList.add('fade-out-modal');
@@ -27,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
             createTaskTableModal.firstElementChild.classList.add('close-modal-anim');
         });
     
-
+        // Close the modal when the 'Escape' key is pressed
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
                 createTaskTableModal.classList.remove('fade-in-modal');
@@ -38,13 +39,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Handle form submission for creating a task table
     if (createTaskTableForm) {
-        // Handle form submission for Edit Task
         createTaskTableForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const formData = new FormData(this);
             const actionUrl = this.action;
 
+            // Send the form data via Fetch API
             fetch(actionUrl, {
                 method: 'POST',
                 headers: {

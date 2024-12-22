@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Detect when the mouse is released
     window.addEventListener('mouseup', (event) => {
+        // Handle closing a modal
         if ((event.target.classList.contains("modal"))&& closeModal) {
             if (event.target.style.display !== 'none') {
                 const closeButton = event.target.querySelector('.close-modal');
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 else event.target.style.display = 'none';
             }
         }
+        // Handle closing a panel
         if ((event.target.classList.contains("panel")) && closeModal) {
             if (event.target.style.display !== 'none') {
                 const closeButton = event.target.querySelector('.close-panel');
