@@ -15,12 +15,12 @@ body {
     margin: 10px 0;
 }
 
-.project-members-table th,
-.project-members-table td, .invited-users-table th, .invited-users-table td {
+.project-members-table th, .project-members-table td, .invited-users-table th, .invited-users-table td {
     text-align: left;
     padding: 10px;
     border: 1px solid #ddd;
 }
+
 .project-members-table tr:hover, .invited-users-table tr:hover {
     background-color: #e9ecef;
 }
@@ -33,20 +33,18 @@ body {
 .invite-user {
     margin: 20px auto;
     padding: 20px;
-   
     max-width: 90%;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-#project-container{
+#project-container {
     position: relative;
 }
 
-input[type='text'], #username-email{
+input[type='text'], #username-email {
     margin-bottom: 0;
 }
-
 
 #suggestions {
     display: none;
@@ -59,7 +57,7 @@ input[type='text'], #username-email{
     border-radius: 2rem;
     margin: 0;
     list-style-type: none;
-  }
+}
 
 .invite-user h3 {
     margin-bottom: 15px;
@@ -72,6 +70,7 @@ input[type='text'], #username-email{
     padding: 10px 15px;
     margin-top: 1.5rem;
 }
+
 .invite-user button:hover {
     background-color: var(--secondary);
 }
