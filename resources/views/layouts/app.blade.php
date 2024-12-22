@@ -25,10 +25,10 @@
     <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
     <!-- Styles -->
-    <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
-    <link href="{{ url('css/app.css') }}" rel="stylesheet">
-    <link href="{{ url('css/project.css') }}" rel="stylesheet">
-    <link href="{{ url('css/invite.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/milligram.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/project.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/invite.css') }}" rel="stylesheet">
 
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
@@ -37,7 +37,7 @@
             Request::is('account/edit') ||
             Request::is('account/manage/*') ||
             Request::is('project/*/projectMembers/*'))
-        <link href="{{ url('css/account.css') }}" rel="stylesheet">
+        <link href="{{ asset('css/account.css') }}" rel="stylesheet">
     @endif
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     @if (Request::is('admin*'))
@@ -56,7 +56,7 @@
             csrfToken: document.querySelector('meta[name="csrf-token"]').getAttribute('content')
         };
     </script>
-    <script src={{ url('js/app.js') }} defer></script>
+    <script src={{ asset('js/app.js') }} defer></script>
     <script src="{{ asset('js/utils.js') }}" defer></script>
     <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
 
@@ -81,7 +81,7 @@
             @if (Auth::check())
                 <div class="logo tooltip right" data-text="Projects page">
                     <a href="{{ url('/projects') }}">
-                        <img src="/assets/projex_logo.png" alt="ProjeX logo">
+                        <img src="{{ asset('assets/projex_logo.png') }}" alt="ProjeX logo">
                     </a>
                 </div>
 
@@ -181,7 +181,7 @@
             @else
                 <div class="logo tooltip right" data-text="Projects page">
                     <a href="{{ url('/') }}">
-                        <img src="/assets/projex_logo.png" alt="ProjeX logo">
+                        <img src="{{ asset('assets/projex_logo.png') }}" alt="ProjeX logo">
                     </a>
                 </div>
                 <div class="header-icons">
@@ -213,7 +213,7 @@
         @unless (Request::is('project/*'))
             <div class="footer">
                 <a href="{{ url('/projects') }}" class="logo hide-mobile tooltip right" data-text="Projects page">
-                    <img src="/assets/projex_logo_light.png" alt="ProjeX logo">
+                    <img src="{{ asset('assets/projex_logo_light.png') }}" alt="ProjeX logo">
                 </a>
                 <div class="links">
                     <a href="{{ route('main.page') }}">Home Page</a>
