@@ -9,9 +9,10 @@
             <div class="forum-details">
                 @include('partials.forumMessages', ['messages' => $forumMessages])
             </div>
-            @if($isMember)
+            @if ($isMember)
                 <div class="forum-form">
-                    <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}" data-account-id="{{Auth::user()->id}}">
+                    <form id="forumMessageForm" method="POST" action="{{ route('forum.store', ['project' => $project->id]) }}"
+                        data-account-id="{{ Auth::user()->id }}">
                         @csrf
                         <textarea name="message" id="messageContent" rows="4" placeholder="Type your message here..." required></textarea>
                         <button type="submit">Send</button>
@@ -22,4 +23,3 @@
     </section>
     @include('partials.sidebar', ['project' => $project, 'page' => 'forum'])
 @endsection
-
