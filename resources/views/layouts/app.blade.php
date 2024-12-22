@@ -19,6 +19,7 @@
         <meta property="og:site_name" content="ProjeX">
         <meta property="og:locale" content="{{ app()->getLocale() }}">
 
+        <link rel="icon" type="image/x-icon" href="{{ asset('assets/faviconWhite.ico') }}">
         <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
         <!-- Styles -->
@@ -140,15 +141,9 @@
                         </div>
                         <div class="profile-menu">
                             <nav class="profile-dropdown">
-                            @if(Auth::user()->accountImage && file_exists(public_path(Auth::user()->accountImage->image)))
                                 <a href="{{ url('/account') }}">
-                                    <img src="{{ asset(Auth::user()->accountImage->image) }}" class="round-photo" alt="Profile Picture">
+                                    <img src="{{ Auth::user()->getAccountImage() }}" class="round-photo" alt="Profile Picture">
                                 </a>
-                            @else
-                                <a href="{{ url('/account') }}">
-                                    <img src="/assets/account/defaultUser.png" class="round-photo" alt="Profile Picture">
-                                </a>
-                            @endif
                                 <ul class="dropdown-content">
                                     <li class="username">{{ Auth::user()->username }}</li>
                                     <li><a href="{{ route('account.taskHub') }}"><i class="fas fa-list-check"></i> Task Hub</a></li>

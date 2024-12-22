@@ -20,6 +20,12 @@ class Notification extends Model
 
     protected $table = 'notification';
     
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'type',
         'create_date',
@@ -30,13 +36,24 @@ class Notification extends Model
         'checked',
     ];
 
+    /**
+     * The attributes that should be cast to specific data types.
+     *
+     * @var array<string, string>
+     */
     protected $casts = [
         'create_date' => 'datetime',
         'type' => NotificationType::class,
         'checked' => 'boolean',
     ];
 
-
+    
+    /**
+     * Retrieves the project associated with this notification.
+     * - If the 'project' property is not null, it establishes a belongsTo relationship with Project.
+     * - Otherwise, it attempts to retrieve the project via the related ProjectEvent.
+     * Returns null if no associated project is found.
+     */
     public function getProject()
     {
         if (!is_null($this->project)) {
@@ -51,17 +68,32 @@ class Notification extends Model
         return null;
     }
 
-
+    /**
+     * Defines a many-to-one relationship between Notification and ProjectEvent.
+     * Associates this notification with a single project event.
+     */
     public function projectEvent()
     {
         return $this->belongsTo(ProjectEvent::class, 'project_event');
     }
 
+    /**
+     * Defines a many-to-one relationship between Notification and Account.
+     * Associates this notification with the account to which it was emitted.
+     */
     public function emittedTo()
     {
         return $this->belongsTo(Account::class, 'emitted_to');
     }
 
+    /**
+     * Generates a human-readable description for the notification based on its type.
+     * Uses the type of the notification to determine the appropriate message.
+     * Supports cases such as Coordinator Change, Accepted Invite, Task Completion, and Assigned Task.
+     * If no specific case matches, returns a default notification message.
+     *
+     * @return string The description of the notification.
+     */
     public function description(): string
     {
         switch ($this->type) {

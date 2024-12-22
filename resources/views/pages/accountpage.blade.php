@@ -21,11 +21,7 @@
         <!-- Left Section: Profile Photo and Edit Button -->
         <div class="left-section">
             <div class="profile-photo">
-                @if($account->accountImage && file_exists(public_path($account->accountImage->image)))
-                    <img src="{{ $account->accountImage->image }}" alt="Profile Picture">
-                @else
-                    <img src="/assets/account/defaultUser.png" alt="Profile Picture">
-                @endif
+                <img src="{{ $account->getAccountImage() }}" alt="Profile Picture">
             </div>
             @if($account == Auth::user())
                 <a href="{{route('account.edit')}}" class="edit-profile-button">Edit Profile</a>

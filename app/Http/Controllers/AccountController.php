@@ -198,24 +198,32 @@ class AccountController extends Controller
             /**
              * Update account image
              */
+            // Check if the request has an image file
             if ($request->hasFile('account_image')) {
                 if ($account->accountImage) {
                     $oldImagePath = $account->accountImage->image;
-                    if (file_exists($oldImagePath)) {
-                        unlink($oldImagePath);
+                    if (file_exists(public_path($oldImagePath))) {
+                        unlink(public_path($oldImagePath));
                     }
                     $accountImage = $account->accountImage;
                 } else {
                     $accountImage = new AccountImage();
                 }
-                $image = $request->file('account_image');
-                $imageName = uniqid() . '.png';
-                $image->move(public_path('assets/account'), $imageName);
-                $accountImage->image = '/assets/account/' . $imageName;
+
+                FileController::upload($request->file('account_image'), 'accountAsset', $account->id);
+
+                // Retrieve uploaded file name from the storage
+                $fileName = $request->file('account_image')->hashName();
+
+                // Update image path in the database
+                $accountImage->image =  $fileName;
                 $accountImage->save();
 
+                // Update the account's reference to the image
                 $account->account_image_id = $accountImage->id;
+                $account->save();
             }
+
 
             $account->update([
                 'username' => $request->username,

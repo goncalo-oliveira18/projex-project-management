@@ -54,14 +54,13 @@ class ProjectController extends Controller
     }
 
     /**
-     * Display a listing of the projects.
+     * Display a listing of the resource.
      */
     public function list(Request $request)
     {
         $search = $request->input('search', '');
         $tab = $request->input('tab', 'tabMy');
-
-        // Get the 10 most recently accessed projects that are not archived
+// Get the 10 most recently accessed projects that are not archived
         $recentProjects = Auth::user()->projects()
             ->where('archived', false)
             ->orderByDesc('pivot_last_accessed')
@@ -540,6 +539,8 @@ class ProjectController extends Controller
         ], 200);
     }
 
+
+
     /**
      * Change the project coordinator
      */
@@ -788,7 +789,7 @@ class ProjectController extends Controller
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 
-    /**
+    /*
      * Update the slider value from the bar in the Project Suggestions Page
      */
     public function updateSliderValue(Request $request, Project $project) {
@@ -935,6 +936,7 @@ class ProjectController extends Controller
      */
     public function updateComponent(Request $request, $projectId)
     {
+        // Obter o projeto e verificar se ele existe
         $project = Project::findOrFail($projectId);
 
         //check action authorization
@@ -1005,6 +1007,7 @@ class ProjectController extends Controller
         return redirect()->route('project.show', ['project' => $projectId])
             ->with('message', 'Sidebar updated successfully!');
     }
+
 
 }
 

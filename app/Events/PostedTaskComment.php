@@ -45,7 +45,7 @@ class PostedTaskComment implements ShouldBroadcast
             'get_account' => [
                 'name' => $this->comment->getAccount->name,
             ],
-            'image_path' => $this->comment->getAccount->accountImage->image ?? '/assets/account/defaultUser.png',
+            'image_path' => $this->comment->getAccount->getAccountImage(),
             'content' => $this->comment->content,
             'create_date' => $this->comment->create_date->format('Y-m-d H:i:s'), // Return raw date for JavaScript formatting
         ];

@@ -43,7 +43,7 @@ class PostedMessage implements ShouldBroadcast
             'message_id' => $this->message->id,
             'account_id' => $this->message->getAccount->id,
             'account_name' => $this->message->getAccount->name,
-            'account_image' => $this->message->getAccount->accountImage->image ?? '/assets/account/defaultUser.png',
+            'account_image' => $this->message->getAccount->getAccountImage(),
             'message_content' => $this->message->content,
             'message_date' => $this->message->create_date->format('d M Y, H:i'),
         ];
