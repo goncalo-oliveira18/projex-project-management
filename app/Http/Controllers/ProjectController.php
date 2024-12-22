@@ -696,7 +696,7 @@ class ProjectController extends Controller
         $message = $project->archived ? 'Project archived successfully.' : 'Project unarchived successfully.';
 
 
-        return redirect()->route('projects')->with('success', $message);
+        return redirect()->route('project.show', ['project' => $project])->with('success', $message);
     }
 
     /**
