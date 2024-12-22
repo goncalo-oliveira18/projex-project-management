@@ -51,21 +51,15 @@ class TaskController extends Controller
 
         //Handle the case when the account doesn't have an image
         $task->accounts->each(function ($account) {
-            $account->image_path = $account->accountImage && file_exists(public_path($account->accountImage->image))
-                ? $account->accountImage->image
-                : '/assets/account/defaultUser.png';
+            $account->image_path = $account->getAccountImage();
         });
         $projectMembers = $task->getProject()->members()->get();
         $projectMembers->each(function ($member) {
-            $member->image_path = $member->accountImage && file_exists(public_path($member->accountImage->image))
-                ? $member->accountImage->image
-                : '/assets/account/defaultUser.png';
+            $member->image_path = $member->getAccountImage();
         });
         $comments = $task->comments()->with('getAccount')->get();
         $comments->each(function ($comment) {
-            $comment->image_path = $comment->getAccount->accountImage && file_exists(public_path($comment->getAccount->accountImage->image))
-                ? $comment->getAccount->accountImage->image
-                : '/assets/account/defaultUser.png';
+            $comment->image_path = $comment->getAccount->getAccountImage();
         });
         $projectEvents = $task->projectEvents()->get()->map(function($projectEvent) {
             return [
@@ -638,9 +632,7 @@ class TaskController extends Controller
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
-                'image_path' => $user->accountImage && file_exists(public_path($user->accountImage->image))
-                    ? $user->accountImage->image
-                    : '/assets/account/defaultUser.png'
+                'image_path' => $user->getAccountImage(),
             ]
         ]);
 

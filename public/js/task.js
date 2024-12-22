@@ -811,7 +811,7 @@ function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
 
         // Account Image
         const avatar = document.createElement('img');
-        avatar.src = user.image_path || '/assets/account/defaultUser.png';
+        avatar.src = user.image_path;
         avatar.alt = user.name;
         avatar.className = "round-photo";
         avatar.setAttribute( 'role',"button");

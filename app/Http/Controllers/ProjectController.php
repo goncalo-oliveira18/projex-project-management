@@ -766,32 +766,6 @@ class ProjectController extends Controller
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 
-    /*
-     * Update the slider value from the bar in the Project Suggestions Page
-     */
-    public function updateSliderValue(Request $request, Project $project) {
-        $user = Auth::user();
-
-        // Validate the input
-        $request->validate([
-            'weight' => 'required|integer|min:0|max:100',
-        ]);
-
-        // Check if the user is authorized for this project
-        try {
-            $this->authorize('view', $project);
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => 'Unauthorized action.'], 403);
-        }
-
-        // Update the task_sort_weight for the user and project
-        DB::table('project_member')
-            ->where('account', $user->id)
-            ->where('project', $project->id)
-            ->update(['task_sort_weight' => $request->input('weight')]);
-
-        return response()->json(['status' => 'success']);
-    }
 
     public function settings(Project $project)
     {
