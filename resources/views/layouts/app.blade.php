@@ -68,12 +68,12 @@
                 @endif
             @endif
             <div class="header">
-                    @if (Auth::check())
-                        <div class="logo">
-                            <a href="{{ url('/projects') }}">
-                                <img src="/assets/projex_logo.png" alt="ProjeX logo">
-                            </a>
-                        </div>
+                @if (Auth::check())
+                    <div class="logo tooltip right" data-text="Projects page">
+                        <a href="{{ url('/projects') }}">
+                            <img src="/assets/projex_logo.png" alt="ProjeX logo">
+                        </a>
+                    </div>
 
                     @if (Request::is('project/*'))
                         <h1 id="projectName">{{ $project->name }}</h1>
@@ -162,7 +162,7 @@
                     </div>
 
                 @else
-                    <div class="logo">
+                    <div class="logo tooltip right" data-text="Projects page">
                         <a href="{{ url('/') }}">
                             <img src="/assets/projex_logo.png" alt="ProjeX logo">
                         </a>
@@ -194,7 +194,7 @@
         <footer>
             @unless(Request:: is('project/*'))
             <div class="footer">
-                <a href="{{ url('/projects') }}" class="logo hide-mobile">
+                <a href="{{ url('/projects') }}" class="logo hide-mobile tooltip right" data-text="Projects page">
                     <img src="/assets/projex_logo_light.png" alt="ProjeX logo">
                 </a>
                 <div class="links">
