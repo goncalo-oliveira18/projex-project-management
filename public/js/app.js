@@ -1,3 +1,4 @@
+// Utility function to encode data for x-www-form-urlencoded requests
 function encodeForAjax(data) {
   if (data == null) return null;
   return Object.keys(data).map(function(k){
@@ -5,6 +6,7 @@ function encodeForAjax(data) {
   }).join('&');
 }
 
+// Function to send AJAX requests
 function sendAjaxRequest(method, url, data, handler, json = false) {
   let request = new XMLHttpRequest();
   request.open(method, url, true);
@@ -21,6 +23,7 @@ function sendAjaxRequest(method, url, data, handler, json = false) {
   request.addEventListener('load', handler);
 }
 
+// Format a date string to "dd MMM yyyy"
 const formatDate = (date) => {
   if (!date) return 'N/A';
   // Convert the string to a Date object if it is not already
@@ -32,6 +35,7 @@ const formatDate = (date) => {
   return new Intl.DateTimeFormat('en-GB', options).format(dateObj);
 };
 
+// Function to create toast notifications
 function createToastNotification(success, msg) {
   let toast = document.getElementById('notification');
   if (toast) toast.remove();
@@ -60,6 +64,7 @@ function createToastNotification(success, msg) {
 document.addEventListener('DOMContentLoaded', function () {
   const pusherAppKey = '17c409875705a77f352c';
   const pusherCluster = 'eu';
+  // Confirmation button system for user actions
   const actions = document.querySelectorAll('.confirm-action ')
 
   let interval
@@ -85,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
         action.innerHTML += "Are you sure?"
         action.classList.add("wait")
         action.parentElement.appendChild(progressBar)
-        const buttonWidth = action.offsetWidth - 5; // Pega a largura real do botão
+        const buttonWidth = action.offsetWidth - 5;
         progressBar.style.width = `${buttonWidth}px`;
         await new Promise(r => setTimeout(r, 300))
         action.classList.remove("wait")
@@ -101,12 +106,11 @@ document.addEventListener('DOMContentLoaded', function () {
       currAction.classList.add("confirm-action")
       clearInterval(interval)
       currAction.parentElement.removeChild(progressBar)
-      // currAction.style.width = "auto"
     }
   }
 
   // dropdown-invitations.js
-
+  // Real-time updates using Pusher
   const pusher = new Pusher(pusherAppKey, {
     cluster: pusherCluster,
     encrypted: true,
@@ -121,6 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const channel = pusher.subscribe(`projeX`);
 
+  // Handle real-time project invitations
   channel.bind('invited-to-project', function (data) {
     // Check if the invitation is for the logged-in user
     if (data.account_id === window.userId) {
@@ -176,6 +181,8 @@ document.addEventListener('DOMContentLoaded', function () {
       addAnimation(invitationIcon, 'icon-animation');
     }
   });
+
+  // Handle real-time notifications
   // Bind 'project-notification' event to the channel
   channel.bind('project-notification', function (data) {
     // Check if the notification is for the logged-in user
@@ -230,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Select the favicon element
+  /// Favicon update based on dark mode
   const favicon = document.querySelector('link[rel="icon"]');
 // Media query to detect dark mode preference
   const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');

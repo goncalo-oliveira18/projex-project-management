@@ -3,9 +3,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const projectContainer = document.getElementById('project-container');
     const projectId = projectContainer.getAttribute('data-project-id');
     const noUsersMessage = document.querySelector('.no-invites');
-    initializePusher(projectId);
+    initializePusher(projectId); // Initialize real-time updates for the project
 
-
+    // Handle form submission for inviting a user
     document.getElementById('invite-user-form').addEventListener('submit', function (event) {
         event.preventDefault();
 
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const formData = new FormData(form);
 
         const xhr = new XMLHttpRequest();
-        xhr.open('POST', form.action, true);
+        xhr.open('POST', form.action, true); // Set up an AJAX POST request
         xhr.setRequestHeader('Accept', 'application/json');
         xhr.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
 
@@ -45,11 +45,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
        
     });
-
-
-
 });
 
+// Initialize Pusher for real-time updates
 function initializePusher(projectId){
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
@@ -58,6 +56,8 @@ function initializePusher(projectId){
         encrypted: true,
     });
     const channel = pusher.subscribe('projeX');
+
+    // Listen for 'invited-to-project' events
     channel.bind('invited-to-project', function (data) {
         // Ensure the event belongs to the correct project
         if (projectId == data.project_id) {

@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Auth;
 class TaskPolicy
 
 {
+    /**
+     * Determine if the account has coordinator access for the task.
+     * Checks if the account is the coordinator of the project associated with the task's task table.
+     */
     public function coordinatorAccess(Account $account, Task $task){
         $coordinator = $task->taskTable->getProject->coordinator;
         return ($coordinator->id=== $account->id);
@@ -33,7 +37,10 @@ class TaskPolicy
         return (!$isTaskDeleted && (($project->edit_task_permission && $project->members->contains($account->id)) || $this->coordinatorAccess($account, $task)));
     }
 
-
+    /**
+     * Determine if the account can add a deadline to the task.
+     * Allows this action if the task is not deleted and the account has the necessary permissions or coordinator access.
+     */
     public function addDeadline(Account $account, Task $task)
     {
         $project = $task->taskTable->getProject;
@@ -94,6 +101,7 @@ class TaskPolicy
         $isTaskDeleted = $task->taskTable->position === 0;
         return (!$isTaskDeleted && ($task->taskTable->getProject->members->contains($account->id)));
     }
+
     /**
      * Determine if the account can post a comment to a task
      */

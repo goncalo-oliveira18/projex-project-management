@@ -1,10 +1,11 @@
+// Function to handle the search bar in the manage users page
 function searchHandler() {
     const resultsContainer = document.getElementById('results-container');
     const searchInput = document.getElementById('search-input');
     const data = JSON.parse(this.responseText);
 
     currentRequest -= 1;
-
+    // If there are no more requests pending
     if (currentRequest === 0) {
         resultsContainer.innerHTML = '';
         if (searchInput.value.length === 0) return;
@@ -20,6 +21,7 @@ function searchHandler() {
                                                 </li>`;
             });
 
+            // If there are more than 10 results, add a button to see all results
             if (data.users.length >= 10) {
                 resultsContainer.innerHTML += `<a class="allResultsButton">
                                                     <p>See all results</p>

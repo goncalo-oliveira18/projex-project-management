@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
+     // Select relevant elements and constants
     const forumMessagesContainer = document.getElementById('forumMessages');
     const currentUrl = window.location.href;
     const match = currentUrl.match(/\/project\/(\d+)\//);
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Form submission for posting a new message
     const form = document.getElementById('forumMessageForm');
     let accountId = null;
     if (form) {
@@ -62,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Add a new message to the forum dynamically
     function addMessageToForum(message) {
         let messageActionsHtml = '';
         let editFormHtml = '';
@@ -126,6 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     observer.observe(forumMessagesContainer, { childList: true });
 
+    // Handle opening the edit message form
     forumMessagesContainer.addEventListener('click', function (event) {
         if (event.target.closest('.editMessageButton')) {
             event.preventDefault();
@@ -142,6 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Handle canceling the edit message form
     forumMessagesContainer.addEventListener('click', function (event) {
         if (event.target.closest('.cancelEditMessage')) {
             event.preventDefault();
@@ -158,6 +163,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Handle submitting the edit message form
     forumMessagesContainer.addEventListener('submit', function (event) {
         if (event.target.closest('.edit-message-form')) {
             event.preventDefault();

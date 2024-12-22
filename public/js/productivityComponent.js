@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const priorityHeader = document.querySelector('[data-sort-key="priority"]');
 
 
-    // Extract tasks from table rows
+    // Extract tasks from the table
     const extractTasks = () => {
         const tasks = Array.from(tableBody.querySelectorAll('tr'))
             .filter(row => !row.classList.contains('summary-row'))
@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
+    // Render the tasks back to the table
     const renderTasks = (tasks) => {
         const summaryRow = tableBody.querySelector('.summary-row');
         const summaryHTML = summaryRow ? summaryRow.outerHTML : '';
@@ -63,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
+    // Sort tasks based on given criteria
     const sortTasks = (tasks, sortCriteria) => {
         return [...tasks].sort((a, b) => {
             for (const { key, order } of sortCriteria) {
@@ -88,8 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    const sortCriteria = [];
+    const sortCriteria = []; // Active sort criteria
 
+    // Handle sorting when a header is clicked
     const handleSort = (key, order) => {
         const existingCriterionIndex = sortCriteria.findIndex(c => c.key === key);
 
@@ -133,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // Update dropdown sort indicators in the UI
     const updateDropdownIndicators = () => {
         const headers = document.querySelectorAll('.project-tasks-sortable-header');
         headers.forEach(header => {
@@ -164,16 +167,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     };
+
+    // Check if all tasks have the same priority
     const checkIfAllTasksHaveSamePriority = (tasks) => {
         const priorities = tasks.map(task => task.priority);
         return new Set(priorities).size === 1; // All priorities are the same
     };
 
+    // Check if all tasks have the same deadline
     const checkIfAllTasksHaveSameDeadline = (tasks) => {
         const deadlines = tasks.map(task => task.deadline ? task.deadline.toISOString() : 'N/A');
         return new Set(deadlines).size === 1; // All deadlines are the same
     };
 
+    // Show or hide sort buttons based on task consistency
     const updateSortButtonsVisibility = () => {
 
         if (tableBody.querySelectorAll('tr').length > 1) {

@@ -30,15 +30,17 @@ function hideDeletedTaskActions() {
         button.style.display = 'none';
     });
 }
-
+// Add task to URL
 function addTaskToUrl(taskId){
     const newUrl = `${window.location.pathname}/task/${taskId}`;
     history.pushState(null, '', newUrl);
 }
+//Remove task from URL
 function removeTaskFromUrl(){
     const baseUrl = window.location.pathname.split('/task/')[0];
     history.pushState(null, '', baseUrl);
 }
+//Close all modals
 function closeAllModals() {
     document.querySelectorAll('.modal').forEach(modal => {
         modal.classList.remove('fade-in-modal');
@@ -230,7 +232,7 @@ function handleModalVisibility(finishDate, taskId) {
     if (backToTaskPanel) {
         backToTaskPanel.addEventListener('click', () => {
 
-            // Alterna visibilidade entre os painéis
+            // Alternate visibility between panels
             if (editModal) {
                 editModal.classList.remove('open-panel-anim');
                 editModal.classList.add('close-panel-anim');
@@ -242,11 +244,9 @@ function handleModalVisibility(finishDate, taskId) {
         });
     }
 
+    // Handle edit task
     if (document.getElementById('editTaskLink')) {
         document.getElementById('editTaskLink').addEventListener('click', (e) => {
-            //panel.style.display = 'none';
-            //if (detailsModal) detailsModal.style.display = 'none';
-            //if (editModal) editModal.style.display = 'block';
             e.preventDefault();
 
             if (detailsModal) detailsModal.classList.remove('open-panel-anim');
@@ -317,6 +317,7 @@ function stopListening() {
     channel.unbind('posted-comment');
 }
 
+// Function to set up modal close behavior
 function setupCloseModal(buttonId, modalElement) {
     const button = document.getElementById(buttonId);
     if (button) {
@@ -334,6 +335,8 @@ function setupCloseModal(buttonId, modalElement) {
     }
 
 }
+
+// Function to handle form submission with optional reset
 function handleFormSubmit(form, reset = false) {
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -362,6 +365,7 @@ function handleFormSubmit(form, reset = false) {
             .catch(err => console.error('Error:', err));
     });
 }
+// Function to fetch task information
 function getTaskInformation(taskId){
     sendAjaxRequest('get', `/task/${taskId}`, {}, function () {
         const data = JSON.parse(this.responseText);
@@ -599,11 +603,13 @@ if (tasks) {
 
     let dragSrcEl
 
+    // Function to handle drag start event
     function handleDragStart() {
         this.style.opacity = '0.2';
         dragSrcEl = this;
     }
 
+    // Function to handle style on end of drag event
     function handleDragEnd() {
         this.style.opacity = '';
         tasks.forEach(function (item) {
@@ -611,11 +617,13 @@ if (tasks) {
         })
     }
 
+    // Function to handle drag over event
     function handleDragOver(e) {
         e.preventDefault();
         return false;
     }
 
+    //Function triggered when a draggable element enters a valid drop target
     function handleDragEnter() {
         if (this.classList.contains('table-empty')) {
             if (this.getElementsByClassName('task-position').length === 0) {
@@ -638,6 +646,7 @@ if (tasks) {
         }
     }
 
+    //Function triggered when a draggable element leaved in a valid drop target
     function handleDragLeave(e) {
         if (e.currentTarget === this && !this.contains(e.relatedTarget)) {
             const taskPositions = this.getElementsByClassName('task-position');
@@ -656,6 +665,7 @@ if (tasks) {
         }
     }
 
+    // Function to handle drop event
     function handleDrop(e) {
         e.stopPropagation() // stops the browser from redirecting.
 
@@ -695,7 +705,7 @@ if (tasks) {
     }
 }
 
-
+// Function to handle realocation
 function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     const idSrc = data.id;
 
@@ -740,6 +750,7 @@ function firstTaskHandler(data, taskPositions, dragSrcEl, dragDestEl) {
     }
 }
 
+// Function to handle realocation
 function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
     let posDest = data.position;
     const table = dragDestEl.parentElement.parentElement.firstElementChild.textContent;
@@ -769,6 +780,7 @@ function secondTaskHandler(data, taskPositions, dragSrcEl, dragDestEl, idSrc) {
     taskPositions[0].remove();
 }
 
+// Function to handle swap
 function swapHandler(data, dragSrcEl, dragDestEl, after) {
     if (data.success) {
         if (dragSrcEl.parentElement.childElementCount === 1) {
@@ -777,6 +789,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
             text.innerText = "No tasks available in this table.";
             taskEmpty.classList.add('table-empty');
             taskEmpty.appendChild(text);
+            // Add drag-and-drop event listeners to the new empty state element
             taskEmpty.addEventListener('dragstart', handleDragStart);
             taskEmpty.addEventListener('dragover', handleDragOver);
             taskEmpty.addEventListener('dragenter', handleDragEnter);
@@ -794,6 +807,7 @@ function swapHandler(data, dragSrcEl, dragDestEl, after) {
     }
 }
 
+// Function to handle accounts for task assignments
 function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
     const usersList = document.getElementById('taskAssignPanel');
     if (usersList) usersList.innerHTML = ''; // Clear previous content
@@ -851,6 +865,7 @@ function populateUsersModal(taskId, allUsers, assignedUsers, projectId) {
     });
 }
 
+// Function to handle task assignment
 function handleTaskAssignAction(endpoint, method, payload, successMessage, errorMessage) {
     return fetch(endpoint, {
         method,
@@ -873,6 +888,7 @@ function handleTaskAssignAction(endpoint, method, payload, successMessage, error
             throw error;
         });
 }
+// Function to add the assigned users to the task
 function addAssignedUser(account) {
     const taskAssignees = document.getElementById('taskAssigneesPanel');
     // Check if "No assignees" placeholder exists and remove it
@@ -906,6 +922,7 @@ function assignUserToTask(taskId, userId) {
             console.error('Error while assigning user:', error);
         });
 }
+// Function to remove the assigned users
 function removeAssignedUser(userId) {
     const taskAssignees = document.getElementById('taskAssigneesPanel');
     // Find the user's image by its data-user-id attribute
@@ -922,6 +939,7 @@ function removeAssignedUser(userId) {
         taskAssignees.appendChild(placeholder);
     }
 }
+// Function to remove the assigned users from the task and handle success message
 function removeUserFromTask(taskId, userId) {
     const endpoint = `/task/${taskId}/removeAccount/${userId}`;
     const successMessage = 'User removed successfully.';
@@ -982,6 +1000,7 @@ function addCommentToCommentsModal(comment){
 
     commentsContainer.appendChild(commentSection);
 }
+// Function to populate the comments modal
 function populateCommentsModal(comments) {
     commentsContainer.innerHTML = '';
 
@@ -1001,6 +1020,7 @@ function populateCommentsModal(comments) {
 
 }
 
+// Initializes the user search functionality for the task assignment panel
 function setupAssignUsersSearch() {
     const userSearch = document.getElementById('userSearch');
     const clearSearch = document.getElementById('clearSearch');

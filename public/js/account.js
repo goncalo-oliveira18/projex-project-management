@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Initialize Pusher with the application key and cluster
     const pusherAppKey = '17c409875705a77f352c';
     const pusherCluster = 'eu';
     const pusher = new Pusher(pusherAppKey, {
@@ -6,10 +7,12 @@ document.addEventListener('DOMContentLoaded', function () {
         encrypted: true,
     });
 
+    // Subscribe to the 'projeX' channel
     const channel = pusher.subscribe(`projeX`);
 
+    // Listen for the 'invited-to-project' event
     channel.bind('invited-to-project', function (data) {
-        // Check if the invitation is for the logged-in user
+        // Check if the invitation is meant for the currently logged-in user
         if (data.account_id === window.userId) {
             // Update the invitations list dynamically
             const invitationItem = `
@@ -54,6 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Listen for the 'project-notification' event
     channel.bind('project-notification', function (data) {
         // Check if the notification is for the authenticated user
         if (data.account_id === window.userId) {

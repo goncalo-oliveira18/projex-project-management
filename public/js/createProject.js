@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeCreateProjectModalButton = document.getElementById('closeCreateProjectModal');
     const createProjectForm = document.getElementById('createProjectForm');
 
-    // Open modal
+    // Open the create project modal
     openCreateProjectModalButton.addEventListener('click', () => {
         createProjectModal.classList.remove('fade-out-modal');
         createProjectModal.classList.add('fade-in-modal');
@@ -14,29 +14,31 @@ document.addEventListener('DOMContentLoaded', function () {
         createProjectModal.style.display = 'flex';
     });
 
-    // Close modal
+    // Close the create project modal
     closeCreateProjectModalButton.addEventListener('click', () => {
-        createProjectModal.classList.remove('fade-in-modal');
-        createProjectModal.classList.add('fade-out-modal');
-        createProjectModal.firstElementChild.classList.remove('open-modal-anim');
-        createProjectModal.firstElementChild.classList.add('close-modal-anim');
+        createProjectModal.classList.remove('fade-in-modal');  // Remove fade-in effect
+        createProjectModal.classList.add('fade-out-modal'); // Add fade-out effect
+        createProjectModal.firstElementChild.classList.remove('open-modal-anim'); // Remove open animation
+        createProjectModal.firstElementChild.classList.add('close-modal-anim'); // Add close animation
     });
 
+    // Close the modal when the 'Escape' key is pressed
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { // Check if the 'Escape' key is pressed
-            createProjectModal.classList.remove('fade-in-modal');
-            createProjectModal.classList.add('fade-out-modal');
-            createProjectModal.firstElementChild.classList.remove('open-modal-anim');
-            createProjectModal.firstElementChild.classList.add('close-modal-anim');
+            createProjectModal.classList.remove('fade-in-modal'); // Remove fade-in effect
+            createProjectModal.classList.add('fade-out-modal'); // Add fade-in effect
+            createProjectModal.firstElementChild.classList.remove('open-modal-anim'); // Remove open animation
+            createProjectModal.firstElementChild.classList.add('close-modal-anim'); // Add open animation
         }
     });
 
-    // Handle form submission for Edit Task
+    // Handle form submission for creating a new project
     createProjectForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const formData = new FormData(this);
         const actionUrl = this.action;
 
+        // Send form data using Fetch API
         fetch(actionUrl, {
             method: 'POST',
             headers: {
@@ -57,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(err => console.error('Error:', err));
     });
 
-    // OPEN PROJECT FROM PROJECT TABLE
+    // Navigate to project page when clicking on a project row
     const projects = document.querySelectorAll('.projects-table > tbody > tr');
     projects.forEach(project => {
         project.addEventListener('click', function () {
