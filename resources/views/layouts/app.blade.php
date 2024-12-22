@@ -9,6 +9,16 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="public-token" content="{{ env('PUBLIC_ACCESS_TOKEN') }}">
 
+        <!-- Open Graph Tags -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="og:title" content="ProjeX - Take Control of Your Projects">
+        <meta property="og:description" content="The best platform to coordinate projects, organize tasks, and maintain clear communication.">
+        <meta property="og:image" content="http://localhost:8000/assets/projex_logo.png">
+        <meta property="og:url" content="http://localhost:8000/mainPage">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="ProjeX">
+        <meta property="og:locale" content="{{ app()->getLocale() }}">
+
         <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
         <!-- Styles -->
