@@ -206,7 +206,7 @@
         </div>
     @endif
     <main id="content"
-        class="{{ Request::is('project/*') ? 'project-page align-start' : (!(Request::is('mainPage') or Request::is('login') or Request::is('register') or Request::is('forgot-password')) ? 'align-start' : '') }}">
+        class="{{ Request::is('project/*') ? 'project-page align-start' : (!(Request::is('mainPage') or Request::is('login') or Request::is('register') or Request::is('forgot-password') or Request::is('reset-password/*')) ? 'align-start' : '') }}">
         @yield('content')
     </main>
     <footer>
