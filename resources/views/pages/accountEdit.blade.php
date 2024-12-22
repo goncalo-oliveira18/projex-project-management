@@ -46,7 +46,7 @@
                     </label>
                     <input id="file-input" type="file" name="account_image" accept="image/*" style="display: none;">
                     @if ($errors->has('account_image'))
-                        <span class="error">{{ $errors->first('account_image') }}</span>
+                        <span class="form-error">{{ $errors->first('account_image') }}</span>
                     @endif
                     <p id="file-name" style="margin-top: 10px; font-size: 1rem; color: #333;">No file selected</p>
                 @endif
@@ -54,20 +54,20 @@
             <label for="name">Name</label>
             <input id="name" type="text" name="name" value="{{ old('name', $account->name) }}" required>
             @if ($errors->has('name'))
-                <span class="error">{{ $errors->first('name') }}</span>
+                <span class="form-error">{{ $errors->first('name') }}</span>
             @endif
 
             <label for="username">Username</label>
             <input id="username" type="text" name="username" value="{{ old('username', $account->username) }}"
                 required>
             @if ($errors->has('username'))
-                <span class="error">{{ $errors->first('username') }}</span>
+                <span class="form-error">{{ $errors->first('username') }}</span>
             @endif
 
             <label for="email">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email', $account->email) }}" required>
             @if ($errors->has('email'))
-                <span class="error">{{ $errors->first('email') }}</span>
+                <span class="form-error">{{ $errors->first('email') }}</span>
             @endif
 
             <label for="country">Country</label>
@@ -88,13 +88,13 @@
             <input type="hidden" id="cityId" name="cityId" value="{{ $account_city }}">
 
             @if ($errors->has('city'))
-                <span class="error">{{ $errors->first('city') }}</span>
+                <span class="form-error">{{ $errors->first('city') }}</span>
             @endif
 
             <label for="workfield">Work Field</label>
             <input id="workfield" type="text" name="workfield" value="{{ old('workfield', $account->workfield) }}">
             @if ($errors->has('workfield'))
-                <span class="error">{{ $errors->first('workfield') }}</span>
+                <span class="form-error">{{ $errors->first('workfield') }}</span>
             @endif
 
             <button type="submit">Save Changes</button>

@@ -906,8 +906,6 @@ VALUES
     (40, 'IoT Device Management', 'Managing and monitoring IoT devices in the organization', true, true, CURRENT_DATE, NULL, 3);
 
 
-SELECT SETVAL('project_id_seq', (SELECT MAX(id) FROM project) + 1);
-
 INSERT INTO project_member (account, project, is_favourite, forum_component, analytics_component, members_component, productivity_component)
 VALUES
     (1, 0, true, 'None', 'None', 'None', 'None'),   -- Project 0: Admin User (Alice Smith)
@@ -1051,7 +1049,16 @@ VALUES
     (23, 40, false, 'None', 'None', 'None', 'None'), -- Sophia Lee
     (24, 40, false, 'None', 'None', 'None', 'None'), -- William Jones
     (25, 40, false, 'None', 'None', 'None', 'None'), -- Amelia Moore
-    (26, 40, false, 'None', 'None', 'None', 'None'); -- Nathan Taylor
+    (26, 40, false, 'None', 'None', 'None', 'None'), -- Nathan Taylor
+    (5, 28, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 31, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 32, false, 'None', 'None', 'None', 'None'),   -- Project 37: Pedro Gonçalo Oliveira
+    (5, 33, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 34, false, 'None', 'None', 'None', 'None'),   -- Project 37: Pedro Gonçalo Oliveira
+    (5, 36, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 37, false, 'None', 'None', 'None', 'None'),   -- Project 37: Pedro Gonçalo Oliveira
+    (5, 39, false, 'None', 'None', 'None', 'None'),   -- Project 36: Pedro Gonçalo Oliveira
+    (5, 40, true, 'None', 'None', 'None', 'None');   -- Project 37: Pedro Gonçalo Oliveira
 
 
 INSERT INTO invitation (id,project, account, accepted)
@@ -1193,9 +1200,6 @@ VALUES
     (134, 39, 10, false),
     (135, 39, 11, false);
 
-
-
-SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 INSERT INTO task_table (id, name, project, position)
 VALUES
@@ -1385,7 +1389,6 @@ VALUES
 
 
 
-SELECT SETVAL('task_table_id_seq', (SELECT MAX(id) FROM task_table) + 1);
 
 INSERT INTO task (id, task_table, name, description, start_date, deadline_date, finish_date, priority, position)
 VALUES
@@ -1712,7 +1715,6 @@ VALUES
     (286, 151, 'Prepare for production release', 'Finalize the project for production release.', '2024-12-03', NULL, NULL, 'High', 6);
 
 
-SELECT SETVAL('task_id_seq', (SELECT MAX(id) FROM task) + 1);
 
 INSERT INTO account_task (account, task)
 VALUES 
@@ -1933,9 +1935,6 @@ VALUES
     (6, 16, 'UML diagrams completed for the main classes.', '2024-12-02 17:15:00', 12);       -- Eve White on task 12 in Project 3
 
 
-
-SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
-
 INSERT INTO forum_message (id, account, project, content, create_date)
 VALUES 
     (0, 1, 0, 'Welcome to the Project Management System! Let’s get started!', CURRENT_TIMESTAMP), -- Alice Smith in Project 0
@@ -1945,7 +1944,6 @@ VALUES
     (4, 11, 2, 'Please review the wireframes I uploaded.', CURRENT_TIMESTAMP),                     -- Charlie Brown in Project 2
     (5, 16, 3, 'Architecture design phase is almost complete.', CURRENT_TIMESTAMP);                -- Eve White in Project 3
 
-SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
 
 INSERT INTO project_event (account, task, time, event_type)
 VALUES
@@ -2001,7 +1999,192 @@ VALUES
     (4, 279, '2024-11-23 15:00:00', 'Task_Unassigned');
 
 
+-- Project Presentation
+-- Insert project
+INSERT INTO project (id, name, description, isPublic, project_coordinator_id) VALUES
+                                                                              (41, 'Arraial d''Engenharia', 'An engineering festival celebrating culture, music, and entertainment.', FALSE, 1);
+SELECT SETVAL('project_id_seq', (SELECT MAX(id) FROM project) + 1);
+-- Insert project members
+INSERT INTO project_member (account, project, is_favourite) VALUES
+(1, 41,false), (2, 41,false), (3, 41,false), (4, 41,false), (5, 41,true), (6, 41,false), (7, 41,false), (8, 41,false), (9, 41,false), (10, 41,false);
 
+-- Insert task tables
+INSERT INTO task_table (id, name, project, position) VALUES
+(185,'Deleted tasks', 41, 0),
+(186,'Performers and Entertainment', 41, 1),
+(187,'Logistics and Operations', 41, 2),
+(188,'Audience Experience', 41, 3),
+(189,'Promotion and Outreach', 41, 4),
+(190,'Sponsorship and Finance', 41, 5);
+
+SELECT SETVAL('task_table_id_seq', (SELECT MAX(id) FROM task_table) + 1);
+
+-- Insert tasks
+INSERT INTO task (id, task_table, name, description, priority, position, start_date, deadline_date, finish_date) VALUES
+-- Performers and Entertainment
+(287,185, 'Book the main musical act', 'Confirm and sign a contract with the main performer.', 'High', 0, '2024-01-01', '2025-01-15', '2024-12-15'),
+(288,185, 'Schedule DJs', 'Coordinate performance times for DJs.', 'Medium', 1, '2024-11-01', '2025-02-01', NULL),
+(289,185, 'Organize cultural showcases', 'Plan traditional dances and performances.', 'Medium', 2, '2024-10-15', '2025-01-20', '2024-12-10'),
+(290,185, 'Plan interactive activities', 'Include games and workshops for engagement.', 'Low', 3, '2024-12-01', '2025-03-10', NULL),
+(291,185, 'Create performance schedule', 'Develop a timetable for all acts.', 'High', 4, '2024-11-01', '2025-02-25', '2024-12-18'),
+(292,185, 'Arrange artist accommodations', 'Book hotels and transportation for performers.', 'Medium', 5, '2024-11-15', '2025-02-28', NULL),
+(293,185, 'Coordinate sound checks', 'Schedule rehearsal times for all acts.', 'High', 6, '2024-12-20', '2025-03-01', NULL),
+(305,186, 'Hire backup performers', 'Identify and contract backup performers.', 'Medium', 7, '2024-12-15', '2025-03-30', NULL),
+(306,186, 'Design stage layout', 'Create layout designs for the stage and performance areas.', 'High', 8, '2024-12-20', '2024-12-30', '2024-12-22'),
+
+-- Logistics and Operations
+(294,186, 'Rent sound equipment', 'Book sound systems and backup equipment.', 'High', 0, '2024-09-05', '2025-01-10', '2024-12-01'),
+(295,186, 'Set up food stands', 'Organize vendors for food and beverages.', 'Medium', 1, '2024-10-01', '2025-02-15', NULL),
+(296,186, 'Arrange waste management', 'Hire cleaning crews and place trash bins.', 'Medium', 2, '2024-11-01', '2025-02-01', '2024-11-30'),
+(297,186, 'Secure permits', 'Obtain all necessary permits from authorities.', 'High', 3, '2024-09-01', '2024-11-15', '2024-11-10'),
+(298,186, 'Rent lighting equipment', 'Book lighting systems for stage and venue.', 'Medium', 4, '2024-10-15', '2025-01-30', NULL),
+(299,186, 'Set up emergency services', 'Coordinate with medical and security services.', 'High', 5, '2024-11-20', '2025-03-05', NULL),
+(300,186, 'Organize parking facilities', 'Provide parking solutions for attendees.', 'Medium', 6, '2024-12-10', '2025-03-20', NULL),
+(307,187, 'Order portable toilets', 'Ensure sufficient facilities for guests.', 'Medium', 7, '2024-12-01', '2025-03-25', NULL),
+(308,187, 'Coordinate volunteers', 'Recruit and assign volunteer roles.', 'High', 8, '2024-12-10', '2025-03-15', NULL),
+
+-- Audience Experience
+(301,187, 'Set up ticketing system', 'Design and test ticketing distribution process.', 'High', 0, '2024-11-10', '2025-01-20', '2024-12-12'),
+(302,187, 'Create festival map', 'Develop and print maps for attendees.', 'Medium', 1, '2024-10-15', '2025-02-10', NULL),
+(303,187, 'Organize photo booth area', 'Design and decorate the photo booth zone.', 'Low', 2, '2024-11-20', '2025-03-01', NULL),
+(304,187, 'Provide accessibility options', 'Ensure ramps and seating for differently-abled guests.', 'High', 3, '2024-10-25', '2025-01-30', '2024-11-15'),
+(309,188, 'Develop festival app', 'Create an app for schedules, maps, and updates.', 'High', 4, '2024-11-15', '2025-03-25', NULL),
+(310,188, 'Prepare gift bags', 'Assemble and distribute welcome kits for attendees.', 'Low', 5, '2024-11-20', '2025-04-05', NULL),
+
+-- Sponsorship and Finance
+(311,190, 'Secure sponsorship contracts', 'Sign agreements with sponsors.', 'High', 0, '2024-12-01', '2025-01-01', '2024-12-21'),
+(312,190, 'Budget finalization', 'Approve and finalize the event budget.', 'High', 1, '2024-12-10', '2025-03-15', NULL),
+
+-- Promotion and Outreach
+(313,189, 'Launch social media campaign', 'Promote the event on social media platforms.', 'High', 0, '2024-11-10', '2025-01-01', '2024-12-20'),
+(314,189, 'Design and distribute flyers', 'Create and distribute promotional materials.', 'Medium', 1, '2024-12-15', '2025-01-10', '2024-12-20'),
+(315,189, 'Engage with influencers', 'Collaborate with influencers to boost promotion.', 'Medium', 2, '2024-12-01', '2025-02-20', NULL),
+(316,189, 'Organize press releases', 'Coordinate with media for event coverage.', 'High', 3, '2024-11-25', '2025-02-15', NULL);
+
+SELECT SETVAL('task_id_seq', (SELECT MAX(id) FROM task) + 1);
+
+-- Insert comments
+INSERT INTO comment (id, account, content, task, create_date) VALUES
+(7,1, 'Finalized the DJ schedule, waiting for approvals.', 288, '2024-11-15 14:35:00'), -- Schedule DJs
+(8,2, 'Need suggestions for food vendors.', 295, '2024-10-20 09:15:00'), -- Set up food stands
+(9,3, 'Added new poster designs for review.', 302, '2024-11-25 16:45:00'), -- Create festival map
+(10,4, 'Budget report draft completed.', 300, '2024-12-05 11:30:00'), -- Organize parking facilities
+(11,5, 'Confirmed waste management contracts.', 296, '2024-11-10 08:50:00'), -- Arrange waste management
+(12,6, 'Sound checks scheduled for next week.', 293, '2024-12-20 10:20:00'), -- Coordinate sound checks
+(13,7, 'VIP lounge setup completed.', 303, '2024-12-01 14:00:00'), -- Organize photo booth area
+(14,8, 'Emergency services confirmed.', 299, '2024-12-10 12:10:00'), -- Set up emergency services
+(15,10, 'Ticket sales update: 70% sold.', 301, '2024-12-15 18:45:00'), -- Set up ticketing system
+(16,9, 'Backup performers list updated.', 305, '2024-12-02 13:45:00'),
+(17,10, 'Stage layout designs ready for review.', 306, '2024-12-05 11:30:00'),
+(18,1, 'Portable toilets ordered, awaiting delivery.', 307, '2024-12-10 09:00:00'),
+(19,2, 'Volunteer recruitment drive successful.', 308, '2024-12-12 14:15:00'),
+(20,3, 'Festival app UI/UX design completed.', 309, '2024-12-15 16:45:00'),
+(21,4, 'Gift bag designs approved, production started.', 310, '2024-12-18 10:20:00'),
+(22,5, 'All sponsorship contracts signed.', 311, '2024-12-01 15:45:00'),
+(23,6, 'Budget adjustments submitted for approval.', 312, '2024-12-10 12:30:00'),
+(24,7, 'Social media ads scheduled for release.', 313, '2024-12-15 10:00:00'),
+(25,8, 'Flyer designs approved, printing started.', 314, '2024-12-01 12:00:00'),
+(26,9, 'Influencers list finalized. Outreach ongoing.', 315, '2024-12-10 14:30:00'),
+(27,10, 'Press release drafts submitted for review.', 316, '2024-12-12 11:45:00');
+
+
+SELECT SETVAL('comment_id_seq', (SELECT MAX(id) FROM comment) + 1);
+
+-- Insert forum messages
+INSERT INTO forum_message (id, account, project, content, create_date) VALUES
+(6,1, 41, 'Welcome to the Arraial d''Engenharia project forum! Let''s make this a great event!', '2024-09-01 09:00:00'),
+(7,2, 41, 'Any suggestions for interactive activities?', '2024-09-15 10:30:00'),
+(8,3, 41, 'Reminder: Permit applications are due next week.', '2024-10-01 14:45:00'),
+(9,4, 41, 'Ticket sales are going live tomorrow!', '2024-10-20 11:00:00'),
+(10,5, 41, 'Sponsorship packages are being finalized.', '2024-11-01 15:30:00'),
+(11,6, 41, 'Don''t forget to test the sound system before setup.', '2024-11-20 09:45:00'),
+(12,7, 41, 'VIP area design concepts ready for review.', '2024-12-01 10:15:00'),
+(13,8, 41, 'Medical teams confirmed their schedules.', '2024-12-05 13:20:00'),
+(14,9, 41, 'Great job on social media reach. Keep pushing ads.', '2024-12-10 15:50:00'),
+(15,10, 41, 'Budget review meeting scheduled for next Friday.', '2024-12-15 16:30:00'),
+(16,1, 41, 'Backup performers confirmed. Let''s prepare schedules.', '2024-12-05 09:15:00'),
+(17,2, 41, 'Volunteer orientation scheduled for March 20th.', '2024-12-10 14:00:00'),
+(18,3, 41, 'App testing phase begins next week.', '2024-12-12 10:30:00'),
+(19,4, 41, 'Reminder to submit budget approvals before March 15th.', '2024-12-14 11:45:00'),
+(20,5, 41, 'Sponsors have requested logo placements. Review pending.', '2024-12-15 16:00:00');
+
+SELECT SETVAL('forum_message_id_seq', (SELECT MAX(id) FROM forum_message) + 1);
+
+-- Task Assignees
+INSERT INTO account_task (account, task) VALUES
+(1, 305), (2, 306), (3, 307), (5, 308), (5, 309), (5, 311), (7, 311),
+(1, 315), (3, 287), (4, 288), (5, 289), (6, 305), (5, 294), (5, 295), (10, 294),
+(1, 313), (2, 313), (5, 315), (7, 316), (8, 316);
+
+-- Task Completed Events
+INSERT INTO project_event (account, task, event_type, time) VALUES
+(1, 287, 'Task_Completed', '2024-12-15 14:30:00'),
+(1, 289, 'Task_Completed', '2024-12-10 09:15:00'),
+(1, 291, 'Task_Completed', '2024-12-18 11:45:00'),
+(1, 294, 'Task_Completed', '2024-12-01 16:20:00'),
+(1, 296, 'Task_Completed', '2024-11-30 08:50:00'),
+(1, 297, 'Task_Completed', '2024-11-10 13:40:00'),
+(1, 301, 'Task_Completed', '2024-12-12 10:25:00'),
+(1, 304, 'Task_Completed', '2024-11-15 17:10:00'),
+(1, 306, 'Task_Completed', '2024-12-22 15:45:00'),
+(1, 311, 'Task_Completed', '2024-12-21 12:30:00'),
+(1, 313, 'Task_Completed', '2024-12-20 14:15:00'),
+(1, 314, 'Task_Completed', '2024-12-20 18:00:00');
+
+-- Task_Created Events
+INSERT INTO project_event (account, task, event_type, time) VALUES
+(1, 287, 'Task_Created', '2024-11-01 08:00:00'),
+(1, 288, 'Task_Created', '2024-11-01 09:00:00'),
+(1, 289, 'Task_Created', '2024-10-15 10:00:00'),
+(1, 290, 'Task_Created', '2024-12-01 11:00:00'),
+(1, 291, 'Task_Created', '2024-11-01 12:00:00'),
+(1, 292, 'Task_Created', '2024-11-15 13:00:00'),
+(1, 293, 'Task_Created', '2024-12-20 14:00:00'),
+(1, 305, 'Task_Created', '2024-12-15 15:00:00'),
+(1, 306, 'Task_Created', '2024-12-20 16:00:00'),
+(1, 294, 'Task_Created', '2024-09-05 08:15:00'),
+(1, 295, 'Task_Created', '2024-10-01 09:15:00'),
+(1, 296, 'Task_Created', '2024-11-01 10:15:00'),
+(1, 297, 'Task_Created', '2024-09-01 11:15:00'),
+(1, 298, 'Task_Created', '2024-10-15 12:15:00'),
+(1, 299, 'Task_Created', '2024-11-20 13:15:00'),
+(1, 300, 'Task_Created', '2024-12-10 14:15:00'),
+(1, 307, 'Task_Created', '2024-12-01 15:15:00'),
+(1, 308, 'Task_Created', '2024-12-10 16:15:00'),
+(1, 301, 'Task_Created', '2024-11-10 17:15:00'),
+(1, 302, 'Task_Created', '2024-10-15 08:30:00'),
+(1, 303, 'Task_Created', '2024-11-20 09:30:00'),
+(1, 304, 'Task_Created', '2024-10-25 10:30:00'),
+(1, 309, 'Task_Created', '2024-11-15 11:30:00'),
+(1, 310, 'Task_Created', '2024-11-20 12:30:00'),
+(1, 311, 'Task_Created', '2024-12-01 13:30:00'),
+(1, 312, 'Task_Created', '2024-12-10 14:30:00'),
+(1, 313, 'Task_Created', '2024-11-10 15:30:00'),
+(1, 314, 'Task_Created', '2024-12-15 16:30:00'),
+(1, 315, 'Task_Created', '2024-12-01 17:30:00'),
+(1, 316, 'Task_Created', '2024-11-25 08:45:00');
+
+
+-- Task_Priority_Changed Events
+INSERT INTO project_event (account, task, event_type, time) VALUES
+(1, 287, 'Task_Priority_Changed', '2024-12-01 09:00:00'),
+(1, 288, 'Task_Priority_Changed', '2024-12-02 10:00:00'),
+(1, 289, 'Task_Priority_Changed', '2024-12-03 11:00:00');
+
+
+-- Task_Unassigned Events
+INSERT INTO project_event (account, task, event_type, time) VALUES
+(1, 290, 'Task_Unassigned', '2024-12-05 12:00:00'),
+(1, 291, 'Task_Unassigned', '2024-12-06 13:00:00'),
+(1, 292, 'Task_Unassigned', '2024-12-07 14:00:00');
+
+-- Invitations
+INSERT INTO invitation (id,project, account)
+VALUES
+(136,41,11),
+(137,41,12);
+
+SELECT SETVAL('invitation_id_seq', (SELECT MAX(id) FROM invitation) + 1);
 
 -----------------------------------------
 -- end

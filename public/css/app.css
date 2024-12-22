@@ -575,7 +575,7 @@ header {
   grid-template-columns: 20rem 1fr;
   grid-template-rows: auto 1fr;
   width: 80%;
-  min-height: 80%;
+  min-height: calc(100dvh - 27rem);
   margin: 2rem auto;
 }
 
@@ -1615,7 +1615,7 @@ label:has(+ *:required)::after {
 }
 
 .form-box .form-error {
-  font-size: x-small;
+  font-size: small;
   display: block;
   color: var(--error-secondary);
   margin-top: 0.5rem;
@@ -1936,7 +1936,7 @@ label:has(+ *:required)::after {
   left: 0;
   right: 0;
   bottom: 24px;
-  z-index: 10;
+  z-index: 100;
   pointer-events: none;
 }
 
@@ -3390,7 +3390,7 @@ textarea#messageContent {
     min-width: 80%;
     width: fit-content;
     max-width: 90%;
-    min-height: 80%;
+    min-height: calc(100dvh - 27rem);
     margin: 2rem auto;
   }
 
