@@ -1617,6 +1617,12 @@ input[type='text'].search:focus {
   width: 100%;
 }
 
+label:has(+ *:required)::after {
+  content: "*"; /* Adds an asterisk */
+  color: red;   /* Style the asterisk */
+  margin-left: 5px;  /* Space between the label and the asterisk */
+}
+
 .form-box {
   margin: 1rem auto 1rem auto;
   width: 40rem;

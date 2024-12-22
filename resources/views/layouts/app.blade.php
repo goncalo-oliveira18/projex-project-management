@@ -37,8 +37,7 @@
                 csrfToken: document.querySelector('meta[name="csrf-token"]').getAttribute('content')
             };
         </script>
-        <script src={{ url('js/app.js') }} defer>
-        </script>
+        <script src={{ url('js/app.js') }} defer></script>
         <script src="{{ asset('js/utils.js') }}" defer></script>
         <script src="https://js.pusher.com/7.0/pusher.min.js" defer></script>
 
