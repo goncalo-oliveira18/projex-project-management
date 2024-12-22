@@ -295,7 +295,8 @@ class AccountController extends Controller
                     'type' => 'success',
                     'text' => 'Reset password email sent successfully.',
                 ]);
-                return redirect()->route('login')->with('success', 'Reset password email sent successfully.');
+                if (Auth::check()) return redirect()->route('account.show')->with('success', 'Reset password email sent successfully.');
+                else return redirect()->route('login')->with('success', 'Reset password email sent successfully.');
             } else {
                 session()->flash('message', [
                     'type' => 'error',
@@ -336,7 +337,8 @@ class AccountController extends Controller
                 'type' => 'success',
                 'text' => 'Account password updated successfully.',
             ]);
-            return redirect()->route('login')->with('success', 'Account password updated successfully!');
+            if (Auth::check()) return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
+            else return redirect()->route('login')->with('success', 'Account password updated successfully!');
         }
         else {
             session()->flash('message', [
