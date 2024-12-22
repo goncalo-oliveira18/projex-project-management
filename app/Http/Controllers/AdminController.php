@@ -32,14 +32,17 @@ class AdminController extends Controller
 
         $search = $request->input('search', '');
         $filter = $request->input('filter', null);
-        $query = Account::where('id', '!=', 0);
+        $query = Account::where('id', '!=', 0)->where('name', '!=', 'Unknown');
 
         // Apply search filter if there's a search term
         if ($search) {
-            $query->where('name', 'ILIKE', '%' . $search . '%')
-                ->orWhere('email', 'ILIKE', '%' . $search . '%')
-                ->orWhere('username', 'ILIKE', '%' . $search . '%');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'ILIKE', '%' . $search . '%')
+                  ->orWhere('email', 'ILIKE', '%' . $search . '%')
+                  ->orWhere('username', 'ILIKE', '%' . $search . '%');
+            });
         }
+        
         // Apply filter for blocked users
         if ($filter === 'Blocked') {
             $query->where('blocked', true);
