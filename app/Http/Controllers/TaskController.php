@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Validator;
 class TaskController extends Controller
 {
     /**
-     * Show the task details page.
+     * Show the Task Panel
      */
     public function show($id)
     {
@@ -35,6 +35,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //check action authorization
         try {
             $this->authorize('view', $task);
         }
@@ -100,6 +101,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        // check action authorization
         try {
             $this->authorize('update', $task);
         }
@@ -110,6 +112,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //validate input
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
@@ -117,19 +120,7 @@ class TaskController extends Controller
             'finish_date' => 'nullable|date',
             'priority' => 'required|in:High,Medium,Low',
         ]);
-        /*if ($request->has('delivery_date') && $request->delivery_date) {
-            $deliveryDate = strtotime($request->delivery_date);
-            $startDate = strtotime($task->start_date);
-            $formattedStartDate = date('Y-m-d', $startDate);
-            if ($deliveryDate < $startDate) {
-                return response()->json([
-                    'errors' => [
-                        'delivery_date' => ['The delivery date must be after or equal to the start date: ' . $formattedStartDate,],
-                    ]
-                ], 422);
-            }
-        }*/
-
+        //check if the deadline date can be updated by user and if it is valid
         if ($request->has('deadline_date') && $request->deadline_date) {
             if (!$this->authorize('addDeadline', $task)) {
                 return response()->json([
@@ -149,6 +140,7 @@ class TaskController extends Controller
                 ], 422);
             }
         }
+        //transaction to update the task
         try {
             DB::transaction(function () use ($validatedData, $task) {
                 // Detect priority change
@@ -195,6 +187,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //check action authorization
         try {
             $this->authorize('delete', $task);
         }
@@ -205,6 +198,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //transaction ensures task deletion and the position of the other tasks is updated
         DB::transaction(function () use ($task) {
             $oldTaskTableId = $task->task_table;
             $oldPosition = $task->position;
@@ -263,6 +257,18 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+
+        try {
+            $this->authorize('completed', $task);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }
+        //transaction ensures task completion and the creation of the corresponding project event and notifications
         DB::transaction(function () use($id) {
 
             $user = Auth::user();
@@ -280,19 +286,9 @@ class TaskController extends Controller
                 $notification->project_event= $project_event->id;
                 $notification->save();
             }
-    });
-
-        try {
-            $this->authorize('completed', $task);
-        }
-        catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'Unauthorized action.',
-            ]);
-            return redirect()->back();
-        }
+        });
         $task->update(['finish_date' => now()]);
+        // Brodacast notifications
         $notification = DB::table('notification')
             ->where('type', 'Task_Completed')
             ->latest('id')
@@ -343,8 +339,12 @@ class TaskController extends Controller
         return redirect()->route('project.show', $task->taskTable->project)->with('success', 'Task changed to uncompleted successfully.');
     }
 
+    /**
+     * Stores new task
+     */
     public function store(Request $request, TaskTable $taskTable)
     {
+        //check action authorization
         try {
             $this->authorize('createTask', $taskTable->getProject);
         }
@@ -358,12 +358,14 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //validate input
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'deadline_date'=> 'nullable|date|after_or_equal:today',
             'priority' => 'required|in:High,Medium,Low',
         ]);
+        //transaction ensures task creation and the creation of the corresponding project event
         try {
             DB::transaction(function () use ($validatedData, $taskTable) {
                 // Determine the new position within a serialized transaction
@@ -399,6 +401,9 @@ class TaskController extends Controller
         }
     }
 
+    /**
+     * Unassign user from task
+     */
     public function removeAccount($taskId, Account $user)
     {
         try {
@@ -431,13 +436,15 @@ class TaskController extends Controller
         return response()->json(['success' => true, 'message' => 'Account removed from the task successfully.']);
     }
 
-    // TRAN8: change task position
+    /**
+     * Change the position of a task
+     */
     public function changeTaskPosition($taskId, $posDest, $tableDest)
     {
         try {
             $newPosition = $posDest;
             $newTaskTableName = $tableDest;
-
+            //transaction ensures task position update and the position of the other tasks is updated
             DB::transaction(function () use ($taskId, $newPosition, $newTaskTableName) {
                 // Retrieve the old task table and position
                 try {
@@ -449,6 +456,7 @@ class TaskController extends Controller
                     ]);
                     return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
+                //check action authorization
                 try {
                     $this->authorize('changePosition', $task);
                 }
@@ -461,7 +469,7 @@ class TaskController extends Controller
                 }
                 $oldTaskTableId = $task->task_table;
                 $oldPosition = $task->position;
-
+                // Retrieve the new task table
                 try {
                     $taskTable = TaskTable::findOrFail($task->task_table);
                 } catch (\Exception $e) {
@@ -482,7 +490,7 @@ class TaskController extends Controller
                     ]);
                     return response()->json(['error' => 'Failed to update task position.'], 500);
                 }
-
+                // Check if the task is moved to the same table
                 if ($oldTaskTableId === $newTaskTableId) {
                     if ($oldPosition < $newPosition) $newPosition = $newPosition - 1;
                     if ($oldPosition === $newPosition) return;
@@ -520,6 +528,7 @@ class TaskController extends Controller
                     $task->update(['position' => $newPosition]);
                 }
                 else {
+                    //Handle moving to another table
                     $tasksNew = DB::table('task')
                         ->where('task_table', $newTaskTableId)
                         ->where('position', '>=', $newPosition)
@@ -557,6 +566,9 @@ class TaskController extends Controller
         return response()->json(['success' => 'Task position updated successfully.']);
     }
 
+    /**
+     * Assign user to task
+     */
     public function assignUser(Request $request,$taskId){
 
         try {
@@ -568,6 +580,7 @@ class TaskController extends Controller
             ]);
             return redirect()->back();
         }
+        //check action authorization
         try {
             $this->authorize('assign', $task);
         }
@@ -616,12 +629,12 @@ class TaskController extends Controller
                 ]
             ], 422);
         }
-
-
+        // create a new account_task record
         DB::table('account_task')->insert([
             'account' => $user->id,
             'task' => $task->id,
         ]);
+        //broadcast notification
         $notification = DB::table('notification')
             ->where('type', 'Assigned_Task')
             ->latest('id')

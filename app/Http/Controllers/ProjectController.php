@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
 
 class ProjectController extends Controller
 {
-    /*
+    /**
      * Auxiliary function according to the Active Tab and Search query
      */
     private function getProjectsByTabAndSearch($tab, $search)
@@ -54,13 +54,14 @@ class ProjectController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
+     * Display a listing of the projects.
      */
     public function list(Request $request)
     {
         $search = $request->input('search', '');
         $tab = $request->input('tab', 'tabMy');
 
+        // Get the 10 most recently accessed projects that are not archived
         $recentProjects = Auth::user()->projects()
             ->where('archived', false)
             ->orderByDesc('pivot_last_accessed')
@@ -72,6 +73,7 @@ class ProjectController extends Controller
         if ($search) {
             $projects = $query->paginate(10, ['*'], $tab ? "{$tab}_projects" : 'my_projects');
         } else {
+            //Handle no search, with tabs specified
             if ($tab === "tabPub" || $tab === "tabArchived") {
                 $projects = Project::with(['members' => function ($query) {
                     $query->where('account', Auth::id());
@@ -95,6 +97,9 @@ class ProjectController extends Controller
         }
         return view('pages.projects', compact(['projects', 'recentProjects', 'search', 'tab']));
     }
+    /**
+     * Dynamically get projects when search query changes in Projects Page
+     */
     public function searchAjax(Request $request)
     {
         $search = $request->input('search', '');
@@ -105,7 +110,7 @@ class ProjectController extends Controller
 
         return response()->json(compact(['projects', 'tab', 'search']));
     }
-    /*
+    /**
      * Dynamically get projects when tab changes in Projects Page
      */
     public function tabSearchAjax(Request $request)
@@ -139,7 +144,7 @@ class ProjectController extends Controller
 
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created project in storage.
      */
     public function store(Request $request)
     {
@@ -150,6 +155,7 @@ class ProjectController extends Controller
             'finishDate' => 'nullable|date|after_or_equal:today',
         ]);
 
+        //transaction ensures project coordinator and deleted task table are created with the project
         DB::transaction(function () use ($request) {
             $project = new Project();
             $project->name = $request->name;
@@ -177,7 +183,7 @@ class ProjectController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified project page.
      */
     public function show($id, Request $request)
     {
@@ -185,6 +191,7 @@ class ProjectController extends Controller
         $search = $request->input('search', '');
         $filter = $request->input('filter', '');
         $project = Project::with(['members', 'coordinator'])->find($id);
+        //check action authorization
         try {
             $this->authorize('view', $project);
         }
@@ -196,6 +203,7 @@ class ProjectController extends Controller
             return redirect()->back();
         }
 
+        //check if deleted tasks are visible and get TaskTables
         if($project->view_deleted_tasks_permission){
             $taskTables = $project->taskTables()->with(['tasks' => function ($query) use ($search, $filter) {
                 if ($search) {
@@ -225,7 +233,7 @@ class ProjectController extends Controller
         }
 
         $isCoordinator = Auth::user()->id === $project->project_coordinator_id;
-
+        //check if authenticated user is a member of the project
         try {
             $this->authorize('interact', $project);
             $isMember = true;
@@ -335,7 +343,9 @@ class ProjectController extends Controller
         }
         return view('pages.project', compact(['user','project','taskTables','search', 'filter', 'isCoordinator', 'isMember', 'tableView', 'forumMessages', 'projectMembers', 'left_top', 'left_bottom', 'right_top', 'right_bottom', 'projectEvents', 'assignedTasks']));
     }
-
+    /**
+     * Mark the project last accessed
+     */
     public function accessed($id)
     {
         try {
@@ -357,10 +367,14 @@ class ProjectController extends Controller
         return response()->json(['success' => true], 200);
     }
 
+    /**
+     * Remove user from project as project coordinator, or leave project as a member
+     */
     public function removeAccountFromProject(Project $project, Account $user)
     {
         $authUser = Auth::user();
 
+        //check action authorization for coordinator or member
         try {
             if($authUser->id != $user->id) {
                 $this->authorize('removeAccount', $project);
@@ -377,6 +391,7 @@ class ProjectController extends Controller
             return redirect()->back();
         }
 
+        // Remove user from assigned tasks
         $tasks = Task::whereHas('taskTable', function ($query) use ($project) {
             $query->where('project', $project->id);
         })->get();
@@ -431,6 +446,9 @@ class ProjectController extends Controller
         return view('pages.projectMembers', compact( 'project', 'isCoordinator', 'invitedAccounts', 'account', 'projectMembers'));
     }
 
+    /**
+     * Show members profile page
+     */
     public function showMemberPage(Project $project, Account $member)
     {
         if(Auth::check()) {
@@ -466,6 +484,9 @@ class ProjectController extends Controller
         return view('pages.mainPage');
     }
 
+    /**
+     * Add project to Favourite Projects
+     */
     public function addToFavourites(Request $request, $projectId)
     {
         $user = Auth::user();
@@ -491,6 +512,9 @@ class ProjectController extends Controller
         ], 200);
     }
 
+    /**
+     * Remove project from Favourite Projects
+     */
     public function removeFromFavorites(Request $request, $projectId)
     {
         $user = Auth::user();
@@ -517,28 +541,8 @@ class ProjectController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Change the project coordinator
      */
-    public function edit(Project $project)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Project $project)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Project $project)
-    {
-        //
-    }
     public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
     {
         try {
@@ -550,6 +554,7 @@ class ProjectController extends Controller
             ]);
             return redirect()->back()->with('error', 'The requested project could not be found');
         }
+        // Check if the new coordinator exists
         try {
             $newCoordinator = Account::findOrFail($newCoordinatorId);
         } catch (\Exception $e) {
@@ -559,6 +564,7 @@ class ProjectController extends Controller
             ]);
             return redirect()->back()->with('error', 'The requested account could not be found');
         }
+        // check action authorization
         try {
             $this->authorize('changeCoordinator', $project);
         }
@@ -570,6 +576,7 @@ class ProjectController extends Controller
             return redirect()->back()->with('error', 'Failed changing project coordinator');
         }
         $project->update(['project_coordinator_id' => $newCoordinator->id]);
+        //send notifications
         $notification = DB::table('notification')
             ->where('project', $projectId)
             ->where('type', 'Coordinator_Change')
@@ -586,6 +593,9 @@ class ProjectController extends Controller
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 
+    /**
+     * Change the project description
+     */
     public function changeDescription(Request $request, $projectId)
     {
         try {
@@ -615,6 +625,9 @@ class ProjectController extends Controller
         return response()->json(['success' => true, 'message' => 'Project description changed successfully', 'new_description' => $request->description]);
     }
 
+    /**
+     * Show the forum page
+     */
     public function showForumPage(Request $request, $projectId)
     {
         $user = Auth::user();
@@ -627,6 +640,7 @@ class ProjectController extends Controller
             ]);
             return redirect()->back();
         }
+        // check action authorization
         try {
             $this->authorize('interact', $project);
             $isMember = true;
@@ -652,6 +666,9 @@ class ProjectController extends Controller
         return view('pages.forum', compact('project','forumMessages', 'isMember'));
     }
 
+    /**
+     * Archive or unarchive a project
+     */
     public function toggleArchive(Project $project)
     {
         if (Auth::user()->id !== $project->project_coordinator_id) {
@@ -681,6 +698,9 @@ class ProjectController extends Controller
         return redirect()->route('projects')->with('success', $message);
     }
 
+    /**
+     * Show the project timeline page
+     */
     public function showProjectTimelinePage(Request $request, Project $project)
     {
         try {
@@ -768,7 +788,7 @@ class ProjectController extends Controller
         return view('pages.projectTimeline', compact('project', 'projectEvents', 'chart'));
     }
 
-    /*
+    /**
      * Update the slider value from the bar in the Project Suggestions Page
      */
     public function updateSliderValue(Request $request, Project $project) {
@@ -795,9 +815,13 @@ class ProjectController extends Controller
         return response()->json(['status' => 'success']);
     }
 
+    /**
+     * Show the project settings page
+     */
     public function settings(Project $project)
     {
         $account = Auth::user();
+        //check action authorization
         try {
             $this->authorize('view', $project);
         }
@@ -830,6 +854,9 @@ class ProjectController extends Controller
         return view('pages.settings', compact('project', 'isCoordinator', 'userSettings', 'account', 'isMember'));
     }
 
+    /**
+     * Update the project privacy settings
+     */
     public function updatePrivacy(Request $request, Project $project)
     {
         try {
@@ -859,12 +886,24 @@ class ProjectController extends Controller
             ->with('success', 'Privacy settings updated successfully.');
     }
 
+    /**
+     * Update Project Permissions
+     */
     public function updatePermissions(Request $request, Project $project)
     {
-        // Garantir que somente o coordenador pode editar
-        $this->authorize('changePermissions', $project);
+        // Check action authorization
+        try {
+            $this->authorize('changePermissions', $project);
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return response()->json(['error' => 'Failed updating project privacy.'], 403);
+        }
 
-        // Lista de permissões disponíveis
+        // List of available permissions
         $permissions = [
             'add_deadline_permission',
             'create_task_permission',
@@ -875,7 +914,7 @@ class ProjectController extends Controller
             'view_deleted_tasks_permission',
         ];
 
-        // Atualizar as permissões do projeto
+        // Update the permissions
         foreach ($permissions as $permission) {
             $project->$permission = $request->has("permissions.$permission");
         }
@@ -891,13 +930,14 @@ class ProjectController extends Controller
             ->with('success', 'Permissions updated successfully.');
     }
 
-
-
+    /**
+     * Update the project layout
+     */
     public function updateComponent(Request $request, $projectId)
     {
-        // Obter o projeto e verificar se ele existe
         $project = Project::findOrFail($projectId);
 
+        //check action authorization
         try {
             $this->authorize('interact', $project);
         } catch (\Exception $e) {
@@ -910,7 +950,7 @@ class ProjectController extends Controller
 
         $user = Auth::user();
 
-        // Validação para evitar seleção duplicada
+        // Validation to avoid double selection of one component
         $validatedData = $request->validate([
             'topLeftComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
             'topRightComponent' => 'required|in:forum_component,members_component,analytics_component,productivity_component,none',
@@ -936,7 +976,7 @@ class ProjectController extends Controller
         }
 
 
-        // Preparar os dados de atualização
+        // Prepare the data to update the pivot table
         $updateData = [
             'forum_component' => 'None',
             'members_component' => 'None',
@@ -944,7 +984,7 @@ class ProjectController extends Controller
             'productivity_component' => 'None',
         ];
 
-        // Mapear os valores recebidos do formulário para os atributos correspondentes
+        // Map values to positions
         $positions = ['topLeftComponent' => 'LeftUp', 'topRightComponent' => 'RightUp', 'bottomLeftComponent' => 'LeftDown', 'bottomRightComponent' => 'RightDown'];
 
         foreach ($positions as $key => $position) {
@@ -954,7 +994,7 @@ class ProjectController extends Controller
             }
         }
 
-        // Atualizar os valores na tabela pivot
+        // Update the pivot table
         $project->members()->updateExistingPivot($user->id, $updateData);
 
         session()->flash('message', [
@@ -965,7 +1005,6 @@ class ProjectController extends Controller
         return redirect()->route('project.show', ['project' => $projectId])
             ->with('message', 'Sidebar updated successfully!');
     }
-
 
 }
 
