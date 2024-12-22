@@ -169,13 +169,15 @@
 
         @endif
 
+        @if($isMember)
         <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST" class="delete">
             @csrf
             @method('DELETE')
             <button type="submit" class="delete-account-button confirm-action">Leave Project </button>
         </form>
+        @endif
     </div>
-    @if(!$project->archived)
+    @if(!$project->archived && $isMember)
         <div class="project-container">
             <h2 class="container-title">Customize Side Components</h2>
             @php
