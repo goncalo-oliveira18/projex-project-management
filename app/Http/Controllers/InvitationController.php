@@ -22,6 +22,7 @@ class InvitationController extends Controller
      */
     public function accept(Invitation $invitation)
     {
+        //check user authorization
         try {
             $this->authorize('accept', $invitation);
         }
@@ -40,6 +41,8 @@ class InvitationController extends Controller
             return redirect()->route('projects')->with('error', 'Invitation has already been accepted.');
         }
         $invitation->update(['accepted' => true]);
+
+        //create and send notifications
         $notification = DB::table('notification')
             ->where('project', $invitation->project)
             ->where('type', 'Accepted_Invite')
@@ -97,6 +100,7 @@ class InvitationController extends Controller
     */
     public function invite(Request $request, Project $project)
     {
+        //authorize action
         try {
             $this->authorize('sendInvite', $project);
         }

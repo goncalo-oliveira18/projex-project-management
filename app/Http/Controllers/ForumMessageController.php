@@ -14,6 +14,9 @@ use App\Events\DeletedMessage;
 
 class ForumMessageController extends Controller
 {
+    /**
+     * Display a listing of ForumMessages.
+     */
     public function getMessages(Project $project)
     {
         try {
@@ -86,7 +89,7 @@ class ForumMessageController extends Controller
 
 
     /**
-     * Update the specified resource in storage.
+     * Update the ForumMessages resource in storage.
      */
     public function update(Request $request, string $id)
     {
@@ -127,7 +130,7 @@ class ForumMessageController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the ForumMessages from storage.
      */
     public function destroy(string $id)
     {

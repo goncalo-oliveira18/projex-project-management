@@ -14,7 +14,10 @@ use Illuminate\Support\Facades\DB;
 
 
 class TaskTableController extends Controller{
-    
+
+    /**
+     * Search tasks
+     */
     public function searchAjax(Project $project, Request $request)
     {
         try {
@@ -48,6 +51,9 @@ class TaskTableController extends Controller{
     }
 
 
+    /**
+     * Store a newly created task table.
+     * */
     public function store(Project $project, Request $request)
     {
         $request->validate([
@@ -72,7 +78,7 @@ class TaskTableController extends Controller{
             ], 422); // 422 Unprocessable Entity (validation error)
         }
 
-        //default vai para ultima posiçao
+        //default tasktable goes to the last position
         $pos = $project->taskTables()->count() + 1;
 
         $taskTable = new TaskTable();
@@ -89,6 +95,9 @@ class TaskTableController extends Controller{
         return response()->json(['success' => true, 'message' => 'Task Table created successfully.']);
     }
 
+    /**
+     * Delete Task Table
+     */
     public function destroy( $id)
     {
         
@@ -97,6 +106,7 @@ class TaskTableController extends Controller{
         $project = Project::find($projectId);
 
 
+        //check if the user is authorized to delete the task table
         try {
             $this->authorize('createTaskTable', $project);
             
@@ -117,11 +127,11 @@ class TaskTableController extends Controller{
             return response()->json(['error' => 'Cannot delete a task table with associated tasks.'], 400);
         }
     
-        
+        // trasaction to delete the task table and update the positions
         DB::transaction(function () use ($taskTable, $projectId) {
             $taskTable->delete();
     
-            // Atualiza as posições restantes
+            //Update the positions of the remaining task tables
             TaskTable::where('project', $projectId)
                 ->orderBy('position')
                 ->get()
