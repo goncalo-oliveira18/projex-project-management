@@ -311,6 +311,9 @@ class AccountController extends Controller
         ])->onlyInput('username-email');
     }
 
+    /**
+     * Reset the password from the recover password email
+     */
     public function resetPassword(Request $request)
     {
         $request->validate([
@@ -349,20 +352,9 @@ class AccountController extends Controller
         }
     }
 
-    public function manage($id)
-    {
-        try {
-            $user = Account::findOrFail($id);
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested user could not be found.',
-            ]);
-            return redirect()->back();
-        }
-        return view('pages.manageAccount', compact('user'));
-    }
-
+    /**
+     * Delete user account
+     */
     public function delete(Request $request, $id)
     {
         $user = Account::findOrFail($id);
@@ -445,6 +437,9 @@ class AccountController extends Controller
         return redirect()->route('admin.users')->with('success', 'User deleted and tasks reassigned.');
     }
 
+    /**
+     * Change the coordinator of a project
+     */
     public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
     {
         try {
@@ -483,6 +478,9 @@ class AccountController extends Controller
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 
+    /**
+     * Show the Task Hub page with all related data
+     */
     public function showTaskHubPage(Request $request)
     {
         if (Auth::check()) {
@@ -534,6 +532,9 @@ class AccountController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Search for users by name, email or username
+     */
     public function searchUsers(Request $request)
     {
         $query = $request->input('query');
