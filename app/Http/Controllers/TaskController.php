@@ -62,15 +62,18 @@ class TaskController extends Controller
         $comments->each(function ($comment) {
             $comment->image_path = $comment->getAccount->getAccountImage();
         });
-        $projectEvents = $task->projectEvents()->get()->map(function($projectEvent) {
-            return [
-                'account_in_description' => $projectEvent->accountInDescription(),
-                'description' => $projectEvent->description(),
-                'time' =>$projectEvent->time,
-                'type' =>$projectEvent->type(),
-                'route' =>$projectEvent->accountRoute(),
-            ];
-        });
+        $projectEvents = $task->projectEvents()
+            ->orderBy('time', 'desc') // Sort by 'time' in ascending order
+            ->get()
+            ->map(function($projectEvent) {
+                return [
+                    'account_in_description' => $projectEvent->accountInDescription(),
+                    'description' => $projectEvent->description(),
+                    'time' => $projectEvent->time,
+                    'type' => $projectEvent->type(),
+                    'route' => $projectEvent->accountRoute(),
+                ];
+            });
         return response()->json([
             'task' => $task,
             'project_members' => $projectMembers,
