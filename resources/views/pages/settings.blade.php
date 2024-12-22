@@ -166,8 +166,17 @@
                         <span>{{ $project->archived ? 'Unarchive Project' : 'Archive Project' }}</span>
                     </button>
                 </form>
+        @else
+            <div class="project-status-indicator">
+                @if($project->archived)
+                    <p><i class="fa fa-folder"></i> This project is currently archived.</p>
+                @else
+                    <p><i class="fa fa-folder-open"></i> This project is currently active.</p>
+                @endif
+            </div>   
 
         @endif
+        
 
         @if($isMember)
         <form id="leaveProject-form" action="{{ route('project.removeAccount', ['project' => $project->id, 'user' => $account->id]) }}" method="POST" class="delete">

@@ -716,6 +716,10 @@ input[type="radio"]:checked.tab+label {
   margin: 0;
 }
 
+.project-status-indicator p{
+  margin: 0.5rem;
+}
+
 .projects-table:nth-child(2) {
   padding: 0 1rem 1rem 1rem;
   border-top: 3px solid var(--accent-quaternary);
