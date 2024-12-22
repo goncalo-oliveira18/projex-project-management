@@ -116,25 +116,18 @@
                     @csrf
                     @method('PUT')
 
-                    <div class="task-attribute">
                         <label for="editTaskName" class="form-label">Name</label>
                         <input type="text" class="form-control" id="editTaskName" name="name" required>
-                    </div>
 
-                    <div class="task-attribute">
                         <label for="editTaskDescription" class="form-label">Description</label>
                         <textarea class="form-control" id="editTaskDescription" name="description"
                                   style="resize:none"></textarea>
-                    </div>
                     @if($isCoordinator || $project->add_deadline_permission)
 
-                        <div class="task-attribute">
                             <label for="editTaskDeadlineDate" class="form-label">Deadline</label>
                             <input type="date" class="form-control" id="editTaskDeadlineDate" name="deadline_date">
-                        </div>
                     @endif
 
-                    <div class="task-attribute">
                         <label for="editTaskPriority" class="form-label">Priority</label>
                         <select class="form-select" id="editTaskPriority" name="priority" required>
                             <option value="" selected>Select an Option</option>
@@ -142,7 +135,6 @@
                             <option value="Medium">Medium</option>
                             <option value="Low">Low</option>
                         </select>
-                    </div>
 
                     <button type="submit" class="btn btn-primary">Update Task</button>
                 </form>

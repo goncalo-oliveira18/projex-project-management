@@ -171,9 +171,12 @@ function changedTab() {
                 if (tab === 'tabFav' || tab === 'tabMy') {
                     const favCell = document.createElement('td');
                     favCell.innerHTML = `
-                        <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}" 
-                             data-id="${project.id}">
-                            <b class="centered focusable">★</b>
+                        <div class="${project.pivot?.is_favourite ? 'favorite-project' : 'not-favorite-project'}"
+                            data-text="${project.pivot?.is_favourite ? 'Remove from favourites' : 'Add to favourites' }"
+                            data-id="${project.id}">
+                            <b class="centered focusable tooltip left"
+                               data-text="${project.pivot?.is_favourite ? 'Remove from favourites' : 'Add to favourites' }"
+                            >★</b>
                         </div>
                     `;
                     row.appendChild(favCell);

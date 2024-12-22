@@ -319,6 +319,9 @@ class AccountController extends Controller
         ])->onlyInput('username-email');
     }
 
+    /**
+     * Reset the password from the recover password email
+     */
     public function resetPassword(Request $request)
     {
         $request->validate([
@@ -357,79 +360,24 @@ class AccountController extends Controller
         }
     }
 
-    public function updatePassword(Request $request)
-    {
-        if (Auth::check()) {
-            $account = Auth::user();
-
-            $validator = Validator::make($request->all(),
-                [
-                    'current_password' => 'required|string|min:8',
-                    'password' => 'required|string|min:8|confirmed',
-                ],
-                [
-                    'current_password.min' => 'The current password must be at least 8 characters.',
-                    'password.min' => 'The new password must be at least 8 characters.',
-                    'password.confirmed' => 'The new password confirmation does not match.',
-                ]
-            );
-            if ($validator->fails()) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Invalid data.',
-                ]);
-                return back()
-                    ->withErrors($validator)
-                    ->withInput()
-                    ->with('activeTab', 'password-form');
-            }
-            if (!Hash::check($request->current_password, $account->password)) {
-                session()->flash('message', [
-                    'type' => 'error',
-                    'text' => 'Current password is incorrect.',
-                ]);
-                return back()
-                    ->withErrors(['current_password' => 'The current password is incorrect.'])
-                    ->with('activeTab', 'password-form');
-            }
-
-            $account->update([
-                'password' => bcrypt($request->password),
-            ]);
-
-            session()->flash('message', [
-                'type' => 'success',
-                'text' => 'Account password updated successfully.',
-            ]);
-            return redirect()->route('account.show')->with('success', 'Account password updated successfully!');
-        }
-
-        session()->flash('message', [
-            'type' => 'error',
-            'text' => 'Not logged-in.',
-        ]);
-        return view('pages.mainPage');
-    }
-
-
-
-    public function manage($id)
-    {
-        try {
-            $user = Account::findOrFail($id);
-        } catch (\Exception $e) {
-            session()->flash('message', [
-                'type' => 'error',
-                'text' => 'The requested user could not be found.',
-            ]);
-            return redirect()->back();
-        }
-        return view('pages.manageAccount', compact('user'));
-    }
-
+    /**
+     * Delete user account
+     */
     public function delete(Request $request, $id)
     {
         $user = Account::findOrFail($id);
+
+        if($user!=Auth::user()){
+        try {
+                $this->authorize('isAdmin', auth::user());
+        }
+        catch (\Exception $e) {
+            session()->flash('message', [
+                'type' => 'error',
+                'text' => 'Unauthorized action.',
+            ]);
+            return redirect()->back();
+        }}
 
         if ($user->admin) {
             return redirect()->back()->with('error', 'Cannot delete an administrator.');
@@ -509,6 +457,9 @@ class AccountController extends Controller
         return redirect()->route('admin.users')->with('success', 'User deleted and tasks reassigned.');
     }
 
+    /**
+     * Change the coordinator of a project
+     */
     public function changeCoordinator(Request $request, $projectId, $newCoordinatorId)
     {
         try {
@@ -547,6 +498,9 @@ class AccountController extends Controller
         return redirect()->back()->with('success', 'Project coordinator changed successfully');
     }
 
+    /**
+     * Show the Task Hub page with all related data
+     */
     public function showTaskHubPage(Request $request)
     {
         if (Auth::check()) {
@@ -598,6 +552,9 @@ class AccountController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Search for users by name, email or username
+     */
     public function searchUsers(Request $request)
     {
         $query = $request->input('query');

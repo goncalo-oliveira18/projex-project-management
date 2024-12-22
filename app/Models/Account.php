@@ -37,6 +37,7 @@ class Account extends Authenticatable implements CanResetPassword
         'workfield',
         'city',               // foreign key for city
         'blocked',
+        'admin',
         'account_image_id'     // foreign key for account_image
     ];
 
