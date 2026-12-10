@@ -1,81 +1,71 @@
-# lbaw24044
-
-
-
 # ProjeX
-> For project managers and teams who need an intuitive, flexible way to manage tasks and collaborate,
-ProjeX is a project management tool that smooths task management, communication, and team coordination. Unlike traditional project management tools, our product focuses on the user experience, offering customizable layouts and features adapted to each user's workflow that improve both individual and team efficiency.
 
+A project management web app for teams who want a simpler, more flexible way to organise tasks and collaborate. ProjeX focuses on user experience: each member can customise the project layout to fit their own workflow.
 
-
-## Project Components
-
-- [ER: Requirements Specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/wikis/ER)
-- [EBD: Database Specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/wikis/ebd)
-- [EAP: Architecture Specification and Prototype](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/wikis/eap)
-- [PA: Product and Presentation](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/wikis/pa)
-
-## Artefacts Checklist
-
-- [Checklist](https://docs.google.com/spreadsheets/d/1ugcxtuZJt_VKeHFe0ub1dWTqq5ScXR8SsqbW_3Wow3M/edit?gid=537406521#gid=537406521)
-
-## Installation
-
-### Logging In to GitLab's Container Registry
-
-To access the GitLab Container Registry, log in using FEUP credentials while connected to the FEUP VPN or network:
-
-```bash
-docker login gitlab.up.pt:5050
-```
-
-- **Username**: `upXXXXX@up.pt`
-- **Password**: Your GitLab password
+Developed for the *Database and Web Applications Laboratory* (LBAW) course at FEUP.
 
 ---
 
-###  Command to Start the Docker Image from the Group's Container Registry:
+## Features
+
+- **Projects:** create, edit, archive and favourite projects; public or private projects; leave a project.
+- **Tasks:** organised in task tables, with drag-and-drop reordering across tables. Priorities, deadlines, assignees, comments, completion, search, filtering by priority, a table view and a Task Hub that gathers tasks from all your projects.
+- **Teams and roles:** invitations by email, project coordinators and members, member permissions, coordinator hand-over and member removal.
+- **Real-time notifications** (Pusher) for task assignments, completed tasks, accepted invitations and coordinator changes.
+- **Project forum** for team discussions.
+- **Project timeline** with charts of project activity (Chart.js).
+- **Customisable layout:** each member chooses which components appear on the project page, and where.
+- **Accounts:** registration, login, password recovery, profiles and account deletion (personal data removed, shared content anonymised).
+- **Administration:** browse, create, edit, block, unblock and delete accounts; browse and manage all projects.
+
+## Demo
+
+[![ProjeX demo video](https://img.youtube.com/vi/Mgxe2xvNqt8/hqdefault.jpg)](https://youtu.be/Mgxe2xvNqt8)
+
+## Database
+
+The PostgreSQL schema is in BCNF and enforces most business rules in the database itself:
+
+- **Triggers** for rules such as "administrators cannot be blocked", "users can only be assigned tasks in projects they belong to", and automatic coordinator hand-over (or archiving) when a coordinator leaves a project.
+- **Full-text search** over projects and tasks, with weighted `tsvector` columns kept up to date by triggers.
+- **Transactions** with explicit isolation levels for operations that must stay consistent, such as reordering tasks and deleting accounts.
+- **Indexes** chosen from an estimate of the expected workload.
+
+## Tech stack
+
+Laravel (PHP) · PostgreSQL · Pusher · Chart.js · Docker
+
+## Documentation
+
+The full project documentation is in the [wiki](../../wiki):
+
+- [ER: Requirements Specification](../../wiki/er)
+- [EBD: Database Specification](../../wiki/ebd)
+- [EAP: Architecture Specification and Prototype](../../wiki/eap)
+- [PA: Product and Presentation](../../wiki/pa)
+
+## Running locally
 
 ```bash
-docker run -d --name lbaw24044 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24044 
+composer install
+cp .env.example .env
+docker compose up -d      # starts PostgreSQL
+php artisan db:seed       # creates the schema and the demo data
+php artisan serve
 ```
 
-You can access the project at:\
-[http://localhost:8001](http://localhost:8001)
+Then open `http://localhost:8000`.
 
-### Command to Stop and Remove the Container:
+### Demo accounts
 
-```bash
-docker stop lbaw24044
-docker rm lbaw24044
-```
+| Role | Username | Password |
+|---|---|---|
+| Administrator / Project coordinator | `admin_alice` | `hashed_password_1` |
+| Project member | `pedro_oliveira` | `hashed_password_5` |
 
-#### Link to Source Code:
-
-[Source Code Repository - PA Tag](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24044/-/tree/PA?ref_type=tags)
-
-## User Credentials
-### Administration Credentials
-
-To access the admin page, we need to login using the following credentials:   
-
-| Username | Password |
-| -------- | -------- |
-| admin_alice    | hashed_password_1 |
-
-### User Credentials
-
-| Type          | Username  | Password |
-| ------------- | --------- | -------- |
-| Project Coordinator | admin_alice   | hashed_password_1 |
-| Project Member  |  pedro_oliveira    | hashed_password_5 |
-
-  
 ## Team
-- Adriana Almeida, up202109752@g.uporto.pt 
-- Bruno Aguiar, up202205619@g.uporto.pt
-- Marta Silva, up202208258@g.uporto.pt
-- Pedro Oliveira, up202208345@g.uporto.pt
-##
 
-Group24044
+- Adriana Almeida
+- Bruno Aguiar
+- Marta Silva
+- Pedro Gonçalo Oliveira
